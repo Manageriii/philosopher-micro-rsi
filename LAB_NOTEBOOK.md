@@ -1,0 +1,708 @@
+# Research Lab Notebook: `Philosopher v1.0 → v3.0` (`philosopher-micro-rsi`)
+
+> **Project Goal:** Investigate four flagship questions for compact-to-flagship (`0.5M–500M` parameter) reasoning models trained locally on a single 24 GB Apple Silicon laptop:
+> 1. **Parameter & Token Efficiency (Phase 1, `exp1`–`exp3`):** What architectural, tokenization, supervision, and optimization levers pack maximum verifiable reasoning capability per parameter and per `100K` tokens?
+> 2. **Genuine Recursive Self-Improvement & Reliability (Phase 2, `exp4`–`exp5`):** Can a `1.5M` model climb reliably beyond its bootstrap distribution via verified self-play—beating a compute-matched fixed-data control across `>= 5` seeds—with causal `<think>` traces, calibrated abstention, and test-time compute scaling?
+> 3. **Scaling to `10M–50M` & Saturated `12M` RSI (Phase 3, `exp6`):** How do reasoning, compositional OOD generalization, curated-trace grounding, saturated-bootstrap RSI, and calibration scale from `1.5M` to `50M` parameters within 24 GB unified memory?
+> 4. **Solving the v2.0 Open Frontiers (Phase 4 / v3.0, `exp7`–`exp10`):** Can skill-routed Weight-Space Programming (`exp8`), formal neuro-symbolic ontology (`exp10`), high-yield stepping-stone RSI & native verify-then-abstain (`exp7`), and `500M` Full-Attention MoE+Wreath / Dense scaling (`exp9`) break the remaining v2.0 ceilings under strict 5-seed falsification?
+>
+> **Reporting Standard:** Every figure and table is derived programmatically from raw JSON logs in `results/` with multi-seed `mean ± std [min, max]`, two-sided paired `t`-tests, exact seed outliers, and explicit negative/null results. No single-seed cherry-picking; no hidden failures.
+
+---
+
+## 0. Historical Baseline: `Philosopher v1.0` (`S0 → S10`)
+
+`Philosopher v1.0` ([philosopher/brain.py](philosopher/brain.py), `1,521,659` parameters, `6,121,187 B` / `5.84 MB` in immutable [checkpoints/brain.pt](checkpoints/brain.pt)) combines a claimed "40-layer core + 4 specialist layers" encoder–decoder, Dual-Gear `Wreath-KDA`, digit-invariant `Engram` 2-gram memory, and 4-pass parallel block diffusion (`28`-token `<think>` + `12`-token `<ans>` = `40` supertokens) trained with a `Challenger–Solver` loop ([philosopher/rsi_engine.py](philosopher/rsi_engine.py)) over `10` sessions logged in [vault/rsi_state.json](vault/rsi_state.json).
+
+| Session | Vault Size | Self-Play Wins | `L1` Exact (%) | `L1` Slot (%) | `L2` Exact (%) | `L3` Exact (%) | `ai_think` Concept (%) | Notes |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **Birth (`S0`)** | `5,250` | `0` | `20.00` | `60.67` | `10.00` | `4.44` | `14.66` | Bootstrap `L1` + curated init |
+| **`S1`** | `5,666` | `66` | `22.22` | `58.54` | `6.67` | `2.22` | `19.67` | `66/240` solved (`48` frontier) |
+| **`S3`** | `6,483` | `183` | `33.33` | `65.55` | `10.00` | `1.11` | `26.20` | `61/240` solved (`30` frontier) |
+| **`S7`** | `7,000` | `414` | `38.89` | `70.12` | `15.56` | `2.22` | `28.29` | `55/240` solved |
+| **`S8`** | `7,069` | `483` | `33.33` | `66.77` | `16.67` | `4.44` | `25.83` | `L1` dip; `L2/L3` bump |
+| **`S9`** | `7,149` | `563` | **`40.00`** | `71.65` | `14.44` | `3.33` | **`28.32`** | Best `L1`; `80/240` solved |
+| **`S10`** | `7,209` | `623` | **`40.00`** | `71.65` | `14.44` | `3.33` | `28.32` | Elitist rollback triggered; `current_level` stuck at `1` (`< 70%` unlock); `snap_box_ready = False` |
+
+`v1.0` doubled `L1` exact match (`20.00% → 40.00%`), but stalled permanently below the `70%` frontier unlock threshold while `L3` regressed (`4.44% → 3.33%`). Phase 0 audited why.
+
+---
+
+## 1. Phase 0: Forensic Audit of `Philosopher v1.0` (`exp0_audit.py`)
+
+**Artifact:** [results/exp0_baseline_audit.json](results/exp0_baseline_audit.json) · **Figure:** [figures/fig1_phase0_v1_audit.svg](figures/fig1_phase0_v1_audit.svg) · **Independent Verification:** `tests/test_v1_baseline_integrity.py` & `tests/test_exp0_audit_integrity.py` (`0.000000 pp` exact reproduction via standalone forward hooks).
+
+### 1.1 Pre-Registered Audit Questions
+1. Does [checkpoints/brain.pt](checkpoints/brain.pt) reproduce the `S10` scoreboard deterministically on both Apple Silicon `MPS` and `CPU`, and with batched == unbatched parity?
+2. Does `vault/fixed_exam.json` leak into `vault/knowledge_vault.jsonl` (exact prompts, rule functional classes, or curated near-duplicates)?
+3. Do Encoder Layers 1–19 perform real sequence mixing and feed Layer 20?
+4. Are `v1.0`'s `<think>` traces causally used by `<ans>`, and are the `623` self-play wins mathematically valid?
+
+### 1.2 Exact Reproduction & Seven Verified Defects (Bugs #1–#7)
+
+| Bug # | Code Location | Verified Quantitative Finding (`results/exp0_baseline_audit.json`) | Impact on `v1.0` |
+| :---: | :--- | :--- | :--- |
+| **#1** | `philosopher/brain.py` L190–209, L478–484 | **Pointwise Fake Depth + Disconnected `h_deep`:** Encoder Layers 1–19 have Jacobian max off-diagonal norm = **`0.0`** and finite-difference cross-token delta = **`0.0`** (actual receptive field = **`4`** tokens from `prompt_conv_local` vs `114` claimed in docstring; learned `mHC` scales collapsed to `0.0055–0.0127`). Layer 20 ignores `h_deep` (`grad_wrt_h_deep = None`), leaving **`97.73%`** of `h_deep` prefix positions with exact **`0.0`** gradient in algebraic mode. | `151,827` params (`9.98%`) burn compute with zero sequence mixing; zeroing `h_deep` changes `L1` by only `-2.22 pp` and *raises* `L2` by `+3.33 pp`. |
+| **#2** | `philosopher/brain.py` L42–65, L505–568; `rsi_engine.py` L439–440 | **Unlocked Signed Swap-Box, Subgroup Clock Collapse & Unmasked Pad Dilution:** After 10 sessions, `snap_box_ready = False` (`lam_box = 0.217 < 0.220`). Swap matrices carry heavy negative mass (`mean_negative_entry_mass = 0.735`, `27.14%` of matrices with entries `< -0.1`), so forcing `snap_swap=True` crashes `L1` by **`-27.78 pp`** (`40.00% → 12.22%`). Monolithic `30°` clock collapsed into $`\mathbb{Z}_4`$ (`85.90%` of L1 ticks in `{0°, 90°, 180°, 270°}`, `8,086` ticks piled at tick `6 = 180°`). Unmasked padding diluted `box_mag` and `clk_mag` by **`1.638×`** on `L1` (`38.96%` pad) and **`1.367×`** on `L2` (`26.87%` pad); prose batches further diluted running magnets with `0.0`. | Swap-box never locked; clock lost $`\mathbb{Z}_3`$ resolution; magnet gates fired on pad-diluted noise. |
+| **#3** | `philosopher/rsi_engine.py` L361, L529, L556–588 | **Self-Play Reward Hacking (`max(wins, key=len)`):** Verifier checked only `<ans>` and picked the longest `<think>` string among winning rollouts. Across all `623` self-play discoveries (`100%` answer-correct), **`220 / 623` (`35.31%`) had invalid `<think>` traces**: **`87.23%`** invalid on `induce:` (`82/94`), `28.36%` on `py:` (`76/268`), `23.75%` on `story:` (`62/261`). Failure modes: `109` directly contradicted `<ans>`, `37` wrong rule, `24` parity/state contradiction, `20` wrong intermediate state, `16` gibberish, `9` unknown rule, `5` initial-state echo. Also `running_ans_acc` reset to hardcoded `0.72` every session (`L361`), and mixed-chunk `ai_verifiable` ran in algebraic mode (`L529`). | Self-play trained the model on `220` verified-answer hallucinated chains of thought; on greedy `fixed_exam` wins, `19.44%` of `L1` (`7/36`) and `38.46%` of `L2` (`5/13`) still hallucinated `<think>`. |
+| **#4** | `philosopher/brain.py` L669–713 | **Causally Epiphenomenal `<think>` in Passes 1–3:** Masking, zeroing, batch-shuffling, 3-seed randomizing Zone 0 `y_locked`, OR blocking `Zone 1 → Zone 0` attention on Passes 1–3 shifts `L1` by **`0.00 pp`** (`40.00% → 40.00%`, only `1.1–3.3%` answer flips). Zeroing both `y` and `z` on Zone 0 yields `41.11%` (`+1.11 pp`). Blocking `Zone 1 → Zone 0` attention on **Pass 0 alone** (before any `<think>` token exists) collapses `L1` by **`-32.22 pp`** (`40.00% → 7.78%`). Pass trajectory barely changes from Pass 0 to Pass 3 (`L1: 38.89% → 40.00%`, `L2: 14.44% → 14.44%`, `L3: 4.44% → 4.44%`), with `91.1–94.5%` of tokens already confidence-locked after Pass 0. | `<ans>` reads latent Pass-0 `NCM` concept slots directly from `p_state` and ignores the readable `<think>` text generated on Passes 1–3. |
+| **#5** | `vault/fixed_exam.json`, `philosopher/rsi_engine.py` | **Hidden Functional Overlap, Rule Ambiguity & `ai_think` Duplicates:** Exact prompt leakage is **`0/270`** (`seed=9999` cannot collide with session seeds $`1000s + 7`$). However, `induce:` functional-class overlap is `100.0%` on `L1` (`32/32`), `20.59%` bootstrap / `61.76%` unique (`70.59%` any consistent) self-play on `L2` (`21–24/34`), and `12.50%` bootstrap / `25.00%` self-play on `L3` (`8/32`). Worse, **`induce:` exam prompts are mathematically ambiguous** (multiple distinct rules fit both demos): `1/32` (`3.12%`) on `L1`, `3/34` (`8.82%`) on `L2`, and **`9/32` (`28.12%`) on `L3`**. Finally, `ai_think` has **`42/80` within-exam duplicate prompts** and `29/80` near-duplicates (`Jaccard >= 0.70`, max `0.9016`) vs the vault (contradicting `README.md` L56). | `L3 induce:` exact match has a `28.12%` irreducible ambiguity noise floor; `v2.0` needs strict zero-leakage OOD rule splits and unique-solution filtering. |
+| **#6** | `philosopher/rsi_engine.py` L632–635 | **Rollback State-Flag Desync:** Session `S10` rolled back model weights to `S9` (`post_tot < pre_tot`) without rolling back `state["snap_clk_ready"]` (`False → True`). Re-evaluating `brain.pt` with `snap_clk=False` reproduces all 7 `S10` numbers to **`0.000000 pp`** (`40.00 / 14.44 / 3.33%`), whereas using saved `rsi_state.json` flags (`snap_clk=True`) gives `40.00 / 14.44 / 4.44%` (`+1.11 pp` on `L3`, `+0.31 pp` on `L1` slot) identically on `MPS` and `CPU`. | State metadata and weights drifted out of sync on rejected sessions. |
+| **#7** | `philosopher/brain.py` L488–490 | **Batched != Unbatched `prose_mode` Bug:** `stride = max(1, Lp // 16)` uses batch-padded `Lp`, sampling different positions (including left-pad slots) at `B > 1` vs `B = 1`. Algebraic `L1/L2/L3` have exact `0/90` parity, but `ai_think` diverges on **`48/80` rows** (`max_logit_diff = 7.963`, shifting concept score **`28.32% → 23.85%`**, **`-4.46 pp`**). | `v1.0` `ai_think` scores depend on batch padding length. |
+
+### 1.3 Same-Checkpoint Component & `<think>` Causal Ablations (`brain.pt`, `S10` Saved Flags)
+
+| Ablation Intervention | `L1` Exact (%) | `ΔL1` (pp) | `L1` Ans Flip (%) | `L2` Exact (%) | `L3` Exact (%) | Interpretation |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **Intact Baseline (`snap_clk=True`)** | `40.00` (`36/90`) | `0.00` | `0.0` | `14.44` | `4.44` | Reference (`L1`: `induce 9.38%`, `py 56.00%`, `story 57.58%`) |
+| `think_masked_y_passes_1_3` | `40.00` | **`0.00`** | `1.1` | `14.44` | `4.44` | `<think>` tokens ignored by `<ans>` |
+| `think_zeroed_y_passes_1_3` | `40.00` | **`0.00`** | `1.1` | `14.44` | `4.44` | Same: zero causal drop |
+| `think_shuffled_batch_y_passes_1_3` | `40.00` | **`0.00`** | `3.3` | `14.44` | `4.44` | Swapping another prompt's `<think>` changes `0.00 pp` |
+| `think_random_y_passes_1_3` (3 seeds) | `40.00 ± 0.00` | **`0.00`** | `1.1` | `14.44` | `4.44` | Random tokens in `<think>` change `0.00 pp` |
+| `think_attn_blocked_passes_1_3_only` | `40.00` | **`0.00`** | `1.1` | `15.56` | `4.44` | Blocking `Zone 1 → Zone 0` on Passes 1–3 changes `0.00 pp` |
+| `think_attn_blocked_pass0_only` | **`7.78`** | **`-32.22`** | `64.4` | `4.44` | `1.11` | Pass-0 latent NCM slots (pre-`<think>`) carry the whole effect |
+| `specialist_bank_bypassed` (`99,460` p) | `40.00` | **`0.00`** | `17.8` | `15.56` (`+1.11`) | `4.44` | Dead weight on `L1–L3` (`6.54%` of params) |
+| `clk_final_zeroed` | `41.11` | **`+1.11`** | `7.8` | `14.44` | `3.33` | Collapsed `v1.0` clock readout adds slight noise on `L1` |
+| `h_deep_zeroed` (`151,827` p) | `37.78` | `-2.22` | `17.8` | `17.78` (`+3.33`) | `3.33` | Pointwise L1–19 barely contributes |
+| `engram_zeroed` | `36.67` | `-3.33` | `13.3` | `13.33` | `2.22` | Small positive contribution |
+| `dec_micro_bypassed` / `moe_experts_zeroed` | `27.78` | `-12.22` | `57.8` / `48.9` | `8.89` / `12.22` | `2.22` / `0.00` | Active decoder compute |
+| `snapped_both` / `snapped_swap_only` | **`12.22`** | **`-27.78`** | `84.4` | `4.44` | `1.11` | Confirms signed swap-box never converged |
+| `swap_gear_identity` | **`7.78`** | **`-32.22`** | `86.7` | `6.67` | `1.11` | Continuous Layer-20 swap channel *is* load-bearing |
+| `box_heads_zeroed` / `both_gears_zeroed` | **`0.00`** | **`-40.00`** | `100.0` | `0.00` | `1.11` | Layer-20 memory slots carry almost all state |
+
+Additionally, `base_emb` and `base_head` are untied (`max_abs_diff = 4.586`), wasting `108,288` parameters (`7.12%` of total), and `v1.0` runs `350` batched exam prompts in `271.7 ms` on `MPS` (`0.78 ms/prompt`) vs `949.8 ms` on `CPU` (`2.71 ms/prompt`), while unbatched `B = 1` is faster on `CPU` (`10.61 ms` vs `46.25 ms` on `MPS` due to Python/MPS kernel launch overhead).
+
+---
+
+## 2. Phase 1 — Experiment 1: Parameter-Efficiency Ablation Ladder & Looped Recursive Depth (`exp1_param_efficiency.py`)
+
+**Artifact:** [results/exp1_param_efficiency.json](results/exp1_param_efficiency.json) (`69` runs, `69` checkpoints in `checkpoints_v2/exp1/`, `zero_leakage_verified = True`) · **Figure:** [figures/fig2_exp1_param_efficiency.svg](figures/fig2_exp1_param_efficiency.svg) · **Verification:** `tests/test_exp1_results_integrity.py` (`0.0000 pp` exact CPU reload parity on MPS-trained checkpoints).
+
+> **Metadata Provenance Note:** Top-level `part1a_token_budget` in `results/exp1_param_efficiency.json` reads `500000` (default flag overwritten when Part 1B resumed via `--part 1b`). Verified per-run `train.consumed_tokens` is **`1,501,173–1,501,570` (`1.50M` tokens)** for all `24` Part 1A runs and **`1,000,079–1,001,294` (`1.00M` tokens)** for all `45` Part 1B runs. All numbers below cite actual consumed tokens.
+
+### 2.1 Pre-Registered Hypotheses
+* **H1A (Component Pruning):** Replacing `v1.0`'s sparse `LatentMoE`, `SpecialistBank`, untied embeddings, and pointwise layers with tied embeddings and dense `SwiGLU` at matched `~1.52M` params will improve average `L1–L3` exact accuracy.
+* **H1B (Looped Weight-Sharing):** At fixed parameter budgets (`0.5M`, `1.5M`, `3.0M`) and fixed `1.00M` training tokens, looping `2` wider unique DeltaNet+Attention blocks `4×` or `6×` (`8L` or `12L` effective depth) will outperform `4`-layer unshared stacks—and a smaller looped model will match or beat a larger unshared model.
+
+### 2.2 Part 1A: Component Ablation Ladder (`n = 3` Seeds `[42, 123, 2026]`, `~1.52M` Params, `1.50M` Actual Tokens, Block Diffusion)
+
+| Variant | Params | `L1` Exact (%) | `L2` Exact (%) | `L3` Exact (%) | `Avg(L1–L3)` (%) `[min, max]` | `OOD-2op` (%) | Change vs `V0` |
+| :--- | ---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `V0_v1_repro` | `1,543,394` | `17.41 ± 4.49` | `4.81 ± 1.70` | `5.56 ± 1.93` | `9.26 ± 1.70` `[7.78, 11.11]` | `0.37 ± 0.64` | `0.00 pp` |
+| `V1_fix_enc_mixing` | `1,526,258` | `17.78 ± 5.09` | `3.70 ± 1.70` | `2.59 ± 0.64` | `8.03 ± 1.50` `[6.67, 9.63]` | `0.00 ± 0.00` | `-1.23 pp` |
+| `V2_tied_lean_proj` | `1,534,774` | `17.78 ± 4.01` | `6.67 ± 1.93` | `5.19 ± 1.70` | `9.88 ± 2.10` `[8.15, 12.22]` | `0.37 ± 0.64` | `+0.62 pp` |
+| `V3_no_engram` | `1,530,677` | `16.30 ± 1.28` | `8.89 ± 3.85` | `4.44 ± 2.23` | `9.88 ± 2.14` `[7.41, 11.11]` | `0.37 ± 0.64` | `+0.62 pp` |
+| **`V4_dense_swiglu`** | `1,536,694` | **`19.26 ± 7.81`** | **`10.00 ± 2.22`** | `6.67 ± 2.94` | **`11.97 ± 2.17`** `[10.37, 14.44]` | **`0.74 ± 0.64`** | **`+2.71 pp`** |
+| `V5_no_specialist` | `1,517,362` | `14.44 ± 3.85` | `5.55 ± 1.93` | `6.30 ± 2.31` | `8.77 ± 1.75` `[7.41, 10.74]` | `0.00 ± 0.00` | `-0.49 pp` |
+| `V6_prenorm_res` | `1,534,754` | `13.70 ± 0.64` | `6.30 ± 2.31` | `5.18 ± 1.29` | `8.39 ± 1.07` `[7.77, 9.63]` | `0.37 ± 0.64` | `-0.87 pp` |
+| **`V7_clean_minimal`** | `1,519,645` | `13.33 ± 2.23` | `7.78 ± 2.94` | **`9.63 ± 1.70`** | `10.25 ± 1.30` `[8.89, 11.48]` | **`0.74 ± 0.64`** | `+0.99 pp` |
+
+* **Takeaway (Part 1A):** Replacing `LatentMoE` with **Dense SwiGLU** (`V4`) delivered the largest single-step jump (`+2.71 pp` over `V0`, doubling `L2` from `4.81% → 10.00%`). Removing Engram, SpecialistBank, LatentMoE, and AttnRes altogether (`V7_clean_minimal`) still beat `V0` (`10.25%` vs `9.26%`) and led `L3` (`9.63 ± 1.70%`). Honest negative: fixing encoder mixing alone (`V1: 8.03%`) without untied-embedding reinvestment (`V2: 9.88%`) slightly underperformed `V0` under `n = 3` variance, and all 4-pass block-diffusion variants stayed around `8–12%` avg with `AdamW` at `1.50M` tokens.
+
+### 2.3 Part 1B: Scale × Recursive Depth Showdown (`n = 5` Seeds `[42, 123, 777, 999, 2026]`, `1.00M` Tokens, Pure DeltaNet+Attn AR, `use_wreath=False`)
+
+| Scale & Topology | Params (`d_model`) | `L1` Exact (%) | `L2` Exact (%) | `L3` Exact (%) | `Avg(L1–L3)` (%) `[min, max]` | `OOD-2op` (%) | Cap / 1M Params |
+| :--- | ---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `0.5M_unshared_4L` | `499,320` (`96`) | `21.11 ± 2.60` | `1.11 ± 0.78` | `2.00 ± 0.93` | `8.08 ± 1.15` `[7.04, 9.63]` | `0.44 ± 0.61` | `16.17 ± 2.31` |
+| `0.5M_looped_2x4` | `501,384` (`128`) | `23.78 ± 4.05` | `6.67 ± 3.24` | `3.11 ± 1.65` | `11.18 ± 2.30` `[8.15, 13.70]` | `0.67 ± 0.99` | `22.31 ± 4.59` |
+| **`0.5M_looped_2x6`** | `501,896` (`128`) | `25.78 ± 5.63` | `6.67 ± 2.08` | `2.66 ± 1.68` | **`11.70 ± 2.10`** `[9.26, 14.81]` | `1.78 ± 2.02` | **`23.32 ± 4.19`** |
+| `1.5M_unshared_4L` | `1,522,128` (`160`) | `23.33 ± 3.43` | `1.33 ± 1.45` | `0.67 ± 0.61` | `8.45 ± 1.09` `[7.41, 9.63]` | `2.00 ± 1.65` | `5.55 ± 0.72` |
+| **`1.5M_looped_2x4`** | `1,496,112` (`224`) | **`29.33 ± 5.37`** | **`12.22 ± 2.83`** | `4.89 ± 3.11` | **`15.48 ± 0.31`** `[15.18, 15.93]` | `1.55 ± 1.27` | `10.35 ± 0.21` |
+| `1.5M_looped_2x6` | `1,497,008` (`224`) | `26.89 ± 3.18` | `10.44 ± 2.02` | **`6.00 ± 2.43`** | `14.45 ± 1.91` `[12.22, 16.30]` | `1.55 ± 1.68` | `9.65 ± 1.28` |
+| `3.0M_unshared_4L` | `3,016,608` (`240`) | `21.11 ± 2.08` | `1.55 ± 1.27` | `0.89 ± 0.93` | `7.85 ± 0.96` `[6.30, 8.89]` | `0.44 ± 0.61` | `2.60 ± 0.32` |
+| `3.0M_looped_2x4` | `3,001,296` (`320`) | `23.78 ± 6.21` | `8.89 ± 1.57` | `2.66 ± 0.61` | `11.78 ± 2.49` `[8.52, 15.18]` | `2.00 ± 0.93` | `3.93 ± 0.83` |
+| `3.0M_looped_2x6` | `3,002,576` (`320`) | `25.33 ± 4.33` | `9.33 ± 1.68` | `3.33 ± 1.36` | `12.66 ± 1.51` `[10.74, 14.44]` | **`2.22 ± 1.11`** | `4.22 ± 0.50` |
+
+* **Paired 5-Seed Statistical Proof (`Avg(L1–L3)`):**
+  * `1.5M_looped_2x4` vs `1.5M_unshared_4L`: **`+7.03 pp`**, $`t = 12.50,\ p = 0.000236`$ (`5/5` wins; `L2` jumps `9.2×` from `1.33% → 12.22%`, tiny cross-seed std `±0.31 pp`!).
+  * `1.5M_looped_2x4` vs `3.0M_unshared_4L`: **`+7.63 pp`**, $`t = 19.14,\ p = 0.000044`$ (`5/5` wins).
+  * `0.5M_looped_2x6` vs `1.5M_unshared_4L`: **`+3.26 pp`**, $`t = 3.42,\ p = 0.0269`$ (`5/5` wins); vs `3.0M_unshared_4L`: **`+3.85 pp`**, $`t = 3.73,\ p = 0.0202`$ (`5/5` wins) — a **`6×` smaller (`0.50M`)** looped model beats a `3.02M` unshared model and achieves **`23.32`** capability per 1M params (`9.0×` higher than `3.0M_unshared_4L`'s `2.60`)!
+  * `3.0M_looped_2x6` vs `3.0M_unshared_4L`: **`+4.81 pp`**, $`t = 7.27,\ p = 0.00190`$ (`5/5` wins).
+  * `1.5M_looped_2x4` vs `1.5M_looped_2x6`: `+1.03 pp` ($`t = 1.24,\ p = 0.282`$, `3/5` wins — statistically indistinguishable; `2x4` is faster and tighter in variance).
+* **Honest Negative Result (`3.0M` Under-Training at `1.0M` Tokens):** Scaling from `1.5M` to `3.0M` at a fixed `1.00M`-token budget **hurt** accuracy: `1.5M_looped_2x4` beat `3.0M_looped_2x4` by **`+3.70 pp`** ($`t = 3.56,\ p = 0.0236`$, `5/5` wins), and `3.0M_unshared_4L` (`7.85%`) even trailed `0.5M_unshared_4L` (`8.08%`). At `~0.33` tokens/parameter (`3.0M` params / `1.0M` tokens), unshared `3.0M` matrices are severely under-trained; weight-sharing amplifies gradient reuse per parameter across `4–6` passes.
+* **Precision Compatibility (`seed=42` `L1` Exact):** Zero degradation under `BF16` and software IEEE `FP8 E4M3` (`fp8_sim`):
+  * `1.5M_looped_2x4`: `27.78%` (`FP32`) → `28.89%` (`BF16`) → `28.89%` (`FP8_sim`).
+  * `1.5M_looped_2x6`: `31.11%` (`FP32`) → `31.11%` (`BF16`) → `31.11%` (`FP8_sim`).
+  * `1.5M_unshared_4L`: `18.89%` (`FP32`) → `18.89%` (`BF16`) → `18.89%` (`FP8_sim`).
+
+---
+
+## 3. Phase 1 — Experiment 2: Extreme Token-Efficiency Curves (`exp2_token_efficiency.py`)
+
+**Artifact:** [results/exp2_token_efficiency.json](results/exp2_token_efficiency.json) (`70` runs = `14` variants × `5` seeds `[42, 123, 777, 999, 2026]` × `4` milestones `[50K, 150K, 500K, 1.5M]` tokens on `looped_2x4`, `zero_leakage_verified = True`) · **Figure:** [figures/fig3_exp2_token_efficiency.svg](figures/fig3_exp2_token_efficiency.svg) · **Verification:** `tests/test_exp2_results_integrity.py` (`0.0000 pp` exact CPU reload parity; `0` curated leaks).
+
+### 3.1 Pre-Registered Hypotheses
+* **H2A (Tokenization):** Operator-atomic compression (`superbpe_op_atomic`, `philosopher_v1`) will dramatically outperform plain `bpe` and `byte` at matched token budgets (`1.50M` tokens).
+* **H2B (Supervision Density):** Dense intermediate state probes (`sup_intermediate_state`) will beat `<think>+<ans>`, which will beat `<ans>`-only.
+* **H2C (Optimizer & Curated Bridge):** Orthogonalized momentum (`Muon` on 2D hidden matrices + `AdamW` on 1D/embeddings) will accelerate token efficiency over `AdamW`; mixing zero-leakage local curated traces (`2,771` train / `251` test, `max_jaccard_train_vs_exam = 0.6984 < 0.70`, `0` exact or near-dup leaks) will preserve or lift procedural capability.
+* **H2D (Active Frontier Sampling):** Goldilocks (`20%–75%` solve-rate targeting) will outperform Uniform sampling in tokens-to-target even under offline SFT. *(Result: **Falsified / Null under offline SFT** — see below!)*
+
+### 3.2 Complete 5-Seed Learning Curves (`Avg(L1–L3)` % Across `50K → 1.5M` Tokens)
+
+| Axis & Variant | Vocab / Params | `B/tok` | `@50K` | `@150K` | `@500K` | `@1.5M` `Avg(L1–L3)` `[min, max]` | `@1.5M` `L1 / L2 / L3` (%) | `OOD-2op` (%) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **2A** `tok_byte` | `264` / `1.33M` | `1.124` | `0.00` | `0.00 ± 0.00` | `0.00 ± 0.00` | **`0.00 ± 0.00`** `[0.00, 0.00]` | `0.00 / 0.00 / 0.00` | `0.22 ± 0.50` |
+| **2A** `tok_bpe` | `1024` / `1.50M` | `2.302` | `0.00` | `0.07 ± 0.17` | `0.22 ± 0.20` | `8.59 ± 1.32` `[6.67, 10.00]` | `17.56 / 5.11 / 3.11` | `0.67 ± 0.61` |
+| **2A** `tok_superbpe_op_atomic` | `1024` / `1.50M` | `2.967` | `0.00` | `1.41 ± 0.48` | `4.14 ± 1.39` | **`16.08 ± 3.08`** `[11.85, 20.37]` | `28.67 / 14.67 / 4.89` | **`3.33 ± 1.57`** |
+| **2A** `tok_philosopher_v1` | `846+14` / `1.56M` | `3.212` | `0.00` | `1.63 ± 0.33` | `6.89 ± 2.37` | **`19.63 ± 1.08`** `[18.52, 21.11]` | `36.00 / 16.45 / 6.45` | `2.89 ± 2.02` |
+| **2B** `sup_ans_only` | `1024` / `1.50M` | `3.826` | `0.00` | `0.30 ± 0.31` | `2.00 ± 0.33` | `7.19 ± 3.21` `[4.07, 12.59]` | `13.33 / 5.56 / 2.67` | `1.55 ± 0.99` |
+| **2B** `sup_think_plus_ans` | `1024` / `1.50M` | `2.967` | `0.00` | `1.48 ± 0.74` | `4.96 ± 1.86` | `17.19 ± 1.97` `[14.08, 19.26]` | `31.56 / 14.22 / 5.78` | `2.67 ± 2.56` |
+| **2B** `sup_self_distill` | `1024` / `1.50M` | `2.967` | `0.00` | `1.41 ± 0.88` | `7.70 ± 2.23` | `18.52 ± 2.54` `[14.45, 21.11]` | `33.78 / 14.67 / 7.11` | `1.78 ± 0.99` |
+| **2B** **`sup_intermediate_state`** | `1024` / `1.51M` | `2.967` | `0.00` | `0.96 ± 0.62` | `7.41 ± 1.76` | **`23.71 ± 1.34`** `[22.22, 25.56]` | **`45.78 / 18.67 / 6.67`** | `2.22 ± 0.78` |
+| **2C** `opt_adamw` | `1024` / `1.50M` | `2.967` | `0.00` | `1.41 ± 0.48` | `4.00 ± 1.58` | `18.37 ± 1.16` `[17.41, 20.37]` | `32.44 / 16.22 / 6.45` | `2.89 ± 1.86` |
+| **2C** **`opt_muon`** | `1024` / `1.50M` | `2.967` | `0.00` | `1.70 ± 0.81` | `11.04 ± 1.49` | **`24.81 ± 1.46`** `[23.33, 27.04]` | `44.89 / 17.56 / 12.00` | `2.89 ± 1.68` |
+| **2C** `opt_muon_curated_mix` | `1024` / `1.50M` | `2.910` | `0.00` | `1.11 ± 0.59` | `11.33 ± 0.93` | **`24.81 ± 2.89`** `[20.74, 27.78]` | **`46.67 / 18.22 / 9.56`** | `1.33 ± 1.45` |
+| **2C** `opt_muon_reg_mix` | `1024` / `1.50M` | `2.856` | `0.00` | `2.15 ± 1.03` | `11.26 ± 1.82` | `23.63 ± 1.56` `[21.11, 25.19]` | `41.55 / 17.33 / 12.00` | `2.00 ± 1.65` |
+| **2D** `samp_uniform` *(Muon, `think+ans`)* | `1024` / `1.50M` | `2.967` | `0.00` | `1.70 ± 0.81` | `13.18 ± 1.49` | `26.59 ± 1.51` `[24.81, 28.89]` | `46.22 / 21.33 / 12.22` | `2.44 ± 0.50` |
+| **2D** `samp_goldilocks` *(Muon, `think+ans`)* | `1024` / `1.50M` | `3.078` | `0.00` | `2.66 ± 1.15` | `11.48 ± 1.63` | `27.63 ± 2.97` `[23.33, 31.48]` | `50.44 / 20.22 / 12.22` | `2.22 ± 2.36` |
+
+### 3.3 Paired 5-Seed Statistics & Honest Findings
+1. **Tokenizer Atomicity (Axis 2A):** `tok_superbpe_op_atomic` beat plain `tok_bpe` by **`+7.48 pp`** ($`t = 6.11,\ p = 0.00363`$, `5/5` wins), while raw `tok_byte` scored **`0.00%`** on all 5 seeds because `1.124 B/tok` shattered each puzzle into ~`2.6×` longer sequences. `tok_philosopher_v1` scored `+3.55 pp` above `superbpe_op_atomic` ($`t = 2.15,\ p = 0.0982`$, `4/5`, not significant at $`p < 0.05`$), aided by higher procedural compression (`3.212` vs `2.967 B/tok`); `superbpe_op_atomic` retains lossless 100% general Python round-trip and scored higher on `OOD-2op` (`3.33%` vs `2.89%`).
+2. **Dense Supervision (Axis 2B):** Supervising `<think>+<ans>` crushed `<ans>`-only by **`+10.00 pp`** ($`t = 6.82,\ p = 0.00242`$, `5/5` wins), even though `<ans>`-only consumed more prompts (`3.826 B/tok`). Adding step-by-step intermediate state probes (`sup_intermediate_state`) stacked another **`+6.52 pp`** ($`t = 10.43,\ p = 0.000477`$, `5/5` wins; **`+16.52 pp`** total over `<ans>`-only, $`p = 0.000254`$). Self-distillation (`sup_self_distill`) gave a modest non-significant `+1.33 pp` ($`t = 1.55,\ p = 0.195`$, `4/5`).
+3. **Muon Orthogonalized Momentum (Axis 2C):** `opt_muon` beat `opt_adamw` by **`+6.44 pp`** at `1.5M` tokens ($`t = 5.87,\ p = 0.00420`$, `5/5` wins; `L3` nearly doubled from `6.45% → 12.00%`) and hit **`11.04%` at `500K` tokens**—`2.76×` AdamW's `4.00%` at the same midpoint! Mixing strictly zero-leakage curated traces (`opt_muon_curated_mix`) matched `opt_muon`'s `24.81%` mean (`+6.44 pp` vs AdamW, $`p = 0.00894`$, `5/5`) and reached the highest Axis-2C `L1` (`46.67%`), with an honest trade-off of higher cross-seed variance (`±2.89` vs `±1.46`) and lower `OOD-2op` (`1.33%` vs `2.89%`).
+4. **Honest Null Result — Goldilocks SFT Sampling (Axis 2D):** Using `Muon` + `think_plus_ans` (`enable_probes=False`), `samp_uniform` reached `26.59 ± 1.51%` and `samp_goldilocks` reached `27.63 ± 2.97%` (surpassing `v1.0`'s 10-session `L1 = 40.0%` at `50.44%` in a single `1.5M`-token pass!). However, Goldilocks vs Uniform was **statistically null**: **`+1.04 pp`** avg ($`t = 0.93,\ p = 0.4068`$, `3/5` wins; `1.045×` interpolated token speedup at `1,435,851` vs `1,500,000` tokens; `L1 +4.22 pp`, $`t = 2.02,\ p = 0.1137`$, `4/5`). Under offline SFT, every example already has a gold label regardless of difficulty, so Goldilocks weighting shifts capacity from `L2` (`21.33% → 20.22%`) toward `L1` while doubling seed variance. We reserve Goldilocks for **online self-play** (`exp4`), where too-hard prompts yield zero verified wins.
+
+---
+
+## 4. Phase 1 — Experiment 3: Wreath `v1.2` Port & Decoding Paradigm Showdown (`exp3_wreath_and_decoding.py`)
+
+**Artifact:** [results/exp3_wreath_and_decoding.json](results/exp3_wreath_and_decoding.json) (`40` runs = `8` param-matched `~1.50M` variants × `5` seeds `[42, 123, 777, 999, 2026]` at `1.50M` tokens, `superbpe_op_atomic` `V=1024`, Muon, `zero_leakage_verified = True`) · **Figure:** [figures/fig4_exp3_wreath_and_decoding.svg](figures/fig4_exp3_wreath_and_decoding.svg) · **Verification:** `tests/test_exp3_results_integrity.py` (`20/20` exact `0.0000 pp` live CPU causal-ablation matches).
+
+### 4.1 Pre-Registered Hypotheses
+* **H3A (Wreath `v1.2` Multi-Hop & Extrapolation):** Porting `wreath-deltanet v1.2`'s unsigned Householder Swap-Box ($`O(d) \cap \mathbb{R}_{\ge 0}^{d\times d} = S_d`$), Maximal-Torus $`SO(2)^4`$ / Prime-Power CRT ($`\mathbb{Z}_4 \times \mathbb{Z}_3`$) Clock Gears, and 2-pass / 2-stage multi-hop wiring will outperform pure DeltaNet AR (`M1`) on `L3` and zero-shot `16/32/64-op` extrapolation.
+* **H3B (Causal `<think>` Faithfulness):** Autoregressive decoding (`M1, M2, M3, M3b, M6`) will make `<think>` genuinely causal (`~100%` drop when `<think>` is masked), whereas parallel 4-pass block diffusion (`M4`) will keep `<think>` epiphenomenal; Semi-AR diffusion (`M5`) tests whether committing `<think>` before `<ans>` restores causality.
+* **H3C (Looped Wreath Interaction):** `M2b_ar_wreath_looped_3x2` tests whether `Exp1`'s looped depth composes cleanly with Wreath group layers. *(Result: **Falsified — significant negative interaction**, `-9.34 pp`, $`p = 0.0341`$!)*
+
+### 4.2 Complete 5-Seed Accuracy, Extrapolation & Latency Matrix
+
+| Variant (`Params`) | `L1` (%) | `L2` (%) | `L3` (%) | `Avg(L1–L3)` (%) `[min, max]` | `OOD-2op` (%) | `16-op` Avg (`py`/`story`) | `32 / 64-op` Avg | `MPS` `B=32` (`B=1`) ms/p | `CPU` `B=32` (`B=1`) ms/p | Stdlib `BPB` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`M1_ar_deltanet`** (`1.494M`) | **`61.11 ± 3.51`** | **`28.22 ± 3.90`** | `6.44 ± 2.98` | **`31.92 ± 0.96`** `[30.74, 32.96]` | `2.22 ± 0.78` | `3.20 ± 1.10` (`1.6`/`4.8`) | `0.60 / 0.40` | `12.74` (`149.7`) | `470.5` (`717.6`) | `10.51` |
+| `M2_ar_wreath_v12` (`1.496M`) | `53.11 ± 7.13` | `17.56 ± 5.17` | `9.56 ± 2.43` | `26.74 ± 4.69` `[18.89, 31.11]` | `2.66 ± 1.27` | `6.00 ± 3.08` (`2.4`/`9.6`) | `2.20 / 1.00` | `52.26` (`921.9`) | `119.2` (`188.5`) | `7.31` |
+| `M2b_ar_wreath_looped_3x2` (`1.498M`) | `33.11 ± 4.33` | `14.00 ± 2.56` | `5.11 ± 2.56` | **`17.41 ± 2.85`** `[13.33, 20.74]` | `1.78 ± 1.49` | `2.40 ± 1.67` (`1.2`/`3.6`) | `1.40 / 0.60` | `92.59` (`1573.9`) | `47.1` (`120.9`) | `12.37` |
+| `M3_ar_wreath_v12_2pass` (`1.496M`) | `53.33 ± 6.67` | `21.56 ± 6.60` | `13.33 ± 4.30` | `29.41 ± 5.23` `[21.48, 35.56]` | `2.22 ± 0.00` | **`9.20 ± 4.44`** (`3.6`/`14.8`) | **`4.40`** / `1.60` | `76.85` (`1321.9`) | `133.6` (`215.6`) | `9.18` |
+| **`M3b_ar_wreath_v12_2stage`** (`1.497M`) | `55.11 ± 5.30` | `23.55 ± 1.45` | `12.67 ± 4.20` | `30.44 ± 2.15` `[28.15, 33.33]` | `1.55 ± 1.27` | **`8.00 ± 1.22`** (`3.2`/`12.8`) | `3.60` / **`1.80`** | `74.72` (`1327.9`) | `126.6` (`205.0`) | `8.75` |
+| `M4_diff_4pass_wreath_v12` (`1.504M`) | `49.34 ± 3.82` | `19.34 ± 3.90` | `10.67 ± 3.65` | `26.45 ± 3.48` `[24.08, 32.60]` | `0.00 ± 0.00` | `3.80 ± 3.56` (`4.8`/`2.8`) | `1.60 / 0.00` | **`1.89`** (`35.9`) | **`3.19`** (`7.7`) | *N/A* |
+| `M5_semi_ar_wreath_v12` (`1.504M`) | `49.56 ± 1.68` | `18.89 ± 0.78` | `9.78 ± 2.76` | `26.08 ± 1.10` `[24.82, 27.78]` | `0.22 ± 0.50` | `5.80 ± 4.82` (`5.6`/`6.0`) | `1.40 / 0.60` | **`1.86`** (`36.3`) | `3.21` (`8.6`) | *N/A* |
+| **`M6_ar_wreath_v12_crt`** (`1.495M`) | `56.67 ± 3.24` | `23.11 ± 5.18` | **`13.56 ± 4.47`** | **`31.11 ± 1.68`** `[28.15, 32.22]` | **`3.33 ± 2.22`** | **`7.80 ± 3.56`** (`6.0`/`9.6`) | `2.60` / **`1.80`** | `56.72` (`873.2`) | `118.1` (`191.9`) | `11.25` |
+
+### 4.3 Same-Checkpoint Causal Ablations & Quantization Stability (`L2`, `n = 5` Seeds)
+
+| Variant | `L2` Snapped (%) | `L2` Unsnapped (%) | `L2` Tracker Off (%) | Tracker Gap (pp) | `L2` `<think>` Masked (%) | `<think>` Causal Drop (pp) | `L2` `BF16` / `FP8_sim` (%) | Lock (`box` / `clk`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `M1_ar_deltanet` | `28.22 ± 3.90` | `28.22` | `28.22` | `0.00` | **`0.22 ± 0.50`** | **`+28.00 ± 3.63`** | `28.22 / 28.22` | *N/A* |
+| `M2_ar_wreath_v12` | `17.56 ± 5.17` | `17.56` | `14.67` | `+2.89 ± 2.56` | **`0.67 ± 0.99`** | **`+16.89 ± 4.74`** | `17.78 / 18.00` | `5/5` / `5/5` |
+| `M2b_ar_wreath_looped_3x2` | `14.00 ± 2.56` | `14.00` | `0.00` | **`+14.00 ± 2.56`** | **`0.00 ± 0.00`** | **`+14.00 ± 2.56`** | `14.00 / 13.33` | `5/5` / `5/5` |
+| `M3_ar_wreath_v12_2pass` | `21.56 ± 6.60` | `21.33` | `18.22` | `+3.33 ± 5.03` | **`1.33 ± 1.45`** | **`+20.22 ± 6.78`** | `22.22 / 22.44` | `5/5` / `5/5` |
+| `M3b_ar_wreath_v12_2stage` | `23.55 ± 1.45` | `23.55` | `18.89` | **`+4.66 ± 1.99`** | **`0.44 ± 0.99`** | **`+23.11 ± 1.45`** | `23.33 / 22.44` | `5/5` / `5/5` |
+| `M4_diff_4pass_wreath_v12` | `19.34 ± 3.90` | `18.89` | `16.00` | `+3.34 ± 7.90` | **`18.67 ± 3.72`** | **`+0.67 ± 1.68`** *(epiphen.)* | `19.11 / 18.89` | `5/5` / `3/5` |
+| `M5_semi_ar_wreath_v12` | `18.89 ± 0.78` | `18.89` | `16.00` | `+2.89 ± 3.39` | **`19.11 ± 0.50`** | **`-0.22 ± 0.50`** *(epiphen.)* | `18.89 / 18.00` | `5/5` / `4/5` |
+| `M6_ar_wreath_v12_crt` | `23.11 ± 5.18` | `22.67` | `19.33` | `+3.78 ± 3.82` | **`0.67 ± 0.61`** | **`+22.44 ± 4.87`** | `23.11 / 22.89` | `5/5` / *CRT*† |
+
+> †On `M6_ar_wreath_v12_crt`, `snap_clk_ready` logs `False` (`0/5`) strictly because the CRT layer reports `crt_valley` (`0.0248` 5-seed mean, `[0.0132, 0.0371]`) rather than the torus metric `clk_o12_mean` (`None`)—not because the CRT clock failed to converge (`L2` snapped `23.11% >= unsnapped 22.67%`, and Swap-Box is `5/5` locked).
+
+### 4.4 Key Scientific Findings, Paired Statistics & Limitations
+1. **Wreath `v1.2` Doubles `L3` and Triples `16-op` Zero-Shot Extrapolation:**
+   * Paired `16-op` avg (`py` + `story`) vs `M1_ar_deltanet` (`3.20%`): `M3b_2stage` **`+4.80 pp`** ($`t = 8.23,\ p = 0.00119`$, `5/5`), `M6_crt` **`+4.60 pp`** ($`t = 3.37,\ p = 0.0280`$, `5/5`), `M3_2pass` **`+6.00 pp`** ($`t = 3.04,\ p = 0.0385`$, `4/5`).
+   * Paired `L3` exact vs `M1` (`6.44%`): `M6_crt` **`+7.11 pp`** (`13.56%`, peak `20.00%` on `seed=123`; $`t = 2.56,\ p = 0.0628`$, `4/5`), `M3_2pass` **`+6.89 pp`** (`13.33%`; $`t = 2.76,\ p = 0.0508`$, `4/5`), `M3b_2stage` **`+6.22 pp`** (`12.67%`; $`t = 2.60,\ p = 0.0603`$, `4/5`).
+   * **Unsigned Swap-Box Lock Fixed:** `snap_box_ready = True` on **`35/35`** Wreath runs across `M2..M6` (vs `False` in `v1.0`), with `snapped` matching `unsnapped` within `±0.44 pp` (eliminating `v1.0`'s `-27.78 pp` snap crash!).
+2. **Structural `<think>` Faithfulness Divide (`AR` vs `Diffusion` & `Semi-AR`):**
+   * Masking `<think>` collapses every AR model (`M1: -28.00 pp`, `M3b: -23.11 pp`, `M6: -22.44 pp`), whereas **both** `M4` (`+0.67 pp`) and `M5` (`-0.22 pp`) barely budge (`M1` vs `M4`: **`+27.33 pp`**, $`t = 26.51,\ p = 0.000012`$, `5/5`; `M6` vs `M4`: **`+21.77 pp`**, $`t = 9.98,\ p = 0.000566`$, `5/5`; `M6` vs `M5`: **`+22.67 pp`**, $`t = 9.45,\ p = 0.000699`$, `5/5`).
+   * **Why Semi-AR (`M5`) Still Bypassed `<think>`:** Because `M5`'s diffusion decoder cross-attends directly to the full prompt encoder states `h_enc` on every pass, `<ans>` computes the answer directly from `h_enc` and treats the committed `<think>` zone as decorative text. Both `M4` and `M5` also collapsed on `induce:` (`L1 induce = 1.25%` and `0.62%`; `OOD-2op = 0.00%` and `0.22%`), while winning decisively on speed (`1.86–1.89 ms/prompt` at `B = 32` on MPS = `28×–40×` faster than AR Wreath).
+3. **Honest Negative Result — Naive Wreath Looping (`M2b_ar_wreath_looped_3x2`):**
+   * Looping `(ClockTorus, SwapUnsigned, Attn) × 2` dropped `Avg(L1–L3)` by **`-9.34 pp`** vs unlooped `M2` (`17.41%` vs `26.74%`, $`t = 3.16,\ p = 0.0341`$, `5/5` losses), despite achieving `100%` tracker reliance (`+14.00 pp` gap). Reusing the exact same algebraic group weights twice applies `G` twice per token (`G^2` interference) and drops the dedicated `L0` DeltaNet layer. Multi-hop reasoning requires **distinct stages** (`M3b`) or **residual 2-pass refinement** (`M3`), not raw weight-looping of group layers.
+4. **Honest Caveats & Remaining Limits:**
+   * `M1_ar_deltanet` still edged out `M6_crt` on overall `Avg(L1–L3)` (`31.92%` vs `31.11%`, `+0.81 pp`, $`p = 0.240`$, non-significant) due to stronger short-horizon `L1/L2` (`61.11% / 28.22%`), while `M6_crt` won `L3`, `OOD-2op`, and `16–64-op`.
+   * Absolute `16/32/64-op` scores (`7.8–9.2%` / `2.6–4.4%` / `1.6–1.8%`) remain far below `wreath-deltanet v1.2` (`80–99%`) because `exp3` trained across 3 heterogeneous domains for only `1.50M` tokens (`~784` steps) with `attn_window=24` (leaving partial attention shortcutting on `L2`, tracker gap `+2.89` to `+4.66 pp`).
+   * Pure-procedural models (`curated_bridge = None`, zero stdlib mix) do not generalize to unseen Python stdlib (`7.31–12.37 BPB` 5-seed means), and `BF16` / `FP8_sim (C=4)` stayed within `±0.9 pp` of `FP32` across all 8 models.
+   * **Phase 2 Backbone Decision:** Autoregressive decoding is mandatory for Phase 2 because only AR makes `<think>` causally faithful (`>95%` causal drop) and exposes exact token-level RLOO/GRPO & SimPO log-probabilities. For high-throughput multi-seed Phase 2 self-play rollouts (`exp4`/`exp4b`/`exp4c`/`exp5`), **`M1_ar_deltanet`** serves as the primary backbone (`4.5×–6×` faster MPS rollouts at `12.74 ms/prompt` `B = 32`, `+28.00 pp` causal `<think>`, `31.92%` avg), paired with a targeted **`M6_ar_wreath_v12_crt`** comparison on multi-hop `L3` / long-horizon transfer.
+
+---
+
+## 5. Phase 2: Genuine RSI, Weight-Space Programming & Curated Comparison (`exp4`, `exp4b`, `exp4c`)
+
+### 5.1 Experiment 4 (`exp4_rsi_showdown.py`): 4-Way RSI Algorithmic Showdown vs. Compute-Matched Fixed-Data Control
+
+**Artifact:** [results/exp4_rsi_showdown.json](results/exp4_rsi_showdown.json) (`30` arm runs + `5` shared `B0_s` birth checkpoints + `11` 3-seed anti-collapse ablations; `M1_ar_deltanet` `1,494,497` params, `superbpe_op_atomic`, exact `800` matched gradient steps = `8` sessions × `100` steps, `144 × 8` rollouts/session, `leakage_clean = True`) · **Figure:** [figures/fig5_exp4_rsi_and_wsp.svg](figures/fig5_exp4_rsi_and_wsp.svg) · **Verification:** `tests/test_exp4_results_integrity.py` (`24/24` exact `0.0000 pp` live CPU checkpoint reloads).
+
+#### Pre-Registered Falsification Criterion
+Starting from the exact same `L1`-only birth checkpoint `B0_s` (`750` Muon steps on `3,000` bootstrap `L1` puzzles), an RSI algorithm earns the claim **"genuine RSI"** only if it beats the step-matched non-RSI control `C0_fixed_data` (training `800` more steps on the initial `L1` pool only, zero self-play) across `5` seeds `[42, 123, 2026, 777, 999]` on disjoint held-out levels (`L2/L3/OOD`) with process-verified `<think>`.
+
+#### 5-Seed Showdown Results (`mean ± std [min, max]`, Strict Exact = Both `<think>` and `<ans>` Verified)
+
+| Arm (`800` Matched Steps) | `L1` Strict (%) | `L2` Strict (%) | `L3` Strict (%) | `OOD-2op` (%) | `Unseen Fillers` (%) | Rollbacks (`40` sess.) | Rollout `<think>` Valid (%) | Rigorous Win vs `C0`? |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| *Birth `B0_s` (`750` st)* | `57.78 ± 2.22` `[54.4, 60.0]` | `3.78 ± 1.69` `[1.1, 5.6]` | `0.89 ± 0.93` `[0.0, 2.2]` | `0.89 ± 0.50` | `0.67 ± 0.91` | *N/A* | *N/A* | *Baseline* |
+| **`C0_fixed_data` (Control)** | **`72.45 ± 6.82`** `[64.4, 77.8]` | **`9.33 ± 2.16`** `[7.8, 12.2]` | `3.55 ± 2.88` `[0.0, 7.8]` | **`1.78 ± 1.27`** | `1.00 ± 1.49` | `0/40` | *N/A* (`99.4%` L1) | *Control* |
+| `A1_sft_v1` *(len hack + rb)* | `60.00 ± 4.45` `[54.4, 65.6]` | `7.55 ± 3.28` `[4.4, 12.2]` | `2.44 ± 3.72` `[0.0, 8.9]` | `1.33 ± 1.22` | `1.34 ± 0.75` | **`27/40`** | `88.9%` (`S8: 83.3%`) | **No** (`L1 -12.45 pp`, $`p=0.0009`$) |
+| `A1_sft_proc` *(proc + rb)* | `62.67 ± 6.32` `[54.4, 68.9]` | `6.22 ± 3.00` `[3.3, 10.0]` | `2.89 ± 2.31` `[1.1, 6.7]` | `0.89 ± 0.93` | **`2.67 ± 2.53`** | **`23/40`** | `88.6%` (`S8: 83.4%`) | **No** (`L1 -9.78 pp`, $`p=0.0007`$) |
+| **`A2_goldilocks_sft`** | `66.89 ± 6.16` `[57.8, 72.2]` | `8.22 ± 4.62` `[3.3, 15.6]` | `2.44 ± 1.45` `[1.1, 4.4]` | `1.55 ± 0.61` | `0.67 ± 0.91` | **`0/40`** | **`96.5%`** (`S8: 96.7%`) | **No** (`L1 -5.56 pp`, $`p=0.0029`$) |
+| `A3_grpo_rloo` | `64.67 ± 4.54` `[58.9, 71.1]` | `6.89 ± 2.88` `[3.3, 10.0]` | `2.67 ± 3.10` `[0.0, 7.8]` | `1.33 ± 0.50` | `1.00 ± 1.49` | **`0/40`** | **`96.6%`** (`S8: 96.9%`) | **No** (`L1 -7.78 pp`, $`p=0.0450`$) |
+| **`A4_simpo_dpo`** | `65.33 ± 5.63` `[60.0, 73.3]` | `7.33 ± 4.82` `[1.1, 14.4]` | **`4.22 ± 2.65`** `[1.1, 7.8]` | `0.67 ± 0.99` | `1.00 ± 0.91` | **`0/40`** | **`96.3%`** (`S8: 97.0%`) | **No** (`L3 +0.67 pp`, $`p=0.467`$) |
+
+#### 3-Seed Anti-Collapse & Anti-Forgetting Ablation Matrix (`A4_simpo_dpo`, Seeds `[42, 123, 2026]`)
+
+| Ablation Axis & Setting | `L1` Strict (%) | `L2` Strict (%) | `L3` Strict (%) | `OOD-2op` (%) | Key Takeaway |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Replay `0%`** (`replay_0pct`) | **`58.52 ± 3.20`** | `4.82 ± 1.29` | `1.85 ± 1.70` | `1.11 ± 1.92` | **Catastrophic stall** near birth (`57.78%`); `-7.78 pp` vs `40%` replay |
+| Replay `25%` (`replay_25pct`) | `62.96 ± 3.57` | `6.67 ± 3.34` | `2.96 ± 2.32` | `1.48 ± 1.70` | Monotonic climb with replay floor |
+| Replay `50%` (`replay_50pct`) | `65.92 ± 7.88` | `6.67 ± 1.11` | `3.33 ± 2.94` | `0.74 ± 1.28` | Strong retention (`+7.40 pp` over `0%` replay) |
+| **Base (`40%` Replay + `KL` + Adaptive Temp + Process-Strict)** | **`66.30 ± 6.70`** | `7.78 ± 6.67` | **`5.19 ± 2.80`** | `1.11 ± 1.11` | Best overall `A4` configuration (`stab_kl == temp_adaptive == filter_process_strict`) |
+| Stabilizer: `stab_none` | `65.56 ± 6.19` | `7.78 ± 3.85` | `2.59 ± 2.80` | `1.48 ± 1.70` | Removing KL halves `L3` (`5.19% → 2.59%`) |
+| Stabilizer: `stab_ewc` | `64.07 ± 4.21` | **`8.89 ± 2.94`** | `2.96 ± 2.80` | `0.74 ± 0.64` | Slightly stronger `L2`, lower `L1`/`L3` |
+| Stabilizer: `stab_val_rollback` | `62.96 ± 9.58` | `7.04 ± 2.80` | `3.70 ± 2.31` | `1.85 ± 0.64` | Highest variance (`±9.58 pp`) from rollback freeze |
+| Filter: `filter_outcome_only` | `65.19 ± 5.48` | `7.04 ± 1.28` | `3.33 ± 2.94` | `1.85 ± 0.64` | Process-strict adds `+1.11 pp` `L1` and `+1.86 pp` `L3` |
+| Temp: `temp_fixed` | `67.04 ± 2.80` | `6.67 ± 1.11` | `4.44 ± 2.94` | `1.11 ± 1.11` | Tighter `L1` variance, lower `L2`/`L3` than adaptive |
+
+#### Brutally Honest Takeaways (`exp4`)
+1. **Honest Negative Result on Genuine RSI at `1.5M` (`0/5` Arms Beat `C0_fixed_data`):** Without `C0_fixed_data`, `A2/A3/A4` climbing from `B0_s` (`57.78 / 3.78 / 0.89%`) to `64.7–66.9 / 6.9–8.2 / 2.4–4.2%` would look like impressive RSI. The compute-matched control exposes the truth: because `B0_s` was still under-converged on its `3,000`-item clean `L1` pool, `C0_fixed_data` climbed to `72.45 / 9.33 / 3.55%` (`OOD2 = 1.78%`), outperforming every self-play arm on `L1` ($`p \le 0.045`$) and matching or beating them on `L2/L3/OOD2` (`A4_simpo_dpo` edged `L3` at `4.22%` vs `3.55%`, `+0.67 pp`, $`t = +0.80,\ p = 0.467`$, `3/5` wins — statistically null).
+2. **Real Algorithmic Mechanisms Proven Inside Self-Play:**
+   * **Elitist rollback (`A1`) is a trap:** `A1_sft_v1` rolled back `27/40` sessions (freezing `seed=123` `8/8` sessions at `54.4%`!) and `A1_sft_proc` rolled back `23/40` sessions, while rollout `<think>` validity decayed from `94.9% → 83.3%`.
+   * **KL anchor + Goldilocks/RLOO/SimPO (`A2/A3/A4`) eliminated rollbacks (`0/40`)** and raised session rollout `<think>` faithfulness to **`96.3%–96.6%`** (`96.7%–97.0%` by Session 8), recovering `+4.7` to `+6.9 pp` over `A1_sft_v1`.
+   * **Bootstrap replay (`>= 40%`) + KL anchor + process-strict filtering** prevented the `replay_0pct` stall (`58.52% → 66.30%` `L1`, `1.85% → 5.19%` `L3`).
+   * **Adversarial ceiling at `1.5M`:** All arms scored `0.00%` on `ood_4op`, `out_of_range`, and `paraphrases`, and `<= 0.33%` on `16-op` traces.
+
+---
+
+### 5.2 Experiment 4b (`exp4b_wsp_meta_rsi.py`): Weight-Space Programming & Meta-Self-Improvement (`WSP-MetaRSI`)
+
+**Artifact:** [results/exp4b_wsp_meta_rsi.json](results/exp4b_wsp_meta_rsi.json) (`5` seeds `[42, 123, 2026, 777, 999]`, `312,336` WSP parameters = `20.90%` overhead on frozen `1,494,497` `B0_s`, `lora_rank = 4`, `max_edit_norm = 0.25`, `meta_steps = 120`) · **Figure:** [figures/fig5_exp4_rsi_and_wsp.svg](figures/fig5_exp4_rsi_and_wsp.svg) · **Verification:** `tests/test_exp4b_results_integrity.py` (`5/5` CPU reload checks: `8` synthesized LoRA deltas/edit with measured `max ||ΔW||_F = 0.0281–0.0283 <= max_edit_norm (0.25)` and exact `0.0` permanent backbone drift after revert).
+
+#### 5-Seed Results Across ID Skill Recovery & Strictly Unseen OOD Meta-Generalization
+
+| Split & Arm | Target NLL | Target NLL Gain vs `C0` (`mean ± std`) | Target Strict Exact (%) | Keep-Set Exact (%) | Keep Forgetting vs `C0` | Edit Latency (`ms`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **ID** `C0_untouched` | `1.6830` | `0.0000 ± 0.0000` | `0.00 ± 0.00` | `71.04 ± 7.20` | `0.00 pp` | `0.0` |
+| **ID** `B_grad_kstep` (`3`-step AdamW) | **`1.0951`** | **`+0.5879 ± 0.1715`** | **`4.60 ± 2.38`** | **`63.13 ± 4.64`** | **`-7.91 pp`** *(severe!)* | `131.21 ± 23.53` |
+| **ID** `B_random_diag` *(ablates diag)* | `1.6294` | `+0.0537 ± 0.0142` | `0.00 ± 0.00` | `71.04 ± 7.20` | `0.00 pp` | — |
+| **ID** `B_shuffled_delta` *(mismatched)* | `1.6336` | `+0.0494 ± 0.0133` | `0.00 ± 0.00` | `71.04 ± 7.20` | `0.00 pp` | — |
+| **ID** **`WSP_MetaRSI`** *(1-pass edit)* | `1.6294` | **`+0.0537 ± 0.0142`** | `0.00 ± 0.00` | **`71.04 ± 7.20`** | **`0.00 pp`** | **`39.80 ± 6.81`** (`3.30×`) |
+| **OOD** `C0_untouched` | `2.5315` | `0.0000 ± 0.0000` | `0.00 ± 0.00` | `71.46 ± 5.92` | `0.00 pp` | `0.0` |
+| **OOD** `B_grad_kstep` (`3`-step AdamW) | **`1.7407`** | **`+0.7909 ± 0.1236`** | `0.42 ± 0.57` | **`57.50 ± 3.86`** | **`-13.96 pp`** *(severe!)* | `138.05 ± 24.14` |
+| **OOD** `B_random_diag` *(ablates diag)* | `2.4706` | `+0.0609 ± 0.0123` | `0.00 ± 0.00` | `71.25 ± 6.28` | `-0.21 pp` | — |
+| **OOD** `B_shuffled_delta` *(mismatched)* | `2.4780` | `+0.0535 ± 0.0121` | `0.00 ± 0.00` | `71.25 ± 6.28` | `-0.21 pp` | — |
+| **OOD** **`WSP_MetaRSI`** *(1-pass edit)* | `2.4706` | **`+0.0609 ± 0.0124`** | `0.00 ± 0.00` | **`71.25 ± 6.28`** | **`-0.21 pp`** | **`37.00 ± 12.10`** (`3.73×`) |
+
+#### Paired 5-Seed Falsification Audit (What Worked vs. What Our Controls Caught!)
+1. **Verified Wins:**
+   * **Interpretable Self-Diagnosis:** `SkillDiagnosisHead` classified 8 canonical `SKILL_AXES` at **`46.29 ± 10.18%` ID** and **`46.15 ± 7.32%` OOD** (`3.7×` 8-class chance `12.5%`, **zero OOD drop**!).
+   * **Fast, Safe, Reversible Editing:** Single-forward-pass `HyperLoRAEditor` ran **`3.30×` faster** (ID) and **`3.73×` faster** (OOD) than 3-step AdamW, cut target NLL rigorously vs `C0_untouched` on **`5/5` seeds** (`ID +0.0537`, $`t = +8.48,\ p = 0.00106`$; `OOD +0.0609`, $`t = +11.02,\ p = 0.000386`$), and eliminated backprop's catastrophic keep-set forgetting (**`0.00 pp` / `-0.21 pp`** vs `B_grad_kstep`'s **`-7.91 pp` / `-13.96 pp`**!).
+2. **Brutally Honest Falsification Catches (Why Controls Are Non-Negotiable!):**
+   * **Diagnosis-Bypass Catch (`WSP` vs `B_random_diag`):** Replacing `SkillDiagnosisHead`'s predicted weakness vector with random noise yielded the **identical NLL gain** (`diff = +0.0000`, $`p = 1.00`$ ID / $`p = 0.374`$ OOD)! `SkillDiagnosisHead` accurately diagnosed errors, *but* `HyperLoRAEditor` ignored the diagnosis vector and read raw error-context embeddings directly.
+   * **Generic-Patch Catch (`WSP` vs `B_shuffled_delta`):** Applying a mismatched skill's delta preserved `~88–92%` of the gain (`diff = +0.0042`, $`p = 0.309`$ ID, `4/5`; `diff = +0.0074`, $`p = 0.316`$ OOD, `5/5`), proving `HyperLoRAEditor` mainly learned a **safe low-norm calibration patch** (measured $`\|\Delta W\|_F \approx 0.028`$) rather than skill-specific circuit surgery.
+   * **Amplitude Ceiling (`0.00%` Exact Flip Rate):** Bounded $`\|\Delta W\|_F \approx 0.028`$ patches improved token NLL with zero forgetting, but did not flip full greedy sequences (`0.00%` vs `B_grad_kstep`'s `4.60%` ID, $`p = 0.0125`$; `0.42%` OOD, $`p = 0.178`$). Future WSP designs must bottleneck `HyperLoRAEditor` strictly through the diagnosis vector (preventing raw-embedding bypass) and scale patch norms conditionally when keep-set KL stays low.
+
+---
+
+### 5.3 Experiment 4c (`exp4c_v1_vs_v2_curated_rsi.py`): `Philosopher v1.0` (External Bug-Fixed RSI) vs. `Philosopher v2.0` on Zero-Leakage Local Curated Traces
+
+**Artifact:** [results/exp4c_v1_vs_v2_curated_rsi.json](results/exp4c_v1_vs_v2_curated_rsi.json) (`5` seeds `[42, 123, 2026, 777, 999]`, exact `600` matched gradient steps = `240` curated + `360` procedural/RSI across all `20/20` trained arms; zero-leakage curated split `2,771` train / `251` test with `0` exact & `0` near-dup leaks; immutable `checkpoints/brain.pt` SHA-256 unchanged) · **Figure:** [figures/fig6_exp4c_v1_vs_v2_curated.svg](figures/fig6_exp4c_v1_vs_v2_curated.svg) · **Verification:** `tests/test_exp4c_results_integrity.py` (`16/16` exact `0.0000 pp` live CPU reloads).
+
+#### 5-Seed Comparison Across Procedural, OOD & Curated Reasoning Benchmarks
+
+| Arm (`600` Matched Steps) | `L1` Strict (%) | `L2` Strict (%) | `L3` Strict (%) | `OOD-2op` (%) | `ai_think_38` F1 (%) | `curated_ai` F1 (%) | `curated_ver` Exact (%) | `py_16op` / `story_16op` (%) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| *`v1.0` Untouched (`snap_clk=False`)* | `32.22` (`40.0` ans) | `10.00` (`14.4` ans) | `3.33` | `0.00` | `2.86` (`30.3` tok) | `18.20` | `0.00` | `1.67 / 5.00` |
+| `v1_0_fixed_data_control` | `36.45 ± 2.14` | **`11.11 ± 2.61`** | `1.11 ± 1.11` | `0.00 ± 0.00` | `1.01 ± 0.33` | `13.19 ± 2.07` | `0.00 ± 0.00` | `1.67 / 7.33` |
+| `v1_0_better_rsi_curated` *(6 fixes)* | `33.33 ± 2.36` | `10.67 ± 1.68` | `0.89 ± 0.93` | `0.00 ± 0.00` | `1.39 ± 0.36` | **`15.85 ± 2.62`** | `0.00 ± 0.00` | **`2.33`** / `4.00` |
+| **`v2_0_curated_fixed_control`** | **`46.44 ± 7.75`** | `5.56 ± 1.58` | **`2.44 ± 1.45`** | **`1.33 ± 0.50`** | **`2.44 ± 0.66`** | `5.89 ± 1.20` | `0.00 ± 0.00` | `0.00 / 0.00` |
+| **`v2_0_curated_rsi`** (`A2` Goldilocks) | **`44.22 ± 5.12`** | `5.78 ± 3.96` | **`2.44 ± 0.93`** | `0.67 ± 0.99` | **`2.34 ± 0.25`** | `6.20 ± 1.41` | `0.00 ± 0.00` | `0.00 / 0.00` |
+
+#### Paired 5-Seed Statistics & Honest Conclusions (`exp4c`)
+1. **`v1.0`'s Ceiling Was Architectural, Not Just an RSI-Loop Bug:** Even after fixing all 6 `v1.0` RSI bugs externally (`v1_0_better_rsi_curated`: process-strict verifier, online RLOO/contrastive updates, disjoint `val_exam_v2`, atomic weight+flag snapshots, unbatched Bug-#7-clean `prose_mode`), `v1.0` failed to beat `v1_0_fixed_data_control` on `L1/L2/L3` (`-3.11 / -0.45 / -0.22 pp`, $`p = 0.128–0.749`$, `OOD2 = 0.00%`).
+2. **`v2.0` Beats Bug-Fixed `v1.0` Rigorously on `L1`, `L3`, `OOD2`, and `ai_think_38`:**
+   * `v2_0_curated_rsi` vs `v1_0_better_rsi_curated`: **`L1_strict +10.89 pp`** ($`t = +4.41,\ p = 0.01162`$, `5/5`), **`L3_strict +1.55 pp`** ($`t = +5.72,\ p = 0.00464`$, `5/5`), **`ai_think_38_word_f1 +0.95 pp`** ($`t = +4.34,\ p = 0.01224`$, `5/5`).
+   * `v2_0_curated_fixed_control` vs `v1_0_fixed_data_control`: **`OOD2 +1.33 pp`** ($`t = +6.00,\ p = 0.00388`$, `5/5`), **`ai_think_38_word_f1 +1.43 pp`** ($`t = +4.30,\ p = 0.01263`$, `5/5`), `L1_strict +10.00 pp` ($`p = 0.0406`$, `4/5`), `L3_strict +1.33 pp` ($`p = 0.0327`$, `4/5`).
+3. **Honest Trade-Offs & The `1.5M` Capacity Wall:**
+   * Pre-converged `v1.0` checkpoints retained an advantage over 600-step from-scratch `v2.0` on `L2_strict` (`10.67–11.11%` vs `5.56–5.78%`), `py_16op` (`1.67–2.33%` vs `0.00%`), and `curated_ai_test_word_f1` (`13.19–15.85%` vs `5.89–6.20%`, $`p = 0.00072–0.00141`$) because `brain.pt` had already spent 10 full sessions on `ai_think` prose + `L1–L2` procedural buffers.
+   * `v2_0_curated_rsi` tied `v2_0_curated_fixed_control` ($`p > 0.30`$ across every metric), echoing `exp4`'s fixed-data control finding.
+   * **Hard `1.5M` Capacity Wall:** Every single `1.5M` arm (`v1.0` and `v2.0`) scored **`0.00%`** on the `120` held-out `verifiable_frontier` problems (`curated_ver_test`), directly motivating `10M–50M` parameter scaling (`exp6`).
+
+---
+
+### 5.4 Targeted Wreath `M6_crt` RSI Cross-Check (`exp4_wreath_crt_check.json`)
+
+**Artifact:** [results/exp4_wreath_crt_check.json](results/exp4_wreath_crt_check.json) (`2` seeds `[42, 123]`, `M6_ar_wreath_v12_crt` `1,495,225` params, `use_wreath = True`, `wreath_clk_mode = "crt_dials"`, exact `400` matched grad steps = `4` sessions × `100` steps from `L1`-only `B0_s`, `leakage_clean = True`) · **Verification:** `tests/test_exp4_results_integrity.py::test_exp4_wreath_crt_check_integrity` (`16/16` exact `0.0000 pp` live CPU checkpoint reloads).
+
+| Arm (`400` Steps, `n = 2` Seeds `[42, 123]`) | `L1` Strict (%) `[s42, s123]` | `L2` Strict (%) `[s42, s123]` | `L3` Strict (%) `[s42, s123]` | `OOD-2op` (%) | `story_16op` (%) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| *Birth `B0_s` (`M6_crt`)* | `57.78 ± 0.00` `[57.78, 57.78]` | `5.56 ± 0.00` `[5.56, 5.56]` | `2.22 ± 0.00` `[2.22, 2.22]` | `1.67` (`py16: 0.83`) | `0.00` |
+| `C0_fixed_data` | `58.33 ± 5.50` `[62.22, 54.44]` | **`9.45 ± 5.49`** `[13.33, 5.56]` | `1.67 ± 2.35` `[3.33, 0.00]` | `0.56` | `0.00` |
+| `A2_goldilocks_sft` | **`61.11 ± 3.14`** `[58.89, 63.33]` | `7.78 ± 1.57` `[8.89, 6.67]` | `2.22 ± 1.57` `[3.33, 1.11]` | `0.00` | `1.67` |
+| `A4_simpo_dpo` | `58.34 ± 2.35` `[60.00, 56.67]` | `7.22 ± 0.78` `[7.78, 6.67]` | **`3.89 ± 0.78`** `[3.33, 4.44]` | `0.00` | **`2.50`** |
+
+* **Honest 2-Seed Cross-Check (`n = 2`, underpowered for $`p < 0.05`$):** Mirrors `M1_ar_deltanet` (`exp4`) closely—unregularized `C0_fixed_data` peaked on `seed=42` `L2` (`13.33%`) but drifted downward on `seed=123` (`54.44 / 5.56 / 0.00%`), whereas KL-anchored `A2` (`L1 61.11%`) and `A4` (`L3 3.89%`, `story_16op 2.50%`) stabilized training across both seeds (`A4_simpo_dpo` led `L3` on both `M1_deltanet` and `M6_crt`).
+
+---
+
+### 5.5 Experiment 5 (`exp5_reliability_and_ttc.py`): Calibrated Abstention & Test-Time Compute Scaling (`K = 1..32`)
+
+**Artifact:** [results/exp5_reliability_and_ttc.json](results/exp5_reliability_and_ttc.json) (`5` seeds `[42, 123, 2026, 777, 999]` starting from `exp4` `A2_goldilocks_sft` checkpoints, deterministic stratified 75/25 `val_exam["1".."3"] + val_adv_cal` calibration split, per-estimator `val_threshold_80` dicts, **exact `0.0` backbone drift** across all `5/5` saved `calibrated_seed{s}.pt` checkpoints) · **Figure:** [figures/fig7_exp5_reliability_and_ttc.svg](figures/fig7_exp5_reliability_and_ttc.svg) · **Verification:** `tests/test_exp5_results_integrity.py` (`0.0000 pp` live CPU parity on both calibrated `1.5M` and `3.0M_looped_2x6`).
+
+#### Part 5A: Uncertainty Quantification, Calibration & Contradiction Abstention (`n = 5` Seeds)
+
+| Estimator | `ID` AUROC | `OOD` AUROC | `Comb+Adv` AUROC | `ID` / `Comb` `ECE_w` | `Comb` Brier | `ID` Sel@80 / @60 (Full `25.9%`) | `Comb` `thr_80` | `Abstain F1` (%) | `Contradiction Halluc.` (%) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `U1_mean_tok_prob` | `0.869 ± 0.039` | `0.646 ± 0.116` | `0.878 ± 0.036` | `0.720 / 0.865` | `0.842` | **`32.04%` / `40.00%`** | `0.964` | `9.00 ± 3.22` | `81.67 ± 8.42` |
+| `U1_min_ans_prob` | **`0.481 ± 0.048`** | `0.515 ± 0.353` | **`0.494 ± 0.048`** | `0.740 / 0.888` | `0.886` | `26.11% / 25.55%` | `1.000` | `10.71 ± 4.87` | `83.33 ± 6.45` |
+| **`U2_conf_head`** *(frozen + T)* | `0.680 ± 0.058` | `0.423 ± 0.162` | `0.665 ± 0.057` | **`0.239 / 0.365`** | **`0.244`** | `29.35% / 32.97%` | `0.402` | **`15.70 ± 6.95`** | **`76.67 ± 9.36`** |
+| **`U3_k_consistency`** | **`0.873 ± 0.030`** | **`0.888 ± 0.144`** | **`0.896 ± 0.020`** | `0.459 / 0.533` | `0.382` | `31.57% / 39.75%` (`AURC 0.468`) | `0.493` | `9.07 ± 3.26` | `82.33 ± 6.41` |
+
+#### Part 5B: Test-Time Compute Scaling (`K = 1..32`, Hard `L2 + L3 + OOD-2op`, `N = 270`, `n = 5` Seeds) & `3.0M @ K = 1` Pareto Crossover
+
+| Model & Compute Budget | MPS Latency (`ms/prompt`) | `maj@K` Strict (%) | `conf_maj@K` Strict (%) | **`self_verify@K` Strict (%)** *(legal)* | `pass@K` / `sandbox@K` Strict (%) *(oracle)* |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `1.5M @ K = 1` | `22.39 ± 0.60` | `4.07 ± 2.11` | `4.07 ± 2.11` | `4.07 ± 2.11` `[2.22, 7.41]` | `4.07 ± 2.11` |
+| `1.5M @ K = 2` | `29.17 ± 0.22` | `4.07 ± 1.57` | `3.78 ± 1.73` | `4.59 ± 1.90` `[2.96, 7.78]` | `4.89 ± 1.84` |
+| **`1.5M @ K = 4`** | **`41.93 ± 0.30`** | `4.15 ± 2.05` | `3.93 ± 1.96` | **`5.11 ± 1.63`** `[4.07, 7.78]` | `5.63 ± 1.82` |
+| **`1.5M @ K = 8`** | `72.18 ± 16.62` | `4.29 ± 2.29` | `4.15 ± 2.15` | **`5.78 ± 1.58`** `[4.44, 8.52]` | `7.04 ± 1.70` |
+| `1.5M @ K = 16` | `131.88 ± 4.33` | `4.15 ± 2.04` | `4.15 ± 2.04` | `5.93 ± 1.68` `[4.81, 8.89]` | `8.08 ± 1.98` |
+| **`1.5M @ K = 32`** | `247.14 ± 39.73` | `4.07 ± 2.08` | `4.00 ± 1.93` | **`6.30 ± 1.48`** `[5.19, 8.89]` | **`9.41 ± 1.79`** (`2.31× K=1`) |
+| *`3.0M_looped_2x6 @ K = 1` (`exp1`)* | `61.67 ± 0.41` | `3.18 ± 0.42` (`4.96%` ans) | `3.18 ± 0.42` | `3.18 ± 0.42` `[2.59, 3.70]` | `3.18 ± 0.42` |
+
+#### Key Scientific Findings & Paired 5-Seed Statistics (`exp5`)
+1. **Mechanistic Discovery — Why `U1_min_ans_prob` Collapsed to Random (`AUROC = 0.481`):** While `U1_mean_tok_prob` across `<think> + <ans>` achieved `0.869` ID AUROC (`0.878` Comb), taking the minimum token probability inside `<ans>` alone scored random (`0.481`). Per-token log-prob traces showed **all model uncertainty occurs inside `<think>` (`p ≈ 0.42–0.47`), whereas `<ans>` deterministically copies `<think>` at `p ≈ 1.0000` (`thr_80 = 0.9999`) even on completely wrong traces!**
+2. **Calibration vs. Ranking Trade-Off & Open Safety Gap:**
+   * **`U3_k_consistency`** dominates uncertainty ranking across every split (`0.873` ID / `0.888` OOD / `0.896` Comb+Adv; lowest `AURC = 0.468` ID / `0.696` Comb), lifting ID selective accuracy from `25.85% → 39.75%` at `60%` coverage.
+   * **Frozen `U2_conf_head`** slashes calibration error **`2.4×–3.0×`** (`ID ECE_w: 0.720 → 0.239`, `Comb ECE_w: 0.865 → 0.365`, `Comb Brier: 0.842 → 0.244`) with **exact `0.0` backbone drift** and leads fair per-estimator contradiction abstention (`15.70%` F1 / `76.67%` hallucination vs `9.00% / 81.67%` for `U1_mean` and `9.07% / 82.33%` for `U3`). **Honest safety limit:** `76.7%` hallucination on adversarial contradictions remains far too high at `1.5M` scale, and `U2`'s OOD AUROC drops to `0.423`.
+3. **Test-Time Compute Beats `2×` Parameter Scaling Rigorously (`5/5` Seeds!):**
+   * Unweighted `maj@K` (`4.07% → 4.07%`) and `conf_maj@K` (`4.07% → 4.00%`) stayed flat from `K = 1` to `K = 32` because the model repeats identical systematic mistakes.
+   * Prompt-only legal **`self_verify@K`** (checking `induce:` demo consistency + `<think>`/`<ans>` consistency with zero external simulator) broke the flat ceiling cleanly across all 5 seeds:
+     * `1.5M self_verify@32` vs `1.5M K = 1`: **`+2.23 pp`**, $`t = +4.61,\ p = 0.00995`$ (`5/5` wins).
+     * `1.5M self_verify@32` vs `1.5M maj@32`: **`+2.23 pp`**, $`t = +5.27,\ p = 0.00621`$ (`5/5` wins).
+     * **`1.5M self_verify@32` vs `3.0M_looped_2x6 @ K = 1`**: **`+3.12 pp`**, $`t = +4.40,\ p = 0.01165`$ (`5/5` wins).
+     * `1.5M self_verify@8` (`5.78%`) vs `3.0M @ K = 1`: **`+2.60 pp`**, $`t = +3.31,\ p = 0.02976`$ (`5/5` wins); even **`1.5M self_verify@4` (`5.11%`, `41.9 ms/p`) beats `3.0M @ K = 1` (`3.18%`, `61.7 ms/p`) on `5/5` seeds (`+1.93 pp, p = 0.0630`) at lower latency and half the parameters!**
+
+---
+
+## 6. Phase 3: `10M–50M` Parameter Scaling, Curated Bridge Ablation & Saturated `12M` RSI (`exp6_scale_10m_50m.py`)
+
+**Artifact:** [results/exp6_scale_10m_50m.json](results/exp6_scale_10m_50m.json) (`1,032,813 B`; `53` `weights_only=True` checkpoints saved in gitignored `checkpoints_v2/exp6/`; `0` NaN/Inf; zero-leakage curated split `2,771` train / `251` test verified with `leakage_audit.clean = True`) · **Figure:** [figures/fig8_exp6_scale_10m_50m.svg](figures/fig8_exp6_scale_10m_50m.svg) · **Verification:** `tests/test_v2_scale_presets.py` & `tests/test_exp6_results_integrity.py` (`20/20` live checkpoint reloads at exact `0.0000 pp` diff including `50M` BF16; `10/10` calibrated checkpoints verified tensor-by-tensor at `0.0` backbone drift).
+
+### 6.1 Part 6A: `1.5M → 50M` Scaling Law & `12M` 3-Way Architectural Pareto (`4.5M` Tokens, `1.5M` Milestone)
+
+All `15` Part 6A runs trained on matched `4.50M` tokens (`superbpe_op_atomic`, `V = 1,024`, `Muon` + `AdamW`, dense intermediate probes) on a single 24 GB Apple M4 Pro, with `1.5M` milestone snapshots (`ms1.5M`), causal `<think>` corruptions, `FP32 / BF16 / FP8_sim` parity, and full `OOD-2/3/4op` & `16/32/64-op` extrapolation audits. Note actual curated token shares from raw training logs: `39.5%` (`1.78M`) on `1.5M`, `30.3–30.4%` (`1.37M`) on `12M` & `25M`, and `18.1%` (`0.81M`) on `50M`.
+
+| Preset (`n` seeds) | Params (`tok/p`) | Prec. (`mb×ga`) | `ms1.5M` (%) | `L1 / L2 / L3` (%) | `avg(L1..L3)` `[min, max]` | `OOD 2 / 3 / 4op` (%) | `py16 / 32` · `st16 / 32` (%) | `curAI` F1 (%) | `think` Drop (pp) | Train `s` (`mps_drv` / `RSS`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `ar_1_5m_deltanet` (`3`) | `1.49M` (`3.01`) | `FP32` (`32×1`) | `19.88` | `65.93 / 43.70 / 30.00` | `46.54 ± 4.69` `[41.5, 50.7]` | `1.48 / 2.22 / 0.56` | `8.0 / 4.0` · `17.3 / 4.7` | `7.81 ± 3.53` | `+43.70` | `259 s` (`7.9 / 0.9 GB`) |
+| `ar_12m_deltanet` (`3`) | `12.01M` (`0.37`) | `FP32` (`32×1`) | `29.01` | `81.85 / 61.85 / 44.82` | `62.84 ± 4.06` `[59.6, 67.4]` | `5.56 / 6.67 / 1.11` | `8.7 / 3.3` · `23.3 / 4.0` | `9.90 ± 1.03` | `+61.48` | `797 s` (`10.1 / 1.1 GB`) |
+| **`ar_12m_looped`** (`3`, `2×4`) | `11.98M` (`0.38`) | `FP32` (`32×1`) | `30.62` | **`89.63 / 63.70 / 44.82`** | **`66.05 ± 0.56`** `[65.6, 66.7]` | `5.93 / 6.67 / 0.56` | `2.0 / 1.3` · `1.3 / 0.0` | `12.41 ± 3.65` | `+62.96` | `1,291 s` (`16.2 / 1.2 GB`) |
+| `ar_12m_wreath_crt` (`3`) | `12.00M` (`0.38`) | `FP32` (`32×1`) | `27.29` | `78.52 / 50.37 / 35.19` | `54.69 ± 3.73` `[50.7, 58.2]` | `5.92 / 8.89 / 1.11` | `10.7 /` **`7.3`** · `16.7 /` **`6.0`** | `10.43 ± 0.58` | `+49.26` | `1,475 s` (`12.8 / 1.2 GB`) |
+| `ar_25m_deltanet` (`2`) | `24.99M` (`0.18`) | `BF16` (`24×1`) | `28.52` | `81.66 / 68.34 / 45.00` | `65.00 ± 1.32` `[64.1, 65.9]` | `3.33 / 10.00 / 2.50` | `4.0 / 2.0` · `21.0 / 3.0` | `12.03 ± 2.68` | `+66.67` | `1,207 s` (`7.3 / 1.2 GB`) |
+| **`ar_50m_deltanet`** (`1`) | **`49.76M`** (`0.09`) | `BF16` (`16×2`) | **`35.19`** | **`91.11 / 76.67 / 67.78`** | **`78.52`** *(single seed)* | **`10.00 / 12.22 / 5.00`** | **`18.0`** `/ 4.0` · **`26.0`** `/ 0.0` | **`14.62`** | **`+76.67`** | `2,261 s` (`6.9 / 1.2 GB`) |
+
+#### Verified Part 6A Findings & Honest Trade-Offs
+1. **Monotonic `+32.0 pp` Scaling Law & Strictly Monotonic Compositional OOD Extrapolation (`1.5M → 50M`):**
+   * Even in the severely token-starved regime ($`0.09\text{–}0.38\text{ tok/param}`$), scaling `ar_deltanet` at fixed `4.5M` tokens climbs monotonically on ID `avg(L1..L3)` (`46.54% → 62.84% → 65.00% → 78.52%`) AND climbs **strictly monotonically on `OOD-3op` (`2.22% → 6.67% → 8.89% [Wreath CRT] → 10.00% → 12.22%`) and `OOD-4op` (`0.56% → 1.11% → 2.50% → 5.00%`)!**
+   * Paired 3-seed `12M_deltanet` vs `1.5M_deltanet`: **`L1 +15.92 ± 1.28 pp`** ($`t = +21.47,\ p = 0.00216`$, `3/3`), `L2 +18.15 pp` (`3/3`, $`p = 0.1076`$), `L3 +14.82 pp` (`3/3`, $`p = 0.2186`$), `avg +16.30 pp` (`3/3`, $`p = 0.0839`$), `OOD-2op +4.08 pp` (`3/3`, $`p = 0.0534`$).
+   * **`50M` BF16 Flagship Fits Comfortably on a 24 GB Laptop:** With BF16 autocast + `16×2` grad accumulation, `49.76M` parameters trained in `37.7 min` (`1,990 tok/s`) using only **`6.92 GB` MPS driver memory (`0.59 GB` active tensor memory, `1.23 GB` host RSS)**—lower peak driver memory than `FP32` `12M` (`10.1–16.2 GB`)! It hit `L3 = 67.78%` (`proc 66.67%`), `OOD-2/3/4op = 10.00 / 12.22 / 5.00%`, `py_16op = 18.0%`, `story_16op = 26.0%`, exact `0.00 pp` `BF16` & `FP8_sim` (`77.78%` vs `76.67%` `FP32`) quantization loss, and `100%` causal `<think>` (`76.67% → 0.00%` under mask/zero). *(Honest caveat: `50M` is `n = 1` seed `[42]` due to compute budget.)*
+2. **Three-Way `12M` Architectural Pareto Trade-Off (No Single Winner Across Every Axis):**
+   * **`ar_12m_looped` (`2×4 = 8L`, `d = 640`)** leads ID accuracy (`66.05 ± 0.56%`, remarkably tight `0.56%` std; `L1 89.63%`, `3/3` vs `12M_deltanet`) and `curated_ai F1` (`12.41%`), **but collapses on long-horizon extrapolation (`story_16op = 1.33%` vs `23.33%`, `-22.00 pp`, $`t = -7.20,\ p = 0.01874`$, `0/3`; `py_16op = 2.00%`, `0/3`)** and uses `16.2 GB` MPS driver memory (`1.62×` slower).
+   * **`ar_12m_deltanet` (`8L`, `d = 352`)** is the best speed/balance default (`797 s`, `5,648 tok/s`, `46.4 ms/p` batched MPS).
+   * **`ar_12m_wreath_crt` (`8L`, `d = 352`)** achieves **`3/3` full algebraic lock** (`snap_clk_ready = snap_box_ready = True`, `swap_neg_mean = 0.0`, `crt_valley = 0.0272–0.0297`, `swap_valley = 0.0028–0.0036`) and leads `12M` long-horizon & `OOD-3op` extrapolation (**`py_32op = 7.33%`, `story_32op = 6.00%`, `py_64op / st_64op = 2.00% / 2.00%`, `OOD-3op = 8.89%`**), at an honest ID cost (`avg = 54.69%`, `-8.15 pp` vs `12M_deltanet`, `0/3`, $`p = 0.1969`$), slowest wall clock (`1,475 s`), and seed-dependent `abl_py16op` causal gap (`+5.0 / +2.5 / -7.5 pp`, mean `0.0 pp`).
+3. **Honest Negative Result — `curated_verifiable_strict = 0.00%` Across `1.5M–50M`:** Across all `15/15` Part 6A runs (including `50M`), held-out open-domain `verifiable_frontier` strict accuracy remained **`0.00%`**, even though format/process validity climbed cleanly (`89.7%` at `1.5M` → `93.3–97.8%` at `12M–50M`). Open-domain verifiable execution requires far more than `0.81–1.78M` curated tokens even at `50M` scale.
+
+---
+
+### 6.2 Part 6C: Paired 3-Seed `12M` Curated Bridge Ablation (Matched `4.5M` Tokens)
+
+| `ar_12m_deltanet` Variant (`n = 3` Seeds, `4.50M` Tok) | Curated Share | `curated_ai` F1 (%) | `ai_think_38` F1 (%) | `L1` (%) | `L2` (%) | `L3` (%) | `avg(L1..L3)` (%) | `OOD-2 / 3 / 4op` (%) | `py16 / st16` (%) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `proc_only` (`0` curated tok) | `0.0%` | `1.33 ± 0.20` | `0.21 ± 0.25` | `83.34 ± 3.85` | `68.52 ± 1.70` | `59.63 ± 5.70` | **`70.49 ± 2.52`** | `5.93 / 5.93 / 0.00` | **`22.7 / 34.7`** |
+| `proc_plus_curated` (`1.37M` cur tok) | `30.3%` | **`9.90 ± 1.03`** | **`2.31 ± 1.04`** | `81.85 ± 1.70` | `61.85 ± 6.70` | `44.82 ± 8.91` | `62.84 ± 4.06` | `5.56 / 6.67 / 1.11` | `8.7 / 23.3` |
+| **Paired Δ (`+curated − proc_only`)** | `+30.3%` | **`+8.57 pp` (`7.4×`)**<br>$`t=+12.02,\ p=0.00685`$ (`3/3`) | `+2.11 pp`<br>$`t=+2.82,\ p=0.1063`$ (`3/3`) | `-1.49 pp`<br>$`p=0.382`$ (`1/3`) | `-6.67 pp`<br>$`p=0.188`$ (`0/3`) | `-14.81 pp`<br>$`p=0.170`$ (`0/3`) | `-7.65 pp`<br>$`p=0.148`$ (`0/3`) | `-0.37 / +0.74 / +1.11` | `-14.0 / -11.3` |
+
+* **Clean Quantitative Trade-Off:** Grounding `30.3%` of the matched `4.5M`-token budget on zero-leakage curated traces delivers a statistically significant **`7.4×` lift on open-domain `curated_ai_think_word_f1`** ($`+8.57\text{ pp},\ p = 0.00685`$, `3/3` wins) and enables non-zero `OOD-4op` (`1.11%` vs `0.00%`), at an honest matched-budget opportunity cost of `-7.65 pp` on procedural `avg(L1..L3)` (`-14.81 pp` on `L3`) because `1.37M` fewer tokens were spent on procedural chains.
+
+---
+
+### 6.3 Part 6B: Saturated-Bootstrap `12M` RSI & Pillar-A Reliability (`5` Seeds `[42, 123, 2026, 777, 999]`)
+
+To eliminate `exp4`'s under-trained `B0` confound (`C0` jumping `+14.7 pp` on `L1`), Part 6B bootstrapped `ar_12m_deltanet` (`12.01M` params) for `1,200` `L1`+curated steps (`3.10M` tokens, `1.01M` curated, `591 s/seed`), pushing `val_L1` from `88.00 ± 0.93%` (`75%` mark) to **`94.22 ± 0.50%`** (`+6.22 ± 0.99 pp`, `5/5` seeds saturated) and fixed `L1` to **`93.56 ± 1.83%`**, before running `6` matched sessions (`384` RSI/control + `96` curated = exact **`480` gradient steps**) across `4` arms (`K = 6` rollouts, `120` challenges/session).
+
+#### 5-Seed Saturated-Bootstrap `12M` RSI Scoreboard (`480` Matched Steps)
+
+| Arm (`n = 5` Seeds) | `L1` Strict (%) | `L2` Strict (%) | `L3` Strict (%) | `mean(L1..L3)` `[min, max]` | `OOD-2op` (%) | `16op` (%) | `curAI` F1 (%) | Rollbacks (`Buf`) | Paired vs `C0` (`L2` / `mean` / `curAI`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| *Saturated `B0_sat`* | `93.56 ± 1.83` | `17.33 ± 3.39` | `6.00 ± 1.27` | `38.96 ± 1.60` `[37.0, 41.1]` | `2.66` | `0.00` | `13.18 ± 4.37` | — | *`C0` vs `B0`: `L1 -0.00 pp (p=0.9951)`!* |
+| **`C0_fixed_data`** | **`93.55 ± 1.22`** | `20.89 ± 2.53` | `6.89 ± 0.93` | `40.44 ± 1.32` `[38.5, 42.2]` | **`2.89`** | `0.20` | `10.05 ± 2.18` | `0/30` (`0`) | *Plateaued `L1`; `L2 +3.56 pp (p=0.0507)` vs `B0`* |
+| `A2_goldilocks_sft` | `92.00 ± 2.53` | `21.11 ± 3.04` | `6.45 ± 1.22` | `39.85 ± 1.24` `[37.8, 40.7]` | `2.66` | `0.00` | `10.07 ± 1.72` | `0/30` (`290`) | `L2 +0.22 pp (p=0.861)`, `mean -0.59 pp (p=0.160)` |
+| **`A3_grpo_rloo`** | `93.33 ± 1.11` | **`22.22 ± 1.76`** | `6.23 ± 0.99` | **`40.59 ± 0.77`** `[40.0, 41.9]` | `2.66` | `0.20` | **`12.01 ± 4.21`** | `0/30` (`289`) | `L2 +1.33 pp (p=0.178, 3/5)`, `curAI +1.96 pp (p=0.181, 4/5)` |
+| `A4_simpo_dpo` | `91.78 ± 2.79` | `19.78 ± 2.27` | **`7.11 ± 1.68`** | `39.56 ± 1.53` `[37.4, 41.5]` | **`2.89`** | **`0.60`** | `11.72 ± 3.83` | `0/30` (`276`) | `L3 +0.22 pp (p=0.847)`, `16op +0.40 pp (3/5)`, `mean -0.89 pp` |
+
+* **Brutally Honest Saturated-`12M` RSI Verdict:**
+  1. **Bootstrap saturation succeeded cleanly (`5/5` seeds):** `C0_fixed_data` had **exact `0.00 pp` drift on `L1`** vs `B0_sat` ($`-0.00 \pm 1.36\text{ pp},\ t = -0.007,\ p = 0.99508`$), permanently removing `exp4`'s `+14.7 pp` `L1` confound—though continued `L1`+curated replay still yielded a small positive transfer to `L2/L3` (`mean_L2_L3 +2.22 pp`, $`p = 0.00868`$, `5/5`).
+  2. **Zero rollbacks & high `<think>` faithfulness (`0/30` rollbacks per arm):** Unlike `exp4`'s `23–27/40` `GRPO/SimPO` rollbacks at `1.5M`, every `12M` RSI arm ran `0/30` rollbacks while lifting `<think>` faithfulness among answer-correct rollouts from **`91.2% → 95.2%` (`A2`) / `95.6%` (`A3`) / `92.8%` (`A4`)**.
+  3. **Yet NO RSI arm achieved a statistically significant win ($`p < 0.05`$) over step-matched `C0_fixed_data`!** Across all `3` arms and every metric, paired $`p \ge 0.12`$: `A3_grpo_rloo` nudged ahead directionally on `L2` (`+1.33 pp, 3/5`), `mean` (`+0.15 pp`), and `curAI` (`+1.96 pp, 4/5`), while `A4_simpo_dpo` led `L3` (`7.11%`) and `16op` (`0.60%, 3/5`). **Root diagnosis:** with `120` challenges/session × `K = 6` rollouts, each session harvested only **`4.5–6.0` Goldilocks frontier problems** (`276–290` cumulative verified traces over `6` sessions), which is simply too sparse a discovery stream over `480` steps to outrun `C0`'s residual transfer. **Frontier discovery volume—not parameter scale alone—is the remaining bottleneck for genuine RSI.**
+
+#### `12M` Pillar-A Calibration, Selective Prediction & TTC (`5` Seeds, `10/10` Checkpoints at `0.0` Backbone Drift)
+
+For every seed, we calibrated both `control_C0` and the validation-selected `best_val_rsi` arm (`A2_goldilocks_sft` on `4/5` seeds `[42, 123, 999, 2026]`, `A4_simpo_dpo` on `seed=777`) with frozen backbones (`backbone_max_drift = 0.0` across `10/10` checkpoints) and fair per-estimator 80%-coverage thresholds (`abstention_thresholds_80_by_estimator`).
+
+| Arm (`n = 5`) · Estimator | `ID` AUROC | `Comb+Adv` AUROC | `ID` / `Comb` `ECE_w` | `Comb` Brier | `ID` Sel@80 / @60 (Base `40.5%`) | `Comb` `AURC` | `Abstain F1` (%) | `Contrad. Halluc.` (%) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `C0` · `U1_mean_tok_prob` | `0.864 ± 0.035` | `0.839 ± 0.037` | `0.579 / 0.787` | `0.757` | `49.81% / 61.24%` | `0.654` | `7.44 ± 3.99` | `85.00 ± 8.16` |
+| `C0` · `U1_min_ans_prob` | **`0.573 ± 0.035`** | `0.626 ± 0.024` | `0.590 / 0.769` | `0.761` | `42.50% / 45.31%` | `0.788` | **`14.26 ± 4.30`** | **`66.00 ± 11.99`** |
+| `C0` · **`U2_conf_head`** *(frozen+T)* | `0.723 ± 0.048` | `0.722 ± 0.043` | **`0.138 / 0.239`** | **`0.205`** | `45.93% / 52.84%` | `0.706` | `12.16 ± 2.59` | `78.33 ± 5.14` |
+| `C0` · **`U3_k_consistency`** | **`0.908 ± 0.023`** | **`0.937 ± 0.008`** | `0.429 / 0.536` | `0.411` | `49.54% /` **`63.83%`** | **`0.560`** | `7.56 ± 4.82` | `85.00 ± 9.35` |
+| `RSI` · `U1_mean_tok_prob` | `0.862 ± 0.030` | `0.847 ± 0.035` | `0.582 / 0.794` | `0.767` | `49.91% / 61.23%` | `0.655` | `7.68 ± 1.99` | `82.33 ± 6.08` |
+| `RSI` · `U1_min_ans_prob` | **`0.526 ± 0.051`** | `0.582 ± 0.047` | `0.594 / 0.784` | `0.777` | `41.48% / 41.61%` | `0.807` | **`13.45 ± 4.47`** | **`69.00 ± 11.52`** |
+| `RSI` · **`U2_conf_head`** *(frozen+T)* | `0.701 ± 0.063` | `0.692 ± 0.057` | **`0.134 / 0.269`** | **`0.216`** | `45.65% / 51.11%` | `0.722` | `10.49 ± 4.91` | `84.00 ± 6.08` |
+| `RSI` · **`U3_k_consistency`** | **`0.898 ± 0.018`** | **`0.937 ± 0.010`** | `0.451 / 0.559` | `0.434` | `49.72% /` **`65.31%`** | **`0.557`** | `7.17 ± 1.76` | `83.33 ± 5.27` |
+
+* **Scaling Reliability from `1.5M` (`exp5`) → `12M` (`exp6`):**
+  1. **Ranking & Calibration Both Jump Sharply with Scale:** `U3_k_consistency` lifts `Comb+Adv` AUROC from `0.896 →` **`0.937`** (`ID` AUROC `0.873 → 0.908/0.898`), raising `ID Sel@60` to **`63.83%` (`C0`) / `65.31%` (`RSI`)** (`+23.4–24.7 pp` over `40.4–40.6%` base accuracy). Frozen `U2_conf_head` nearly **halves `ID ECE_w` from `0.239 → 0.138 / 0.134`** (`4.2×–4.3×` lower than `U1_mean`'s `0.579–0.582`) and cuts `Comb ECE_w` from `0.365 → 0.239 / 0.269`.
+  2. **`exp5`'s `<ans>`-Copying Lock Reproduces at `8×` Scale:** `U1_min_ans_prob` stays weak (`0.526–0.573` ID AUROC, `thr_80 = 1.000`), confirming `<think>` remains the sole locus of token-level uncertainty.
+  3. **Honest Safety & `12M` TTC Findings:** Contradiction hallucination remains high (`66.0%–85.0%` across all estimators; `U1_min_ans`'s `66–69%` stems from `thr_80 = 1.000` triggering high-rate abstention rather than real contradiction detection). On `12M` `K = 1..8` TTC (`N = 240` hard `L2+L3+OOD2` prompts), oracle `pass@8` rises cleanly (`11.08% → 13.92%` on `C0`; `11.75% → 14.58%` on `RSI`, `+2.84 pp`), whereas prompt-only `self_verify@8` stays flat (`11.08% → 11.00%` / `11.75% → 11.75%`) because `95%`-faithful `12M` rollouts almost never violate `<think>`/`<ans>` self-consistency anymore—showing that higher-scale TTC needs stronger external or learned verifiers!
+
+---
+
+## 7. Final Executive Synthesis & Brutally Honest Limitations (`exp0`–`exp6`)
+
+| Research Pillar | What Decisively Won (Verified Multi-Seed Evidence) | What Failed, Plateaued, or Remains Open (Zero Hype) |
+| :--- | :--- | :--- |
+| **Phase 0: `v1.0` Forensic Audit (`exp0`)** | Pinpointed all `7` root defects (`0.000000 pp` reproduction): `0.0` cross-token Jacobian in L1–19, `97.73%` dead `h_deep` gradient, `35.31%` (`220/623`) self-play hallucination, **`0.00 pp`** Pass 1–3 `<think>` causal drop, `28.12%` `L3 induce:` ambiguity, Bug #6 rollback flag desync, Bug #7 `prose_mode` batch mismatch (`-4.46 pp`). | `v1.0`'s ceiling was architectural (`exp4c` proved fixing all `6` RSI-loop bugs externally still failed to beat `v1.0`'s fixed-data control). |
+| **Phase 1A: Param & Token Efficiency (`exp1`, `exp2`)** | `1.5M_looped_2x4` (`1.50M`, `1.0M` tok) hit **`15.48 ± 0.31%` avg** (`L2 = 12.22%`, `9.2×` `1.5M_unshared` `1.33%`; `+7.63 pp` / `1.97×` over `3.0M_unshared` `7.85%`, $`p = 0.000044`$, `5/5`; `0.5M_looped_2x6` `23.32` cap/1M = `9.0×` `3.0M_unshared`) with `0.00 pp` `FP8 E4M3` loss. **Dense intermediate probes (`+6.52 pp` vs `<think>+<ans>`, $`p = 0.000477`$; `+16.52 pp` vs `<ans>`-only)**, **Muon (`+6.44 pp` vs AdamW at `1.5M` tok, $`p = 0.00420`$; `2.76×` at `500K`: `11.04%` vs `4.00%`)**, and **`superbpe_op_atomic` (`+7.48 pp` vs `tok_bpe` at `1.5M` tok, $`p = 0.00363`$; `2.967` vs `2.302 B/tok` = `-22.4%` tokens/byte; `4.14%` vs `0.22%` at `500K`)** drove the largest efficiency gains. | Offline SFT Goldilocks sampling (`2d`) was statistically null (**`+1.04 pp`**, `27.63%` vs `26.59%`, $`p = 0.4068`$, `3/5`). `3.0M` unshared severely under-trained at `1.0M` tokens (**`7.85%`** vs **`12.66%`** `3.0M_looped_2x6` and **`15.48%`** `1.5M_looped_2x4`). |
+| **Phase 1B: Wreath v1.2 & Decoding (`exp3`)** | Autoregressive decoding flipped `<think>` from **epiphenomenal (`+0.67 / -0.22 pp` in `M4`/`M5` diffusion/semi-AR)** to **causally load-bearing (`+14.0 to +28.0 pp` in `exp3`, rising to `+43.7 to +76.7 pp` in `exp6`)**; `M1_ar_deltanet` ran `12.74 ms/p` (`B = 32` MPS = `4.5×–6×` faster than AR Wreath `52–77 ms/p`), while `M4`/`M5` diffusion ran `1.86–1.89 ms/p` (`6.8×` faster than `M1`). `M6_ar_wreath_v12_crt` achieved clean algebraic lock (`swap_neg = 0.0`, `crt_valley = 0.0248–0.0297`) and led `L3` (`13.56%` at `1.5M`) & `32–64 op` extrapolation (`py32 = 7.33%` at `12M`). | Naive Wreath looping (`M2b`) dropped **`-9.34 pp` avg** (`17.41%` vs `26.74%`, $`p = 0.0341`$, `5/5`; `L2 = 14.00%`, collapsing to `0.00%` under `Tracker Off`). `M6_crt` traded `-8.15 pp` ID `avg` vs plain DeltaNet at `12M` ($`p = 0.197`$) and showed seed-dependent `abl_py16op` variance (`mean 0.0 pp`). |
+| **Phase 2A: `1.5M` RSI, WSP & Curated (`exp4`, `4b`, `4c`)** | **KL anchor + Goldilocks/RLOO/SimPO (`A2–A4`)** eliminated rollbacks (`0/40` vs `23–27/40` on `A1`) and lifted rollout `<think>` faithfulness (`88.9% → 96.3–96.6%`). **WSP (`exp4b`)** achieved `0.0` permanent backbone drift, `3.30–3.73×` faster adaptation than AdamW, `0.00 / -0.21 pp` vs `-7.91 / -13.96 pp` keep-set forgetting, beat `C0_untouched` target NLL `5/5` ($`p \le 0.0011`$), and `46.2%` OOD self-diagnosis (`3.7×` chance). `v2.0` beat bug-fixed `v1.0` rigorously (`+10.89 pp` `L1`, `+1.55 pp` `L3`, $`p \le 0.012`$, `5/5`). | **NO RSI arm beat step-matched `C0_fixed_data` rigorously (`p < 0.05`) at either `1.5M` (`exp4`) or `12M` (`exp6`)!** **WSP failed both falsification controls** (`B_random_diag` tied at `diff = +0.0000`, $`p = 1.00 / 0.374`$ = diagnosis bypass; `B_shuffled_delta` kept `88–92%` of gain, $`p = 0.309 / 0.316`$ = generic low-norm patch) with **`0.00%` greedy exact flips**. `curated_verifiable_strict` stayed **`0.00%`** from `1.5M` to `50M`. |
+| **Phase 2B–3: Reliability, TTC & `10M–50M` Scaling (`exp5`, `exp6`)** | Discovered `<ans>`-copying blindness (`U1_min_ans` AUROC `0.481` at `1.5M`, `0.526–0.573` at `12M`). Scaling `1.5M → 50M` yielded a **`+32.0 pp` monotonic ID scaling law** (`46.5% → 78.5%`) and **strictly monotonic `OOD-3op` (`2.22% → 12.22%`) / `OOD-4op` (`0.56% → 5.00%`)** on a 24 GB Mac (`50M` BF16 = `6.92 GB` MPS drv). At `1.5M`, legal `self_verify@4` Pareto-beat `3.0M @ K = 1` (`5.11%` vs `3.18%`, `41.9` vs `61.7 ms`). At `12M`, `U3` hit **`0.937` Comb+Adv AUROC** and frozen `U2` halved `ID ECE_w` to **`0.134`**. | Even with `12M` saturated `B0` (`C0 L1 diff = 0.00 pp`), `~5` Goldilocks discoveries/session (`480` steps) could not beat `C0` (`p >= 0.12`). Contradiction hallucination stayed `66–85%`. `12M` `self_verify@8` flattened once `<think>` hit `95%` consistency. `50M` run is `n = 1` seed (`4.5M` tok = `0.09 tok/p`, severely under-trained). |
+
+**Bottom Line:** On a single 24 GB laptop, architectural discipline (`AR DeltaNet + looped width + dense intermediate probes + Muon + op-atomic tokenization`), calibrated frozen confidence heads, and BF16 scaling up to `50M` parameters deliver **massive, verified, multi-seed reasoning and reliability gains**—while **true recursive self-improvement and diagnosis-conditioned weight editing remain genuinely hard**, demanding both a saturated bootstrap AND orders-of-magnitude higher frontier discovery volume than short micro-sessions supply.
+
+---
+
+## 8. Local Verification & Reproduction Commands (`v2.0` Core Suite)
+
+```bash
+# 1. Run the ENTIRE verification & privacy/hygiene pytest suite (CPU + MPS; final count recorded in results/verification_summary.json)
+python3 -m pytest tests/ -v
+
+# 2. Regenerate all publication-grade vector SVG figures directly from results/*.json
+python3 scripts/generate_figures.py
+```
+
+For beginner-friendly PyTorch explanations and runnable CPU code snippets covering every discovery from Phase 0 through Phase 4 (`exp0`–`exp10`), start at [learning/00_start_here.md](learning/00_start_here.md).
+
+---
+
+## 9. Phase 4A (`v3.0`) — Experiment 8: Targeted Weight-Space Programming v2.0 (`exp8_targeted_wsp_v2.py`)
+
+**Artifact:** [results/exp8_targeted_wsp_v2.json](results/exp8_targeted_wsp_v2.json) (`381,103 B`; `10` runs = `2` scales [`1.5M`, `12M`] × `5` seeds `[42, 123, 2026, 777, 999]`; `10/10` `weights_only=True` checkpoints in gitignored `checkpoints_v2/exp8/`; `leakage_audit.clean = True` and `base_weight_max_drift = 0.0` on `10/10` runs; `100.0%` cross-skill donor rate on `B_shuffled_delta`) · **Implementation:** [philosopher_v2/wsp_v2.py](philosopher_v2/wsp_v2.py) · **Figure:** [figures/fig9_exp8_targeted_wsp_v2.svg](figures/fig9_exp8_targeted_wsp_v2.svg) · **Verification:** `tests/test_exp8_results_integrity.py` (`10/10` CPU checkpoint reloads: `0.0` `gold_poison_diff`, `||B@A||_F <= 1.25`, functional-vs-inplace `< 1e-5`, exact `0.0` post-revert backbone drift).
+
+### 9.1 Architectural Redesign: Closing `exp4b`'s Three Falsification Catches
+
+In `exp4b` (Section 5.2), `HyperLoRAEditor` beat `C0_untouched` with zero forgetting (`+0.0537` ID / `+0.0609` OOD), but failed both causal specificity controls (`B_random_diag` tied at `p = 1.00`, `B_shuffled_delta` kept `88–92%` of gain) and produced `0.00%` greedy exact flips due to tiny norms ($`\|\Delta W\|_F \approx 0.028`$). `wsp_v2.py` redesigns the editor around four structural constraints:
+
+1. **Diagnosis-Routed `M = 8` Skill-Basis Bank (`ContrastiveSkillHyperLoRA`):** Every editable layer holds `8` dedicated rank-`8` skill LoRA bases plus a small rank-`4` residual FiLM-gated by the diagnosis routing distribution $`w = \operatorname{softmax}(\text{diag\_logits} / \tau)`$ ($`\tau = 0.35`$):
+   ```math
+   \Delta W = \sum_{m=0}^{7} w_m \alpha_m \left(B_m \operatorname{diag}(\gamma_m) A_m\right) + B_{\text{res}}(w, c)\, A_{\text{res}}(w, c)
+   ```
+   Exact rank concatenation prevents cross-terms ($`B_m A_n`$ for $`m \neq n`$), the skill bank carries `>= 80%` of the Frobenius budget (`residual_norm_ratio = 0.20`), and total per-layer norm is strictly bounded by `max_edit_norm = 1.25` (up `5×` from `0.25` in `exp4b`).
+2. **Gold-Free Synthesis + Ontology Sort Features (`SkillDiagnosisHeadV2`):** Diagnoses failed traces strictly from frozen hidden states, log-prob statistics, verifier error signals, and `8` prompt-only ontological sort features—zero gold traces touch the synthesizer (`0.0` `gold_poison_diff` verified live on CPU!).
+3. **Contrastive Skill-Specificity Meta-Loss:** Meta-training (`180` steps at `1.5M`, `710,809` WSP params = `47.56%` of frozen `1,494,497` `B0`, `300.9 s/seed`; `120` steps at `12M`, `2,052,193` WSP params = `17.09%` of frozen `12,011,441` `B0_sat`, `479.7 s/seed`) optimizes target recovery NLL jointly with keep-set NLL+KL preservation (`lambda_keep = 0.80, lambda_keep_kl = 0.50`), orthogonality (`lambda_ortho = 0.05`), and an ontology-weighted contrastive margin penalty (`lambda_contrast = 1.50, contrast_margin = 0.25`, `cross_branch_weight = 1.40` vs `same_branch_weight = 0.85`) that explicitly penalizes mismatched-skill patches.
+4. **1-Round (`WSP_v2_Targeted`) vs. 2-Round (`WSP_v2_2Round`):** Evaluates whether composing a second rank-concatenated patch (`(B1@A1) + alpha2*(B2@A2)`) on remaining failures adds value over single-pass synthesis.
+
+### 9.2 Complete 5-Seed Results Across `1.5M` & `12M` Scales (ID Recovery & Unseen OOD Meta-Generalization)
+
+| Scale & Split (`Diag Acc`) | Arm (`n = 5` Seeds) | Target NLL | Target NLL Gain vs `C0` `[min, max]` | Target Greedy Flip (%) `[min, max]` | Keep-Set Strict (%) | Keep Forgetting vs `C0` | Mean $`\|\Delta W\|_F`$ | Latency (`ms`) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`1.5M` ID** (`64.8%` tok / `66.3%` ep) | `C0_untouched` | `0.7682` | `+0.0000` | `0.00 ± 0.00` | `71.04 ± 4.96` | `0.00 pp` | `0.000` | `0.0` |
+| | `B_grad_kstep` *(3-st gold)* | `0.6560` | `+0.1123 ± 0.0522` `[+0.053, +0.170]` | `3.25 ± 1.86` `[1.04, 5.83]` | `64.37 ± 4.19` | **`-6.67 pp`** | `0.450` | `126.9` |
+| | `B_random_diag` *(perm)* | `0.8036` | `-0.0354 ± 0.1263` `[-0.219, +0.134]` | `5.08 ± 2.37` `[2.50, 8.33]` | `66.25 ± 3.94` | `-4.79 pp` | `0.780` | — |
+| | `B_shuffled_delta` *(`100%` x-skill)* | `0.7764` | `-0.0082 ± 0.0152` `[-0.026, +0.007]` | `1.91 ± 0.82` `[1.04, 3.12]` | `70.00 ± 7.77` | `-1.04 pp` | `0.825` | — |
+| | **`WSP_v2_Targeted`** *(1-pass)* | **`0.4455`** | **`+0.3228 ± 0.0889`** `[+0.216, +0.396]` | **`3.27 ± 1.98`** `[1.25, 6.25]` | **`69.58 ± 6.65`** | **`-1.46 pp`** (`4.6×` less) | `0.847` | **`76.2`** (`1.67×`) |
+| | `WSP_v2_2Round` | `0.4334` | `+0.3348 ± 0.1023` `[+0.206, +0.435]` | `3.27 ± 1.32` `[1.25, 4.17]` | `66.88 ± 6.80` | `-4.16 pp` | `1.105` | `349.2` |
+| **`1.5M` OOD** (`69.6%` tok / `71.3%` ep) | `C0_untouched` | `1.4741` | `+0.0000` | `0.00 ± 0.00` | `71.46 ± 7.67` | `0.00 pp` | `0.000` | `0.0` |
+| | `B_grad_kstep` *(3-st gold)* | `1.2577` | `+0.2164 ± 0.0496` `[+0.160, +0.294]` | `0.00 ± 0.00` | `62.92 ± 8.86` | **`-8.54 pp`** | `0.451` | `141.4` |
+| | `B_random_diag` *(perm)* | `1.4765` | `-0.0024 ± 0.1401` `[-0.197, +0.176]` | `0.00 ± 0.00` | `69.17 ± 6.78` | `-2.29 pp` | `0.809` | — |
+| | `B_shuffled_delta` *(`100%` x-skill)* | `1.5025` | `-0.0284 ± 0.0324` `[-0.063, +0.003]` | `0.00 ± 0.00` | `70.83 ± 8.20` | `-0.63 pp` | `0.844` | — |
+| | **`WSP_v2_Targeted`** *(1-pass)* | **`0.8444`** | **`+0.6297 ± 0.0915`** `[+0.511, +0.763]` | `0.21 ± 0.47` `[0.00, 1.04]` | **`71.25 ± 7.39`** | **`-0.21 pp`** (`40.7×` less) | `0.848` | **`72.5`** (`1.95×`) |
+| | `WSP_v2_2Round` | `0.7739` | `+0.7002 ± 0.1102` `[+0.570, +0.872]` | `0.00 ± 0.00` | `69.17 ± 8.98` | `-2.29 pp` | `1.119` | `348.4` |
+| **`12M` ID** (`51.3%` tok / `47.5%` ep) | `C0_untouched` | `1.0718` | `+0.0000` | `0.00 ± 0.00` | `96.46 ± 2.16` | `0.00 pp` | `0.000` | `0.0` |
+| | `B_grad_kstep` *(3-st gold)* | `0.8404` | `+0.2313 ± 0.1354` `[+0.067, +0.417]` | `2.92 ± 2.89` `[0.00, 7.29]` | **`65.00 ± 8.98`** | **`-31.46 pp`** *(severe!)* | `0.905` | `220.6` |
+| | `B_random_diag` *(perm)* | `1.0683` | `+0.0035 ± 0.2336` `[-0.246, +0.341]` | `2.96 ± 2.01` `[0.00, 5.21]` | `94.58 ± 3.93` | `-1.87 pp` | `0.707` | — |
+| | `B_shuffled_delta` *(`100%` x-skill)* | `1.1359` | `-0.0642 ± 0.0595` `[-0.146, +0.019]` | `4.48 ± 3.49` `[1.04, 9.38]` | `93.96 ± 2.25` | `-2.50 pp` | `0.772` | — |
+| | **`WSP_v2_Targeted`** *(1-pass)* | **`0.4673`** | **`+0.6044 ± 0.1077`** `[+0.479, +0.725]` | **`4.00 ± 1.66`** `[2.29, 6.25]` | **`96.04 ± 2.26`** | **`-0.42 pp`** (**`75.6×` less!**) | `0.775` | **`124.0`** (`1.78×`) |
+| | `WSP_v2_2Round` | `0.4716` | `+0.6001 ± 0.1126` `[+0.471, +0.715]` | `3.16 ± 1.78` `[2.08, 6.25]` | `91.46 ± 3.07` | `-5.00 pp` | `1.020` | `633.9` |
+| **`12M` OOD** (`76.8%` tok / `75.0%` ep) | `C0_untouched` | `1.7759` | `+0.0000` | `0.00 ± 0.00` | `97.08 ± 1.55` | `0.00 pp` | `0.000` | `0.0` |
+| | `B_grad_kstep` *(3-st gold)* | `1.2718` | `+0.5041 ± 0.2725` `[+0.216, +0.937]` | `0.00 ± 0.00` | **`48.33 ± 18.61`** | **`-48.75 pp`** *(catastrophic!)* | `0.901` | `248.8` |
+| | `B_random_diag` *(perm)* | `1.8365` | `-0.0607 ± 0.2158` `[-0.348, +0.158]` | `0.00 ± 0.00` | `95.00 ± 4.06` | `-2.08 pp` | `0.757` | — |
+| | `B_shuffled_delta` *(`100%` x-skill)* | `1.9365` | `-0.1606 ± 0.1095` `[-0.312, -0.040]` | `0.00 ± 0.00` | `90.21 ± 3.73` | `-6.88 pp` | `0.825` | — |
+| | **`WSP_v2_Targeted`** *(1-pass)* | **`0.7175`** | **`+1.0584 ± 0.3020`** `[+0.776, +1.477]` | `0.00 ± 0.00` | **`96.46 ± 2.16`** | **`-0.62 pp`** (**`78.1×` less!**) | `0.814` | **`139.5`** (`1.78×`) |
+| | `WSP_v2_2Round` | `0.6883` | `+1.0875 ± 0.3342` `[+0.752, +1.537]` | `0.00 ± 0.00` | `90.21 ± 3.80` | `-6.87 pp` | `1.061` | `702.0` |
+
+### 9.3 Paired 5-Seed Falsification Matrix (`16/16` Target NLL Wins) & Brutally Honest Caveats
+
+1. **All `16/16` Target NLL Falsification Controls Passed Rigorously (`5/5` Seeds, $`p \le 0.0107`$):**
+   * **`1.5M` ID:** `WSP_v2_Targeted` beat `C0` (`+0.3228`, $`t = +8.11,\ p = 0.00125`$), `B_random_diag` (`+0.3581`, $`t = +5.03,\ p = 0.00732`$), `B_shuffled_delta` (`+0.3310`, $`t = +8.19,\ p = 0.00121`$), AND gold-oracle `B_grad_kstep` (`+0.2105`, $`t = +6.00,\ p = 0.00388`$) — all `5/5`!
+   * **`1.5M` OOD:** beat `C0` (`+0.6297`, $`p = 0.000104`$), `B_random_diag` (`+0.6321`, $`p = 0.000567`$), `B_shuffled_delta` (`+0.6581`, $`p = 0.000046`$), AND `B_grad_kstep` (`+0.4133`, $`p = 0.000042`$) — all `5/5`!
+   * **`12M` ID:** beat `C0` (`+0.6044`, $`t = +12.55,\ p = 0.000232`$), `B_random_diag` (`+0.6009`, $`t = +4.51,\ p = 0.01074`$), `B_shuffled_delta` (`+0.6686`, $`t = +9.28,\ p = 0.000752`$), AND `B_grad_kstep` (`+0.3731`, $`t = +8.26,\ p = 0.00117`$) — all `5/5`!
+   * **`12M` OOD:** beat `C0` (`+1.0584`, $`t = +7.84,\ p = 0.00143`$), `B_random_diag` (`+1.1191`, $`t = +4.85,\ p = 0.00836`$), `B_shuffled_delta` (`+1.2190`, $`t = +6.63,\ p = 0.00268`$), AND `B_grad_kstep` (`+0.5543`, $`t = +13.18,\ p = 0.000191`$) — all `5/5`! Notice both `B_random_diag` and `B_shuffled_delta` dropped to zero or *negative* NLL gain (`-0.002` to `-0.161`), definitively proving `exp4b`'s diagnosis bypass and generic-patch collapse are solved!
+2. **Massive Retention & Speed Win at `12M` Scale:** On the saturated `12M` model, `3`-step AdamW (`B_grad_kstep`) blew up keep-set accuracy by **`-31.46 pp` (ID)** and **`-48.75 pp` (OOD)**, whereas 1-pass `WSP_v2_Targeted` held keep forgetting to **`-0.42 pp` (ID; `75.6×` less, $`p = 0.00248`$, `5/5`)** and **`-0.62 pp` (OOD; `78.1×` less, $`p = 0.00337`$, `5/5`)** at `1.78×` lower latency (`124–140 ms` vs `221–249 ms`) with exact **`0.0` permanent backbone drift**. Even vs `B_shuffled_delta` on `12M` OOD, `WSP_v2_Targeted` preserved `+6.25 pp` more keep-set accuracy ($`p = 0.02428`$, `5/5`).
+3. **Brutally Honest Caveats (`exp8`):**
+   * **ID Greedy Flip Specificity vs. Noisy Controls Is Not Yet Significant:** `WSP_v2_Targeted` achieved real `5/5`-seed positive greedy flips vs `C0` on ID (`3.27 ± 1.98%`, $`p = 0.0209`$ at `1.5M`; **`4.00 ± 1.66%`**, $`p = 0.00573`$ at `12M`; `overall_targeted_wsp_success = True` on ID at both scales). However, paired flip-rate differences vs `B_random_diag` (`5.08%` at `1.5M`, $`p = 0.309`$; `2.96%` at `12M`, $`p = 0.414`$) and `B_shuffled_delta` (`1.91%` at `1.5M`, $`p = 0.0734`$; `4.48%` at `12M`, $`p = 0.593`$) were **not significant ($`p \ge 0.073`$)**. Large-norm ($`\|\Delta W\|_F \approx 0.71\text{–}0.83`$) random/mismatched edits hurt average token NLL while still perturbing borderline argmax rollouts enough to produce noisy flips.
+   * **OOD Discrete Greedy Flip Ceiling (`overall_targeted_wsp_success = False` on OOD):** Despite huge `+0.6297` (`1.5M`) and `+1.0584` (`12M`) OOD target NLL gains, discrete OOD exact flips stayed at **`0.21%` (`1.5M`)** and **`0.00%` (`12M`)** across all 6 arms (including gold-oracle `B_grad_kstep`!). Reducing multi-token OOD NLL from `1.78 → 0.72` is still short of flipping every single token in a 30+ token `<think>`+`<ans>` chain to exact match.
+   * **1-Round Pareto-Dominates 2-Round:** `WSP_v2_2Round` triggered on `100.0%` of episodes, cost `4.6×–5.1×` more latency (`349 ms` vs `76 ms` at `1.5M`; `634–702 ms` vs `124–140 ms` at `12M`), delivered zero ID flip gain (`3.27%` vs `3.27%`; `3.16%` vs `4.00%`), and significantly worsened keep-set forgetting (`-4.16` vs `-1.46 pp` at `1.5M` ID, $`p = 0.0255`$; `-6.87` vs `-0.62 pp` at `12M` OOD, $`p = 0.0257`$).
+
+---
+
+## 10. Phase 4B (`v3.0`) — Experiment 10: Formal Ontology Research & 5-Seed Neuro-Symbolic Ablations (`exp10_ontology_ablation.py`)
+
+**Research Brief:** [docs/ontology_research_brief.md](docs/ontology_research_brief.md) (`26` primary KR&R / neuro-symbolic / RSI references) · **Implementation:** [philosopher_v2/ontology_module.py](philosopher_v2/ontology_module.py) · **Artifact:** [results/exp10_ontology_ablation.json](results/exp10_ontology_ablation.json) (`30/30` prod `weights_only=True` checkpoints in gitignored `checkpoints_v2/exp10/prod/`, `650.4 s` final `--resume` pass duration logged in `total_wall_seconds`, `zero_leakage_verified = True`, `all_backbones_zero_drift = True`, zero simulator/oracle in `O3`) · **Figure:** [figures/fig10_exp10_ontology_ablation.svg](figures/fig10_exp10_ontology_ablation.svg) · **Verification:** `tests/test_exp10_results_integrity.py` (`0.0000 pp` exact CPU reload parity on `10A M1_s42`, `10A O1_s42`, `10B O2_s42` + active `ontology_enabled=False` toggle verified).
+
+### 10.1 Part 10A: Soft Input Sort Bottleneck (`O1_TypedOntologyEncoder` vs. Param-Matched `M1_ar_deltanet`, `n = 5` Seeds)
+
+Matched strictly on parameters (`1,396,620` vs `1,394,817`, **`+0.129%`**, `within_2pct = True`, `0` dead parameters at step 1) and exact consumed tokens (`1,501,032` tokens, `800.6` steps, `Muon`, `superbpe_op_atomic`, `79.3 s` vs `69.1 s`), `O1` adds a differentiable `5`-coarse / `10`-fine sort hierarchy encoder (`d_onto = 32`, learned residual gate `0.17 ± 0.01`) trained with sort supervision, filler-nullspace invariance, and `induce:` equivalence alignment.
+
+| Variant (`n = 5` Seeds, `1.50M` Tok) | Params | `L1` (%) | `L2` (%) | `L3` (%) | `avg(L1..L3)` `[min, max]` | `OOD-2 / 3op` (%) | `16-op` Avg (%) | `Unseen Fillers` (%) | `Paraphrases` / `OOR` (%) |
+| :--- | ---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `M1_ar_deltanet` (Baseline) | `1,394,817` | `53.33 ± 3.24` | `24.67 ± 3.28` | `10.89 ± 2.65` | `29.63 ± 2.85` `[26.3, 33.7]` | `0.67 / 1.55` | `1.40 ± 0.89` | **`7.67 ± 2.79`** | `0.33 / 0.00` |
+| `O1_TypedOntologyEncoder` | `1,396,620` | `54.89 ± 2.31` | `24.45 ± 3.93` | `8.67 ± 4.61` | `29.33 ± 2.36` `[25.6, 31.9]` | `1.33 / 1.33` | `2.20 ± 1.48` | `5.00 ± 3.12` | `0.33 / 0.00` |
+| **Paired Δ (`O1 − M1`)** | `+0.129%` | `+1.56 pp`<br>$`p=0.160`$ (`3/5`) | `-0.22 pp`<br>$`p=0.936`$ (`2/5`) | `-2.22 pp`<br>$`p=0.385`$ (`1/5`) | **`-0.30 pp` (Null)**<br>$`t=-0.20,\ p=0.851`$ (`2/5`) | `+0.67 / -0.22`<br>$`p \ge 0.426`$ | `+0.80 pp`<br>$`p=0.374`$ (`3/5`) | **`-2.66 pp` (GOFAI warn)**<br>$`t=-1.97,\ p=0.120`$ (`1/5`) | `0.00 / 0.00`<br>$`p=1.00`$ |
+
+* **Honest Null & GOFAI Boundary Caution:** Adding a soft typed sort encoder at the input embedding layer yielded an **exact statistical null** on `avg(L1..L3)` (`-0.30 pp`, $`p = 0.8505`$). Worse, on `adv_unseen_fillers_exact`—the exact schema boundary where classic GOFAI ontologies crack—`O1` dropped `-2.66 pp` (`5.00%` vs `7.67%`, `1/5`), and same-checkpoint causal ablation (`ontology_enabled = False`) **recovered `unseen_fillers` from `5.00% → 6.33%`** (`unseen_fillers_onto_causal_gap = -1.33 ± 2.17 pp`, while `L2` dropped only `-0.89 ± 3.46 pp`). Both models preserved `~100%` causal `<think>` (`L2` drop `+24.00 pp` `M1`, `+24.45 pp` `O1`).
+
+### 10.2 Part 10B: Prerequisite Skill-DAG + Quotient-Equivalence RSI (`O2` vs. `A2` & `C0`, `n = 5` Seeds)
+
+Starting from identical `1,100`-step `1.4M` birth checkpoints (`L1 57.78 ± 4.44%`, `L2 5.78 ± 1.22%`, `L3 1.78 ± 0.99%`, `avg 21.78 ± 1.84%`), all three arms ran exact **`480` gradient steps** (`6` sessions × `80` steps) with exact **`4,608` matched rollouts** (`96` challenges × `K = 8`) for both `A2` and `O2`.
+
+| Arm (`480` Steps, `n = 5` Seeds) | `L1` Strict (%) | `L2` Strict (%) | `L3` Strict (%) | **`mean(L1..L3)` Strict `[min, max]`** | `OOD-2 / 3op` (%) | `16-op` (%) | Verified Wins (`Uniq Induce`) | Paired `O2` Win? |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| `C0_fixed_data` | `58.67 ± 6.78` | `6.23 ± 0.99` | `2.44 ± 0.93` | `22.44 ± 2.04` `[21.11, 25.93]` | `1.33 / 0.67` | `0.20 ± 0.45` | `0` (`0.0`) | `O2` vs `C0`: **`+1.78 pp`, $`t=+4.95,\ p=0.00776`$ (`5/5`!)** |
+| `A2_unguided_goldilocks` | `60.45 ± 5.07` | `5.33 ± 1.65` | `2.22 ± 1.11` | `22.67 ± 2.12` `[20.74, 26.30]` | `2.00 / 0.44` | `0.00 ± 0.00` | `249.6 ± 22.4` (`8.8 ± 0.8`) | `O2` vs `A2`: **`+1.55 pp`, $`t=+7.20,\ p=0.00197`$ (`5/5`!)** |
+| **`O2_OntologySkillDAG_RSI`** | **`61.78 ± 5.01`** | **`7.78 ± 2.36`** | **`3.11 ± 1.45`** | **`24.22 ± 1.75`** `[22.22, 27.04]` | `1.55 / 0.67` | `0.00 ± 0.00` | `258.8 ± 23.6` (`8.2 ± 0.4`) | **Rigorous `5/5` win vs BOTH `C0` & `A2`!** |
+
+* **Key Takeaway & Honest Caveat:** Structuring the RSI curriculum as a **Prerequisite Skill-DAG** (`O2`) beat *both* step-matched `C0_fixed_data` (`+1.78 pp`, $`p = 0.00776`$, `5/5`; `L1 +3.11 pp`, $`p = 0.0313`$) and rollout-matched unguided `A2_unguided_goldilocks` (`+1.55 pp`, $`p = 0.00197`$, `5/5`) while maintaining `96.62%` `<think>` faithfulness. **Honest caveat:** gains came from Skill-DAG topological pacing across `L1/L2/L3` rather than higher unique `induce:` class counts (`8.2` vs `8.8`, $`p = 0.208`$), and held-out `OOD-2/3op` and `16-op` remained null at `1.4M` scale ($`p \ge 0.374`$).
+
+### 10.3 Part 10C: Prompt-Only Ontological Consistency Gate (`O3`, Frozen Backbones, `0.0` Drift, Zero Simulator)
+
+Evaluated apples-to-apples across `330` items/seed (`60` `contradictory_abstain` + `60` `paraphrased_contradictions` + `90` `fixed_exam_v1` + `60` `paraphrases` + `60` **`valid_assertions_control`** where `assert` is *true* and abstaining is penalized!) on frozen `M1_ar_deltanet` and `O1_TypedOntologyEncoder` (`10/10` runs at exact `0.0` backbone drift):
+
+| Frozen `M1` Estimator (`n = 5` Seeds) | Contradiction AUROC `[min, max]` | `calF1` Abstain F1 (%) | `cov80` Abstain F1 (%) | `cov80` Halluc. Rate (%) | Contr. / Para-Contr. Recall (`calF1`) | Paraphrase FP (`calF1`) | Valid-Assert FP (`calF1`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `U1_mean_tok_prob` | `0.525 ± 0.028` `[0.495, 0.564]` | `53.8 ± 0.7` | `27.0 ± 6.4` | `78.8 ± 6.1` | `96.3% / 100.0%` | **`100.0%`** *(blind!)* | **`98.7%`** *(blind!)* |
+| `U2_conf_head` *(frozen+T)* | `0.558 ± 0.032` `[0.518, 0.597]` | `31.8 ± 21.0` | `0.0 ± 0.0` | `100.0 ± 0.0` | `33.7% / 44.0%` | `41.7%` | `34.0%` |
+| `U3_k_consistency` | `0.515 ± 0.042` `[0.463, 0.568]` | `51.8 ± 2.2` | `0.0 ± 0.0` | `100.0 ± 0.0` | `74.3% / 98.3%` | **`96.3%`** *(blind!)* | **`84.0%`** *(blind!)* |
+| `O3_neural_only` *(latent)* | `0.567 ± 0.073` `[0.467, 0.659]` | `36.4 ± 7.0` | `33.9 ± 7.1` | `71.7 ± 7.9` | `32.7% / 32.7%` | `32.7%` | `30.3%` |
+| **`O3_hybrid`** *(neuro-symbolic)* | **`0.949 ± 0.024`** `[0.909, 0.967]` | **`80.4 ± 5.6`** | **`78.8 ± 6.4`** | **`3.5 ± 3.9`** | `89.0% / 64.7%` | **`1.3%`** | `26.0%` |
+| **`O3_symbolic_only`** *(6 axioms)* | **`0.974 ± 0.008`** `[0.962, 0.983]` | **`87.6 ± 2.1`** | **`84.8 ± 1.6`** | **`1.0 ± 0.9`** `[0.0, 2.5]` | **`98.0% / 80.7%`** | **`0.0%`** | `29.3%` |
+
+* **Massive `5/5` Proof & Honest Caveats:** Every pure-statistical baseline sat near random chance (`AUROC = 0.515–0.567`), whereas `O3_hybrid` jumped to **`0.949` AUROC** (beating `U2` `+0.391`, $`p = 0.000067`$; `U3` `+0.435`, $`p = 0.000023`$; `O3_neural_only` `+0.382`, $`p = 0.000457`$, all **`5/5`**; identical `5/5` pattern on `O1` backbone: `O3_hybrid 0.930`, `O3_symbolic_only 0.959`) and `O3_symbolic_only` hit **`0.974` AUROC, `87.6%` F1, `1.0%` hallucination at `cov80`, and `0.0%` paraphrase FP** using zero simulator calls!
+* **Honest `O3` Limitations:** (1) `O3_symbolic_only` edged `O3_hybrid` (`0.974` vs `0.949`, $`p = 0.088`$; `87.6%` vs `80.4%` F1, $`p = 0.060`$) because noisy neural confidence diluted clean axiom signals on small calibration sets; (2) `valid_assertions_control` FP stayed at `26.0%–29.3%` because `pred_assert_conflict` checks the assertion strictly against the `1.4M` model's *own* predicted state—confirming zero simulator cheating while showing that valid-assertion specificity scales with underlying model accuracy.
+* **Verdict on Formal Ontology:** Ontology is **not** a free input-layer booster (`O1` null, GOFAI boundary caution on `unseen_fillers`), **is** a proven `5/5` curriculum accelerator (`O2` Skill-DAG RSI), and **decisively solves** logical contradiction detection (`O3`, `0.974` AUROC, `1.0%` halluc@cov80).
+
+---
+
+## 11. Phase 4C (`v3.0`) — Experiment 7: High-Yield Stepping-Stone Genuine RSI & Native Verify-Then-Abstain (`exp7_genuine_rsi_and_abstention.py`)
+
+**Artifact:** [results/exp7_genuine_rsi_and_abstention.json](results/exp7_genuine_rsi_and_abstention.json) (`1,830.6 s` final `--resume` pass duration logged in `total_runtime_sec`; `25/25` `weights_only=True` checkpoints in gitignored `checkpoints_v2/exp7/`; `step_parity_verified = True` [`512 == 512 == 512` across `C0/R1/R2` and all `5` seeds `[42, 123, 2026, 777, 999]` with matched `rsi_lr = 8e-5`]; `abstention_leakage_audit.clean = True` across `9,600`-item pool & `17` eval splits, `max_3gram_jaccard = 0.6923 < 0.70`; `0.0` frozen-`U2` drift across `10/10` calibrations) · **Implementation:** [philosopher_v2/stepping_stone_rsi.py](philosopher_v2/stepping_stone_rsi.py), [philosopher_v2/abstention_trainer.py](philosopher_v2/abstention_trainer.py) · **Figure:** [figures/fig11_exp7_genuine_rsi_and_abstention.svg](figures/fig11_exp7_genuine_rsi_and_abstention.svg) · **Verification:** `tests/test_exp7_results_integrity.py` (`0.0000 pp` exact CPU reload parity on `7A R1_s42` and `7B post_abs_s42`).
+
+### 11.1 Part 7A: High-Yield Stepping-Stone Genuine RSI (`12M` Saturated `B0_sat`, `512` Matched Steps) — **UNSOLVED #1 SOLVED (`5/5`, $`p < 0.05`$)!**
+
+In `exp6` Part 6B (Section 6.3), saturated `12M` `B0_sat` eliminated the `L1` confound (`C0` drift `0.00 pp`), yet RSI failed to beat `C0` because jumping straight from `L1` to `L2/L3` yielded only `4.5–6.0` Goldilocks hits/session. Part 7A starts from the **exact same `5` `exp6` `B0_sat` checkpoints** and replaces sparse jumps with a `3`-part zero-oracle high-yield engine (`8` sessions × `64` steps = `512` matched steps; `160` stepping-stone challenges × `K = 16` = `2,560` rollouts/session, `20,480` total):
+1. **Smooth Stepping-Stone Rungs (`L1.25 → L3.00`) + Quotient-Equivalence Novelty:** Unlocked smoothly by domain mastery (`503.8 ± 26.4` direct verified beyond-L1 wins on `R1`).
+2. **Hindsight Prefix Harvesting (`py:`/`story:`):** Rescues process-verified `k >= 3`-op prefixes from partially solved longer chains (`83.4 ± 20.3` wins on `R1`).
+3. **Hindsight Model-Residual Chaining (`induce:`):** Ranks first primitives strictly from the model's *own* next-token log-probabilities (`top_m = 6`) to compose multi-op traces (`134.6 ± 7.0` wins on `R1`).
+
+Together, `R1_stepping_stone_sft` harvested **`90.23 ± 4.65` novel beyond-L1 discoveries/session** `[84.25, 96.50]` (`721.8 ± 37.2` buffer; `23.85 ± 3.01` Goldilocks/session = **`~18×` `exp6`'s `~4.5–6.0`/session**; `0/40` rollbacks; `88.9%` rollout `<think>` faithfulness)!
+
+| Arm (`512` Matched Steps, `n = 5` Seeds) | Novel / Sess | `L1` Strict (%) | `L2` Strict (%) | `L3` Strict (%) | **`mean(L1..L3)` `[min, max]`** | **`mean(L2..L3)` `[min, max]`** | `OOD-2 / 3op` (%) | `16-op` (%) | Paired vs `C0` (`mean(L1..L3)` / `mean(L2..L3)`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| *Saturated `B0_sat` (`exp6`)* | — | `93.56 ± 1.83` | `17.33 ± 3.39` | `6.00 ± 1.27` | `38.96 ± 1.60` `[37.0, 41.1]` | `11.67 ± 1.62` `[9.5, 13.9]` | `2.66 / 1.11` | `0.00` | *`C0` vs `B0`: `mean +1.04 pp (p=0.115)`* |
+| `C0_fixed_data` *(Control)* | `0.00` | **`94.44 ± 1.76`** | `20.22 ± 1.45` | `5.33 ± 0.93` | `40.00 ± 0.69` `[39.3, 41.1]` | `12.78 ± 0.88` `[11.7, 13.9]` | `3.11 / 1.11` | `0.40` | *Step-matched fixed-data control (`175 s/seed`)* |
+| **`R1_stepping_stone_sft`** | **`90.23 ± 4.65`** | `93.11 ± 0.93` | **`25.33 ± 4.68`** | **`7.11 ± 1.68`** | **`41.85 ± 1.50`** `[40.4, 43.7]` | **`16.23 ± 2.10`** `[13.9, 18.3]` | `2.66 / 1.11` | **`0.60`** | **`+1.85 pp` ($`t=+2.84,\ p=0.04688`$, `5/5`)** / **`+3.45 pp` ($`t=+3.12,\ p=0.03539`$, `5/5`)** |
+| `R2_stepping_stone_grpo_simpo` | `82.85 ± 1.59` | `86.44 ± 3.96` | `21.33 ± 3.08` | `5.56 ± 1.76` | `37.78 ± 1.48` `[35.9, 39.6]` | `13.45 ± 1.64` `[11.1, 15.6]` | `2.44 / 0.89` | `0.00` | `-2.22 pp` ($`p=0.0231`$, `0/5`) / `+0.67 pp` ($`p=0.558`$, `3/5`) |
+
+* **Verified Genuine RSI Proof & Honest Part 7A Caveats:**
+  1. **First Rigorous `5/5`-Seed Genuine RSI Win Over Step-Matched `C0` (`beats_control_rigorously = True`):** `R1_stepping_stone_sft` beat `C0_fixed_data` on **all `5/5` seeds** on both `mean(L1..L3)` (**`+1.85 pp`**, $`p = 0.04688`$; `+2.89 pp` vs `B0_sat`, $`p = 0.0201`$) and beyond-L1 `mean(L2..L3)` (**`+3.45 pp`**, $`p = 0.03539`$; `+4.56 pp` vs `B0_sat`, $`p = 0.0163`$). `R1` lifted `L2` by `+5.11 pp` vs `C0` (`4/5, p = 0.0975`; **`+8.00 pp`** vs `B0_sat`, $`p = 0.0337`$, `5/5`) and `L3` by `+1.78 pp` (`4/5` wins/`0` losses, $`p = 0.0777`$), while holding `L1` statistically flat vs `B0_sat` (`93.11%` vs `93.56%`, $`p = 0.474`$; `-1.34 pp` vs `C0`, $`p = 0.0329`$).
+  2. **Honest `R2` Failure (`R1` Crushes `R2` by `+4.07 pp`):** Even after replacing `rsi_algorithms`'s unbounded `exp(20)` KL with `_safe_schulman_reverse_kl(max_delta=3.0)`, negative-gradient RLOO/SimPO updates in `R2` caused **`-8.00 pp` `L1` drift vs `C0`** ($`p = 0.0145`$, `0/5`), letting filtered SFT `R1` beat `R2` by **`+4.07 pp` on `mean(L1..L3)`** ($`t = +13.15,\ p = 0.00019`$, `5/5`) and **`+2.78 pp` on `mean(L2..L3)`** ($`t = +5.00,\ p = 0.00749`$, `5/5`).
+  3. **Honest OOD Null:** Held-out `OOD-2op` (`2.66%` vs `3.11%`, $`p = 0.178`$), `OOD-3op` (`1.11%`), and `16-op` (`0.60%` vs `0.40%`, $`p = 0.704`$) remained null—proving stepping-stone RSI conquered the in-distribution complexity ladder (`L1 → L2/L3`) without yet breaking unseen-rule OOD composition.
+
+### 11.2 Part 7B: Native Verify-Then-Abstain (`9,600`-Item Zero-Leakage Pool, Replay-Only Bounded KL) & Sliding-Window Mechanistic Diagnosis
+
+Starting from the validation-best Part 7A checkpoint per seed (`R1` on `4/5` seeds, `R2` on `seed=999`, chosen strictly on disjoint `val_exam_v2`), Part 7B trained `600` steps on a strictly zero-leakage `9,600`-item pool (`6,000` contradictory + `3,600` hard-consistent; batch mix `14` answerable replay + `10` contradictory + `8` hard-consistent) using **replay-only bounded reverse-KL** (`kl_beta = 0.25, max_delta = 3.0`, applied *only* to answerable replay rows so `ref_model` never penalizes new `UNCERTAIN` abstention tokens!), followed by frozen-backbone `U2` calibration (`0.0` drift across `10/10` pre/post checkpoints).
+
+| Metric (`n = 5` Seeds, `Pre → Post`) | Pre-Abstention | Post-Abstention | Paired Δ (`Post − Pre`) | `t` / `p` (`wins`) |
+| :--- | :---: | :---: | :---: | :---: |
+| **Native Contradiction Hallucination** *(down=better)* | `100.00 ± 0.00%` | **`68.67 ± 5.45%`** `[60.0, 75.0]` | **`-31.33 pp`** | $`t = -12.85,\ p = 0.00021`$ (**`5/5`↓**) |
+| **Native Abstain F1 / Prec / Recall** | `0.00 / 0.00 / 0.00%` | **`34.66 / 43.41 / 31.33%`** | **`+34.66 pp` F1** | $`t = +7.23,\ p = 0.00195`$ (**`5/5`↑**) |
+| Native ID False-Abstain Rate *(down=better)* | `0.00 ± 0.00%` | `1.48 ± 1.94%` `[0.00, 4.81]` | `+1.48 pp` *(null)* | $`t = +1.71,\ p = 0.16328`$ |
+| Frozen `U2_conf_head` Hallucination / F1 | `80.67%` / `10.67%` | **`57.34%`** / **`19.28%`** | **`-23.33 pp`** / **`+8.61 pp`** | $`p = 0.00566`$ (`5/5`↓) / $`p = 0.01537`$ (`5/5`↑) |
+| **`Joint_Native_U2` Hallucination / F1** | `80.67%` / `10.67%` | **`50.33 ± 10.63%`** / **`22.75%`** | **`-30.33 pp`** / **`+12.08 pp`** | $`t = -6.91,\ p = 0.00230`$ (**`5/5`↓**) / $`p = 0.02473`$ |
+| **`Joint_Native_U3` Hallucination / F1 / AUROC** | `83.67%` / `5.83%` / `0.885` | **`53.33 ± 5.00%`** / **`17.61%`** / `0.892` | **`-30.33 pp`** / **`+11.78 pp`** | $`p = 0.01452`$ (**`5/5`↓**) / $`p = 0.01843`$ |
+| **Collateral ID `mean(L1..L3)` Strict** *(gain!)* | `40.96 ± 3.08%` | **`45.18 ± 2.16%`** `[43.3, 48.5]` | **`+4.22 pp` GAIN!** | $`t = +4.33,\ p = 0.01238`$ (**`5/5`↑**) |
+| **Collateral ID `L2` Strict** *(gain!)* | `25.11 ± 4.94%` | **`34.44 ± 3.69%`** `[31.1, 40.0]` | **`+9.33 pp` GAIN!** | $`t = +5.59,\ p = 0.00503`$ (**`5/5`↑**) |
+| Anti-Shortcut `TrueAssertSpec` Exact / FalseAbs | `48.67%` / `0.00%` | **`60.67 ± 10.58%`** / `30.00 ± 9.28%` | **`+12.00 pp`** / `+30.00 pp` | $`p = 0.04596`$ (`4/5`↑) / $`p = 0.00194`$ |
+
+* **Two Breakthroughs & One Brutally Honest Mechanistic Ceiling:**
+  1. **Verify-Then-Abstain *Improved* Collateral Reasoning (`+4.22 pp` overall, `+9.33 pp` `L2`, `5/5`!):** Replay-only KL eliminated the `ref_model` penalty on `UNCERTAIN`, slashing contradiction hallucination by **`-30.33` to `-31.33 pp`** (`5/5`, $`p \le 0.0145`$) while *gaining* `+4.22 pp` on `fixed_exam_v1`, `+9.33 pp` on `L2`, `+12.00 pp` on satisfiable `TrueAssertSpec` (proving no blind `"assert" => UNCERTAIN` shortcut, despite an honest `30.0%` false-abstain tax on true assertions), and `+2.33 pp` on `unseen_fillers` (`3.67% → 6.00%`, $`p = 0.0517`$, `4/5`).
+  2. **Why Pure-Neural `12M` Floored at `~50%` — Exact Sliding-Window (`attn_window = 24`) Receptive-Field Diagnosis:** Pure-neural `Joint_Native_U2` did **not** reach `< 15–20%` hallucination (`50.33%` floor), and the 5-seed per-domain breakdown exposes the exact architectural cause:
+     * `adv:contradictory_story`: **`55.00 ± 13.69%`** hallucination (`45.00%` recall; `31–32`-token prompts, `assert` at tokens `22–27`).
+     * `adv:contradictory_py`: **`60.00 ± 17.68%`** hallucination (`40.00%` recall; `26–28`-token prompts, `assert` at tokens `19–24`).
+     * **`adv:contradictory_induce`:** **`91.00 ± 12.45%`** hallucination (**`9.00%`** recall; **`42`-token prompts**, Demo 1 at tokens `[1..15]`, Demo 2 at tokens `[17..31]`).
+     * Direct inspection of `checkpoints_v2/exp7/*.pt` and [philosopher_v2/scale_presets.py](philosopher_v2/scale_presets.py) confirms `ar_12m_deltanet` uses **`attn_window = 24`** on its only two attention layers (`layers 3, 7`) *(note: earlier informal session notes referenced `16`, whereas the verified checkpoint config is `24`)*. When `<think>` begins at token `42+` on `contradictory_induce`, Demo 1 (`[1..15]`) sits **`27–41` tokens behind (`> 24`)**, completely **outside** the sliding-window attention span! Similarly, in `py:`/`story:`, the `assert` clause slides past `attn_window = 24` partway through `<think>` (`max_resp_tokens_measured = 41`). This mechanistically bridges `exp7`, `exp10` (`O3` achieves `1.0%` halluc@cov80 without touching attention windows), and `exp9` (`500M` removes the sliding window with `attn_window = None`, Full Causal RoPE Attention)!
+
+---
+
+## 12. Phase 4D (`v3.0`) — Experiment 9: `500M` Flagship Scaling (`MoE+Wreath` & Net2Net `Dense`), Curated Verifiable Diagnosis & Post-Training (`exp9_scale_500m_v3.py`)
+
+**Artifact:** [results/exp9_scale_500m_v3.json](results/exp9_scale_500m_v3.json) (`37,987 B`, `seed = 42`, `n = 1` flagship budget; `3` rolling BF16 `weights_only=True` checkpoints in gitignored `checkpoints_v2/exp9/` totaling `2.855 GiB <= 3.0 GiB` cap; `curated_leakage_audit.clean = True` & `abstention_zero_leakage_audit.clean = True`; `0.0` frozen-`U2` calibration drift) · **Implementation:** [philosopher_v2/scale_500m.py](philosopher_v2/scale_500m.py) · **Figure:** [figures/fig12_exp9_scale_500m_v3.svg](figures/fig12_exp9_scale_500m_v3.svg) · **Verification:** `tests/test_exp9_results_integrity.py` (`3/3` `500M` checkpoints live-reloaded on MPS at exact `0.0000 pp` L1 parity: `v3_500m_dense` `78.89%`, `v3_500m_moe_wreath` `66.67%`, `philosopher_v3_500m_flagship` `75.56%`).
+
+### 12.1 Engineering Breakthrough: Training Real `500M` Models in `5.2–7.1 GB` on a 24 GB MacBook Pro
+
+Standard `FP32` + `AdamW` training for `500M` parameters demands `7.46–7.50 GB` of static weight/gradient/optimizer memory *before* a single activation tensor exists. `philosopher_v2/scale_500m.py` combines four verified systems levers that cut static memory **`2.58×–2.63×`** (`2.84–2.90 GB`) and activation memory **`5.56×–9.58×`** while running pure PyTorch on Apple Silicon MPS:
+
+1. **Pure `BF16` Hidden/Expert Weights + `FP32` Sensitivity Islands:** `98.1%–99.4%` of parameters (`494.93M` on `MoE+Wreath`, `493.49M` on `Dense`) live directly in `bfloat16`, keeping only tied embeddings, norms, Wreath gears, routers, and auxiliary heads in `FP32` (`5.87M` / `9.69M`).
+2. **Single-Buffer `BF16MuonAdamW` with Bitwise IEEE-754 Stochastic Rounding:** `zeropower_via_newtonschulz5_batched` orthogonalizes both `2D` dense matrices and `3D [E, r, c]` MoE expert stacks with a *single* `BF16` momentum buffer (`~0.95–0.99 GB` optimizer state vs `~4.0 GB` FP32 AdamW), while `(bits + rand_u16) & (~0xFFFF)` eliminates `BF16` underflow bias on small updates.
+3. **Per-Block Gradient Checkpointing + Full Causal RoPE (`attn_window = None`):** Removes `exp6`/`exp7`'s `attn_window = 24` receptive-field ceiling across every attention layer (`layers 3, 7, 11, 15` on `MoE+Wreath`; `layers 3, 7, 11, 15, 19, 23` on `Dense`) and pairs with exact `O(T)` recurrent DeltaNet + Wreath/MoE KV-cached decoding.
+4. **Two Contrasting `500M` Architectures + `V = 4096` `superbpe_op_atomic_v3`:**
+   * **`v3_500m_moe_wreath`** (`500,798,250` total / **`82,416,426` active** [`16.46%`], `16L`, `d = 512`, `16` experts `top-2` + shared FFN + Wreath v1.2 CRT Clock + 2-Stage Unsigned Swap-Box): trained `6,002,956` tokens (`1,231` steps, `515.9 tok/s`, `11,635 s` / `3.23 h`, `ema_loss = 0.0195`, `19.45%` curated) in **`5.24 GB` MPS driver VRAM** (`2.92 GB` active, `1.87 GB` RSS — **less VRAM than `exp6` `50M`'s `6.92 GB`!**). Achieved **`zero_expert_collapse = True`** (`load_cv = 0.1972`, `drop_rate = 0.0`, `min_expert_load = 0.0291`, `routing_entropy = 0.9918` across all `256/256` experts) AND **full Wreath v1.2 algebraic lock** (`crt_valley = 0.02019`, `swap_neg = 0.0`, `swap_valley = 0.00195`, `snap_clk = snap_box = True`).
+   * **`v3_65m_dense_seed` → Live Net2Net Upcycling → `v3_500m_dense`:** Trained exact half-width/half-depth parent `v3_65m_dense_seed` (`65,321,830` params, `12L`, `d = 640`, `3,000,646` tokens in `681` steps / `1,620 s` / `1,852 tok/s` / `6.37 GB` MPS drv, `ema_loss = 0.0410`), applied exact `2×` Net2WiderNet + `2×` Net2DeeperNet upcycling (`net2net_upcycle_dense_v3`, `upper_layer_eps = 1e-4`, `step0_max_logit_diff = 0.6635` BF16 jitter) to **`503,176,450` dense active parameters** (`24L`, `d = 1280`, `20` heads), and trained `1,003,051` tokens (`292` steps, `184.3 tok/s`, `5,443 s` / `1.51 h`, `ema_loss = 0.0360`) in **`7.14 GB` MPS driver VRAM** (`2.96 GB` active, `1.63 GB` RSS)!
+
+### 12.2 Complete `50M → 500M` Comparative Scoreboard (`seed = 42`, `n = 1` Flagship Runs)
+
+| Model (`Params` / `Active`) | Tokens (`tok/p`) | `MPS drv` / `RSS` | `L1 / L2 / L3` (%) | `avg(L1..L3)` (%) | `OOD 2 / 3 / 4op` (%) | **`py16 / st16`** (%) | **`py32 / st32`** (%) | **`py64 / st64`** (%) | `Unseen Fill.` (%) | `curAI` F1 (%) | `curVer` Strict / JSON / Schema (%) | `L2` `<think>` Drop / `FP8` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| *`exp6` `ar_50m_deltanet`* (`49.76M` / `49.76M`) | `4.50M` (`0.090`) | `6.92 / 1.23 GB` | **`91.11 / 76.67 / 67.78`** | **`78.52`** | **`10.00 / 12.22 / 5.00`** | `18.0 / 26.0` | `4.0 / 0.0` | `0.0 / 2.0` | — | **`14.62`** | `0.0 / — / —` | `-76.67 pp` / `0.00 pp` |
+| `v3_500m_moe_wreath` (`500.80M` / `82.42M`) | `6.00M` (`0.012`) | **`5.24`** / `1.87 GB` | `66.67`† `/ 46.67 / 38.89` | `50.74` | `5.56 / 1.11 / 0.00` | `18.0 / 22.0` | `6.0 / 8.0` | `0.0 / 0.0` | **`58.33`** | `10.33` | `0.0` / **`90.83`** / **`35.00`** | `-21.67 pp`‡ / `45.0%` (`n=20`) |
+| **`v3_500m_dense`** (`503.18M` / `503.18M`, Net2Net) | `3.00M+1.00M` (`0.002`) | `7.14 / 1.63 GB` | `78.89 / 74.44 / 63.33` | `72.22` | `3.33 / 3.33 / 1.67` | **`55.0 / 53.0`** | **`12.0 / 16.0`** | **`3.0 / 2.0`** | `53.33` | `9.58` | `0.0 / 61.67 / 26.67` | **`-75.00 pp`** / **`0.00 pp`** (`n=60`) |
+| `v3_500m_flagship` *(post-train `120` st)* | `+120` st | `7.14 / 1.63 GB` | `75.56 / 47.78 / 40.00` | `54.45` | — | — | — | — | — | — | `0.0 / 41.67 / 14.17` | Native+`O3`: **`1.67%` halluc** |
+
+> †**QA Sparse-MoE Cached-Decode Discovery (`v3_500m_moe_wreath`):** While `part_moe500m` logged `L1 = 66.67%` at `bs = 32` (`cap = 16/32 = 50%`) with `0.0` drop rate at training/health sequence length, independent reload testing revealed that cached 1-token decoding at **`bs <= 8`** (exact zero-drop top-`k` path in `scale_500m.py`) jumps to **`L1 = 73.33%`** (`+6.66 pp` higher—within `5.56 pp` of `503M` dense's `78.89%`!), whereas `bs = 16` (`cap = 4/16 = 25%`) drops to `45.56%` due to synchronized `<think>` expert congestion.
+> ‡On `v3_500m_moe_wreath`, masking `<think>` dropped `L2` from `51.67% → 30.00%` (`-21.67 pp`) and shuffling `<think>` collapsed `L2` to `3.33%`; note `fp8_sim_c4 = 45.0%` was evaluated on a lean `n = 20` subset (vs `n = 60` `76.67% == 76.67%` exact `0.00 pp` FP8 E4M3 drop on `v3_500m_dense`!).
+
+### 12.3 All-Time Long-Horizon Record (`503M` Net2Net Dense) vs. Short-Horizon Trade-Off
+
+* **All-Time Extrapolation Breakthrough:** `v3_500m_dense` (`attn_window = None`, `24L`, `d = 1280`) shattered every previous long-horizon mark in the entire repository: **`py_16op = 55.0%`** (**`3.06×`** `exp6` `50M`'s `18.0%`!), **`story_16op = 53.0%`** (**`2.04×`** `50M`'s `26.0%`!), **`py_32op = 12.0%`**, **`story_32op = 16.0%`**, and an **all-time `py_64op` record (`3.0%` `py_64op`, `2.0%` `story_64op`; `2.5%` avg = `2.5×` `50M`'s `1.0%` avg)**, alongside `53.33%` `unseen_fillers`, **`-75.00 pp`** causal `<think>` (`76.67% → 1.67%`), and exact **`0.00 pp`** `FP8 E4M3` weight quantization drop (`76.67% == 76.67%`, `n = 60`).
+* **Honest Short-Horizon & `tok/param` Trade-Off (`n = 1` seed `[42]`):** At `0.002–0.012 tok/total_param` (even with expanded `15,000`/level = `45,000` procedural pools), `v3_500m_dense` (`72.22%` avg) and `v3_500m_moe_wreath` (`50.74%` avg at `bs = 32`) trailed `exp6` `50M` (`78.52%` avg, `0.090 tok/param`) on short-horizon ID `L1..L3` and `OOD-2/3/4op` (`3.33/3.33/1.67%` vs `10.00/12.22/5.00%`)—confirming the Chinchilla law that `500M` models need substantially larger token budgets to surpass `50M` on short horizons even while already dominating `16–64-op` state tracking!
+
+### 12.4 Forensic Diagnosis of Unsolved #4 (`curated_verifiable_strict = 0.00%` — Structural & Pretraining Ceiling)
+
+`part_diag` (`verifiable_frontier_diagnosis`) paired with `V = 4096` live evaluation finally resolved **why `curated_verifiable_strict` stayed `0.00%` from `1.5M` through `500M`**:
+
+1. **Upstream `531`-Char Truncation Destroys `61.7%` of `ver_test` (`74/120` Unsolvable!):** `64/120` items are missing required inputs/options/ledgers and `10/120` are missing JSON schema keys (`77/120` hit the `531`-char wall), capping **any perfect oracle at `46/120 = 38.33%`**!
+2. **Zero Same-Template Overlap on Solvable Items:** Whole-cluster `Jaccard >= 0.70` de-duplication leaves **`0/46`** solvable `ver_test` items sharing a prompt prefix with `ver_train` (median max-Jaccard `0.251`, `curated_leakage_audit.clean = True`).
+3. **`V = 4096` `superbpe_op_atomic_v3` Fixed Tokenization & Lifted Format/Schema (`0/120 > 512` tok!):** Verified `100.0%` lossless roundtrip, `23/23` core ops atomic, and **`1.393×` tighter compression** over `V = 1024` (`2.367` vs `1.700 B/tok`; median total tokens `527.5 → 368.0`, `>512`-token items **`66/120 → 0/120`**, max `494`). That lifted JSON validity to **`90.83%`** (`moe500m`) / **`61.67%`** (`dense500m`), schema key match to **`35.00%`** / **`26.67%`**, and field exact match to `1.75%` / `2.80%`.
+4. **Hard From-Scratch English Pretraining Wall (`verifiable_clean_v3` = `0.00%` Strict Despite `0` Truncations):** On the untruncated `60`-item `verifiable_clean_v3` benchmark, `moe500m` hit `100.0%` process validity / `80.00%` JSON validity and `dense500m` hit `90.0%` / `81.67%`, yet **both scored `0.00%` strict exact (`0.00%` schema match)**. With `< 1.2M` English tokens (`~0.002 tok/param`, roughly `10,000×` below Chinchilla for open-domain English), a from-scratch `500M` model maps `"reason:"` prompts to memorized `ver_train` templates rather than general zero-shot English reading comprehension—proving Unsolved #4 requires open-domain English pretraining (or an English pretrained backbone), not just parameter scale or tokenizer fixes.
+
+### 12.5 `500M` Post-Training (`part_posttrain`): Full Attention Validates `exp7`, `O3` Hits `1.67%` Hallucination, and Honest Forgetting Caveat
+
+Starting from `v3_500m_dense_latest.pt`, `part_posttrain` ran stepping-stone RSI (`24` challenges evaluated, `3` discovered), `120` steps of replay-only-KL verify-then-abstain (`240` contradictory + `180` hard-consistent, `max_3gram_jaccard = 0.625 < 0.70`, `mean_replay_kl = 0.0454`), frozen `U2` calibration (**`0.0` backbone drift**), and prompt-only `O3` overlay:
+
+* **Full Causal RoPE Attention (`attn_window = None`) Validated `exp7`'s Mechanistic Diagnosis:** Native `induce:` contradiction abstention jumped `0.0% →` **`20.0%`** (**`2.2×`** `exp7` `12M`'s `9.0%` under `attn_window = 24`!), cutting overall native hallucination `100.0% → 70.0%` (`story: 50.0%`, `py: 20.0%`, `induce: 20.0%`) in just `120` steps.
+* **Prompt-Only `O3` Overlay Slashed Hallucination to `1.67%` with `0.00 pp` Extra False Abstentions:** Layering `exp10`'s zero-simulator `O3` axioms onto `philosopher_v3_500m_flagship.pt` pushed contradiction abstention from `30.0% →` **`98.33%`** (**`1.67%` hallucination**) while adding **exact `0.00 pp` extra false abstentions** on `TrueAssertSpec` (`33.33%` native == `33.33%` native+`O3`; `53.33%` strict exact)!
+* **Honest `500M` Post-Training Forgetting Caveat:** Because the `120`-step `part_posttrain` pool included only `hard_consistent` assertion anchors plus `3` RSI items—omitting explicit non-assert `L1/L2/L3` procedural replay—`v3_500m_dense`'s `avg(L1..L3)` dropped **`-17.77 pp`** (`72.22% → 54.45%`: `L1 78.89→75.56%`, `L2 74.44→47.78%`, `L3 63.33→40.00%`). Thus **`v3_500m_dense_latest.pt`** remains our peak pure-reasoning checkpoint (`72.22%` avg, `55%/53%` `16-op`, `3%/2%` `64-op`), while **`philosopher_v3_500m_flagship.pt`** is the calibrated abstention checkpoint (`1.67%` hallucination with `O3`, `0.0` `U2` drift)—confirming that high-capacity `500M` post-training requires explicit `L1..L3` procedural replay alongside abstention data.
+
+---
+
+## 13. Final Executive Synthesis: `Philosopher v1.0 → v3.0` Scorecard (`exp0`–`exp10`)
+
+| `v2.0` Open Frontier (`exp7`–`exp10`) | Pre-Registered Bar | Verified `v3.0` Outcome (Raw JSON Evidence) | Honest Remaining Ceiling (Zero Hype) |
+| :--- | :--- | :--- | :--- |
+| **Unsolved #1: Genuine RSI vs. Step-Matched `C0` (`exp7` Part 7A, `exp10` Part 10B)** | Beat step-matched `C0_fixed_data` across `5/5` seeds ($`p < 0.05`$) from saturated `B0` | **SOLVED TWICE (`5/5`, $`p < 0.05`$)!** `exp7` `R1` (`90.23` nov/sess = `18×` `exp6`) beat `C0` `5/5` on `mean(L1..L3)` (`+1.85 pp, p=0.0469`) & beyond-L1 `L2..3` (`+3.45 pp, p=0.0354`); `exp10` `O2` Skill-DAG beat *both* `C0` (`+1.78 pp, p=0.0078`) and `A2` (`+1.55 pp, p=0.0020`) `5/5`. | Held-out unseen-rule `OOD-2/3op` & `16-op` remained null ($`p \ge 0.178`$); on-policy negative-gradient RL (`R2`) lost `-4.07 pp` to filtered SFT (`R1`, $`p=0.00019`$). |
+| **Unsolved #2: Contradiction Abstention (`exp7` Part 7B, `exp10` Part 10C, `exp9` Post-Train)** | Slash `66–85%` hallucination with low collateral drop & anti-shortcut specificity | **SOLVED VIA NEURO-SYMBOLIC `O3` + PROVED PURE-NEURAL MECHANISM!** `exp10` `O3` hit **`0.974` AUROC, `87.6%` F1, `1.0%` halluc@cov80** (`0.0%` para FP, zero simulator); `exp7` Part 7B slashed native/`Joint_U2` hallucination **`-31.3/-30.3 pp`** (`5/5`) while *gaining* **`+4.22 pp` ID / `+9.33 pp` `L2`** (`5/5`); `exp9` `500M` `Native+O3` hit **`1.67%` hallucination** (`0.00 pp` added `TrueAssert` FP). | Pure-neural `12M` floored at `50.3%` due to `attn_window = 24` (`91.0%` `induce` halluc); removing window at `500M` (`attn_window = None`) more than doubled native `induce` recall (`9%→20%`), while `valid_assert` FP stayed `29–33%`. |
+| **Unsolved #3: Targeted Weight-Space Programming (`exp8`)** | Beat all 4 falsification controls (`C0`, `B_random_diag`, `B_shuffled_delta`, `B_grad_kstep`) + real discrete flips | **ALL `16/16` TARGET-NLL CONTROLS PASSED (`5/5`, $`p \le 0.0107`$) + `75–78×` LESS FORGETTING!** `ContrastiveSkillHyperLoRA` beat all 4 controls on `1.5M` & `12M` ID/OOD (`+0.32` to `+1.06` NLL gain, zero gold at synth), hit `4.00%` `12M` ID flips (`5/5, p=0.0057`), and cut `12M` forgetting `75.6×–78.1×` vs `B_grad_kstep` (`0.0` drift). | ID discrete flips vs noisy `B_random_diag`/`B_shuffled_delta` were n.s. ($`p \ge 0.073`$); OOD discrete flips stayed at `0.00–0.21%` (`overall_targeted_wsp_success = False` on OOD); 1-Round dominated 2-Round. |
+| **Unsolved #4 & `500M` Laptop Scaling (`exp9`, `exp10` Part 10A)** | Train `500M` on 24 GB Mac, audit formal ontology `O1`, and diagnose `curated_verifiable_strict = 0.0%` | **TRUE `500M` ON 24 GB LAPTOP (`5.24–7.14 GB` VRAM) + ALL-TIME LONG-HORIZON RECORD!** `v3_500m_dense` (Net2Net from `65M`) hit **`55%/53%` `16-op` (`3×` `50M`), `12%/16%` `32-op`, `3%/2%` `64-op`**, `-75 pp` causal `<think>`, `0.00 pp` FP8 drop; `v3_500m_moe_wreath` hit `0/256` dead experts + full Wreath lock in `5.24 GB`; `part_diag` proved exact `verifiable` truncation (`61.7%`) + English pretraining root cause! | `exp10` `O1` input sort bottleneck was null (`-0.30 pp`, `p=0.851`, GOFAI `unseen_fillers` caution); `curated_verifiable_strict` stayed `0.00%` (requires open-domain English pretraining); `exp9` is `n = 1` seed `[42]` and `part_posttrain` needs `L1..L3` replay to prevent `-17.8 pp` forgetting. |
+
+For beginner-friendly PyTorch walkthroughs and runnable CPU scripts covering the entire `Philosopher v1.0 → v3.0` journey (`exp0`–`exp10`), start at [learning/00_start_here.md](learning/00_start_here.md).

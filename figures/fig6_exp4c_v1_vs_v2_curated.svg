@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 560" width="1180" height="560" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;">
+  <rect x="1" y="1" width="1178" height="558" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="590.0" y="34" text-anchor="middle" font-size="18.0" font-weight="800" fill="#0F172A">Figure 6: Philosopher v1.0 (External 6-Fix RSI) vs. v2.0 on Zero-Leakage Curated Traces (exp4c, 5 Seeds)</text>
+  <text x="590.0" y="54" text-anchor="middle" font-size="11.3" fill="#475569">600 matched grad steps (240 curated + 360 procedural/RSI); v2.0 beats bug-fixed v1.0 5/5 on L1/L3/ai38; all 1.5M arms hit 0.0% on curated_ver</text>
+  <text x="337.0" y="86" text-anchor="middle" font-size="14.0" font-weight="700" fill="#0F172A">(A) Procedural &amp; OOD Benchmarks (Strict Exact %)</text>
+  <text x="337.0" y="103" text-anchor="middle" font-size="10.3" fill="#475569">v2_rsi vs v1_better_rsi: L1 +10.9 pp (p=0.012), L3 +1.6 pp (p=0.0046); v1 retains pre-trained L2</text>
+  <rect x="74" y="114" width="526" height="310" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <line x1="74" y1="424.0" x2="600" y2="424.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="66.0" y="427.8" text-anchor="end" font-size="10.4" fill="#475569">0%</text>
+  <line x1="74" y1="374.0" x2="600" y2="374.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="66.0" y="377.8" text-anchor="end" font-size="10.4" fill="#475569">10%</text>
+  <line x1="74" y1="324.0" x2="600" y2="324.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="66.0" y="327.8" text-anchor="end" font-size="10.4" fill="#475569">20%</text>
+  <line x1="74" y1="274.0" x2="600" y2="274.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="66.0" y="277.8" text-anchor="end" font-size="10.4" fill="#475569">30%</text>
+  <line x1="74" y1="224.0" x2="600" y2="224.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="66.0" y="227.8" text-anchor="end" font-size="10.4" fill="#475569">40%</text>
+  <line x1="74" y1="174.0" x2="600" y2="174.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="66.0" y="177.8" text-anchor="end" font-size="10.4" fill="#475569">50%</text>
+  <line x1="74" y1="124.0" x2="600" y2="124.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="66.0" y="127.8" text-anchor="end" font-size="10.4" fill="#475569">60%</text>
+  <text x="30.0" y="269.0" text-anchor="middle" font-size="11.2" font-weight="600" fill="#334155" transform="rotate(-90 30.0 269.0)">Strict Exact Match (%)</text>
+  <rect x="83.8" y="262.9" width="20.0" height="161.1" rx="2.5" fill="#94A3B8" opacity="0.90"/>
+  <text x="93.8" y="257.9" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0F172A">32.2</text>
+  <rect x="106.8" y="241.8" width="20.0" height="182.2" rx="2.5" fill="#475569" opacity="0.90"/>
+  <line x1="116.8" y1="252.5" x2="116.8" y2="231.1" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="114.5" y1="252.5" x2="119.0" y2="252.5" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="114.5" y1="231.1" x2="119.0" y2="231.1" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="116.8" y="226.1" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0F172A">36.4</text>
+  <rect x="129.8" y="257.3" width="20.0" height="166.7" rx="2.5" fill="#D97706" opacity="0.90"/>
+  <line x1="139.8" y1="269.1" x2="139.8" y2="245.5" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="137.6" y1="269.1" x2="141.9" y2="269.1" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="137.6" y1="245.5" x2="141.9" y2="245.5" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="139.8" y="240.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0F172A">33.3</text>
+  <rect x="152.8" y="191.8" width="20.0" height="232.2" rx="2.5" fill="#0072B2" opacity="0.90"/>
+  <line x1="162.8" y1="230.5" x2="162.8" y2="153.0" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="160.6" y1="230.5" x2="164.9" y2="230.5" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="160.6" y1="153.0" x2="164.9" y2="153.0" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="162.8" y="148.0" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0F172A">46.4</text>
+  <rect x="175.8" y="202.9" width="20.0" height="221.1" rx="2.5" fill="#009E73" opacity="0.90"/>
+  <line x1="185.8" y1="228.5" x2="185.8" y2="177.3" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="183.6" y1="228.5" x2="187.9" y2="228.5" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="183.6" y1="177.3" x2="187.9" y2="177.3" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="185.8" y="172.3" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0F172A">44.2</text>
+  <text x="139.8" y="441.0" text-anchor="middle" font-size="10.0" font-weight="700" fill="#334155">L1 Strict</text>
+  <text x="139.8" y="454.0" text-anchor="middle" font-size="10.0" font-weight="500" fill="#334155">(v2 +10.9 pp)</text>
+  <rect x="215.2" y="374.0" width="20.0" height="50.0" rx="2.5" fill="#94A3B8" opacity="0.90"/>
+  <rect x="238.2" y="368.4" width="20.0" height="55.6" rx="2.5" fill="#475569" opacity="0.90"/>
+  <line x1="248.2" y1="381.5" x2="248.2" y2="355.4" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="246.1" y1="381.5" x2="250.4" y2="381.5" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="246.1" y1="355.4" x2="250.4" y2="355.4" stroke="#0f172a" stroke-width="1.35"/>
+  <rect x="261.2" y="370.7" width="20.0" height="53.3" rx="2.5" fill="#D97706" opacity="0.90"/>
+  <line x1="271.2" y1="379.1" x2="271.2" y2="362.3" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="269.1" y1="379.1" x2="273.4" y2="379.1" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="269.1" y1="362.3" x2="273.4" y2="362.3" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="271.2" y="357.3" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0F172A">10.7</text>
+  <rect x="284.2" y="396.2" width="20.0" height="27.8" rx="2.5" fill="#0072B2" opacity="0.90"/>
+  <line x1="294.2" y1="404.1" x2="294.2" y2="388.3" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="292.1" y1="404.1" x2="296.4" y2="404.1" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="292.1" y1="388.3" x2="296.4" y2="388.3" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="294.2" y="383.3" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0F172A">5.6</text>
+  <rect x="307.2" y="395.1" width="20.0" height="28.9" rx="2.5" fill="#009E73" opacity="0.90"/>
+  <line x1="317.2" y1="414.9" x2="317.2" y2="375.3" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="315.1" y1="414.9" x2="319.4" y2="414.9" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="315.1" y1="375.3" x2="319.4" y2="375.3" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="317.2" y="370.3" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0F172A">5.8</text>
+  <text x="271.2" y="441.0" text-anchor="middle" font-size="10.0" font-weight="700" fill="#334155">L2 Strict</text>
+  <text x="271.2" y="454.0" text-anchor="middle" font-size="10.0" font-weight="500" fill="#334155">(v1 pre-conv.)</text>
+  <rect x="346.8" y="407.4" width="20.0" height="16.6" rx="2.5" fill="#94A3B8" opacity="0.90"/>
+  <rect x="369.8" y="418.4" width="20.0" height="5.6" rx="2.5" fill="#475569" opacity="0.90"/>
+  <line x1="379.8" y1="424.0" x2="379.8" y2="412.9" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="377.6" y1="424.0" x2="381.9" y2="424.0" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="377.6" y1="412.9" x2="381.9" y2="412.9" stroke="#0f172a" stroke-width="1.35"/>
+  <rect x="392.8" y="419.6" width="20.0" height="4.4" rx="2.5" fill="#D97706" opacity="0.90"/>
+  <line x1="402.8" y1="424.0" x2="402.8" y2="414.9" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="400.6" y1="424.0" x2="404.9" y2="424.0" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="400.6" y1="414.9" x2="404.9" y2="414.9" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="402.8" y="409.9" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0F172A">0.9</text>
+  <rect x="415.8" y="411.8" width="20.0" height="12.2" rx="2.5" fill="#0072B2" opacity="0.90"/>
+  <line x1="425.8" y1="419.0" x2="425.8" y2="404.6" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="423.6" y1="419.0" x2="427.9" y2="419.0" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="423.6" y1="404.6" x2="427.9" y2="404.6" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="425.8" y="399.6" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0F172A">2.4</text>
+  <rect x="438.8" y="411.8" width="20.0" height="12.2" rx="2.5" fill="#009E73" opacity="0.90"/>
+  <line x1="448.8" y1="416.4" x2="448.8" y2="407.1" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="446.6" y1="416.4" x2="450.9" y2="416.4" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="446.6" y1="407.1" x2="450.9" y2="407.1" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="448.8" y="402.1" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0F172A">2.4</text>
+  <text x="402.8" y="441.0" text-anchor="middle" font-size="10.0" font-weight="700" fill="#334155">L3 Strict</text>
+  <text x="402.8" y="454.0" text-anchor="middle" font-size="10.0" font-weight="500" fill="#334155">(v2 +1.6 pp)</text>
+  <rect x="478.2" y="422.0" width="20.0" height="2.0" rx="2.5" fill="#94A3B8" opacity="0.90"/>
+  <rect x="501.2" y="422.0" width="20.0" height="2.0" rx="2.5" fill="#475569" opacity="0.90"/>
+  <rect x="524.2" y="422.0" width="20.0" height="2.0" rx="2.5" fill="#D97706" opacity="0.90"/>
+  <text x="534.2" y="417.0" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0F172A">0.0</text>
+  <rect x="547.2" y="417.3" width="20.0" height="6.7" rx="2.5" fill="#0072B2" opacity="0.90"/>
+  <line x1="557.2" y1="419.8" x2="557.2" y2="414.9" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="555.0" y1="419.8" x2="559.5" y2="419.8" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="555.0" y1="414.9" x2="559.5" y2="414.9" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="557.2" y="409.9" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0F172A">1.3</text>
+  <rect x="570.2" y="420.7" width="20.0" height="3.3" rx="2.5" fill="#009E73" opacity="0.90"/>
+  <line x1="580.2" y1="424.0" x2="580.2" y2="415.7" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="578.0" y1="424.0" x2="582.5" y2="424.0" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="578.0" y1="415.7" x2="582.5" y2="415.7" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="580.2" y="410.7" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0F172A">0.7</text>
+  <text x="534.2" y="441.0" text-anchor="middle" font-size="10.0" font-weight="700" fill="#334155">OOD-2op</text>
+  <text x="534.2" y="454.0" text-anchor="middle" font-size="10.0" font-weight="500" fill="#334155">(v1 = 0.0%)</text>
+  <text x="907.0" y="86" text-anchor="middle" font-size="14.0" font-weight="700" fill="#0F172A">(B) Curated Prose Reasoning &amp; 1.5M Capacity Wall</text>
+  <text x="907.0" y="103" text-anchor="middle" font-size="10.3" fill="#475569">v2 wins clean ai_think_38 (p=0.012); v1 retains curated_ai; ALL arms 0.0% on curated_ver</text>
+  <rect x="674" y="114" width="466" height="310" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <line x1="674" y1="424.0" x2="1140" y2="424.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="666.0" y="427.8" text-anchor="end" font-size="10.4" fill="#475569">0%</text>
+  <line x1="674" y1="372.3" x2="1140" y2="372.3" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="666.0" y="376.1" text-anchor="end" font-size="10.4" fill="#475569">4%</text>
+  <line x1="674" y1="320.7" x2="1140" y2="320.7" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="666.0" y="324.5" text-anchor="end" font-size="10.4" fill="#475569">8%</text>
+  <line x1="674" y1="269.0" x2="1140" y2="269.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="666.0" y="272.8" text-anchor="end" font-size="10.4" fill="#475569">12%</text>
+  <line x1="674" y1="217.3" x2="1140" y2="217.3" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="666.0" y="221.1" text-anchor="end" font-size="10.4" fill="#475569">16%</text>
+  <line x1="674" y1="165.7" x2="1140" y2="165.7" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="666.0" y="169.5" text-anchor="end" font-size="10.4" fill="#475569">20%</text>
+  <line x1="674" y1="114.0" x2="1140" y2="114.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="666.0" y="117.8" text-anchor="end" font-size="10.4" fill="#475569">24%</text>
+  <text x="630.0" y="269.0" text-anchor="middle" font-size="11.2" font-weight="600" fill="#334155" transform="rotate(-90 630.0 269.0)">Word F1 / Exact Match (%)</text>
+  <rect x="688.7" y="387.1" width="22.0" height="36.9" rx="2.5" fill="#94A3B8" opacity="0.90"/>
+  <text x="699.7" y="382.1" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F172A">2.9</text>
+  <rect x="714.7" y="411.0" width="22.0" height="13.0" rx="2.5" fill="#475569" opacity="0.90"/>
+  <line x1="725.7" y1="415.3" x2="725.7" y2="406.7" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="723.3" y1="415.3" x2="728.1" y2="415.3" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="723.3" y1="406.7" x2="728.1" y2="406.7" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="725.7" y="401.7" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F172A">1.0</text>
+  <rect x="740.7" y="406.0" width="22.0" height="18.0" rx="2.5" fill="#D97706" opacity="0.90"/>
+  <line x1="751.7" y1="410.7" x2="751.7" y2="401.3" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="749.3" y1="410.7" x2="754.1" y2="410.7" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="749.3" y1="401.3" x2="754.1" y2="401.3" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="751.7" y="396.3" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F172A">1.4</text>
+  <rect x="766.7" y="392.5" width="22.0" height="31.5" rx="2.5" fill="#0072B2" opacity="0.90"/>
+  <line x1="777.7" y1="401.0" x2="777.7" y2="384.0" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="775.3" y1="401.0" x2="780.1" y2="401.0" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="775.3" y1="384.0" x2="780.1" y2="384.0" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="777.7" y="379.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F172A">2.4</text>
+  <rect x="792.7" y="393.7" width="22.0" height="30.3" rx="2.5" fill="#009E73" opacity="0.90"/>
+  <line x1="803.7" y1="396.9" x2="803.7" y2="390.5" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="801.3" y1="396.9" x2="806.1" y2="396.9" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="801.3" y1="390.5" x2="806.1" y2="390.5" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="803.7" y="385.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F172A">2.3</text>
+  <text x="751.7" y="441.0" text-anchor="middle" font-size="10.0" font-weight="700" fill="#334155">ai_think_38</text>
+  <text x="751.7" y="454.0" text-anchor="middle" font-size="10.0" font-weight="500" fill="#334155">Word F1 (n=38)</text>
+  <rect x="844.0" y="188.9" width="22.0" height="235.1" rx="2.5" fill="#94A3B8" opacity="0.90"/>
+  <text x="855.0" y="183.9" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F172A">18.2</text>
+  <rect x="870.0" y="253.6" width="22.0" height="170.4" rx="2.5" fill="#475569" opacity="0.90"/>
+  <line x1="881.0" y1="280.4" x2="881.0" y2="226.9" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="878.6" y1="280.4" x2="883.4" y2="280.4" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="878.6" y1="226.9" x2="883.4" y2="226.9" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="881.0" y="221.9" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F172A">13.2</text>
+  <rect x="896.0" y="219.3" width="22.0" height="204.7" rx="2.5" fill="#D97706" opacity="0.90"/>
+  <line x1="907.0" y1="253.1" x2="907.0" y2="185.5" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="904.6" y1="253.1" x2="909.4" y2="253.1" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="904.6" y1="185.5" x2="909.4" y2="185.5" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="907.0" y="180.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F172A">15.8</text>
+  <rect x="922.0" y="347.9" width="22.0" height="76.1" rx="2.5" fill="#0072B2" opacity="0.90"/>
+  <line x1="933.0" y1="363.4" x2="933.0" y2="332.4" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="930.6" y1="363.4" x2="935.4" y2="363.4" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="930.6" y1="332.4" x2="935.4" y2="332.4" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="933.0" y="327.4" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F172A">5.9</text>
+  <rect x="948.0" y="343.9" width="22.0" height="80.1" rx="2.5" fill="#009E73" opacity="0.90"/>
+  <line x1="959.0" y1="362.1" x2="959.0" y2="325.7" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="956.6" y1="362.1" x2="961.4" y2="362.1" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="956.6" y1="325.7" x2="961.4" y2="325.7" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="959.0" y="320.7" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F172A">6.2</text>
+  <text x="907.0" y="441.0" text-anchor="middle" font-size="10.0" font-weight="700" fill="#334155">curated_ai_test</text>
+  <text x="907.0" y="454.0" text-anchor="middle" font-size="10.0" font-weight="500" fill="#334155">Word F1 (n=131)</text>
+  <rect x="999.3" y="422.0" width="22.0" height="2.0" rx="2.5" fill="#94A3B8" opacity="0.90"/>
+  <rect x="1025.3" y="422.0" width="22.0" height="2.0" rx="2.5" fill="#475569" opacity="0.90"/>
+  <rect x="1051.3" y="422.0" width="22.0" height="2.0" rx="2.5" fill="#D97706" opacity="0.90"/>
+  <rect x="1077.3" y="422.0" width="22.0" height="2.0" rx="2.5" fill="#0072B2" opacity="0.90"/>
+  <rect x="1103.3" y="422.0" width="22.0" height="2.0" rx="2.5" fill="#009E73" opacity="0.90"/>
+  <rect x="996.3" y="346.0" width="132" height="48" rx="5" fill="#fef2f2" stroke="#D55E00" stroke-width="1.2"/>
+  <text x="1062.3" y="366.0" text-anchor="middle" font-size="9.6" font-weight="800" fill="#D55E00">0.0% Across All 5 Arms</text>
+  <text x="1062.3" y="382.0" text-anchor="middle" font-size="8.8" fill="#7f1d1d">1.5M Capacity Wall</text>
+  <text x="1062.3" y="441.0" text-anchor="middle" font-size="10.0" font-weight="700" fill="#334155">curated_ver_test</text>
+  <text x="1062.3" y="454.0" text-anchor="middle" font-size="10.0" font-weight="500" fill="#334155">Exact (n=120)</text>
+  <rect x="92.0" y="482.0" width="13" height="13" rx="3" fill="#94A3B8"/>
+  <text x="111.0" y="493.0" font-size="10.5" font-weight="600" fill="#0F172A">v1.0 Untouched (S10)</text>
+  <rect x="294.0" y="482.0" width="13" height="13" rx="3" fill="#475569"/>
+  <text x="313.0" y="493.0" font-size="10.5" font-weight="600" fill="#0F172A">v1.0 Fixed Control</text>
+  <rect x="488.0" y="482.0" width="13" height="13" rx="3" fill="#D97706"/>
+  <text x="507.0" y="493.0" font-size="10.5" font-weight="600" fill="#0F172A">v1.0 + 6-Fix RSI</text>
+  <rect x="686.0" y="482.0" width="13" height="13" rx="3" fill="#0072B2"/>
+  <text x="705.0" y="493.0" font-size="10.5" font-weight="600" fill="#0F172A">v2.0 Fixed Control</text>
+  <rect x="892.0" y="482.0" width="13" height="13" rx="3" fill="#009E73"/>
+  <text x="911.0" y="493.0" font-size="10.5" font-weight="600" fill="#0F172A">v2.0 Curated RSI</text>
+  <text x="590.0" y="546" text-anchor="middle" font-size="10.0" fill="#475569">Source: results/exp4c_v1_vs_v2_curated_rsi.json (5 seeds [42,123,2026,777,999], 2,771 train / 251 test curated split, 0 leaks, brain.pt SHA-256 unchanged). v2_rsi ties v2_fixed (p&gt;0.30); v1_better_rsi fails to beat v1_fixed (p&gt;0.12).</text>
+</svg>

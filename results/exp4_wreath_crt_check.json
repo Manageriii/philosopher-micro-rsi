@@ -1,0 +1,3188 @@
+{
+  "ablations": {},
+  "aggregated": {
+    "arms": {
+      "A2_goldilocks_sft": {
+        "L1_ans_exact": {
+          "max": 63.33,
+          "mean": 61.665,
+          "min": 60.0,
+          "n": 2,
+          "std": 2.354665581351202
+        },
+        "L1_strict_exact": {
+          "max": 63.33,
+          "mean": 61.11,
+          "min": 58.89,
+          "n": 2,
+          "std": 3.1395541084682694
+        },
+        "L2_ans_exact": {
+          "max": 11.11,
+          "mean": 9.445,
+          "min": 7.78,
+          "n": 2,
+          "std": 2.3546655813512025
+        },
+        "L2_strict_exact": {
+          "max": 8.89,
+          "mean": 7.78,
+          "min": 6.67,
+          "n": 2,
+          "std": 1.569777054234136
+        },
+        "L3_ans_exact": {
+          "max": 6.67,
+          "mean": 4.445,
+          "min": 2.22,
+          "n": 2,
+          "std": 3.1466251762801365
+        },
+        "L3_strict_exact": {
+          "max": 3.33,
+          "mean": 2.22,
+          "min": 1.11,
+          "n": 2,
+          "std": 1.5697770542341354
+        },
+        "ood_2op_strict": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 2,
+          "std": 0.0
+        },
+        "ood_3op_strict": {
+          "max": 1.11,
+          "mean": 0.555,
+          "min": 0.0,
+          "n": 2,
+          "std": 0.7848885271170678
+        },
+        "ood_4op_strict": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 2,
+          "std": 0.0
+        },
+        "out_of_range_strict": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 2,
+          "std": 0.0
+        },
+        "paraphrases_strict": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 2,
+          "std": 0.0
+        },
+        "py_16op_strict": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 2,
+          "std": 0.0
+        },
+        "story_16op_strict": {
+          "max": 1.67,
+          "mean": 1.67,
+          "min": 1.67,
+          "n": 2,
+          "std": 0.0
+        },
+        "unseen_fillers_strict": {
+          "max": 3.33,
+          "mean": 2.5,
+          "min": 1.67,
+          "n": 2,
+          "std": 1.173797256769669
+        }
+      },
+      "A4_simpo_dpo": {
+        "L1_ans_exact": {
+          "max": 62.22,
+          "mean": 59.445,
+          "min": 56.67,
+          "n": 2,
+          "std": 3.924442635585337
+        },
+        "L1_strict_exact": {
+          "max": 60.0,
+          "mean": 58.335,
+          "min": 56.67,
+          "n": 2,
+          "std": 2.354665581351202
+        },
+        "L2_ans_exact": {
+          "max": 11.11,
+          "mean": 10.0,
+          "min": 8.89,
+          "n": 2,
+          "std": 1.5697770542341347
+        },
+        "L2_strict_exact": {
+          "max": 7.78,
+          "mean": 7.225,
+          "min": 6.67,
+          "n": 2,
+          "std": 0.784888527117068
+        },
+        "L3_ans_exact": {
+          "max": 6.67,
+          "mean": 6.115,
+          "min": 5.56,
+          "n": 2,
+          "std": 0.784888527117068
+        },
+        "L3_strict_exact": {
+          "max": 4.44,
+          "mean": 3.8850000000000002,
+          "min": 3.33,
+          "n": 2,
+          "std": 0.784888527117068
+        },
+        "ood_2op_strict": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 2,
+          "std": 0.0
+        },
+        "ood_3op_strict": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 2,
+          "std": 0.0
+        },
+        "ood_4op_strict": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 2,
+          "std": 0.0
+        },
+        "out_of_range_strict": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 2,
+          "std": 0.0
+        },
+        "paraphrases_strict": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 2,
+          "std": 0.0
+        },
+        "py_16op_strict": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 2,
+          "std": 0.0
+        },
+        "story_16op_strict": {
+          "max": 3.33,
+          "mean": 2.5,
+          "min": 1.67,
+          "n": 2,
+          "std": 1.173797256769669
+        },
+        "unseen_fillers_strict": {
+          "max": 1.67,
+          "mean": 0.835,
+          "min": 0.0,
+          "n": 2,
+          "std": 1.1808683245815343
+        }
+      },
+      "C0_fixed_data": {
+        "L1_ans_exact": {
+          "max": 64.44,
+          "mean": 60.0,
+          "min": 55.56,
+          "n": 2,
+          "std": 6.279108216936539
+        },
+        "L1_strict_exact": {
+          "max": 62.22,
+          "mean": 58.33,
+          "min": 54.44,
+          "n": 2,
+          "std": 5.501290757631341
+        },
+        "L2_ans_exact": {
+          "max": 15.56,
+          "mean": 10.56,
+          "min": 5.56,
+          "n": 2,
+          "std": 7.0710678118654755
+        },
+        "L2_strict_exact": {
+          "max": 13.33,
+          "mean": 9.445,
+          "min": 5.56,
+          "n": 2,
+          "std": 5.494219689819475
+        },
+        "L3_ans_exact": {
+          "max": 10.0,
+          "mean": 6.11,
+          "min": 2.22,
+          "n": 2,
+          "std": 5.50129075763134
+        },
+        "L3_strict_exact": {
+          "max": 3.33,
+          "mean": 1.665,
+          "min": 0.0,
+          "n": 2,
+          "std": 2.3546655813512034
+        },
+        "ood_2op_strict": {
+          "max": 1.11,
+          "mean": 0.555,
+          "min": 0.0,
+          "n": 2,
+          "std": 0.7848885271170678
+        },
+        "ood_3op_strict": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 2,
+          "std": 0.0
+        },
+        "ood_4op_strict": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 2,
+          "std": 0.0
+        },
+        "out_of_range_strict": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 2,
+          "std": 0.0
+        },
+        "paraphrases_strict": {
+          "max": 1.67,
+          "mean": 0.835,
+          "min": 0.0,
+          "n": 2,
+          "std": 1.1808683245815343
+        },
+        "py_16op_strict": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 2,
+          "std": 0.0
+        },
+        "story_16op_strict": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 2,
+          "std": 0.0
+        },
+        "unseen_fillers_strict": {
+          "max": 1.67,
+          "mean": 0.835,
+          "min": 0.0,
+          "n": 2,
+          "std": 1.1808683245815343
+        }
+      }
+    },
+    "birth": {
+      "L1_ans_exact": {
+        "max": 58.89,
+        "mean": 58.335,
+        "min": 57.78,
+        "n": 2,
+        "std": 0.7848885271170674
+      },
+      "L1_strict_exact": {
+        "max": 57.78,
+        "mean": 57.78,
+        "min": 57.78,
+        "n": 2,
+        "std": 0.0
+      },
+      "L2_ans_exact": {
+        "max": 7.78,
+        "mean": 6.67,
+        "min": 5.56,
+        "n": 2,
+        "std": 1.569777054234136
+      },
+      "L2_strict_exact": {
+        "max": 5.56,
+        "mean": 5.56,
+        "min": 5.56,
+        "n": 2,
+        "std": 0.0
+      },
+      "L3_ans_exact": {
+        "max": 3.33,
+        "mean": 3.33,
+        "min": 3.33,
+        "n": 2,
+        "std": 0.0
+      },
+      "L3_strict_exact": {
+        "max": 2.22,
+        "mean": 2.22,
+        "min": 2.22,
+        "n": 2,
+        "std": 0.0
+      },
+      "ood_2op_strict": {
+        "max": 2.22,
+        "mean": 1.665,
+        "min": 1.11,
+        "n": 2,
+        "std": 0.7848885271170678
+      },
+      "ood_3op_strict": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "ood_4op_strict": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "out_of_range_strict": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "paraphrases_strict": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "py_16op_strict": {
+        "max": 1.67,
+        "mean": 0.835,
+        "min": 0.0,
+        "n": 2,
+        "std": 1.1808683245815343
+      },
+      "story_16op_strict": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "n": 2,
+        "std": 0.0
+      },
+      "unseen_fillers_strict": {
+        "max": 1.67,
+        "mean": 0.835,
+        "min": 0.0,
+        "n": 2,
+        "std": 1.1808683245815343
+      }
+    }
+  },
+  "config": {
+    "arch_preset": "ar_1_5m_wreath_crt",
+    "arms": [
+      "C0_fixed_data",
+      "A2_goldilocks_sft",
+      "A4_simpo_dpo"
+    ],
+    "batch_size": 32,
+    "birth_lr": 0.003,
+    "birth_optimizer": "muon",
+    "birth_steps": 750,
+    "bootstrap_size": 3000,
+    "ckpt_dir": "checkpoints_v2/exp4_wreath_crt",
+    "device": "mps",
+    "k_rollouts": 8,
+    "lr": 0.0003,
+    "n_challenges": 96,
+    "n_sessions": 4,
+    "optimizer": "adamw",
+    "seeds": [
+      42,
+      123
+    ],
+    "smoke": false,
+    "steps_per_session": 100,
+    "tokenizer_mode": "superbpe_op_atomic",
+    "tokenizer_path": "checkpoints_v2/exp3/tokenizer_superbpe_op_atomic.json",
+    "total_rsi_grad_steps": 400,
+    "trace_tier": "tier1"
+  },
+  "experiment": "exp4_rsi_showdown",
+  "paired_vs_C0": {
+    "A2_goldilocks_sft": {
+      "L1_strict_exact": {
+        "beats_control_rigorously": false,
+        "control": {
+          "max": 62.22,
+          "mean": 58.33,
+          "min": 54.44,
+          "n": 2,
+          "std": 5.5013
+        },
+        "diff": {
+          "max": 8.89,
+          "mean": 2.78,
+          "min": -3.33,
+          "n": 2,
+          "std": 8.6408
+        },
+        "p_value_two_sided": 0.728165,
+        "paired_t": 0.455,
+        "rsi": {
+          "max": 63.33,
+          "mean": 61.11,
+          "min": 58.89,
+          "n": 2,
+          "std": 3.1396
+        },
+        "seed_wins": "1/2"
+      },
+      "L2_ans_exact": {
+        "beats_control_rigorously": false,
+        "control": {
+          "max": 15.56,
+          "mean": 10.56,
+          "min": 5.56,
+          "n": 2,
+          "std": 7.0711
+        },
+        "diff": {
+          "max": 2.22,
+          "mean": -1.115,
+          "min": -4.45,
+          "n": 2,
+          "std": 4.7164
+        },
+        "p_value_two_sided": 0.794595,
+        "paired_t": -0.3343,
+        "rsi": {
+          "max": 11.11,
+          "mean": 9.445,
+          "min": 7.78,
+          "n": 2,
+          "std": 2.3547
+        },
+        "seed_wins": "1/2"
+      },
+      "L2_strict_exact": {
+        "beats_control_rigorously": false,
+        "control": {
+          "max": 13.33,
+          "mean": 9.445,
+          "min": 5.56,
+          "n": 2,
+          "std": 5.4942
+        },
+        "diff": {
+          "max": 1.11,
+          "mean": -1.665,
+          "min": -4.44,
+          "n": 2,
+          "std": 3.9244
+        },
+        "p_value_two_sided": 0.655958,
+        "paired_t": -0.6,
+        "rsi": {
+          "max": 8.89,
+          "mean": 7.78,
+          "min": 6.67,
+          "n": 2,
+          "std": 1.5698
+        },
+        "seed_wins": "1/2"
+      },
+      "L3_strict_exact": {
+        "beats_control_rigorously": false,
+        "control": {
+          "max": 3.33,
+          "mean": 1.665,
+          "min": 0.0,
+          "n": 2,
+          "std": 2.3547
+        },
+        "diff": {
+          "max": 1.11,
+          "mean": 0.555,
+          "min": 0.0,
+          "n": 2,
+          "std": 0.7849
+        },
+        "p_value_two_sided": 0.5,
+        "paired_t": 1.0,
+        "rsi": {
+          "max": 3.33,
+          "mean": 2.22,
+          "min": 1.11,
+          "n": 2,
+          "std": 1.5698
+        },
+        "seed_wins": "1/2"
+      },
+      "ood_2op_strict": {
+        "beats_control_rigorously": false,
+        "control": {
+          "max": 1.11,
+          "mean": 0.555,
+          "min": 0.0,
+          "n": 2,
+          "std": 0.7849
+        },
+        "diff": {
+          "max": 0.0,
+          "mean": -0.555,
+          "min": -1.11,
+          "n": 2,
+          "std": 0.7849
+        },
+        "p_value_two_sided": 0.5,
+        "paired_t": -1.0,
+        "rsi": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 2,
+          "std": 0.0
+        },
+        "seed_wins": "0/2"
+      },
+      "ood_3op_strict": {
+        "beats_control_rigorously": false,
+        "control": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 2,
+          "std": 0.0
+        },
+        "diff": {
+          "max": 1.11,
+          "mean": 0.555,
+          "min": 0.0,
+          "n": 2,
+          "std": 0.7849
+        },
+        "p_value_two_sided": 0.5,
+        "paired_t": 1.0,
+        "rsi": {
+          "max": 1.11,
+          "mean": 0.555,
+          "min": 0.0,
+          "n": 2,
+          "std": 0.7849
+        },
+        "seed_wins": "1/2"
+      },
+      "py_16op_strict": {
+        "beats_control_rigorously": false,
+        "control": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 2,
+          "std": 0.0
+        },
+        "diff": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 2,
+          "std": 0.0
+        },
+        "p_value_two_sided": 1.0,
+        "paired_t": 0.0,
+        "rsi": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 2,
+          "std": 0.0
+        },
+        "seed_wins": "0/2"
+      },
+      "story_16op_strict": {
+        "beats_control_rigorously": false,
+        "control": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 2,
+          "std": 0.0
+        },
+        "diff": {
+          "max": 1.67,
+          "mean": 1.67,
+          "min": 1.67,
+          "n": 2,
+          "std": 0.0
+        },
+        "p_value_two_sided": 0.0,
+        "paired_t": 999.0,
+        "rsi": {
+          "max": 1.67,
+          "mean": 1.67,
+          "min": 1.67,
+          "n": 2,
+          "std": 0.0
+        },
+        "seed_wins": "2/2"
+      }
+    },
+    "A4_simpo_dpo": {
+      "L1_strict_exact": {
+        "beats_control_rigorously": false,
+        "control": {
+          "max": 62.22,
+          "mean": 58.33,
+          "min": 54.44,
+          "n": 2,
+          "std": 5.5013
+        },
+        "diff": {
+          "max": 2.23,
+          "mean": 0.005,
+          "min": -2.22,
+          "n": 2,
+          "std": 3.1466
+        },
+        "p_value_two_sided": 0.998569,
+        "paired_t": 0.0022,
+        "rsi": {
+          "max": 60.0,
+          "mean": 58.335,
+          "min": 56.67,
+          "n": 2,
+          "std": 2.3547
+        },
+        "seed_wins": "1/2"
+      },
+      "L2_ans_exact": {
+        "beats_control_rigorously": false,
+        "control": {
+          "max": 15.56,
+          "mean": 10.56,
+          "min": 5.56,
+          "n": 2,
+          "std": 7.0711
+        },
+        "diff": {
+          "max": 3.33,
+          "mean": -0.56,
+          "min": -4.45,
+          "n": 2,
+          "std": 5.5013
+        },
+        "p_value_two_sided": 0.908978,
+        "paired_t": -0.144,
+        "rsi": {
+          "max": 11.11,
+          "mean": 10.0,
+          "min": 8.89,
+          "n": 2,
+          "std": 1.5698
+        },
+        "seed_wins": "1/2"
+      },
+      "L2_strict_exact": {
+        "beats_control_rigorously": false,
+        "control": {
+          "max": 13.33,
+          "mean": 9.445,
+          "min": 5.56,
+          "n": 2,
+          "std": 5.4942
+        },
+        "diff": {
+          "max": 1.11,
+          "mean": -2.22,
+          "min": -5.55,
+          "n": 2,
+          "std": 4.7093
+        },
+        "p_value_two_sided": 0.625666,
+        "paired_t": -0.6667,
+        "rsi": {
+          "max": 7.78,
+          "mean": 7.225,
+          "min": 6.67,
+          "n": 2,
+          "std": 0.7849
+        },
+        "seed_wins": "1/2"
+      },
+      "L3_strict_exact": {
+        "beats_control_rigorously": false,
+        "control": {
+          "max": 3.33,
+          "mean": 1.665,
+          "min": 0.0,
+          "n": 2,
+          "std": 2.3547
+        },
+        "diff": {
+          "max": 4.44,
+          "mean": 2.22,
+          "min": 0.0,
+          "n": 2,
+          "std": 3.1396
+        },
+        "p_value_two_sided": 0.5,
+        "paired_t": 1.0,
+        "rsi": {
+          "max": 4.44,
+          "mean": 3.885,
+          "min": 3.33,
+          "n": 2,
+          "std": 0.7849
+        },
+        "seed_wins": "1/2"
+      },
+      "ood_2op_strict": {
+        "beats_control_rigorously": false,
+        "control": {
+          "max": 1.11,
+          "mean": 0.555,
+          "min": 0.0,
+          "n": 2,
+          "std": 0.7849
+        },
+        "diff": {
+          "max": 0.0,
+          "mean": -0.555,
+          "min": -1.11,
+          "n": 2,
+          "std": 0.7849
+        },
+        "p_value_two_sided": 0.5,
+        "paired_t": -1.0,
+        "rsi": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 2,
+          "std": 0.0
+        },
+        "seed_wins": "0/2"
+      },
+      "ood_3op_strict": {
+        "beats_control_rigorously": false,
+        "control": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 2,
+          "std": 0.0
+        },
+        "diff": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 2,
+          "std": 0.0
+        },
+        "p_value_two_sided": 1.0,
+        "paired_t": 0.0,
+        "rsi": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 2,
+          "std": 0.0
+        },
+        "seed_wins": "0/2"
+      },
+      "py_16op_strict": {
+        "beats_control_rigorously": false,
+        "control": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 2,
+          "std": 0.0
+        },
+        "diff": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 2,
+          "std": 0.0
+        },
+        "p_value_two_sided": 1.0,
+        "paired_t": 0.0,
+        "rsi": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 2,
+          "std": 0.0
+        },
+        "seed_wins": "0/2"
+      },
+      "story_16op_strict": {
+        "beats_control_rigorously": false,
+        "control": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 2,
+          "std": 0.0
+        },
+        "diff": {
+          "max": 3.33,
+          "mean": 2.5,
+          "min": 1.67,
+          "n": 2,
+          "std": 1.1738
+        },
+        "p_value_two_sided": 0.204069,
+        "paired_t": 3.012,
+        "rsi": {
+          "max": 3.33,
+          "mean": 2.5,
+          "min": 1.67,
+          "n": 2,
+          "std": 1.1738
+        },
+        "seed_wins": "2/2"
+      }
+    }
+  },
+  "per_seed": {
+    "123": {
+      "arms": {
+        "A2_goldilocks_sft": {
+          "checkpoint_rel": "checkpoints_v2/exp4_wreath_crt/A2_goldilocks_sft_seed123.pt",
+          "discovered_buffer_size": 157,
+          "elapsed_seconds": 205.78,
+          "final_eval": {
+            "adversarial_stress_v2": {
+              "out_of_range": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.1821,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "paraphrases": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.1869,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "unseen_fillers": {
+                "ans_exact_pct": 1.67,
+                "mean_process_score": 0.2475,
+                "n": 60,
+                "proc_valid_pct": 1.67,
+                "strict_exact_pct": 1.67
+              }
+            },
+            "fixed_exam_v1": {
+              "L1_ans_exact": 63.33,
+              "L1_proc_valid": 63.33,
+              "L1_strict_exact": 63.33,
+              "L2_ans_exact": 7.78,
+              "L2_proc_valid": 6.67,
+              "L2_strict_exact": 6.67,
+              "L3_ans_exact": 2.22,
+              "L3_proc_valid": 1.11,
+              "L3_strict_exact": 1.11,
+              "mean_ans_exact": 24.44,
+              "mean_strict_exact": 23.7
+            },
+            "headline": {
+              "L1_ans_exact": 63.33,
+              "L1_strict_exact": 63.33,
+              "L2_ans_exact": 7.78,
+              "L2_strict_exact": 6.67,
+              "L3_ans_exact": 2.22,
+              "L3_strict_exact": 1.11,
+              "ood_2op_strict": 0.0,
+              "ood_3op_strict": 1.11,
+              "ood_4op_strict": 0.0,
+              "out_of_range_strict": 0.0,
+              "paraphrases_strict": 0.0,
+              "py_16op_strict": 0.0,
+              "story_16op_strict": 1.67,
+              "unseen_fillers_strict": 1.67
+            },
+            "long_horizon_v2": {
+              "py_16op": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.3969,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "py_32op": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.414,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "py_64op": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.3613,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "story_16op": {
+                "ans_exact_pct": 1.67,
+                "mean_process_score": 0.2167,
+                "n": 60,
+                "proc_valid_pct": 1.67,
+                "strict_exact_pct": 1.67
+              },
+              "story_32op": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.2267,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "story_64op": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.1348,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              }
+            },
+            "ood_induce_v2": {
+              "ood_2op": {
+                "ans_exact_pct": 4.44,
+                "mean_process_score": 0.515,
+                "n": 90,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "ood_3op": {
+                "ans_exact_pct": 3.33,
+                "mean_process_score": 0.5257,
+                "n": 90,
+                "proc_valid_pct": 1.11,
+                "strict_exact_pct": 1.11
+              },
+              "ood_4op": {
+                "ans_exact_pct": 1.67,
+                "mean_process_score": 0.4814,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              }
+            }
+          },
+          "history": [
+            {
+              "active_rl_groups": 12,
+              "algorithm": "A2_goldilocks_sft",
+              "contrastive_pairs": 12,
+              "curriculum_rates": {
+                "induce:L1": 0.3716,
+                "induce:L2_id": 0.1439,
+                "induce:L3_id": 0.1181,
+                "py:L1": 0.8987,
+                "py:L2": 0.1975,
+                "py:L3": 0.0271,
+                "py:L4_12op": 0.0798,
+                "story:L1": 0.652,
+                "story:L2": 0.0722,
+                "story:L3": 0.0481,
+                "story:L4_12op": 0.0989
+              },
+              "goldilocks_count": 10,
+              "grad_steps_session": 100,
+              "mean_entropy": 0.0425,
+              "mean_kl": 0.9833,
+              "mean_loss": 0.1706,
+              "post_val": {
+                "L1_ans_exact": 61.11,
+                "L1_proc_valid": 61.11,
+                "L1_strict_exact": 61.11,
+                "L2_ans_exact": 11.11,
+                "L2_proc_valid": 7.78,
+                "L2_strict_exact": 7.78,
+                "L3_ans_exact": 1.11,
+                "L3_proc_valid": 1.11,
+                "L3_strict_exact": 1.11,
+                "mean_ans_exact": 24.44,
+                "mean_strict_exact": 23.33
+              },
+              "pre_val": {
+                "L1_ans_exact": 63.33,
+                "L1_proc_valid": 63.33,
+                "L1_strict_exact": 63.33,
+                "L2_ans_exact": 11.11,
+                "L2_proc_valid": 6.67,
+                "L2_strict_exact": 6.67,
+                "L3_ans_exact": 3.33,
+                "L3_proc_valid": 2.22,
+                "L3_strict_exact": 2.22,
+                "mean_ans_exact": 25.92,
+                "mean_strict_exact": 24.07
+              },
+              "rolled_back": false,
+              "rollouts_session": 768,
+              "seconds": 55.81,
+              "session": 1,
+              "temperature": 0.85,
+              "think_faithfulness_among_ans_ok_pct": 94.01,
+              "total_grad_steps": 100,
+              "unique_rollout_ratio": 0.4909,
+              "verified_wins": 26
+            },
+            {
+              "active_rl_groups": 17,
+              "algorithm": "A2_goldilocks_sft",
+              "contrastive_pairs": 17,
+              "curriculum_rates": {
+                "induce:L1": 0.2496,
+                "induce:L2_id": 0.0426,
+                "induce:L3_id": 0.0626,
+                "py:L1": 0.8543,
+                "py:L2": 0.1216,
+                "py:L3": 0.0163,
+                "py:L4_12op": 0.0798,
+                "story:L1": 0.8817,
+                "story:L2": 0.0308,
+                "story:L3": 0.0302,
+                "story:L4_12op": 0.1593
+              },
+              "goldilocks_count": 7,
+              "grad_steps_session": 100,
+              "mean_entropy": 0.0249,
+              "mean_kl": 1.12763,
+              "mean_loss": 0.045,
+              "post_val": {
+                "L1_ans_exact": 62.22,
+                "L1_proc_valid": 62.22,
+                "L1_strict_exact": 62.22,
+                "L2_ans_exact": 11.11,
+                "L2_proc_valid": 6.67,
+                "L2_strict_exact": 6.67,
+                "L3_ans_exact": 2.22,
+                "L3_proc_valid": 2.22,
+                "L3_strict_exact": 2.22,
+                "mean_ans_exact": 25.18,
+                "mean_strict_exact": 23.7
+              },
+              "pre_val": {
+                "L1_ans_exact": 61.11,
+                "L1_proc_valid": 61.11,
+                "L1_strict_exact": 61.11,
+                "L2_ans_exact": 11.11,
+                "L2_proc_valid": 7.78,
+                "L2_strict_exact": 7.78,
+                "L3_ans_exact": 1.11,
+                "L3_proc_valid": 1.11,
+                "L3_strict_exact": 1.11,
+                "mean_ans_exact": 24.44,
+                "mean_strict_exact": 23.33
+              },
+              "rolled_back": false,
+              "rollouts_session": 768,
+              "seconds": 54.3,
+              "session": 2,
+              "temperature": 0.85,
+              "think_faithfulness_among_ans_ok_pct": 96.93,
+              "total_grad_steps": 200,
+              "unique_rollout_ratio": 0.3607,
+              "verified_wins": 47
+            },
+            {
+              "active_rl_groups": 23,
+              "algorithm": "A2_goldilocks_sft",
+              "contrastive_pairs": 23,
+              "curriculum_rates": {
+                "induce:L1": 0.2878,
+                "induce:L2_id": 0.0219,
+                "induce:L3_id": 0.0163,
+                "py:L1": 0.7735,
+                "py:L2": 0.1311,
+                "py:L3": 0.0092,
+                "py:L4_12op": 0.0714,
+                "story:L1": 0.9493,
+                "story:L2": 0.0173,
+                "story:L3": 0.0122,
+                "story:L4_12op": 0.1593
+              },
+              "goldilocks_count": 12,
+              "grad_steps_session": 100,
+              "mean_entropy": 0.0228,
+              "mean_kl": 1.16243,
+              "mean_loss": 0.0439,
+              "post_val": {
+                "L1_ans_exact": 67.78,
+                "L1_proc_valid": 67.78,
+                "L1_strict_exact": 67.78,
+                "L2_ans_exact": 11.11,
+                "L2_proc_valid": 6.67,
+                "L2_strict_exact": 6.67,
+                "L3_ans_exact": 0.0,
+                "L3_proc_valid": 0.0,
+                "L3_strict_exact": 0.0,
+                "mean_ans_exact": 26.3,
+                "mean_strict_exact": 24.82
+              },
+              "pre_val": {
+                "L1_ans_exact": 62.22,
+                "L1_proc_valid": 62.22,
+                "L1_strict_exact": 62.22,
+                "L2_ans_exact": 11.11,
+                "L2_proc_valid": 6.67,
+                "L2_strict_exact": 6.67,
+                "L3_ans_exact": 2.22,
+                "L3_proc_valid": 2.22,
+                "L3_strict_exact": 2.22,
+                "mean_ans_exact": 25.18,
+                "mean_strict_exact": 23.7
+              },
+              "rolled_back": false,
+              "rollouts_session": 768,
+              "seconds": 47.24,
+              "session": 3,
+              "temperature": 0.95,
+              "think_faithfulness_among_ans_ok_pct": 93.25,
+              "total_grad_steps": 300,
+              "unique_rollout_ratio": 0.4466,
+              "verified_wins": 42
+            },
+            {
+              "active_rl_groups": 25,
+              "algorithm": "A2_goldilocks_sft",
+              "contrastive_pairs": 25,
+              "curriculum_rates": {
+                "induce:L1": 0.261,
+                "induce:L2_id": 0.0134,
+                "induce:L3_id": 0.0077,
+                "py:L1": 0.8665,
+                "py:L2": 0.1252,
+                "py:L3": 0.0054,
+                "py:L4_12op": 0.0714,
+                "story:L1": 0.9742,
+                "story:L2": 0.0101,
+                "story:L3": 0.0041,
+                "story:L4_12op": 0.1369
+              },
+              "goldilocks_count": 14,
+              "grad_steps_session": 100,
+              "mean_entropy": 0.023,
+              "mean_kl": 1.16587,
+              "mean_loss": 0.0437,
+              "post_val": {
+                "L1_ans_exact": 61.11,
+                "L1_proc_valid": 61.11,
+                "L1_strict_exact": 61.11,
+                "L2_ans_exact": 11.11,
+                "L2_proc_valid": 6.67,
+                "L2_strict_exact": 6.67,
+                "L3_ans_exact": 4.44,
+                "L3_proc_valid": 2.22,
+                "L3_strict_exact": 2.22,
+                "mean_ans_exact": 25.55,
+                "mean_strict_exact": 23.33
+              },
+              "pre_val": {
+                "L1_ans_exact": 67.78,
+                "L1_proc_valid": 67.78,
+                "L1_strict_exact": 67.78,
+                "L2_ans_exact": 11.11,
+                "L2_proc_valid": 6.67,
+                "L2_strict_exact": 6.67,
+                "L3_ans_exact": 0.0,
+                "L3_proc_valid": 0.0,
+                "L3_strict_exact": 0.0,
+                "mean_ans_exact": 26.3,
+                "mean_strict_exact": 24.82
+              },
+              "rolled_back": false,
+              "rollouts_session": 768,
+              "seconds": 48.44,
+              "session": 4,
+              "temperature": 1.05,
+              "think_faithfulness_among_ans_ok_pct": 94.47,
+              "total_grad_steps": 400,
+              "unique_rollout_ratio": 0.4323,
+              "verified_wins": 42
+            }
+          ],
+          "leakage_clean": true,
+          "total_grad_steps": 400,
+          "total_rollouts": 3072
+        },
+        "A4_simpo_dpo": {
+          "checkpoint_rel": "checkpoints_v2/exp4_wreath_crt/A4_simpo_dpo_seed123.pt",
+          "discovered_buffer_size": 151,
+          "elapsed_seconds": 209.02,
+          "final_eval": {
+            "adversarial_stress_v2": {
+              "out_of_range": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.1762,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "paraphrases": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.2169,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "unseen_fillers": {
+                "ans_exact_pct": 3.33,
+                "mean_process_score": 0.2013,
+                "n": 60,
+                "proc_valid_pct": 1.67,
+                "strict_exact_pct": 1.67
+              }
+            },
+            "fixed_exam_v1": {
+              "L1_ans_exact": 56.67,
+              "L1_proc_valid": 56.67,
+              "L1_strict_exact": 56.67,
+              "L2_ans_exact": 8.89,
+              "L2_proc_valid": 6.67,
+              "L2_strict_exact": 6.67,
+              "L3_ans_exact": 5.56,
+              "L3_proc_valid": 4.44,
+              "L3_strict_exact": 4.44,
+              "mean_ans_exact": 23.71,
+              "mean_strict_exact": 22.59
+            },
+            "headline": {
+              "L1_ans_exact": 56.67,
+              "L1_strict_exact": 56.67,
+              "L2_ans_exact": 8.89,
+              "L2_strict_exact": 6.67,
+              "L3_ans_exact": 5.56,
+              "L3_strict_exact": 4.44,
+              "ood_2op_strict": 0.0,
+              "ood_3op_strict": 0.0,
+              "ood_4op_strict": 0.0,
+              "out_of_range_strict": 0.0,
+              "paraphrases_strict": 0.0,
+              "py_16op_strict": 0.0,
+              "story_16op_strict": 3.33,
+              "unseen_fillers_strict": 1.67
+            },
+            "long_horizon_v2": {
+              "py_16op": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.3854,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "py_32op": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.4002,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "py_64op": {
+                "ans_exact_pct": 1.67,
+                "mean_process_score": 0.37,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "story_16op": {
+                "ans_exact_pct": 5.0,
+                "mean_process_score": 0.2521,
+                "n": 60,
+                "proc_valid_pct": 3.33,
+                "strict_exact_pct": 3.33
+              },
+              "story_32op": {
+                "ans_exact_pct": 1.67,
+                "mean_process_score": 0.2596,
+                "n": 60,
+                "proc_valid_pct": 1.67,
+                "strict_exact_pct": 1.67
+              },
+              "story_64op": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.1346,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              }
+            },
+            "ood_induce_v2": {
+              "ood_2op": {
+                "ans_exact_pct": 2.22,
+                "mean_process_score": 0.5106,
+                "n": 90,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "ood_3op": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.5104,
+                "n": 90,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "ood_4op": {
+                "ans_exact_pct": 1.67,
+                "mean_process_score": 0.4783,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              }
+            }
+          },
+          "history": [
+            {
+              "active_rl_groups": 12,
+              "algorithm": "A4_simpo_dpo",
+              "contrastive_pairs": 12,
+              "curriculum_rates": {
+                "induce:L1": 0.3716,
+                "induce:L2_id": 0.1439,
+                "induce:L3_id": 0.1181,
+                "py:L1": 0.8987,
+                "py:L2": 0.1975,
+                "py:L3": 0.0271,
+                "py:L4_12op": 0.0798,
+                "story:L1": 0.652,
+                "story:L2": 0.0722,
+                "story:L3": 0.0481,
+                "story:L4_12op": 0.0989
+              },
+              "goldilocks_count": 10,
+              "grad_steps_session": 100,
+              "mean_entropy": 0.0429,
+              "mean_kl": 0.95464,
+              "mean_loss": 0.2121,
+              "post_val": {
+                "L1_ans_exact": 61.11,
+                "L1_proc_valid": 61.11,
+                "L1_strict_exact": 61.11,
+                "L2_ans_exact": 11.11,
+                "L2_proc_valid": 6.67,
+                "L2_strict_exact": 6.67,
+                "L3_ans_exact": 3.33,
+                "L3_proc_valid": 3.33,
+                "L3_strict_exact": 3.33,
+                "mean_ans_exact": 25.18,
+                "mean_strict_exact": 23.7
+              },
+              "pre_val": {
+                "L1_ans_exact": 63.33,
+                "L1_proc_valid": 63.33,
+                "L1_strict_exact": 63.33,
+                "L2_ans_exact": 11.11,
+                "L2_proc_valid": 6.67,
+                "L2_strict_exact": 6.67,
+                "L3_ans_exact": 3.33,
+                "L3_proc_valid": 2.22,
+                "L3_strict_exact": 2.22,
+                "mean_ans_exact": 25.92,
+                "mean_strict_exact": 24.07
+              },
+              "rolled_back": false,
+              "rollouts_session": 768,
+              "seconds": 57.05,
+              "session": 1,
+              "temperature": 0.85,
+              "think_faithfulness_among_ans_ok_pct": 94.01,
+              "total_grad_steps": 100,
+              "unique_rollout_ratio": 0.4909,
+              "verified_wins": 26
+            },
+            {
+              "active_rl_groups": 19,
+              "algorithm": "A4_simpo_dpo",
+              "contrastive_pairs": 19,
+              "curriculum_rates": {
+                "induce:L1": 0.223,
+                "induce:L2_id": 0.0426,
+                "induce:L3_id": 0.0626,
+                "py:L1": 0.8449,
+                "py:L2": 0.0992,
+                "py:L3": 0.0163,
+                "py:L4_12op": 0.0798,
+                "story:L1": 0.8761,
+                "story:L2": 0.0694,
+                "story:L3": 0.0302,
+                "story:L4_12op": 0.084
+              },
+              "goldilocks_count": 10,
+              "grad_steps_session": 100,
+              "mean_entropy": 0.024,
+              "mean_kl": 1.0553,
+              "mean_loss": 0.0902,
+              "post_val": {
+                "L1_ans_exact": 61.11,
+                "L1_proc_valid": 61.11,
+                "L1_strict_exact": 61.11,
+                "L2_ans_exact": 10.0,
+                "L2_proc_valid": 6.67,
+                "L2_strict_exact": 6.67,
+                "L3_ans_exact": 2.22,
+                "L3_proc_valid": 1.11,
+                "L3_strict_exact": 1.11,
+                "mean_ans_exact": 24.44,
+                "mean_strict_exact": 22.96
+              },
+              "pre_val": {
+                "L1_ans_exact": 61.11,
+                "L1_proc_valid": 61.11,
+                "L1_strict_exact": 61.11,
+                "L2_ans_exact": 11.11,
+                "L2_proc_valid": 6.67,
+                "L2_strict_exact": 6.67,
+                "L3_ans_exact": 3.33,
+                "L3_proc_valid": 3.33,
+                "L3_strict_exact": 3.33,
+                "mean_ans_exact": 25.18,
+                "mean_strict_exact": 23.7
+              },
+              "rolled_back": false,
+              "rollouts_session": 768,
+              "seconds": 51.63,
+              "session": 2,
+              "temperature": 0.85,
+              "think_faithfulness_among_ans_ok_pct": 97.84,
+              "total_grad_steps": 200,
+              "unique_rollout_ratio": 0.3529,
+              "verified_wins": 44
+            },
+            {
+              "active_rl_groups": 21,
+              "algorithm": "A4_simpo_dpo",
+              "contrastive_pairs": 21,
+              "curriculum_rates": {
+                "induce:L1": 0.4215,
+                "induce:L2_id": 0.0148,
+                "induce:L3_id": 0.0271,
+                "py:L1": 0.7162,
+                "py:L2": 0.0541,
+                "py:L3": 0.0092,
+                "py:L4_12op": 0.0798,
+                "story:L1": 0.8894,
+                "story:L2": 0.0378,
+                "story:L3": 0.0476,
+                "story:L4_12op": 0.0722
+              },
+              "goldilocks_count": 16,
+              "grad_steps_session": 100,
+              "mean_entropy": 0.0226,
+              "mean_kl": 1.109,
+              "mean_loss": 0.0912,
+              "post_val": {
+                "L1_ans_exact": 62.22,
+                "L1_proc_valid": 62.22,
+                "L1_strict_exact": 62.22,
+                "L2_ans_exact": 11.11,
+                "L2_proc_valid": 7.78,
+                "L2_strict_exact": 7.78,
+                "L3_ans_exact": 2.22,
+                "L3_proc_valid": 2.22,
+                "L3_strict_exact": 2.22,
+                "mean_ans_exact": 25.18,
+                "mean_strict_exact": 24.07
+              },
+              "pre_val": {
+                "L1_ans_exact": 61.11,
+                "L1_proc_valid": 61.11,
+                "L1_strict_exact": 61.11,
+                "L2_ans_exact": 10.0,
+                "L2_proc_valid": 6.67,
+                "L2_strict_exact": 6.67,
+                "L3_ans_exact": 2.22,
+                "L3_proc_valid": 1.11,
+                "L3_strict_exact": 1.11,
+                "mean_ans_exact": 24.44,
+                "mean_strict_exact": 22.96
+              },
+              "rolled_back": false,
+              "rollouts_session": 768,
+              "seconds": 47.73,
+              "session": 3,
+              "temperature": 0.95,
+              "think_faithfulness_among_ans_ok_pct": 93.78,
+              "total_grad_steps": 300,
+              "unique_rollout_ratio": 0.4049,
+              "verified_wins": 39
+            },
+            {
+              "active_rl_groups": 27,
+              "algorithm": "A4_simpo_dpo",
+              "contrastive_pairs": 27,
+              "curriculum_rates": {
+                "induce:L1": 0.3396,
+                "induce:L2_id": 0.007,
+                "induce:L3_id": 0.0122,
+                "py:L1": 0.7573,
+                "py:L2": 0.1565,
+                "py:L3": 0.0059,
+                "py:L4_12op": 0.0798,
+                "story:L1": 0.936,
+                "story:L2": 0.0223,
+                "story:L3": 0.0179,
+                "story:L4_12op": 0.0626
+              },
+              "goldilocks_count": 12,
+              "grad_steps_session": 100,
+              "mean_entropy": 0.024,
+              "mean_kl": 1.20095,
+              "mean_loss": 0.0983,
+              "post_val": {
+                "L1_ans_exact": 64.44,
+                "L1_proc_valid": 64.44,
+                "L1_strict_exact": 64.44,
+                "L2_ans_exact": 11.11,
+                "L2_proc_valid": 7.78,
+                "L2_strict_exact": 7.78,
+                "L3_ans_exact": 3.33,
+                "L3_proc_valid": 2.22,
+                "L3_strict_exact": 2.22,
+                "mean_ans_exact": 26.29,
+                "mean_strict_exact": 24.81
+              },
+              "pre_val": {
+                "L1_ans_exact": 62.22,
+                "L1_proc_valid": 62.22,
+                "L1_strict_exact": 62.22,
+                "L2_ans_exact": 11.11,
+                "L2_proc_valid": 7.78,
+                "L2_strict_exact": 7.78,
+                "L3_ans_exact": 2.22,
+                "L3_proc_valid": 2.22,
+                "L3_strict_exact": 2.22,
+                "mean_ans_exact": 25.18,
+                "mean_strict_exact": 24.07
+              },
+              "rolled_back": false,
+              "rollouts_session": 768,
+              "seconds": 52.61,
+              "session": 4,
+              "temperature": 1.05,
+              "think_faithfulness_among_ans_ok_pct": 98.25,
+              "total_grad_steps": 400,
+              "unique_rollout_ratio": 0.3997,
+              "verified_wins": 42
+            }
+          ],
+          "leakage_clean": true,
+          "total_grad_steps": 400,
+          "total_rollouts": 3072
+        },
+        "C0_fixed_data": {
+          "checkpoint_rel": "checkpoints_v2/exp4_wreath_crt/C0_fixed_data_seed123.pt",
+          "discovered_buffer_size": 0,
+          "elapsed_seconds": 94.45,
+          "final_eval": {
+            "adversarial_stress_v2": {
+              "out_of_range": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.1731,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "paraphrases": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.1598,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "unseen_fillers": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.1442,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              }
+            },
+            "fixed_exam_v1": {
+              "L1_ans_exact": 55.56,
+              "L1_proc_valid": 54.44,
+              "L1_strict_exact": 54.44,
+              "L2_ans_exact": 5.56,
+              "L2_proc_valid": 5.56,
+              "L2_strict_exact": 5.56,
+              "L3_ans_exact": 2.22,
+              "L3_proc_valid": 0.0,
+              "L3_strict_exact": 0.0,
+              "mean_ans_exact": 21.11,
+              "mean_strict_exact": 20.0
+            },
+            "headline": {
+              "L1_ans_exact": 55.56,
+              "L1_strict_exact": 54.44,
+              "L2_ans_exact": 5.56,
+              "L2_strict_exact": 5.56,
+              "L3_ans_exact": 2.22,
+              "L3_strict_exact": 0.0,
+              "ood_2op_strict": 0.0,
+              "ood_3op_strict": 0.0,
+              "ood_4op_strict": 0.0,
+              "out_of_range_strict": 0.0,
+              "paraphrases_strict": 0.0,
+              "py_16op_strict": 0.0,
+              "story_16op_strict": 0.0,
+              "unseen_fillers_strict": 0.0
+            },
+            "long_horizon_v2": {
+              "py_16op": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.2644,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "py_32op": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.2529,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "py_64op": {
+                "ans_exact_pct": 1.67,
+                "mean_process_score": 0.2125,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "story_16op": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.2071,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "story_32op": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.2206,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "story_64op": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.1473,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              }
+            },
+            "ood_induce_v2": {
+              "ood_2op": {
+                "ans_exact_pct": 4.44,
+                "mean_process_score": 0.5241,
+                "n": 90,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "ood_3op": {
+                "ans_exact_pct": 3.33,
+                "mean_process_score": 0.5333,
+                "n": 90,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "ood_4op": {
+                "ans_exact_pct": 1.67,
+                "mean_process_score": 0.4831,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              }
+            }
+          },
+          "history": [
+            {
+              "algorithm": "C0_fixed_data",
+              "goldilocks_count": 0,
+              "grad_steps_session": 100,
+              "mean_entropy": 0.0546,
+              "mean_loss": 0.1674,
+              "post_val": {
+                "L1_ans_exact": 64.44,
+                "L1_proc_valid": 64.44,
+                "L1_strict_exact": 64.44,
+                "L2_ans_exact": 12.22,
+                "L2_proc_valid": 7.78,
+                "L2_strict_exact": 7.78,
+                "L3_ans_exact": 1.11,
+                "L3_proc_valid": 0.0,
+                "L3_strict_exact": 0.0,
+                "mean_ans_exact": 25.92,
+                "mean_strict_exact": 24.07
+              },
+              "pre_val": {
+                "L1_ans_exact": 63.33,
+                "L1_proc_valid": 63.33,
+                "L1_strict_exact": 63.33,
+                "L2_ans_exact": 11.11,
+                "L2_proc_valid": 6.67,
+                "L2_strict_exact": 6.67,
+                "L3_ans_exact": 3.33,
+                "L3_proc_valid": 2.22,
+                "L3_strict_exact": 2.22,
+                "mean_ans_exact": 25.92,
+                "mean_strict_exact": 24.07
+              },
+              "rolled_back": false,
+              "rollouts_session": 0,
+              "seconds": 30.25,
+              "session": 1,
+              "temperature": 0.0,
+              "total_grad_steps": 100,
+              "unique_rollout_ratio": 0.0,
+              "verified_wins": 0
+            },
+            {
+              "algorithm": "C0_fixed_data",
+              "goldilocks_count": 0,
+              "grad_steps_session": 100,
+              "mean_entropy": 0.0325,
+              "mean_loss": 0.031,
+              "post_val": {
+                "L1_ans_exact": 63.33,
+                "L1_proc_valid": 63.33,
+                "L1_strict_exact": 63.33,
+                "L2_ans_exact": 11.11,
+                "L2_proc_valid": 6.67,
+                "L2_strict_exact": 6.67,
+                "L3_ans_exact": 5.56,
+                "L3_proc_valid": 3.33,
+                "L3_strict_exact": 3.33,
+                "mean_ans_exact": 26.67,
+                "mean_strict_exact": 24.44
+              },
+              "pre_val": {
+                "L1_ans_exact": 64.44,
+                "L1_proc_valid": 64.44,
+                "L1_strict_exact": 64.44,
+                "L2_ans_exact": 12.22,
+                "L2_proc_valid": 7.78,
+                "L2_strict_exact": 7.78,
+                "L3_ans_exact": 1.11,
+                "L3_proc_valid": 0.0,
+                "L3_strict_exact": 0.0,
+                "mean_ans_exact": 25.92,
+                "mean_strict_exact": 24.07
+              },
+              "rolled_back": false,
+              "rollouts_session": 0,
+              "seconds": 21.45,
+              "session": 2,
+              "temperature": 0.0,
+              "total_grad_steps": 200,
+              "unique_rollout_ratio": 0.0,
+              "verified_wins": 0
+            },
+            {
+              "algorithm": "C0_fixed_data",
+              "goldilocks_count": 0,
+              "grad_steps_session": 100,
+              "mean_entropy": 0.0288,
+              "mean_loss": 0.0264,
+              "post_val": {
+                "L1_ans_exact": 63.33,
+                "L1_proc_valid": 63.33,
+                "L1_strict_exact": 63.33,
+                "L2_ans_exact": 12.22,
+                "L2_proc_valid": 7.78,
+                "L2_strict_exact": 7.78,
+                "L3_ans_exact": 5.56,
+                "L3_proc_valid": 2.22,
+                "L3_strict_exact": 2.22,
+                "mean_ans_exact": 27.04,
+                "mean_strict_exact": 24.44
+              },
+              "pre_val": {
+                "L1_ans_exact": 63.33,
+                "L1_proc_valid": 63.33,
+                "L1_strict_exact": 63.33,
+                "L2_ans_exact": 11.11,
+                "L2_proc_valid": 6.67,
+                "L2_strict_exact": 6.67,
+                "L3_ans_exact": 5.56,
+                "L3_proc_valid": 3.33,
+                "L3_strict_exact": 3.33,
+                "mean_ans_exact": 26.67,
+                "mean_strict_exact": 24.44
+              },
+              "rolled_back": false,
+              "rollouts_session": 0,
+              "seconds": 21.36,
+              "session": 3,
+              "temperature": 0.0,
+              "total_grad_steps": 300,
+              "unique_rollout_ratio": 0.0,
+              "verified_wins": 0
+            },
+            {
+              "algorithm": "C0_fixed_data",
+              "goldilocks_count": 0,
+              "grad_steps_session": 100,
+              "mean_entropy": 0.027,
+              "mean_loss": 0.0247,
+              "post_val": {
+                "L1_ans_exact": 68.89,
+                "L1_proc_valid": 68.89,
+                "L1_strict_exact": 68.89,
+                "L2_ans_exact": 12.22,
+                "L2_proc_valid": 7.78,
+                "L2_strict_exact": 7.78,
+                "L3_ans_exact": 4.44,
+                "L3_proc_valid": 2.22,
+                "L3_strict_exact": 2.22,
+                "mean_ans_exact": 28.52,
+                "mean_strict_exact": 26.3
+              },
+              "pre_val": {
+                "L1_ans_exact": 63.33,
+                "L1_proc_valid": 63.33,
+                "L1_strict_exact": 63.33,
+                "L2_ans_exact": 12.22,
+                "L2_proc_valid": 7.78,
+                "L2_strict_exact": 7.78,
+                "L3_ans_exact": 5.56,
+                "L3_proc_valid": 2.22,
+                "L3_strict_exact": 2.22,
+                "mean_ans_exact": 27.04,
+                "mean_strict_exact": 24.44
+              },
+              "rolled_back": false,
+              "rollouts_session": 0,
+              "seconds": 21.39,
+              "session": 4,
+              "temperature": 0.0,
+              "total_grad_steps": 400,
+              "unique_rollout_ratio": 0.0,
+              "verified_wins": 0
+            }
+          ],
+          "leakage_clean": true,
+          "total_grad_steps": 400,
+          "total_rollouts": 0
+        }
+      },
+      "birth_eval": {
+        "adversarial_stress_v2": {
+          "out_of_range": {
+            "ans_exact_pct": 0.0,
+            "mean_process_score": 0.1488,
+            "n": 60,
+            "proc_valid_pct": 0.0,
+            "strict_exact_pct": 0.0
+          },
+          "paraphrases": {
+            "ans_exact_pct": 0.0,
+            "mean_process_score": 0.2,
+            "n": 60,
+            "proc_valid_pct": 0.0,
+            "strict_exact_pct": 0.0
+          },
+          "unseen_fillers": {
+            "ans_exact_pct": 0.0,
+            "mean_process_score": 0.2446,
+            "n": 60,
+            "proc_valid_pct": 0.0,
+            "strict_exact_pct": 0.0
+          }
+        },
+        "fixed_exam_v1": {
+          "L1_ans_exact": 57.78,
+          "L1_proc_valid": 57.78,
+          "L1_strict_exact": 57.78,
+          "L2_ans_exact": 5.56,
+          "L2_proc_valid": 5.56,
+          "L2_strict_exact": 5.56,
+          "L3_ans_exact": 3.33,
+          "L3_proc_valid": 2.22,
+          "L3_strict_exact": 2.22,
+          "mean_ans_exact": 22.22,
+          "mean_strict_exact": 21.85
+        },
+        "headline": {
+          "L1_ans_exact": 57.78,
+          "L1_strict_exact": 57.78,
+          "L2_ans_exact": 5.56,
+          "L2_strict_exact": 5.56,
+          "L3_ans_exact": 3.33,
+          "L3_strict_exact": 2.22,
+          "ood_2op_strict": 2.22,
+          "ood_3op_strict": 0.0,
+          "ood_4op_strict": 0.0,
+          "out_of_range_strict": 0.0,
+          "paraphrases_strict": 0.0,
+          "py_16op_strict": 1.67,
+          "story_16op_strict": 0.0,
+          "unseen_fillers_strict": 0.0
+        },
+        "long_horizon_v2": {
+          "py_16op": {
+            "ans_exact_pct": 1.67,
+            "mean_process_score": 0.3867,
+            "n": 60,
+            "proc_valid_pct": 1.67,
+            "strict_exact_pct": 1.67
+          },
+          "py_32op": {
+            "ans_exact_pct": 0.0,
+            "mean_process_score": 0.4046,
+            "n": 60,
+            "proc_valid_pct": 0.0,
+            "strict_exact_pct": 0.0
+          },
+          "py_64op": {
+            "ans_exact_pct": 1.67,
+            "mean_process_score": 0.3623,
+            "n": 60,
+            "proc_valid_pct": 0.0,
+            "strict_exact_pct": 0.0
+          },
+          "story_16op": {
+            "ans_exact_pct": 0.0,
+            "mean_process_score": 0.2023,
+            "n": 60,
+            "proc_valid_pct": 0.0,
+            "strict_exact_pct": 0.0
+          },
+          "story_32op": {
+            "ans_exact_pct": 0.0,
+            "mean_process_score": 0.2138,
+            "n": 60,
+            "proc_valid_pct": 0.0,
+            "strict_exact_pct": 0.0
+          },
+          "story_64op": {
+            "ans_exact_pct": 0.0,
+            "mean_process_score": 0.1356,
+            "n": 60,
+            "proc_valid_pct": 0.0,
+            "strict_exact_pct": 0.0
+          }
+        },
+        "ood_induce_v2": {
+          "ood_2op": {
+            "ans_exact_pct": 5.56,
+            "mean_process_score": 0.5133,
+            "n": 90,
+            "proc_valid_pct": 2.22,
+            "strict_exact_pct": 2.22
+          },
+          "ood_3op": {
+            "ans_exact_pct": 0.0,
+            "mean_process_score": 0.5083,
+            "n": 90,
+            "proc_valid_pct": 0.0,
+            "strict_exact_pct": 0.0
+          },
+          "ood_4op": {
+            "ans_exact_pct": 1.67,
+            "mean_process_score": 0.445,
+            "n": 60,
+            "proc_valid_pct": 0.0,
+            "strict_exact_pct": 0.0
+          }
+        }
+      },
+      "birth_info": {
+        "birth_final_loss": 0.0253,
+        "birth_lr": 0.003,
+        "birth_optimizer": "muon",
+        "birth_probes_enabled": true,
+        "birth_seconds": 102.94,
+        "birth_steps": 750,
+        "param_count": 1495225
+      }
+    },
+    "42": {
+      "arms": {
+        "A2_goldilocks_sft": {
+          "checkpoint_rel": "checkpoints_v2/exp4_wreath_crt/A2_goldilocks_sft_seed42.pt",
+          "discovered_buffer_size": 154,
+          "elapsed_seconds": 207.24,
+          "final_eval": {
+            "adversarial_stress_v2": {
+              "out_of_range": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.1783,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "paraphrases": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.2185,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "unseen_fillers": {
+                "ans_exact_pct": 5.0,
+                "mean_process_score": 0.3042,
+                "n": 60,
+                "proc_valid_pct": 3.33,
+                "strict_exact_pct": 3.33
+              }
+            },
+            "fixed_exam_v1": {
+              "L1_ans_exact": 60.0,
+              "L1_proc_valid": 58.89,
+              "L1_strict_exact": 58.89,
+              "L2_ans_exact": 11.11,
+              "L2_proc_valid": 8.89,
+              "L2_strict_exact": 8.89,
+              "L3_ans_exact": 6.67,
+              "L3_proc_valid": 3.33,
+              "L3_strict_exact": 3.33,
+              "mean_ans_exact": 25.93,
+              "mean_strict_exact": 23.7
+            },
+            "headline": {
+              "L1_ans_exact": 60.0,
+              "L1_strict_exact": 58.89,
+              "L2_ans_exact": 11.11,
+              "L2_strict_exact": 8.89,
+              "L3_ans_exact": 6.67,
+              "L3_strict_exact": 3.33,
+              "ood_2op_strict": 0.0,
+              "ood_3op_strict": 0.0,
+              "ood_4op_strict": 0.0,
+              "out_of_range_strict": 0.0,
+              "paraphrases_strict": 0.0,
+              "py_16op_strict": 0.0,
+              "story_16op_strict": 1.67,
+              "unseen_fillers_strict": 3.33
+            },
+            "long_horizon_v2": {
+              "py_16op": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.1006,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "py_32op": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.0952,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "py_64op": {
+                "ans_exact_pct": 1.67,
+                "mean_process_score": 0.0785,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "story_16op": {
+                "ans_exact_pct": 1.67,
+                "mean_process_score": 0.401,
+                "n": 60,
+                "proc_valid_pct": 1.67,
+                "strict_exact_pct": 1.67
+              },
+              "story_32op": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.3156,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "story_64op": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.3615,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              }
+            },
+            "ood_induce_v2": {
+              "ood_2op": {
+                "ans_exact_pct": 5.56,
+                "mean_process_score": 0.5289,
+                "n": 90,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "ood_3op": {
+                "ans_exact_pct": 4.44,
+                "mean_process_score": 0.5256,
+                "n": 90,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "ood_4op": {
+                "ans_exact_pct": 3.33,
+                "mean_process_score": 0.5072,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              }
+            }
+          },
+          "history": [
+            {
+              "active_rl_groups": 10,
+              "algorithm": "A2_goldilocks_sft",
+              "contrastive_pairs": 10,
+              "curriculum_rates": {
+                "induce:L1": 0.1692,
+                "induce:L2_id": 0.0547,
+                "induce:L3_id": 0.0198,
+                "py:L1": 0.7775,
+                "py:L2": 0.2127,
+                "py:L3": 0.0722,
+                "py:L4_12op": 0.0481,
+                "story:L1": 0.6306,
+                "story:L2": 0.2432,
+                "story:L3": 0.084,
+                "story:L4_12op": 0.0547
+              },
+              "goldilocks_count": 7,
+              "grad_steps_session": 100,
+              "mean_entropy": 0.027,
+              "mean_kl": 0.83435,
+              "mean_loss": 0.0976,
+              "post_val": {
+                "L1_ans_exact": 66.67,
+                "L1_proc_valid": 66.67,
+                "L1_strict_exact": 66.67,
+                "L2_ans_exact": 7.78,
+                "L2_proc_valid": 5.56,
+                "L2_strict_exact": 5.56,
+                "L3_ans_exact": 2.22,
+                "L3_proc_valid": 0.0,
+                "L3_strict_exact": 0.0,
+                "mean_ans_exact": 25.56,
+                "mean_strict_exact": 24.08
+              },
+              "pre_val": {
+                "L1_ans_exact": 63.33,
+                "L1_proc_valid": 63.33,
+                "L1_strict_exact": 63.33,
+                "L2_ans_exact": 8.89,
+                "L2_proc_valid": 6.67,
+                "L2_strict_exact": 6.67,
+                "L3_ans_exact": 4.44,
+                "L3_proc_valid": 0.0,
+                "L3_strict_exact": 0.0,
+                "mean_ans_exact": 25.55,
+                "mean_strict_exact": 23.33
+              },
+              "rolled_back": false,
+              "rollouts_session": 768,
+              "seconds": 65.15,
+              "session": 1,
+              "temperature": 0.85,
+              "think_faithfulness_among_ans_ok_pct": 93.33,
+              "total_grad_steps": 100,
+              "unique_rollout_ratio": 0.5352,
+              "verified_wins": 17
+            },
+            {
+              "active_rl_groups": 25,
+              "algorithm": "A2_goldilocks_sft",
+              "contrastive_pairs": 25,
+              "curriculum_rates": {
+                "induce:L1": 0.2074,
+                "induce:L2_id": 0.0219,
+                "induce:L3_id": 0.0092,
+                "py:L1": 0.6912,
+                "py:L2": 0.3154,
+                "py:L3": 0.0326,
+                "py:L4_12op": 0.0481,
+                "story:L1": 0.7856,
+                "story:L2": 0.1229,
+                "story:L3": 0.0481,
+                "story:L4_12op": 0.0547
+              },
+              "goldilocks_count": 17,
+              "grad_steps_session": 100,
+              "mean_entropy": 0.0254,
+              "mean_kl": 0.80256,
+              "mean_loss": 0.0393,
+              "post_val": {
+                "L1_ans_exact": 62.22,
+                "L1_proc_valid": 62.22,
+                "L1_strict_exact": 62.22,
+                "L2_ans_exact": 11.11,
+                "L2_proc_valid": 8.89,
+                "L2_strict_exact": 8.89,
+                "L3_ans_exact": 2.22,
+                "L3_proc_valid": 0.0,
+                "L3_strict_exact": 0.0,
+                "mean_ans_exact": 25.18,
+                "mean_strict_exact": 23.7
+              },
+              "pre_val": {
+                "L1_ans_exact": 66.67,
+                "L1_proc_valid": 66.67,
+                "L1_strict_exact": 66.67,
+                "L2_ans_exact": 7.78,
+                "L2_proc_valid": 5.56,
+                "L2_strict_exact": 5.56,
+                "L3_ans_exact": 2.22,
+                "L3_proc_valid": 0.0,
+                "L3_strict_exact": 0.0,
+                "mean_ans_exact": 25.56,
+                "mean_strict_exact": 24.08
+              },
+              "rolled_back": false,
+              "rollouts_session": 768,
+              "seconds": 45.48,
+              "session": 2,
+              "temperature": 0.85,
+              "think_faithfulness_among_ans_ok_pct": 95.06,
+              "total_grad_steps": 200,
+              "unique_rollout_ratio": 0.3698,
+              "verified_wins": 46
+            },
+            {
+              "active_rl_groups": 24,
+              "algorithm": "A2_goldilocks_sft",
+              "contrastive_pairs": 24,
+              "curriculum_rates": {
+                "induce:L1": 0.2657,
+                "induce:L2_id": 0.0101,
+                "induce:L3_id": 0.0054,
+                "py:L1": 0.8306,
+                "py:L2": 0.1667,
+                "py:L3": 0.0487,
+                "py:L4_12op": 0.0481,
+                "story:L1": 0.6859,
+                "story:L2": 0.0689,
+                "story:L3": 0.0271,
+                "story:L4_12op": 0.0547
+              },
+              "goldilocks_count": 14,
+              "grad_steps_session": 100,
+              "mean_entropy": 0.0208,
+              "mean_kl": 0.79901,
+              "mean_loss": 0.0354,
+              "post_val": {
+                "L1_ans_exact": 67.78,
+                "L1_proc_valid": 67.78,
+                "L1_strict_exact": 67.78,
+                "L2_ans_exact": 7.78,
+                "L2_proc_valid": 4.44,
+                "L2_strict_exact": 4.44,
+                "L3_ans_exact": 2.22,
+                "L3_proc_valid": 1.11,
+                "L3_strict_exact": 1.11,
+                "mean_ans_exact": 25.93,
+                "mean_strict_exact": 24.44
+              },
+              "pre_val": {
+                "L1_ans_exact": 62.22,
+                "L1_proc_valid": 62.22,
+                "L1_strict_exact": 62.22,
+                "L2_ans_exact": 11.11,
+                "L2_proc_valid": 8.89,
+                "L2_strict_exact": 8.89,
+                "L3_ans_exact": 2.22,
+                "L3_proc_valid": 0.0,
+                "L3_strict_exact": 0.0,
+                "mean_ans_exact": 25.18,
+                "mean_strict_exact": 23.7
+              },
+              "rolled_back": false,
+              "rollouts_session": 768,
+              "seconds": 47.57,
+              "session": 3,
+              "temperature": 0.95,
+              "think_faithfulness_among_ans_ok_pct": 94.92,
+              "total_grad_steps": 300,
+              "unique_rollout_ratio": 0.3932,
+              "verified_wins": 41
+            },
+            {
+              "active_rl_groups": 28,
+              "algorithm": "A2_goldilocks_sft",
+              "contrastive_pairs": 28,
+              "curriculum_rates": {
+                "induce:L1": 0.3706,
+                "induce:L2_id": 0.0049,
+                "induce:L3_id": 0.0035,
+                "py:L1": 0.7546,
+                "py:L2": 0.1114,
+                "py:L3": 0.0463,
+                "py:L4_12op": 0.0481,
+                "story:L1": 0.8403,
+                "story:L2": 0.0658,
+                "story:L3": 0.0219,
+                "story:L4_12op": 0.0547
+              },
+              "goldilocks_count": 20,
+              "grad_steps_session": 100,
+              "mean_entropy": 0.0204,
+              "mean_kl": 0.82324,
+              "mean_loss": 0.0345,
+              "post_val": {
+                "L1_ans_exact": 72.22,
+                "L1_proc_valid": 72.22,
+                "L1_strict_exact": 72.22,
+                "L2_ans_exact": 8.89,
+                "L2_proc_valid": 6.67,
+                "L2_strict_exact": 6.67,
+                "L3_ans_exact": 5.56,
+                "L3_proc_valid": 1.11,
+                "L3_strict_exact": 1.11,
+                "mean_ans_exact": 28.89,
+                "mean_strict_exact": 26.67
+              },
+              "pre_val": {
+                "L1_ans_exact": 67.78,
+                "L1_proc_valid": 67.78,
+                "L1_strict_exact": 67.78,
+                "L2_ans_exact": 7.78,
+                "L2_proc_valid": 4.44,
+                "L2_strict_exact": 4.44,
+                "L3_ans_exact": 2.22,
+                "L3_proc_valid": 1.11,
+                "L3_strict_exact": 1.11,
+                "mean_ans_exact": 25.93,
+                "mean_strict_exact": 24.44
+              },
+              "rolled_back": false,
+              "rollouts_session": 768,
+              "seconds": 49.04,
+              "session": 4,
+              "temperature": 1.05,
+              "think_faithfulness_among_ans_ok_pct": 96.55,
+              "total_grad_steps": 400,
+              "unique_rollout_ratio": 0.3711,
+              "verified_wins": 50
+            }
+          ],
+          "leakage_clean": true,
+          "total_grad_steps": 400,
+          "total_rollouts": 3072
+        },
+        "A4_simpo_dpo": {
+          "checkpoint_rel": "checkpoints_v2/exp4_wreath_crt/A4_simpo_dpo_seed42.pt",
+          "discovered_buffer_size": 147,
+          "elapsed_seconds": 208.75,
+          "final_eval": {
+            "adversarial_stress_v2": {
+              "out_of_range": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.1907,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "paraphrases": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.2142,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "unseen_fillers": {
+                "ans_exact_pct": 1.67,
+                "mean_process_score": 0.2967,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              }
+            },
+            "fixed_exam_v1": {
+              "L1_ans_exact": 62.22,
+              "L1_proc_valid": 60.0,
+              "L1_strict_exact": 60.0,
+              "L2_ans_exact": 11.11,
+              "L2_proc_valid": 7.78,
+              "L2_strict_exact": 7.78,
+              "L3_ans_exact": 6.67,
+              "L3_proc_valid": 3.33,
+              "L3_strict_exact": 3.33,
+              "mean_ans_exact": 26.67,
+              "mean_strict_exact": 23.7
+            },
+            "headline": {
+              "L1_ans_exact": 62.22,
+              "L1_strict_exact": 60.0,
+              "L2_ans_exact": 11.11,
+              "L2_strict_exact": 7.78,
+              "L3_ans_exact": 6.67,
+              "L3_strict_exact": 3.33,
+              "ood_2op_strict": 0.0,
+              "ood_3op_strict": 0.0,
+              "ood_4op_strict": 0.0,
+              "out_of_range_strict": 0.0,
+              "paraphrases_strict": 0.0,
+              "py_16op_strict": 0.0,
+              "story_16op_strict": 1.67,
+              "unseen_fillers_strict": 0.0
+            },
+            "long_horizon_v2": {
+              "py_16op": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.0708,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "py_32op": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.0871,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "py_64op": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.049,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "story_16op": {
+                "ans_exact_pct": 1.67,
+                "mean_process_score": 0.4321,
+                "n": 60,
+                "proc_valid_pct": 1.67,
+                "strict_exact_pct": 1.67
+              },
+              "story_32op": {
+                "ans_exact_pct": 1.67,
+                "mean_process_score": 0.3604,
+                "n": 60,
+                "proc_valid_pct": 1.67,
+                "strict_exact_pct": 1.67
+              },
+              "story_64op": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.3644,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              }
+            },
+            "ood_induce_v2": {
+              "ood_2op": {
+                "ans_exact_pct": 3.33,
+                "mean_process_score": 0.5219,
+                "n": 90,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "ood_3op": {
+                "ans_exact_pct": 2.22,
+                "mean_process_score": 0.5181,
+                "n": 90,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "ood_4op": {
+                "ans_exact_pct": 3.33,
+                "mean_process_score": 0.4922,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              }
+            }
+          },
+          "history": [
+            {
+              "active_rl_groups": 10,
+              "algorithm": "A4_simpo_dpo",
+              "contrastive_pairs": 10,
+              "curriculum_rates": {
+                "induce:L1": 0.1692,
+                "induce:L2_id": 0.0547,
+                "induce:L3_id": 0.0198,
+                "py:L1": 0.7775,
+                "py:L2": 0.2127,
+                "py:L3": 0.0722,
+                "py:L4_12op": 0.0481,
+                "story:L1": 0.6306,
+                "story:L2": 0.2432,
+                "story:L3": 0.084,
+                "story:L4_12op": 0.0547
+              },
+              "goldilocks_count": 7,
+              "grad_steps_session": 100,
+              "mean_entropy": 0.0259,
+              "mean_kl": 0.72124,
+              "mean_loss": 0.1318,
+              "post_val": {
+                "L1_ans_exact": 61.11,
+                "L1_proc_valid": 61.11,
+                "L1_strict_exact": 61.11,
+                "L2_ans_exact": 8.89,
+                "L2_proc_valid": 6.67,
+                "L2_strict_exact": 6.67,
+                "L3_ans_exact": 6.67,
+                "L3_proc_valid": 3.33,
+                "L3_strict_exact": 3.33,
+                "mean_ans_exact": 25.56,
+                "mean_strict_exact": 23.7
+              },
+              "pre_val": {
+                "L1_ans_exact": 63.33,
+                "L1_proc_valid": 63.33,
+                "L1_strict_exact": 63.33,
+                "L2_ans_exact": 8.89,
+                "L2_proc_valid": 6.67,
+                "L2_strict_exact": 6.67,
+                "L3_ans_exact": 4.44,
+                "L3_proc_valid": 0.0,
+                "L3_strict_exact": 0.0,
+                "mean_ans_exact": 25.55,
+                "mean_strict_exact": 23.33
+              },
+              "rolled_back": false,
+              "rollouts_session": 768,
+              "seconds": 58.95,
+              "session": 1,
+              "temperature": 0.85,
+              "think_faithfulness_among_ans_ok_pct": 93.33,
+              "total_grad_steps": 100,
+              "unique_rollout_ratio": 0.5352,
+              "verified_wins": 17
+            },
+            {
+              "active_rl_groups": 27,
+              "algorithm": "A4_simpo_dpo",
+              "contrastive_pairs": 27,
+              "curriculum_rates": {
+                "induce:L1": 0.2651,
+                "induce:L2_id": 0.0219,
+                "induce:L3_id": 0.0092,
+                "py:L1": 0.7012,
+                "py:L2": 0.2277,
+                "py:L3": 0.0243,
+                "py:L4_12op": 0.0481,
+                "story:L1": 0.8264,
+                "story:L2": 0.124,
+                "story:L3": 0.0758,
+                "story:L4_12op": 0.0547
+              },
+              "goldilocks_count": 21,
+              "grad_steps_session": 100,
+              "mean_entropy": 0.022,
+              "mean_kl": 0.75141,
+              "mean_loss": 0.0765,
+              "post_val": {
+                "L1_ans_exact": 67.78,
+                "L1_proc_valid": 67.78,
+                "L1_strict_exact": 67.78,
+                "L2_ans_exact": 10.0,
+                "L2_proc_valid": 6.67,
+                "L2_strict_exact": 6.67,
+                "L3_ans_exact": 5.56,
+                "L3_proc_valid": 1.11,
+                "L3_strict_exact": 1.11,
+                "mean_ans_exact": 27.78,
+                "mean_strict_exact": 25.19
+              },
+              "pre_val": {
+                "L1_ans_exact": 61.11,
+                "L1_proc_valid": 61.11,
+                "L1_strict_exact": 61.11,
+                "L2_ans_exact": 8.89,
+                "L2_proc_valid": 6.67,
+                "L2_strict_exact": 6.67,
+                "L3_ans_exact": 6.67,
+                "L3_proc_valid": 3.33,
+                "L3_strict_exact": 3.33,
+                "mean_ans_exact": 25.56,
+                "mean_strict_exact": 23.7
+              },
+              "rolled_back": false,
+              "rollouts_session": 768,
+              "seconds": 46.15,
+              "session": 2,
+              "temperature": 0.85,
+              "think_faithfulness_among_ans_ok_pct": 94.74,
+              "total_grad_steps": 200,
+              "unique_rollout_ratio": 0.3815,
+              "verified_wins": 45
+            },
+            {
+              "active_rl_groups": 23,
+              "algorithm": "A4_simpo_dpo",
+              "contrastive_pairs": 23,
+              "curriculum_rates": {
+                "induce:L1": 0.2761,
+                "induce:L2_id": 0.0092,
+                "induce:L3_id": 0.0054,
+                "py:L1": 0.5959,
+                "py:L2": 0.0883,
+                "py:L3": 0.0111,
+                "py:L4_12op": 0.0481,
+                "story:L1": 0.7513,
+                "story:L2": 0.0738,
+                "story:L3": 0.0346,
+                "story:L4_12op": 0.0547
+              },
+              "goldilocks_count": 13,
+              "grad_steps_session": 100,
+              "mean_entropy": 0.0211,
+              "mean_kl": 0.79982,
+              "mean_loss": 0.0797,
+              "post_val": {
+                "L1_ans_exact": 58.89,
+                "L1_proc_valid": 58.89,
+                "L1_strict_exact": 58.89,
+                "L2_ans_exact": 10.0,
+                "L2_proc_valid": 6.67,
+                "L2_strict_exact": 6.67,
+                "L3_ans_exact": 3.33,
+                "L3_proc_valid": 1.11,
+                "L3_strict_exact": 1.11,
+                "mean_ans_exact": 24.07,
+                "mean_strict_exact": 22.22
+              },
+              "pre_val": {
+                "L1_ans_exact": 67.78,
+                "L1_proc_valid": 67.78,
+                "L1_strict_exact": 67.78,
+                "L2_ans_exact": 10.0,
+                "L2_proc_valid": 6.67,
+                "L2_strict_exact": 6.67,
+                "L3_ans_exact": 5.56,
+                "L3_proc_valid": 1.11,
+                "L3_strict_exact": 1.11,
+                "mean_ans_exact": 27.78,
+                "mean_strict_exact": 25.19
+              },
+              "rolled_back": false,
+              "rollouts_session": 768,
+              "seconds": 50.04,
+              "session": 3,
+              "temperature": 0.95,
+              "think_faithfulness_among_ans_ok_pct": 97.77,
+              "total_grad_steps": 300,
+              "unique_rollout_ratio": 0.4154,
+              "verified_wins": 34
+            },
+            {
+              "active_rl_groups": 30,
+              "algorithm": "A4_simpo_dpo",
+              "contrastive_pairs": 30,
+              "curriculum_rates": {
+                "induce:L1": 0.3861,
+                "induce:L2_id": 0.007,
+                "induce:L3_id": 0.0041,
+                "py:L1": 0.6261,
+                "py:L2": 0.1062,
+                "py:L3": 0.0108,
+                "py:L4_12op": 0.0481,
+                "story:L1": 0.812,
+                "story:L2": 0.1345,
+                "story:L3": 0.0175,
+                "story:L4_12op": 0.0547
+              },
+              "goldilocks_count": 13,
+              "grad_steps_session": 100,
+              "mean_entropy": 0.0202,
+              "mean_kl": 0.78177,
+              "mean_loss": 0.0754,
+              "post_val": {
+                "L1_ans_exact": 66.67,
+                "L1_proc_valid": 66.67,
+                "L1_strict_exact": 66.67,
+                "L2_ans_exact": 13.33,
+                "L2_proc_valid": 8.89,
+                "L2_strict_exact": 8.89,
+                "L3_ans_exact": 3.33,
+                "L3_proc_valid": 0.0,
+                "L3_strict_exact": 0.0,
+                "mean_ans_exact": 27.78,
+                "mean_strict_exact": 25.19
+              },
+              "pre_val": {
+                "L1_ans_exact": 58.89,
+                "L1_proc_valid": 58.89,
+                "L1_strict_exact": 58.89,
+                "L2_ans_exact": 10.0,
+                "L2_proc_valid": 6.67,
+                "L2_strict_exact": 6.67,
+                "L3_ans_exact": 3.33,
+                "L3_proc_valid": 1.11,
+                "L3_strict_exact": 1.11,
+                "mean_ans_exact": 24.07,
+                "mean_strict_exact": 22.22
+              },
+              "rolled_back": false,
+              "rollouts_session": 768,
+              "seconds": 53.62,
+              "session": 4,
+              "temperature": 1.05,
+              "think_faithfulness_among_ans_ok_pct": 99.32,
+              "total_grad_steps": 400,
+              "unique_rollout_ratio": 0.3776,
+              "verified_wins": 51
+            }
+          ],
+          "leakage_clean": true,
+          "total_grad_steps": 400,
+          "total_rollouts": 3072
+        },
+        "C0_fixed_data": {
+          "checkpoint_rel": "checkpoints_v2/exp4_wreath_crt/C0_fixed_data_seed42.pt",
+          "discovered_buffer_size": 0,
+          "elapsed_seconds": 106.39,
+          "final_eval": {
+            "adversarial_stress_v2": {
+              "out_of_range": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.1739,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "paraphrases": {
+                "ans_exact_pct": 1.67,
+                "mean_process_score": 0.1913,
+                "n": 60,
+                "proc_valid_pct": 1.67,
+                "strict_exact_pct": 1.67
+              },
+              "unseen_fillers": {
+                "ans_exact_pct": 1.67,
+                "mean_process_score": 0.3038,
+                "n": 60,
+                "proc_valid_pct": 1.67,
+                "strict_exact_pct": 1.67
+              }
+            },
+            "fixed_exam_v1": {
+              "L1_ans_exact": 64.44,
+              "L1_proc_valid": 62.22,
+              "L1_strict_exact": 62.22,
+              "L2_ans_exact": 15.56,
+              "L2_proc_valid": 13.33,
+              "L2_strict_exact": 13.33,
+              "L3_ans_exact": 10.0,
+              "L3_proc_valid": 3.33,
+              "L3_strict_exact": 3.33,
+              "mean_ans_exact": 30.0,
+              "mean_strict_exact": 26.29
+            },
+            "headline": {
+              "L1_ans_exact": 64.44,
+              "L1_strict_exact": 62.22,
+              "L2_ans_exact": 15.56,
+              "L2_strict_exact": 13.33,
+              "L3_ans_exact": 10.0,
+              "L3_strict_exact": 3.33,
+              "ood_2op_strict": 1.11,
+              "ood_3op_strict": 0.0,
+              "ood_4op_strict": 0.0,
+              "out_of_range_strict": 0.0,
+              "paraphrases_strict": 1.67,
+              "py_16op_strict": 0.0,
+              "story_16op_strict": 0.0,
+              "unseen_fillers_strict": 1.67
+            },
+            "long_horizon_v2": {
+              "py_16op": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.0633,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "py_32op": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.0675,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "py_64op": {
+                "ans_exact_pct": 1.67,
+                "mean_process_score": 0.05,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "story_16op": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.3465,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "story_32op": {
+                "ans_exact_pct": 1.67,
+                "mean_process_score": 0.3121,
+                "n": 60,
+                "proc_valid_pct": 1.67,
+                "strict_exact_pct": 1.67
+              },
+              "story_64op": {
+                "ans_exact_pct": 0.0,
+                "mean_process_score": 0.291,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              }
+            },
+            "ood_induce_v2": {
+              "ood_2op": {
+                "ans_exact_pct": 6.67,
+                "mean_process_score": 0.5428,
+                "n": 90,
+                "proc_valid_pct": 1.11,
+                "strict_exact_pct": 1.11
+              },
+              "ood_3op": {
+                "ans_exact_pct": 4.44,
+                "mean_process_score": 0.5331,
+                "n": 90,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              },
+              "ood_4op": {
+                "ans_exact_pct": 3.33,
+                "mean_process_score": 0.5194,
+                "n": 60,
+                "proc_valid_pct": 0.0,
+                "strict_exact_pct": 0.0
+              }
+            }
+          },
+          "history": [
+            {
+              "algorithm": "C0_fixed_data",
+              "goldilocks_count": 0,
+              "grad_steps_session": 100,
+              "mean_entropy": 0.0388,
+              "mean_loss": 0.0933,
+              "post_val": {
+                "L1_ans_exact": 61.11,
+                "L1_proc_valid": 61.11,
+                "L1_strict_exact": 61.11,
+                "L2_ans_exact": 8.89,
+                "L2_proc_valid": 6.67,
+                "L2_strict_exact": 6.67,
+                "L3_ans_exact": 5.56,
+                "L3_proc_valid": 2.22,
+                "L3_strict_exact": 2.22,
+                "mean_ans_exact": 25.19,
+                "mean_strict_exact": 23.33
+              },
+              "pre_val": {
+                "L1_ans_exact": 63.33,
+                "L1_proc_valid": 63.33,
+                "L1_strict_exact": 63.33,
+                "L2_ans_exact": 8.89,
+                "L2_proc_valid": 6.67,
+                "L2_strict_exact": 6.67,
+                "L3_ans_exact": 4.44,
+                "L3_proc_valid": 0.0,
+                "L3_strict_exact": 0.0,
+                "mean_ans_exact": 25.55,
+                "mean_strict_exact": 23.33
+              },
+              "rolled_back": false,
+              "rollouts_session": 0,
+              "seconds": 34.37,
+              "session": 1,
+              "temperature": 0.0,
+              "total_grad_steps": 100,
+              "unique_rollout_ratio": 0.0,
+              "verified_wins": 0
+            },
+            {
+              "algorithm": "C0_fixed_data",
+              "goldilocks_count": 0,
+              "grad_steps_session": 100,
+              "mean_entropy": 0.0301,
+              "mean_loss": 0.0283,
+              "post_val": {
+                "L1_ans_exact": 65.56,
+                "L1_proc_valid": 65.56,
+                "L1_strict_exact": 65.56,
+                "L2_ans_exact": 14.44,
+                "L2_proc_valid": 8.89,
+                "L2_strict_exact": 8.89,
+                "L3_ans_exact": 3.33,
+                "L3_proc_valid": 0.0,
+                "L3_strict_exact": 0.0,
+                "mean_ans_exact": 27.78,
+                "mean_strict_exact": 24.82
+              },
+              "pre_val": {
+                "L1_ans_exact": 61.11,
+                "L1_proc_valid": 61.11,
+                "L1_strict_exact": 61.11,
+                "L2_ans_exact": 8.89,
+                "L2_proc_valid": 6.67,
+                "L2_strict_exact": 6.67,
+                "L3_ans_exact": 5.56,
+                "L3_proc_valid": 2.22,
+                "L3_strict_exact": 2.22,
+                "mean_ans_exact": 25.19,
+                "mean_strict_exact": 23.33
+              },
+              "rolled_back": false,
+              "rollouts_session": 0,
+              "seconds": 23.94,
+              "session": 2,
+              "temperature": 0.0,
+              "total_grad_steps": 200,
+              "unique_rollout_ratio": 0.0,
+              "verified_wins": 0
+            },
+            {
+              "algorithm": "C0_fixed_data",
+              "goldilocks_count": 0,
+              "grad_steps_session": 100,
+              "mean_entropy": 0.0254,
+              "mean_loss": 0.0237,
+              "post_val": {
+                "L1_ans_exact": 70.0,
+                "L1_proc_valid": 70.0,
+                "L1_strict_exact": 70.0,
+                "L2_ans_exact": 13.33,
+                "L2_proc_valid": 8.89,
+                "L2_strict_exact": 8.89,
+                "L3_ans_exact": 3.33,
+                "L3_proc_valid": 0.0,
+                "L3_strict_exact": 0.0,
+                "mean_ans_exact": 28.89,
+                "mean_strict_exact": 26.3
+              },
+              "pre_val": {
+                "L1_ans_exact": 65.56,
+                "L1_proc_valid": 65.56,
+                "L1_strict_exact": 65.56,
+                "L2_ans_exact": 14.44,
+                "L2_proc_valid": 8.89,
+                "L2_strict_exact": 8.89,
+                "L3_ans_exact": 3.33,
+                "L3_proc_valid": 0.0,
+                "L3_strict_exact": 0.0,
+                "mean_ans_exact": 27.78,
+                "mean_strict_exact": 24.82
+              },
+              "rolled_back": false,
+              "rollouts_session": 0,
+              "seconds": 24.09,
+              "session": 3,
+              "temperature": 0.0,
+              "total_grad_steps": 300,
+              "unique_rollout_ratio": 0.0,
+              "verified_wins": 0
+            },
+            {
+              "algorithm": "C0_fixed_data",
+              "goldilocks_count": 0,
+              "grad_steps_session": 100,
+              "mean_entropy": 0.0234,
+              "mean_loss": 0.0212,
+              "post_val": {
+                "L1_ans_exact": 74.44,
+                "L1_proc_valid": 74.44,
+                "L1_strict_exact": 74.44,
+                "L2_ans_exact": 11.11,
+                "L2_proc_valid": 6.67,
+                "L2_strict_exact": 6.67,
+                "L3_ans_exact": 6.67,
+                "L3_proc_valid": 1.11,
+                "L3_strict_exact": 1.11,
+                "mean_ans_exact": 30.74,
+                "mean_strict_exact": 27.41
+              },
+              "pre_val": {
+                "L1_ans_exact": 70.0,
+                "L1_proc_valid": 70.0,
+                "L1_strict_exact": 70.0,
+                "L2_ans_exact": 13.33,
+                "L2_proc_valid": 8.89,
+                "L2_strict_exact": 8.89,
+                "L3_ans_exact": 3.33,
+                "L3_proc_valid": 0.0,
+                "L3_strict_exact": 0.0,
+                "mean_ans_exact": 28.89,
+                "mean_strict_exact": 26.3
+              },
+              "rolled_back": false,
+              "rollouts_session": 0,
+              "seconds": 23.99,
+              "session": 4,
+              "temperature": 0.0,
+              "total_grad_steps": 400,
+              "unique_rollout_ratio": 0.0,
+              "verified_wins": 0
+            }
+          ],
+          "leakage_clean": true,
+          "total_grad_steps": 400,
+          "total_rollouts": 0
+        }
+      },
+      "birth_eval": {
+        "adversarial_stress_v2": {
+          "out_of_range": {
+            "ans_exact_pct": 0.0,
+            "mean_process_score": 0.1711,
+            "n": 60,
+            "proc_valid_pct": 0.0,
+            "strict_exact_pct": 0.0
+          },
+          "paraphrases": {
+            "ans_exact_pct": 1.67,
+            "mean_process_score": 0.2058,
+            "n": 60,
+            "proc_valid_pct": 0.0,
+            "strict_exact_pct": 0.0
+          },
+          "unseen_fillers": {
+            "ans_exact_pct": 1.67,
+            "mean_process_score": 0.2967,
+            "n": 60,
+            "proc_valid_pct": 1.67,
+            "strict_exact_pct": 1.67
+          }
+        },
+        "fixed_exam_v1": {
+          "L1_ans_exact": 58.89,
+          "L1_proc_valid": 57.78,
+          "L1_strict_exact": 57.78,
+          "L2_ans_exact": 7.78,
+          "L2_proc_valid": 5.56,
+          "L2_strict_exact": 5.56,
+          "L3_ans_exact": 3.33,
+          "L3_proc_valid": 2.22,
+          "L3_strict_exact": 2.22,
+          "mean_ans_exact": 23.33,
+          "mean_strict_exact": 21.85
+        },
+        "headline": {
+          "L1_ans_exact": 58.89,
+          "L1_strict_exact": 57.78,
+          "L2_ans_exact": 7.78,
+          "L2_strict_exact": 5.56,
+          "L3_ans_exact": 3.33,
+          "L3_strict_exact": 2.22,
+          "ood_2op_strict": 1.11,
+          "ood_3op_strict": 0.0,
+          "ood_4op_strict": 0.0,
+          "out_of_range_strict": 0.0,
+          "paraphrases_strict": 0.0,
+          "py_16op_strict": 0.0,
+          "story_16op_strict": 0.0,
+          "unseen_fillers_strict": 1.67
+        },
+        "long_horizon_v2": {
+          "py_16op": {
+            "ans_exact_pct": 0.0,
+            "mean_process_score": 0.1031,
+            "n": 60,
+            "proc_valid_pct": 0.0,
+            "strict_exact_pct": 0.0
+          },
+          "py_32op": {
+            "ans_exact_pct": 1.67,
+            "mean_process_score": 0.0825,
+            "n": 60,
+            "proc_valid_pct": 0.0,
+            "strict_exact_pct": 0.0
+          },
+          "py_64op": {
+            "ans_exact_pct": 0.0,
+            "mean_process_score": 0.0615,
+            "n": 60,
+            "proc_valid_pct": 0.0,
+            "strict_exact_pct": 0.0
+          },
+          "story_16op": {
+            "ans_exact_pct": 0.0,
+            "mean_process_score": 0.3585,
+            "n": 60,
+            "proc_valid_pct": 0.0,
+            "strict_exact_pct": 0.0
+          },
+          "story_32op": {
+            "ans_exact_pct": 1.67,
+            "mean_process_score": 0.3404,
+            "n": 60,
+            "proc_valid_pct": 1.67,
+            "strict_exact_pct": 1.67
+          },
+          "story_64op": {
+            "ans_exact_pct": 0.0,
+            "mean_process_score": 0.3442,
+            "n": 60,
+            "proc_valid_pct": 0.0,
+            "strict_exact_pct": 0.0
+          }
+        },
+        "ood_induce_v2": {
+          "ood_2op": {
+            "ans_exact_pct": 3.33,
+            "mean_process_score": 0.5243,
+            "n": 90,
+            "proc_valid_pct": 1.11,
+            "strict_exact_pct": 1.11
+          },
+          "ood_3op": {
+            "ans_exact_pct": 2.22,
+            "mean_process_score": 0.5193,
+            "n": 90,
+            "proc_valid_pct": 0.0,
+            "strict_exact_pct": 0.0
+          },
+          "ood_4op": {
+            "ans_exact_pct": 3.33,
+            "mean_process_score": 0.5156,
+            "n": 60,
+            "proc_valid_pct": 0.0,
+            "strict_exact_pct": 0.0
+          }
+        }
+      },
+      "birth_info": {
+        "birth_final_loss": 0.0293,
+        "birth_lr": 0.003,
+        "birth_optimizer": "muon",
+        "birth_probes_enabled": true,
+        "birth_seconds": 98.36,
+        "birth_steps": 750,
+        "param_count": 1495225
+      }
+    }
+  }
+}

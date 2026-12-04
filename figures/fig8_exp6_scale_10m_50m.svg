@@ -1,0 +1,397 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 828" width="1180" height="828" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;">
+  <rect x="1" y="1" width="1178" height="826" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="590.0" y="34" text-anchor="middle" font-size="18.0" font-weight="800" fill="#0F172A">Figure 8: 1.5M-50M Scaling Law, Curated Bridge &amp; Saturated 12M RSI + Reliability (exp6)</text>
+  <text x="590.0" y="54" text-anchor="middle" font-size="11.2" fill="#475569">Monotonic +32.0 pp ID &amp; OOD-3/4op scaling on a 24 GB laptop; 12M saturates C0 L1 (0.00 pp), lifts U3 AUROC to 0.937 &amp; halves ECE to 0.134</text>
+  <text x="317.0" y="86" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F172A">(A) Part 6A: 1.5M-50M Scaling Law (DeltaNet, 4.5M tok)</text>
+  <text x="317.0" y="103" text-anchor="middle" font-size="10.0" fill="#475569">ID avg +32.0 pp &amp; strictly monotonic OOD-3op (2.2-&gt;12.2%) / OOD-4op (0.6-&gt;5.0%)</text>
+  <rect x="74" y="114" width="486" height="224" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <line x1="74" y1="338.0" x2="560" y2="338.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="66.0" y="341.8" text-anchor="end" font-size="10.2" fill="#475569">0%</text>
+  <line x1="74" y1="291.3" x2="560" y2="291.3" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="66.0" y="295.1" text-anchor="end" font-size="10.2" fill="#475569">20%</text>
+  <line x1="74" y1="244.7" x2="560" y2="244.7" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="66.0" y="248.5" text-anchor="end" font-size="10.2" fill="#475569">40%</text>
+  <line x1="74" y1="198.0" x2="560" y2="198.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="66.0" y="201.8" text-anchor="end" font-size="10.2" fill="#475569">60%</text>
+  <line x1="74" y1="151.3" x2="560" y2="151.3" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="66.0" y="155.1" text-anchor="end" font-size="10.2" fill="#475569">80%</text>
+  <text x="32.0" y="226.0" text-anchor="middle" font-size="11.0" font-weight="600" fill="#334155" transform="rotate(-90 32.0 226.0)">Exact Match (%)</text>
+  <rect x="88.8" y="229.4" width="20.0" height="108.6" rx="2.5" fill="#0072B2" opacity="0.90"/>
+  <line x1="98.8" y1="240.3" x2="98.8" y2="218.5" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="96.5" y1="240.3" x2="101.0" y2="240.3" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="96.5" y1="218.5" x2="101.0" y2="218.5" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="98.8" y="214.0" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">46.5</text>
+  <rect x="112.8" y="268.0" width="20.0" height="70.0" rx="2.5" fill="#009E73" opacity="0.90"/>
+  <line x1="122.8" y1="281.7" x2="122.8" y2="254.3" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="120.5" y1="281.7" x2="125.0" y2="281.7" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="120.5" y1="254.3" x2="125.0" y2="254.3" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="122.8" y="249.8" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">30.0</text>
+  <rect x="136.8" y="332.8" width="20.0" height="5.2" rx="2.5" fill="#D97706" opacity="0.90"/>
+  <line x1="146.8" y1="335.4" x2="146.8" y2="330.2" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="144.6" y1="335.4" x2="148.9" y2="335.4" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="144.6" y1="330.2" x2="148.9" y2="330.2" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="146.8" y="325.7" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">2.2</text>
+  <rect x="160.8" y="335.8" width="20.0" height="2.2" rx="2.5" fill="#882255" opacity="0.90"/>
+  <line x1="170.8" y1="338.0" x2="170.8" y2="334.5" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="168.6" y1="338.0" x2="172.9" y2="338.0" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="168.6" y1="334.5" x2="172.9" y2="334.5" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="170.8" y="330.0" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">0.6</text>
+  <text x="134.8" y="353.0" text-anchor="middle" font-size="9.0" font-weight="700" fill="#334155">1.5M FP32</text>
+  <text x="134.8" y="365.0" text-anchor="middle" font-size="9.0" font-weight="500" fill="#334155">(n=3, 3.0 t/p)</text>
+  <rect x="210.2" y="191.4" width="20.0" height="146.6" rx="2.5" fill="#0072B2" opacity="0.90"/>
+  <line x1="220.2" y1="200.9" x2="220.2" y2="181.9" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="218.1" y1="200.9" x2="222.4" y2="200.9" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="218.1" y1="181.9" x2="222.4" y2="181.9" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="220.2" y="177.4" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">62.8</text>
+  <rect x="234.2" y="233.4" width="20.0" height="104.6" rx="2.5" fill="#009E73" opacity="0.90"/>
+  <line x1="244.2" y1="254.2" x2="244.2" y2="212.6" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="242.1" y1="254.2" x2="246.4" y2="254.2" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="242.1" y1="212.6" x2="246.4" y2="212.6" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="244.2" y="208.1" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">44.8</text>
+  <rect x="258.2" y="322.4" width="20.0" height="15.6" rx="2.5" fill="#D97706" opacity="0.90"/>
+  <line x1="268.2" y1="325.0" x2="268.2" y2="319.8" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="266.1" y1="325.0" x2="270.4" y2="325.0" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="266.1" y1="319.8" x2="270.4" y2="319.8" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="268.2" y="315.3" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">6.7</text>
+  <rect x="282.2" y="335.4" width="20.0" height="2.6" rx="2.5" fill="#882255" opacity="0.90"/>
+  <line x1="292.2" y1="337.7" x2="292.2" y2="333.2" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="290.1" y1="337.7" x2="294.4" y2="337.7" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="290.1" y1="333.2" x2="294.4" y2="333.2" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="292.2" y="328.7" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">1.1</text>
+  <text x="256.2" y="353.0" text-anchor="middle" font-size="9.0" font-weight="700" fill="#334155">12M FP32</text>
+  <text x="256.2" y="365.0" text-anchor="middle" font-size="9.0" font-weight="500" fill="#334155">(n=3, 0.37 t/p)</text>
+  <rect x="331.8" y="186.3" width="20.0" height="151.7" rx="2.5" fill="#0072B2" opacity="0.90"/>
+  <line x1="341.8" y1="189.4" x2="341.8" y2="183.3" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="339.6" y1="189.4" x2="343.9" y2="189.4" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="339.6" y1="183.3" x2="343.9" y2="183.3" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="341.8" y="178.8" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">65.0</text>
+  <rect x="355.8" y="233.0" width="20.0" height="105.0" rx="2.5" fill="#009E73" opacity="0.90"/>
+  <line x1="365.8" y1="234.8" x2="365.8" y2="231.2" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="363.6" y1="234.8" x2="367.9" y2="234.8" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="363.6" y1="231.2" x2="367.9" y2="231.2" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="365.8" y="226.7" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">45.0</text>
+  <rect x="379.8" y="314.7" width="20.0" height="23.3" rx="2.5" fill="#D97706" opacity="0.90"/>
+  <line x1="389.8" y1="318.3" x2="389.8" y2="311.0" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="387.6" y1="318.3" x2="391.9" y2="318.3" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="387.6" y1="311.0" x2="391.9" y2="311.0" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="389.8" y="306.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">10.0</text>
+  <rect x="403.8" y="332.2" width="20.0" height="5.8" rx="2.5" fill="#882255" opacity="0.90"/>
+  <line x1="413.8" y1="334.9" x2="413.8" y2="329.4" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="411.6" y1="334.9" x2="415.9" y2="334.9" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="411.6" y1="329.4" x2="415.9" y2="329.4" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="413.8" y="324.9" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">2.5</text>
+  <text x="377.8" y="353.0" text-anchor="middle" font-size="9.0" font-weight="700" fill="#334155">25M BF16</text>
+  <text x="377.8" y="365.0" text-anchor="middle" font-size="9.0" font-weight="500" fill="#334155">(n=2, 0.18 t/p)</text>
+  <rect x="453.2" y="154.8" width="20.0" height="183.2" rx="2.5" fill="#0072B2" opacity="0.90"/>
+  <text x="463.2" y="150.3" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">78.5</text>
+  <rect x="477.2" y="179.8" width="20.0" height="158.2" rx="2.5" fill="#009E73" opacity="0.90"/>
+  <text x="487.2" y="175.3" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">67.8</text>
+  <rect x="501.2" y="309.5" width="20.0" height="28.5" rx="2.5" fill="#D97706" opacity="0.90"/>
+  <text x="511.2" y="305.0" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">12.2</text>
+  <rect x="525.2" y="326.3" width="20.0" height="11.7" rx="2.5" fill="#882255" opacity="0.90"/>
+  <text x="535.2" y="321.8" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">5.0</text>
+  <text x="499.2" y="353.0" text-anchor="middle" font-size="9.0" font-weight="700" fill="#334155">50M BF16</text>
+  <text x="499.2" y="365.0" text-anchor="middle" font-size="9.0" font-weight="500" fill="#334155">(n=1, 0.09 t/p)</text>
+  <rect x="82.0" y="122.0" width="234" height="36" rx="4" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="199.0" y="136.0" text-anchor="middle" font-size="8.9" font-weight="700" fill="#065f46">50M BF16: 6.9 GB MPS drv, 1.2 GB RSS</text>
+  <text x="199.0" y="150.0" text-anchor="middle" font-size="8.4" fill="#047857">OOD-2op 10.0%, 0.0 pp FP8 loss, 100% causal</text>
+  <rect x="88.0" y="377.0" width="11" height="11" rx="2.5" fill="#0072B2"/>
+  <text x="103.0" y="387.0" font-size="9.3" fill="#0F172A">avg(L1..L3)</text>
+  <rect x="216.0" y="377.0" width="11" height="11" rx="2.5" fill="#009E73"/>
+  <text x="231.0" y="387.0" font-size="9.3" fill="#0F172A">L3 Hard</text>
+  <rect x="320.0" y="377.0" width="11" height="11" rx="2.5" fill="#D97706"/>
+  <text x="335.0" y="387.0" font-size="9.3" fill="#0F172A">OOD-3op</text>
+  <rect x="432.0" y="377.0" width="11" height="11" rx="2.5" fill="#882255"/>
+  <text x="447.0" y="387.0" font-size="9.3" fill="#0F172A">OOD-4op</text>
+  <text x="891.0" y="86" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F172A">(B) 12M 3-Way Pareto &amp; Part 6C Curated Bridge (n=3)</text>
+  <text x="891.0" y="103" text-anchor="middle" font-size="10.0" fill="#475569">Curated mix gives 7.4x curAI (p=0.0068) at -7.7pp proc; Looped wins ID, Wreath leads py16/32</text>
+  <rect x="648" y="114" width="486" height="224" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <line x1="648" y1="338.0" x2="1134" y2="338.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640.0" y="341.8" text-anchor="end" font-size="10.2" fill="#475569">0%</text>
+  <line x1="648" y1="292.3" x2="1134" y2="292.3" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640.0" y="296.1" text-anchor="end" font-size="10.2" fill="#475569">20%</text>
+  <line x1="648" y1="246.6" x2="1134" y2="246.6" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640.0" y="250.4" text-anchor="end" font-size="10.2" fill="#475569">40%</text>
+  <line x1="648" y1="200.9" x2="1134" y2="200.9" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640.0" y="204.7" text-anchor="end" font-size="10.2" fill="#475569">60%</text>
+  <line x1="648" y1="155.1" x2="1134" y2="155.1" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640.0" y="158.9" text-anchor="end" font-size="10.2" fill="#475569">80%</text>
+  <text x="606.0" y="226.0" text-anchor="middle" font-size="11.0" font-weight="600" fill="#334155" transform="rotate(-90 606.0 226.0)">Exact / Word F1 (%)</text>
+  <rect x="666.2" y="176.9" width="25.0" height="161.1" rx="2.5" fill="#0072B2" opacity="0.90"/>
+  <line x1="678.8" y1="182.6" x2="678.8" y2="171.1" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="676.4" y1="182.6" x2="681.1" y2="182.6" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="676.4" y1="171.1" x2="681.1" y2="171.1" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="678.8" y="166.6" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F172A">70.5</text>
+  <rect x="696.2" y="335.0" width="25.0" height="3.0" rx="2.5" fill="#D97706" opacity="0.90"/>
+  <line x1="708.8" y1="335.4" x2="708.8" y2="334.5" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="706.4" y1="335.4" x2="711.1" y2="335.4" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="706.4" y1="334.5" x2="711.1" y2="334.5" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="708.8" y="330.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F172A">1.3</text>
+  <rect x="726.2" y="286.2" width="25.0" height="51.8" rx="2.5" fill="#009E73" opacity="0.90"/>
+  <line x1="738.8" y1="312.6" x2="738.8" y2="259.8" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="736.4" y1="312.6" x2="741.1" y2="312.6" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="736.4" y1="259.8" x2="741.1" y2="259.8" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="738.8" y="255.3" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F172A">22.7</text>
+  <text x="708.8" y="353.0" text-anchor="middle" font-size="9.0" font-weight="700" fill="#334155">12M Proc-Only</text>
+  <text x="708.8" y="365.0" text-anchor="middle" font-size="9.0" font-weight="500" fill="#334155">(0% cur, 819s)</text>
+  <rect x="787.8" y="194.4" width="25.0" height="143.6" rx="2.5" fill="#0072B2" opacity="0.90"/>
+  <line x1="800.2" y1="203.7" x2="800.2" y2="185.1" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="797.9" y1="203.7" x2="802.6" y2="203.7" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="797.9" y1="185.1" x2="802.6" y2="185.1" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="800.2" y="180.6" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F172A">62.8</text>
+  <rect x="817.8" y="315.4" width="25.0" height="22.6" rx="2.5" fill="#D97706" opacity="0.90"/>
+  <line x1="830.2" y1="317.7" x2="830.2" y2="313.0" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="827.9" y1="317.7" x2="832.6" y2="317.7" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="827.9" y1="313.0" x2="832.6" y2="313.0" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="830.2" y="308.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F172A">9.9</text>
+  <rect x="847.8" y="318.2" width="25.0" height="19.8" rx="2.5" fill="#009E73" opacity="0.90"/>
+  <line x1="860.2" y1="325.2" x2="860.2" y2="311.2" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="857.9" y1="325.2" x2="862.6" y2="325.2" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="857.9" y1="311.2" x2="862.6" y2="311.2" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="860.2" y="306.7" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F172A">8.7</text>
+  <text x="830.2" y="353.0" text-anchor="middle" font-size="9.0" font-weight="700" fill="#334155">12M DeltaNet</text>
+  <text x="830.2" y="365.0" text-anchor="middle" font-size="9.0" font-weight="500" fill="#334155">(30% cur, 797s)</text>
+  <rect x="909.2" y="187.0" width="25.0" height="151.0" rx="2.5" fill="#0072B2" opacity="0.90"/>
+  <line x1="921.8" y1="188.3" x2="921.8" y2="185.7" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="919.4" y1="188.3" x2="924.1" y2="188.3" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="919.4" y1="185.7" x2="924.1" y2="185.7" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="921.8" y="181.2" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F172A">66.0</text>
+  <rect x="939.2" y="309.6" width="25.0" height="28.4" rx="2.5" fill="#D97706" opacity="0.90"/>
+  <line x1="951.8" y1="318.0" x2="951.8" y2="301.3" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="949.4" y1="318.0" x2="954.1" y2="318.0" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="949.4" y1="301.3" x2="954.1" y2="301.3" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="951.8" y="296.8" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F172A">12.4</text>
+  <rect x="969.2" y="333.4" width="25.0" height="4.6" rx="2.5" fill="#009E73" opacity="0.90"/>
+  <line x1="981.8" y1="338.0" x2="981.8" y2="325.5" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="979.4" y1="338.0" x2="984.1" y2="338.0" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="979.4" y1="325.5" x2="984.1" y2="325.5" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="981.8" y="321.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F172A">2.0</text>
+  <text x="951.8" y="353.0" text-anchor="middle" font-size="9.0" font-weight="700" fill="#334155">12M Looped 2x4</text>
+  <text x="951.8" y="365.0" text-anchor="middle" font-size="9.0" font-weight="500" fill="#334155">(30% cur, 1291s)</text>
+  <rect x="1030.8" y="213.0" width="25.0" height="125.0" rx="2.5" fill="#0072B2" opacity="0.90"/>
+  <line x1="1043.2" y1="221.5" x2="1043.2" y2="204.5" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="1040.8" y1="221.5" x2="1045.7" y2="221.5" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="1040.8" y1="204.5" x2="1045.7" y2="204.5" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="1043.2" y="200.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F172A">54.7</text>
+  <rect x="1060.8" y="314.2" width="25.0" height="23.8" rx="2.5" fill="#D97706" opacity="0.90"/>
+  <line x1="1073.2" y1="315.5" x2="1073.2" y2="312.8" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="1070.8" y1="315.5" x2="1075.7" y2="315.5" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="1070.8" y1="312.8" x2="1075.7" y2="312.8" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="1073.2" y="308.3" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F172A">10.4</text>
+  <rect x="1090.8" y="313.6" width="25.0" height="24.4" rx="2.5" fill="#009E73" opacity="0.90"/>
+  <line x1="1103.2" y1="316.3" x2="1103.2" y2="311.0" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="1100.8" y1="316.3" x2="1105.7" y2="316.3" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="1100.8" y1="311.0" x2="1105.7" y2="311.0" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="1103.2" y="306.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F172A">10.7</text>
+  <text x="1073.2" y="353.0" text-anchor="middle" font-size="9.0" font-weight="700" fill="#334155">12M Wreath CRT</text>
+  <text x="1073.2" y="365.0" text-anchor="middle" font-size="9.0" font-weight="500" fill="#334155">(3/3 lock, 1475s)</text>
+  <rect x="906.0" y="120.0" width="220" height="34" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="1016.0" y="133.5" text-anchor="middle" font-size="8.7" font-weight="700" fill="#1e3a8a">Wreath CRT: py32=7.3%, OOD3=8.9%</text>
+  <text x="1016.0" y="147.0" text-anchor="middle" font-size="8.3" fill="#1d4ed8">curated_verifiable_strict = 0.0% (1.5M-50M)</text>
+  <rect x="668.0" y="377.0" width="11" height="11" rx="2.5" fill="#0072B2"/>
+  <text x="683.0" y="387.0" font-size="9.4" fill="#0F172A">avg(L1..L3)</text>
+  <rect x="820.0" y="377.0" width="11" height="11" rx="2.5" fill="#D97706"/>
+  <text x="835.0" y="387.0" font-size="9.4" fill="#0F172A">curated_ai F1</text>
+  <rect x="974.0" y="377.0" width="11" height="11" rx="2.5" fill="#009E73"/>
+  <text x="989.0" y="387.0" font-size="9.4" fill="#0F172A">py_16op Extrap.</text>
+  <text x="317.0" y="432" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F172A">(C) Part 6B: Saturated-Bootstrap 12M RSI vs. C0 (n=5)</text>
+  <text x="317.0" y="449" text-anchor="middle" font-size="10.0" fill="#475569">C0 L1 plateaued (-0.00pp, p=0.995), 0/30 rollbacks, yet 0/3 RSI arms beat C0 (p&gt;=0.12)</text>
+  <rect x="74" y="460" width="486" height="224" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <line x1="74" y1="684.0" x2="560" y2="684.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="66.0" y="687.8" text-anchor="end" font-size="10.2" fill="#475569">0%</text>
+  <line x1="74" y1="638.8" x2="560" y2="638.8" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="66.0" y="642.6" text-anchor="end" font-size="10.2" fill="#475569">25%</text>
+  <line x1="74" y1="593.7" x2="560" y2="593.7" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="66.0" y="597.5" text-anchor="end" font-size="10.2" fill="#475569">50%</text>
+  <line x1="74" y1="548.5" x2="560" y2="548.5" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="66.0" y="552.3" text-anchor="end" font-size="10.2" fill="#475569">75%</text>
+  <line x1="74" y1="503.4" x2="560" y2="503.4" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="66.0" y="507.2" text-anchor="end" font-size="10.2" fill="#475569">100%</text>
+  <text x="32.0" y="572.0" text-anchor="middle" font-size="11.0" font-weight="600" fill="#334155" transform="rotate(-90 32.0 572.0)">Strict Exact Match (%)</text>
+  <line x1="74" y1="515.0" x2="560" y2="515.0" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <rect x="89.1" y="515.0" width="20.0" height="169.0" rx="2.5" fill="#0072B2" opacity="0.90"/>
+  <line x1="99.1" y1="518.3" x2="99.1" y2="511.7" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="96.9" y1="518.3" x2="101.3" y2="518.3" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="96.9" y1="511.7" x2="101.3" y2="511.7" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="99.1" y="507.2" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">93.6</text>
+  <rect x="112.6" y="652.7" width="20.0" height="31.3" rx="2.5" fill="#009E73" opacity="0.90"/>
+  <line x1="122.6" y1="658.8" x2="122.6" y2="646.6" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="120.4" y1="658.8" x2="124.8" y2="658.8" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="120.4" y1="646.6" x2="124.8" y2="646.6" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="122.6" y="642.1" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">17.3</text>
+  <rect x="136.1" y="673.2" width="20.0" height="10.8" rx="2.5" fill="#882255" opacity="0.90"/>
+  <line x1="146.1" y1="675.4" x2="146.1" y2="670.9" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="143.9" y1="675.4" x2="148.3" y2="675.4" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="143.9" y1="670.9" x2="148.3" y2="670.9" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="146.1" y="666.4" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">6.0</text>
+  <text x="122.6" y="699.0" text-anchor="middle" font-size="9.0" font-weight="700" fill="#334155">B0_sat</text>
+  <text x="122.6" y="711.0" text-anchor="middle" font-size="9.0" font-weight="500" fill="#334155">(1200 st)</text>
+  <rect x="186.3" y="515.0" width="20.0" height="169.0" rx="2.5" fill="#0072B2" opacity="0.90"/>
+  <line x1="196.3" y1="517.2" x2="196.3" y2="512.8" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="194.1" y1="517.2" x2="198.5" y2="517.2" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="194.1" y1="512.8" x2="198.5" y2="512.8" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="196.3" y="508.3" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">93.6</text>
+  <rect x="209.8" y="646.3" width="20.0" height="37.7" rx="2.5" fill="#009E73" opacity="0.90"/>
+  <line x1="219.8" y1="650.8" x2="219.8" y2="641.7" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="217.6" y1="650.8" x2="222.0" y2="650.8" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="217.6" y1="641.7" x2="222.0" y2="641.7" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="219.8" y="637.2" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">20.9</text>
+  <rect x="233.3" y="671.5" width="20.0" height="12.5" rx="2.5" fill="#882255" opacity="0.90"/>
+  <line x1="243.3" y1="673.2" x2="243.3" y2="669.9" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="241.1" y1="673.2" x2="245.5" y2="673.2" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="241.1" y1="669.9" x2="245.5" y2="669.9" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="243.3" y="665.4" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">6.9</text>
+  <text x="219.8" y="699.0" text-anchor="middle" font-size="9.0" font-weight="700" fill="#334155">C0 Fixed</text>
+  <text x="219.8" y="711.0" text-anchor="middle" font-size="9.0" font-weight="500" fill="#334155">(480 st)</text>
+  <rect x="283.5" y="517.8" width="20.0" height="166.2" rx="2.5" fill="#0072B2" opacity="0.90"/>
+  <line x1="293.5" y1="522.4" x2="293.5" y2="513.2" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="291.3" y1="522.4" x2="295.7" y2="522.4" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="291.3" y1="513.2" x2="295.7" y2="513.2" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="293.5" y="508.7" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">92.0</text>
+  <rect x="307.0" y="645.9" width="20.0" height="38.1" rx="2.5" fill="#009E73" opacity="0.90"/>
+  <line x1="317.0" y1="651.4" x2="317.0" y2="640.4" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="314.8" y1="651.4" x2="319.2" y2="651.4" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="314.8" y1="640.4" x2="319.2" y2="640.4" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="317.0" y="635.9" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">21.1</text>
+  <rect x="330.5" y="672.4" width="20.0" height="11.6" rx="2.5" fill="#882255" opacity="0.90"/>
+  <line x1="340.5" y1="674.5" x2="340.5" y2="670.2" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="338.3" y1="674.5" x2="342.7" y2="674.5" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="338.3" y1="670.2" x2="342.7" y2="670.2" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="340.5" y="665.7" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">6.4</text>
+  <text x="317.0" y="699.0" text-anchor="middle" font-size="9.0" font-weight="700" fill="#334155">A2 Gold.</text>
+  <text x="317.0" y="711.0" text-anchor="middle" font-size="9.0" font-weight="500" fill="#334155">(0/30 rb)</text>
+  <rect x="380.7" y="515.4" width="20.0" height="168.6" rx="2.5" fill="#0072B2" opacity="0.90"/>
+  <line x1="390.7" y1="517.4" x2="390.7" y2="513.4" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="388.5" y1="517.4" x2="392.9" y2="517.4" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="388.5" y1="513.4" x2="392.9" y2="513.4" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="390.7" y="508.9" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">93.3</text>
+  <rect x="404.2" y="643.9" width="20.0" height="40.1" rx="2.5" fill="#009E73" opacity="0.90"/>
+  <line x1="414.2" y1="647.0" x2="414.2" y2="640.7" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="412.0" y1="647.0" x2="416.4" y2="647.0" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="412.0" y1="640.7" x2="416.4" y2="640.7" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="414.2" y="636.2" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">22.2</text>
+  <rect x="427.7" y="672.8" width="20.0" height="11.2" rx="2.5" fill="#882255" opacity="0.90"/>
+  <line x1="437.7" y1="674.5" x2="437.7" y2="671.0" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="435.5" y1="674.5" x2="439.9" y2="674.5" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="435.5" y1="671.0" x2="439.9" y2="671.0" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="437.7" y="666.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">6.2</text>
+  <text x="414.2" y="699.0" text-anchor="middle" font-size="9.0" font-weight="700" fill="#334155">A3 GRPO</text>
+  <text x="414.2" y="711.0" text-anchor="middle" font-size="9.0" font-weight="500" fill="#334155">(0/30 rb)</text>
+  <rect x="477.9" y="518.2" width="20.0" height="165.8" rx="2.5" fill="#0072B2" opacity="0.90"/>
+  <line x1="487.9" y1="523.2" x2="487.9" y2="513.2" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="485.7" y1="523.2" x2="490.1" y2="523.2" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="485.7" y1="513.2" x2="490.1" y2="513.2" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="487.9" y="508.7" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">91.8</text>
+  <rect x="501.4" y="648.3" width="20.0" height="35.7" rx="2.5" fill="#009E73" opacity="0.90"/>
+  <line x1="511.4" y1="652.4" x2="511.4" y2="644.2" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="509.2" y1="652.4" x2="513.6" y2="652.4" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="509.2" y1="644.2" x2="513.6" y2="644.2" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="511.4" y="639.7" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">19.8</text>
+  <rect x="524.9" y="671.1" width="20.0" height="12.9" rx="2.5" fill="#882255" opacity="0.90"/>
+  <line x1="534.9" y1="674.2" x2="534.9" y2="668.1" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="532.7" y1="674.2" x2="537.1" y2="674.2" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="532.7" y1="668.1" x2="537.1" y2="668.1" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="534.9" y="663.6" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">7.1</text>
+  <text x="511.4" y="699.0" text-anchor="middle" font-size="9.0" font-weight="700" fill="#334155">A4 SimPO</text>
+  <text x="511.4" y="711.0" text-anchor="middle" font-size="9.0" font-weight="500" fill="#334155">(0/30 rb)</text>
+  <rect x="84.0" y="466.0" width="466.0" height="22" rx="4" fill="#fff7ed" stroke="#fdba74" stroke-width="1"/>
+  <text x="317.0" y="480.5" text-anchor="middle" font-size="8.6" font-weight="700" fill="#9a3412">Only ~4.5-6.0 Goldilocks/sess; A3 best: L2 +1.33pp (p=0.18, 3/5), curAI +1.96pp (4/5)</text>
+  <rect x="122.0" y="723.0" width="11" height="11" rx="2.5" fill="#0072B2"/>
+  <text x="137.0" y="733.0" font-size="9.5" fill="#0F172A">L1 Strict</text>
+  <rect x="272.0" y="723.0" width="11" height="11" rx="2.5" fill="#009E73"/>
+  <text x="287.0" y="733.0" font-size="9.5" fill="#0F172A">L2 Strict</text>
+  <rect x="422.0" y="723.0" width="11" height="11" rx="2.5" fill="#882255"/>
+  <text x="437.0" y="733.0" font-size="9.5" fill="#0F172A">L3 Strict</text>
+  <text x="891.0" y="432" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F172A">(D) Pillar-A Reliability Scaling: 1.5M vs. 12M (n=5)</text>
+  <text x="891.0" y="449" text-anchor="middle" font-size="10.0" fill="#475569">12M lifts U3 AUROC to 0.937 &amp; Sel@60 to 65.3%, halves U2 ECE to 0.134 (0.0 drift)</text>
+  <rect x="648" y="460" width="486" height="224" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <line x1="648" y1="684.0" x2="1134" y2="684.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640.0" y="687.8" text-anchor="end" font-size="10.2" fill="#475569">0.00</text>
+  <line x1="648" y1="634.0" x2="1134" y2="634.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640.0" y="637.8" text-anchor="end" font-size="10.2" fill="#475569">0.25</text>
+  <line x1="648" y1="584.0" x2="1134" y2="584.0" stroke="#D55E00" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="640.0" y="587.8" text-anchor="end" font-size="10.2" fill="#475569">0.50</text>
+  <line x1="648" y1="534.0" x2="1134" y2="534.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640.0" y="537.8" text-anchor="end" font-size="10.2" fill="#475569">0.75</text>
+  <line x1="648" y1="484.0" x2="1134" y2="484.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640.0" y="487.8" text-anchor="end" font-size="10.2" fill="#475569">1.00</text>
+  <text x="604.0" y="572.0" text-anchor="middle" font-size="11.0" font-weight="600" fill="#334155" transform="rotate(-90 604.0 572.0)">Score / Rate (0-1 scale)</text>
+  <rect x="667.8" y="504.8" width="24.0" height="179.2" rx="2.5" fill="#475569" opacity="0.90"/>
+  <line x1="679.8" y1="508.9" x2="679.8" y2="500.8" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="677.4" y1="508.9" x2="682.1" y2="508.9" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="677.4" y1="500.8" x2="682.1" y2="500.8" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="679.8" y="496.3" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0F172A">0.90</text>
+  <rect x="696.8" y="496.6" width="24.0" height="187.4" rx="2.5" fill="#0072B2" opacity="0.90"/>
+  <line x1="708.8" y1="498.1" x2="708.8" y2="495.0" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="706.4" y1="498.1" x2="711.1" y2="498.1" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="706.4" y1="495.0" x2="711.1" y2="495.0" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="708.8" y="490.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0F172A">0.94</text>
+  <rect x="725.8" y="496.5" width="24.0" height="187.5" rx="2.5" fill="#009E73" opacity="0.90"/>
+  <line x1="737.8" y1="498.6" x2="737.8" y2="494.5" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="735.4" y1="498.6" x2="740.1" y2="498.6" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="735.4" y1="494.5" x2="740.1" y2="494.5" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="737.8" y="490.0" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0F172A">0.94</text>
+  <text x="708.8" y="699.0" text-anchor="middle" font-size="9.0" font-weight="700" fill="#334155">U3 Comb</text>
+  <text x="708.8" y="711.0" text-anchor="middle" font-size="9.0" font-weight="500" fill="#334155">AUROC (up)</text>
+  <rect x="789.2" y="604.5" width="24.0" height="79.5" rx="2.5" fill="#475569" opacity="0.90"/>
+  <line x1="801.2" y1="615.1" x2="801.2" y2="593.9" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="798.9" y1="615.1" x2="803.6" y2="615.1" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="798.9" y1="593.9" x2="803.6" y2="593.9" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="801.2" y="589.4" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0F172A">0.40</text>
+  <rect x="818.2" y="556.3" width="24.0" height="127.7" rx="2.5" fill="#0072B2" opacity="0.90"/>
+  <line x1="830.2" y1="559.7" x2="830.2" y2="553.0" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="827.9" y1="559.7" x2="832.6" y2="559.7" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="827.9" y1="553.0" x2="832.6" y2="553.0" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="830.2" y="548.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0F172A">0.64</text>
+  <rect x="847.2" y="553.4" width="24.0" height="130.6" rx="2.5" fill="#009E73" opacity="0.90"/>
+  <line x1="859.2" y1="555.8" x2="859.2" y2="551.0" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="856.9" y1="555.8" x2="861.6" y2="555.8" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="856.9" y1="551.0" x2="861.6" y2="551.0" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="859.2" y="546.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0F172A">0.65</text>
+  <text x="830.2" y="699.0" text-anchor="middle" font-size="9.0" font-weight="700" fill="#334155">U3 ID Sel@60</text>
+  <text x="830.2" y="711.0" text-anchor="middle" font-size="9.0" font-weight="500" fill="#334155">Acc (up)</text>
+  <rect x="910.8" y="587.8" width="24.0" height="96.2" rx="2.5" fill="#475569" opacity="0.90"/>
+  <line x1="922.8" y1="597.5" x2="922.8" y2="578.2" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="920.4" y1="597.5" x2="925.1" y2="597.5" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="920.4" y1="578.2" x2="925.1" y2="578.2" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="922.8" y="573.7" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0F172A">0.48</text>
+  <rect x="939.8" y="569.4" width="24.0" height="114.6" rx="2.5" fill="#0072B2" opacity="0.90"/>
+  <line x1="951.8" y1="576.4" x2="951.8" y2="562.5" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="949.4" y1="576.4" x2="954.1" y2="576.4" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="949.4" y1="562.5" x2="954.1" y2="562.5" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="951.8" y="558.0" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0F172A">0.57</text>
+  <rect x="968.8" y="578.7" width="24.0" height="105.3" rx="2.5" fill="#009E73" opacity="0.90"/>
+  <line x1="980.8" y1="589.0" x2="980.8" y2="568.5" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="978.4" y1="589.0" x2="983.1" y2="589.0" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="978.4" y1="568.5" x2="983.1" y2="568.5" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="980.8" y="564.0" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0F172A">0.53</text>
+  <text x="951.8" y="699.0" text-anchor="middle" font-size="9.0" font-weight="700" fill="#334155">U1_min ID</text>
+  <text x="951.8" y="711.0" text-anchor="middle" font-size="9.0" font-weight="500" fill="#334155">AUROC (&lt;ans&gt;)</text>
+  <rect x="1032.2" y="636.1" width="24.0" height="47.9" rx="2.5" fill="#475569" opacity="0.90"/>
+  <line x1="1044.2" y1="658.2" x2="1044.2" y2="614.0" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="1041.8" y1="658.2" x2="1046.7" y2="658.2" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="1041.8" y1="614.0" x2="1046.7" y2="614.0" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="1044.2" y="609.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0F172A">0.239</text>
+  <rect x="1061.2" y="656.3" width="24.0" height="27.7" rx="2.5" fill="#0072B2" opacity="0.90"/>
+  <line x1="1073.2" y1="663.6" x2="1073.2" y2="649.0" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="1070.8" y1="663.6" x2="1075.7" y2="663.6" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="1070.8" y1="649.0" x2="1075.7" y2="649.0" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="1073.2" y="644.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0F172A">0.138</text>
+  <rect x="1090.2" y="657.1" width="24.0" height="26.9" rx="2.5" fill="#009E73" opacity="0.90"/>
+  <line x1="1102.2" y1="668.5" x2="1102.2" y2="645.7" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="1099.8" y1="668.5" x2="1104.7" y2="668.5" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="1099.8" y1="645.7" x2="1104.7" y2="645.7" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="1102.2" y="641.2" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0F172A">0.134</text>
+  <text x="1073.2" y="699.0" text-anchor="middle" font-size="9.0" font-weight="700" fill="#334155">U2 ID ECE_w</text>
+  <text x="1073.2" y="711.0" text-anchor="middle" font-size="9.0" font-weight="500" fill="#334155">(down=better)</text>
+  <rect x="892.0" y="468.0" width="234" height="36" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+  <text x="1009.0" y="482.0" text-anchor="middle" font-size="8.6" font-weight="700" fill="#991b1b">Open Limit: 66-85% contrad. hallucination</text>
+  <text x="1009.0" y="496.0" text-anchor="middle" font-size="8.2" fill="#b91c1c">12M TTC pass@8 +2.8pp, self_verify@8 flat</text>
+  <rect x="664.0" y="723.0" width="11" height="11" rx="2.5" fill="#475569"/>
+  <text x="679.0" y="733.0" font-size="9.4" fill="#0F172A">1.5M A2 (exp5)</text>
+  <rect x="822.0" y="723.0" width="11" height="11" rx="2.5" fill="#0072B2"/>
+  <text x="837.0" y="733.0" font-size="9.4" fill="#0F172A">12M C0 (exp6)</text>
+  <rect x="974.0" y="723.0" width="11" height="11" rx="2.5" fill="#009E73"/>
+  <text x="989.0" y="733.0" font-size="9.4" fill="#0F172A">12M Best-Val RSI</text>
+  <text x="590.0" y="814" text-anchor="middle" font-size="9.6" fill="#475569">Sources: results/exp6_scale_10m_50m.json &amp; results/exp5_reliability_and_ttc.json (20/20 live reloads 0.0000 pp; 10/10 calibrated ckpts 0.0 drift). Part 6A 50M BF16 is n=1 seed [42].</text>
+</svg>

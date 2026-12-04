@@ -1,0 +1,392 @@
+{
+  "schema_version": "1.0.0",
+  "project": "philosopher-micro-rsi",
+  "scope": "Philosopher v1.0 -> v3.0 (Phase 0 Forensic Audit, Phase 1 Efficiency & Wreath v1.2, Phase 2 Genuine RSI/WSP/Curated/Reliability, Phase 3 10M-50M Scaling & Saturated 12M RSI, Phase 4 v3.0 Targeted WSP v2.0, Formal Ontology Ablations, High-Yield Stepping-Stone RSI & Abstention, and 500M Laptop Scaling)",
+  "verification_status": "PASS",
+  "strictly_local": true,
+  "git_and_hygiene": {
+    "branch": "main",
+    "base_commit_head": "492cbde47d9cf921840b1f81512ac4a9d65ed9ac",
+    "tracked_files_modified": [
+      ".gitignore"
+    ],
+    "git_tags_created": [],
+    "git_pushes_executed": 0,
+    "hf_or_zenodo_uploads_executed": 0,
+    "wreath_deltanet_sibling_git_clean": true,
+    "v1_checkpoint_path": "checkpoints/brain.pt",
+    "v1_checkpoint_sha256": "89ff83c1b6c836cba3458cb759e004321409c3da0699d3fa3d275c55214ab1a5",
+    "v1_checkpoint_unchanged": true,
+    "checkpoints_v2_gitignored": true,
+    "only_v1_brain_pt_tracked": true,
+    "zero_eval_or_exec_in_verifiers": true,
+    "zero_third_party_corpora_copied": true,
+    "zero_pii_or_home_paths": true,
+    "all_repo_json_strict_and_finite": true,
+    "all_checkpoints_v2_sidecar_jsons_privacy_clean": true,
+    "sidecar_jsons_audited": 436
+  },
+  "repository_inventory": {
+    "philosopher_v2_modules": 22,
+    "experiment_scripts": 13,
+    "result_json_files": 15,
+    "test_files": 19,
+    "svg_figures": 12,
+    "learning_guides": 11,
+    "checkpoints_v2": {
+      "gitignored": true,
+      "production_pt_files": 378,
+      "smoke_pt_files": 31,
+      "total_pt_files": 409,
+      "total_json_sidecars": 436,
+      "total_pt_size_gb": 8.43,
+      "by_experiment": {
+        "exp1": {"production_pt": 69, "smoke_pt": 0, "json_sidecars": 70, "pt_mb": 471.74},
+        "exp2": {"production_pt": 70, "smoke_pt": 0, "json_sidecars": 73, "pt_mb": 455.74},
+        "exp3": {"production_pt": 40, "smoke_pt": 0, "json_sidecars": 41, "pt_mb": 253.63},
+        "exp4": {"production_pt": 35, "smoke_pt": 0, "json_sidecars": 35, "pt_mb": 222.16},
+        "exp4_wreath_crt": {"production_pt": 8, "smoke_pt": 0, "json_sidecars": 8, "pt_mb": 50.81},
+        "exp4b": {"production_pt": 5, "smoke_pt": 0, "json_sidecars": 5, "pt_mb": 6.13},
+        "exp4c": {"production_pt": 25, "smoke_pt": 0, "json_sidecars": 25, "pt_mb": 153.67},
+        "exp5": {"production_pt": 5, "smoke_pt": 0, "json_sidecars": 5, "pt_mb": 31.74},
+        "exp6": {"production_pt": 53, "smoke_pt": 12, "json_sidecars": 69, "pt_mb": 2639.69},
+        "exp7": {"production_pt": 25, "smoke_pt": 12, "json_sidecars": 50, "pt_mb": 1191.41},
+        "exp8": {"production_pt": 10, "smoke_pt": 1, "json_sidecars": 12, "pt_mb": 57.38},
+        "exp9": {"production_pt": 3, "smoke_pt": 0, "json_sidecars": 4, "pt_mb": 2923.09},
+        "exp10": {"production_pt": 30, "smoke_pt": 6, "json_sidecars": 39, "pt_mb": 173.42}
+      }
+    }
+  },
+  "experiments": {
+    "exp0_baseline_audit": {
+      "artifact": "results/exp0_baseline_audit.json",
+      "status": "VERIFIED",
+      "defects_verified": 7,
+      "reproduction_max_diff_pp": 0.0,
+      "key_findings": [
+        "Encoder L1-19 Jacobian off-diagonal norm = 0.0 (pointwise fake depth); 97.73% of h_deep positions receive 0.0 gradient in algebraic mode.",
+        "v1.0 Swap-Box unlocked (snap_box_ready=False, mean_neg=0.735, forced snap crashes L1 by -27.78 pp); 30deg clock collapsed to Z_4 (85.90%).",
+        "max(wins, key=len) reward hacking: 220/623 (35.31%) self-play vault wins have invalid <think> traces (87.23% on induce:).",
+        "Pass 1-3 <think> is causally epiphenomenal (0.00 pp drop on L1 under mask/zero/shuffle/random/attn-block); Pass-0 latent NCM block drops L1 -32.22 pp.",
+        "Exact prompt leakage 0/270, but induce: L3 exam has 28.12% (9/32) ambiguity and ai_think has 42/80 duplicates.",
+        "Bug #6 rollback flag desync (snap_clk_ready=True after S10 weight rollback); Bug #7 prose_mode batched != unbatched (-4.46 pp on ai_think)."
+      ]
+    },
+    "exp1_param_efficiency": {
+      "artifact": "results/exp1_param_efficiency.json",
+      "status": "VERIFIED",
+      "runs": 69,
+      "zero_leakage_verified": true,
+      "live_cpu_reloads_verified": 5,
+      "live_reload_max_diff_pp": 0.0,
+      "key_findings": [
+        "Part 1A (24 runs, 1.50M tok): Dense SwiGLU (V4) gave largest single gain (+2.71 pp over V0); clean minimal (V7) beat V0 on avg & L3.",
+        "Part 1B (45 runs, 5 seeds, 1.00M tok): 1.5M_looped_2x4 hit 15.48 +/- 0.31% avg (L2 12.22% = 9.2x unshared; +7.63 pp vs 3.0M_unshared 7.85%, p=0.000044, 5/5); 0.5M_looped_2x6 hit 23.32 cap/1M (9.0x 3.0M_unshared); 0.00 pp FP8 E4M3 degradation.",
+        "Honest negative: 3.0M unshared severely under-trained at 1.0M tok (7.85% < 1.5M_looped 15.48%, p=0.000044)."
+      ]
+    },
+    "exp2_token_efficiency": {
+      "artifact": "results/exp2_token_efficiency.json",
+      "status": "VERIFIED",
+      "runs": 70,
+      "zero_leakage_verified": true,
+      "curated_leakage_clean": true,
+      "live_cpu_reloads_verified": 3,
+      "live_reload_max_diff_pp": 0.0,
+      "key_findings": [
+        "Axis 2A: superbpe_op_atomic beat plain BPE by +7.48 pp (16.08% vs 8.59%, p=0.00363, 5/5); byte collapsed to 0.00%.",
+        "Axis 2B: dense intermediate state probes added +6.52 pp over <think>+<ans> (23.71% vs 17.19%, p=0.000477, 5/5; +16.52 pp over <ans>-only).",
+        "Axis 2C: Muon beat AdamW by +6.44 pp at 1.5M tok (24.81% vs 18.37%, p=0.00420, 5/5; 2.76x at 500K tok).",
+        "Axis 2D honest null: offline SFT Goldilocks vs uniform was statistically null (+1.04 pp, 27.63% vs 26.59%, p=0.4068, 3/5)."
+      ]
+    },
+    "exp3_wreath_and_decoding": {
+      "artifact": "results/exp3_wreath_and_decoding.json",
+      "status": "VERIFIED",
+      "runs": 40,
+      "zero_leakage_verified": true,
+      "live_cpu_reloads_and_ablations_verified": 20,
+      "live_reload_max_diff_pp": 0.0,
+      "key_findings": [
+        "AR decoding makes <think> causally load-bearing (+14.00 to +28.00 pp drop on L2 when masked), whereas parallel 4-pass diffusion (M4: +0.67 pp) and semi-AR diffusion (M5: -0.22 pp) keep <think> epiphenomenal (p <= 0.0007, 5/5).",
+        "Unsigned Householder Swap-Box locked on 35/35 Wreath runs; M6_ar_wreath_v12_crt led L3 (13.56%), OOD-2op (3.33%), and 16-64op extrapolation (+4.60 pp 16-op vs M1, p=0.0280, 5/5).",
+        "Latency: M4/M5 diffusion ran 1.86-1.89 ms/p (6.8x faster than M1 12.74 ms/p); M1 ran 4.5x-6x faster than AR Wreath (52-77 ms/p).",
+        "Honest negative: naive Wreath looping (M2b) dropped -9.34 pp avg vs M2 (17.41% vs 26.74%, p=0.0341, 5/5; L2=14.00%)."
+      ]
+    },
+    "exp4_rsi_showdown": {
+      "artifact": "results/exp4_rsi_showdown.json",
+      "status": "VERIFIED",
+      "main_arm_runs": 30,
+      "shared_birth_checkpoints": 5,
+      "ablation_settings_3seed": 11,
+      "matched_grad_steps": 800,
+      "zero_leakage_verified": true,
+      "live_cpu_reload_metrics_verified": 24,
+      "live_reload_max_diff_pp": 0.0,
+      "key_findings": [
+        "Honest negative: 0/5 RSI arms beat step-matched C0_fixed_data rigorously (C0 72.45/9.33/3.55% from under-converged B0_s 57.78/3.78/0.89%).",
+        "KL anchor + Goldilocks/RLOO/SimPO (A2-A4) eliminated A1's elitist rollback trap (0/40 vs 23-27/40 rollbacks) and lifted rollout <think> faithfulness from 88.9% to 96.3-96.6%.",
+        "Bootstrap replay >= 40% prevented replay_0pct collapse (58.52% -> 66.30% L1); KL doubled L3 vs stab_none (5.19% vs 2.59%)."
+      ]
+    },
+    "exp4_wreath_crt_check": {
+      "artifact": "results/exp4_wreath_crt_check.json",
+      "status": "VERIFIED",
+      "arm_runs": 6,
+      "shared_birth_checkpoints": 2,
+      "seeds": [42, 123],
+      "matched_grad_steps": 400,
+      "zero_leakage_verified": true,
+      "live_cpu_reload_metrics_verified": 16,
+      "live_reload_max_diff_pp": 0.0,
+      "key_findings": [
+        "2-seed M6_crt cross-check mirrors M1_ar_deltanet: KL-anchored A2 (L1 61.11%) and A4 (L3 3.89%, story_16op 2.50%) stabilized training vs unregularized C0 seed-123 drift."
+      ]
+    },
+    "exp4b_wsp_meta_rsi": {
+      "artifact": "results/exp4b_wsp_meta_rsi.json",
+      "status": "VERIFIED",
+      "seeds": 5,
+      "wsp_params": 312336,
+      "wsp_param_overhead_pct": 20.9,
+      "max_edit_norm": 0.25,
+      "measured_delta_frobenius_range": [0.0281, 0.0283],
+      "live_cpu_reloads_verified": 5,
+      "post_revert_backbone_max_drift": 0.0,
+      "key_findings": [
+        "Verified wins: 0.0 permanent backbone drift, 3.30-3.73x faster than 3-step AdamW, 0.00/-0.21 pp vs -7.91/-13.96 pp keep-set forgetting, beat C0_untouched target NLL 5/5 (p <= 0.00106), 46.2% OOD self-diagnosis (3.7x chance).",
+        "Brutally honest falsification catches: failed B_random_diag (diff=+0.0000, p=1.00 ID / 0.374 OOD = diagnosis bypass) and B_shuffled_delta (p=0.309 ID / 0.316 OOD = generic low-norm calibration patch), with 0.00% greedy exact flips."
+      ]
+    },
+    "exp4c_v1_vs_v2_curated_rsi": {
+      "artifact": "results/exp4c_v1_vs_v2_curated_rsi.json",
+      "status": "VERIFIED",
+      "arm_runs": 20,
+      "v2_birth_checkpoints": 5,
+      "seeds": 5,
+      "matched_grad_steps": 600,
+      "curated_leakage_clean": true,
+      "curated_train_examples": 2771,
+      "curated_test_examples": 251,
+      "live_cpu_reload_metrics_verified": 16,
+      "live_reload_max_diff_pp": 0.0,
+      "key_findings": [
+        "v1.0 ceiling was architectural: external 6-fix RSI still failed to beat v1.0 fixed-data control (p >= 0.128, OOD2=0.00%).",
+        "v2.0 beat bug-fixed v1.0 rigorously: L1 +10.89 pp (p=0.01162, 5/5), L3 +1.55 pp (p=0.00464, 5/5), ai_think_38 +0.95 pp (p=0.01224, 5/5).",
+        "Honest 1.5M capacity wall: 0.00% on curated_ver_test across all arms; v2_rsi tied v2_fixed (p > 0.30)."
+      ]
+    },
+    "exp5_reliability_and_ttc": {
+      "artifact": "results/exp5_reliability_and_ttc.json",
+      "status": "VERIFIED",
+      "seeds": 5,
+      "stratified_val_split": "75/25",
+      "per_estimator_thresholds_verified": true,
+      "calibrated_checkpoints_drift_verified": 5,
+      "backbone_max_drift": 0.0,
+      "live_cpu_reload_max_diff_pp": 0.0,
+      "key_findings": [
+        "Discovered <ans>-copying lock: U1_min_ans_prob collapsed to random (0.481 ID AUROC, thr_80=1.000) because all token uncertainty occurs inside <think>.",
+        "U3_k_consistency led ranking (0.873 ID / 0.888 OOD / 0.896 Comb+Adv AUROC); frozen U2_conf_head slashed ID ECE_w 3.0x (0.720 -> 0.239) with 0.0 drift.",
+        "Legal prompt-only self_verify@32 beat 1.5M K=1 (+2.23 pp, p=0.00995, 5/5), maj@32 (+2.23 pp, p=0.00621, 5/5), and 3.0M_looped_2x6 @ K=1 (+3.12 pp, p=0.01165, 5/5); even self_verify@4 beat 3.0M @ K=1 on 5/5 seeds at lower latency (41.9 vs 61.7 ms/p).",
+        "Honest safety limit: 76.7-83.3% adversarial contradiction hallucination at 1.5M scale."
+      ]
+    },
+    "exp6_scale_10m_50m": {
+      "artifact": "results/exp6_scale_10m_50m.json",
+      "status": "VERIFIED",
+      "part6a_runs": 15,
+      "part6c_proc_only_runs": 3,
+      "part6b_b0_sat_bootstraps": 5,
+      "part6b_rsi_arm_runs": 20,
+      "part6b_calibrated_checkpoints": 10,
+      "zero_leakage_verified": true,
+      "curated_leakage_clean": true,
+      "calibrated_checkpoints_drift_verified": 10,
+      "backbone_max_drift": 0.0,
+      "live_reload_metrics_verified": 20,
+      "live_reload_max_diff_pp": 0.0,
+      "key_findings": [
+        "Part 6A (4.50M tok): Monotonic +32.0 pp ID scaling law (1.5M 46.54% -> 12M 62.84% -> 25M 65.00% -> 50M 78.52% [n=1]) and strictly monotonic OOD-3op (2.22% -> 6.67% -> 8.89% [Wreath] -> 10.00% -> 12.22%) and OOD-4op (0.56% -> 1.11% -> 2.50% -> 5.00%).",
+        "50M BF16 flagship (49,763,209 params, 16x2 grad accum) trained on 24 GB Mac using 6.92 GB MPS driver / 0.59 GB active tensors / 1.23 GB RSS, hitting L3=67.78%, OOD-2/3/4=10.00/12.22/5.00%, py16/st16=18.0/26.0%, 0.00 pp BF16/FP8 loss, 100% causal <think> (+76.67 pp).",
+        "12M 3-way Pareto: Looped 2x4 led ID (66.05 +/- 0.56%) but collapsed on story_16op (1.33%, p=0.01874); Wreath CRT achieved 3/3 full algebraic lock (swap_neg=0.0, crt_valley=0.027-0.030) and led py32 (7.33%), story32 (6.00%), and OOD-3op (8.89%) at -8.15 pp ID cost.",
+        "Part 6C (3 seeds, 12M): 30.3% curated mix lifted curated_ai F1 7.4x (+8.57 pp, p=0.00685, 3/3) at -7.65 pp procedural tradeoff (p=0.148); curated_verifiable_strict remained 0.00% across all 15 runs (1.5M-50M).",
+        "Part 6B (5 seeds, 12M saturated B0_sat): C0 L1 plateaued at -0.00 pp (p=0.99508) and all RSI arms had 0/30 rollbacks with 92.8-95.6% <think> faithfulness, yet 0/3 RSI arms beat C0 (all p >= 0.12) due to sparse frontier yield (~4.5-6.0 Goldilocks/session).",
+        "12M Reliability: U3 Comb+Adv AUROC jumped 0.896 -> 0.937 (ID Sel@60 63.8-65.3%), frozen U2 nearly halved ID ECE_w (0.239 -> 0.138/0.134, 0.0 drift across 10/10), U1_min_ans confirmed <ans>-copy lock (0.526-0.573), contradiction hallucination stayed 66-85%, and 12M TTC pass@8 rose +2.8 pp while self_verify@8 flattened."
+      ]
+    },
+    "exp7_genuine_rsi_and_abstention": {
+      "artifact": "results/exp7_genuine_rsi_and_abstention.json",
+      "status": "VERIFIED",
+      "seeds": 5,
+      "prod_checkpoints": 25,
+      "matched_grad_steps": 512,
+      "step_parity_verified": true,
+      "zero_leakage_verified": true,
+      "calibrated_checkpoints_drift_verified": 10,
+      "backbone_max_drift": 0.0,
+      "live_cpu_reloads_verified": 2,
+      "live_reload_max_diff_pp": 0.0,
+      "key_findings": [
+        "Part 7A (Unsolved #1 SOLVED, 12M saturated B0_sat, 512 matched steps, K=16 stepping stones): R1_stepping_stone_sft yielded 90.23 +/- 4.65 novel beyond-L1 discoveries/session (~18x exp6) and rigorously beat C0_fixed_data 5/5 on mean(L1..L3) (+1.85 pp, 41.85% vs 40.00%, t=+2.84, p=0.04688) and beyond-L1 mean(L2..L3) (+3.45 pp, 16.23% vs 12.78%, t=+3.12, p=0.03539).",
+        "Honest Part 7A limits: R1 decisively beat R2_stepping_stone_grpo_simpo (+4.07 pp, p=0.00019, 5/5) due to R2 L1 drift (-8.00 pp vs C0); held-out OOD2/3 and 16-op remained statistically null (p >= 0.178).",
+        "Part 7B (Verify-Then-Abstain, 9,600-item zero-leakage pool, replay-only KL, 0.0 frozen U2 drift across 10/10): slashed Native hallucination 100.00% -> 68.67% (-31.33 pp, p=0.00021, 5/5), Joint_Native_U2 80.67% -> 50.33% (-30.33 pp, p=0.00230, 5/5), and Joint_Native_U3 83.67% -> 53.33% (-30.33 pp, p=0.01452, 5/5) while GAINING +4.22 pp collateral ID accuracy (p=0.01238, 5/5) and +12.00 pp TrueAssertSpec (p=0.04596); proved pure-neural 12M ceiling stems from attn_window=24 sliding-window span vs 42-token contradictory_induce prompts."
+      ]
+    },
+    "exp8_targeted_wsp_v2": {
+      "artifact": "results/exp8_targeted_wsp_v2.json",
+      "status": "VERIFIED",
+      "scales": ["1.5m", "12m"],
+      "seeds": 5,
+      "total_runs": 10,
+      "wsp_params_1_5m": 710809,
+      "wsp_params_12m": 2052193,
+      "max_edit_norm": 1.25,
+      "shuffled_cross_skill_rate_pct": 100.0,
+      "zero_leakage_verified": true,
+      "post_revert_backbone_max_drift": 0.0,
+      "live_cpu_reloads_verified": 10,
+      "key_findings": [
+        "All 16/16 paired 5-seed target NLL falsification controls passed rigorously (5/5 wins, p <= 0.0107): WSP_v2_Targeted beat C0, B_random_diag, B_shuffled_delta, AND gold-oracle B_grad_kstep on both 1.5M (ID +0.3228, OOD +0.6297) and 12M (ID +0.6044, OOD +1.0584) using zero gold traces at synthesis time.",
+        "Real discrete ID greedy flips achieved on 5/5 seeds (1.5M 3.27 +/- 1.98%, p=0.0209; 12M 4.00 +/- 1.66%, p=0.0057) at 1.67-1.78x lower latency than 3-step AdamW with drastically less keep-set forgetting (1.5M -1.46 vs -6.67 pp, p=0.0342; 12M -0.42 vs -31.46 pp, p=0.0025 ID and -0.62 vs -48.75 pp, p=0.0034 OOD).",
+        "Honest limits preserved: ID greedy flips vs noisy B_random_diag/B_shuffled_delta were not statistically significant (p >= 0.073), OOD discrete flips stayed at 0.21% (1.5M) / 0.00% (12M) across all 6 arms (overall_targeted_wsp_success=False on OOD), and 1-round Pareto-dominated 2-round on speed (~5x faster) and retention."
+      ]
+    },
+    "exp9_scale_500m_v3": {
+      "artifact": "results/exp9_scale_500m_v3.json",
+      "status": "VERIFIED",
+      "prod_checkpoints": 3,
+      "disk_usage_gib": 2.855,
+      "moe_total_params": 500798250,
+      "moe_active_params": 82416426,
+      "dense_total_params": 503176450,
+      "net2net_parent_params": 65321830,
+      "vocab_size": 4096,
+      "attn_window": null,
+      "zero_leakage_verified": true,
+      "curated_leakage_clean": true,
+      "abstention_zero_leakage_clean": true,
+      "calibration_backbone_max_drift": 0.0,
+      "zero_simulator_o3_overlay_verified": true,
+      "live_mps_reloads_verified": 3,
+      "live_reload_max_diff_pp": 0.0,
+      "key_findings": [
+        "Part diag (Unsolved #4 root-cause forensics): upstream 531-char truncation breaks 74/120 (61.7%) of curated ver_test (64 missing inputs/options + 10 missing JSON keys, oracle ceiling 38.33%), whole-cluster Jaccard>=0.70 split leaves 0/46 same-prefix training examples (median max-Jaccard 0.251), and V=4096 superbpe_op_atomic_v3 (100% lossless, 23/23 core ops atomic) achieves 1.393x compression cutting >512-tok items from 66/120 to 0/120.",
+        "Part moe500m (500,798,250 total / 82,416,426 active, 6.00M tok from scratch, 5.24 GB MPS driver / 2.92 GB active / 1.87 GB RSS): 0 expert collapse (min_load=0.02908, CV=0.1972, norm_entropy=0.9918, train/health drop_rate=0.0), Wreath v1.2 gears 100% locked (swap_neg=0.0, crt_valley=0.02019), avg_L1_L3=50.74% at logged bs=32 (66.67/46.67/38.89%), unseen_fillers=58.33%, ai_think_38=10.04%, json_valid=90.83%, schema_match=35.0%; QA reload audit also revealed MoE's true zero-drop (bs<=8) L1 accuracy is 73.33% (+6.66 pp over bs=32 capacity-constrained 66.67%).",
+        "Part dense500m (503,176,450 dense, Net2Net upcycled from 65.32M seed [3.00M tok] + 1.00M tok at 503M, 7.14 GB MPS driver / 2.96 GB active / 1.63 GB RSS): avg_L1_L3=72.22% (78.89/74.44/63.33%, n=1), smashed all-time long-horizon extrapolation records (py_16op=55.0%, story_16op=53.0%, py_32op=12.0%, story_32op=16.0%, record py_64op=3.0% / story_64op=2.0% [2.5% avg vs 50M's 1.0%]) with -75.00 pp causal <think> drop and 0.00 pp FP8 E4M3 weight drop; honest zero-shot wall preserved (curated_verifiable_strict=0.00%, verifiable_clean_v3_strict=0.00%).",
+        "Part posttrain (philosopher_v3_500m_flagship.pt, 120 steps, zero-leakage abstention + O3 + frozen U2 0.0 drift): full attn_window=None more than doubled native induce contradiction abstention (9.0% on 12M attn_window=24 -> 20.0% on 500M; 30.0% overall: story 50%, py 20%, induce 20%), zero-simulator O3 overlay slashed hallucination to 1.67% with 0.00 pp added false-abstention on TrueAssertSpec (33.33% -> 33.33%), at an honest procedural forgetting cost (avg 72.22% -> 54.45%)."
+      ]
+    },
+    "exp10_ontology_ablation": {
+      "artifact": "results/exp10_ontology_ablation.json",
+      "status": "VERIFIED",
+      "seeds": 5,
+      "prod_checkpoints": 30,
+      "part10a_param_matching_diff_pct": 0.129,
+      "part10b_matched_grad_steps": 480,
+      "part10b_matched_rollouts": 4608,
+      "part10c_backbone_max_drift": 0.0,
+      "zero_leakage_verified": true,
+      "zero_simulator_in_o3_verified": true,
+      "live_cpu_reloads_verified": 3,
+      "live_reload_max_diff_pp": 0.0,
+      "key_findings": [
+        "Part 10A (O1_TypedOntologyEncoder 1.397M vs M1_ar_deltanet 1.395M, +0.129%, 1.50M tok Muon): honest statistical null on input sort bottleneck (avg 29.33 +/- 2.36% vs 29.63 +/- 2.85%, -0.30 pp, p=0.8505, 2/5) with GOFAI schema-boundary caution on unseen_fillers (-2.66 pp, p=0.121; disabling O1 recovered unseen_fillers).",
+        "Part 10B (O2_OntologySkillDAG_RSI vs A2 vs C0, 480 matched steps, 4608 matched rollouts): rigorous 5/5 win on mean(L1..L3) strict over BOTH C0_fixed_data (+1.78 pp, 24.22% vs 22.44%, t=+4.95, p=0.00776, 5/5) and A2_unguided_goldilocks (+1.55 pp, 24.22% vs 22.67%, t=+7.20, p=0.00197, 5/5); honest caveat: driven by Skill-DAG stepping stones while OOD2/3 and 16-op remained null at 1.4M.",
+        "Part 10C (O3_OntologicalConsistencyGate, frozen M1 & O1, 0.0 drift, zero simulator): massive 5/5 contradiction AUROC jump from chance (U2 0.558 / U3 0.515 / O3_neural 0.567) to O3_hybrid 0.949 (p <= 0.00046, 5/5; F1@cal 80.4%) and O3_symbolic_only 0.974 (F1@cal 87.6%, 0.0% paraphrase FP)."
+      ]
+    }
+  },
+  "live_checkpoint_reload_audit": {
+    "weights_only_true_enforced": true,
+    "all_reloaded_metrics_exact_zero_pp_diff": true,
+    "max_abs_metric_diff_pp": 0.0,
+    "max_frozen_backbone_weight_drift": 0.0,
+    "verified_frozen_backbone_checkpoints": 36,
+    "summary_by_experiment": {
+      "exp0_v1_brain_pt": "0.000000 pp on MPS & CPU",
+      "exp1": "5/5 MPS-trained checkpoints reloaded on CPU at 0.0000 pp",
+      "exp2": "3/3 checkpoints reloaded on CPU at 0.0000 pp",
+      "exp3": "20/20 live CPU causal-ablation metrics matched at 0.0000 pp",
+      "exp4": "24/24 live CPU reload metrics across birth/C0/A2/A3/A4 matched at 0.0000 pp",
+      "exp4_wreath_crt": "16/16 live CPU reload metrics across M6_crt checkpoints matched at 0.0000 pp",
+      "exp4b_wsp": "5/5 CPU reloads verified max ||dW||_F=0.0281-0.0283 <= 0.25 and exact 0.0 post-revert drift",
+      "exp4c": "16/16 live CPU reload metrics across v1.0 & v2.0 curated arms matched at 0.0000 pp",
+      "exp5": "5/5 calibrated checkpoints verified exact 0.0 backbone drift + 0.0000 pp greedy parity vs A2 & 3.0M_looped_2x6",
+      "exp6": "20/20 live reload metrics (6A 1.5M CPU + 12M, 12M_wreath, 50M BF16, 6B A3 MPS) at 0.0000 pp + 10/10 calibrated checkpoints at 0.0 backbone drift",
+      "exp7_rsi_abstention": "25/25 weights_only=True checkpoints verified; live CPU cached reloads on 7A R1_s42 and 7B post_abs_s42 matched logged fixed_exam_v1 L1/L2/L3 strict accuracy at 0.0000 pp + 10/10 frozen U2 calibrations at exact 0.0 drift",
+      "exp8_wsp_v2": "10/10 weights_only=True checkpoints verified (1.5m + 12m, 5 seeds); live CPU synthesis confirmed 0.0 gold_poison_diff, <= 1.25 Frob norm, functional-vs-inplace < 1e-5, and exact 0.0 post-revert backbone drift",
+      "exp9_scale_500m_v3": "3/3 500M weights_only=True checkpoints verified on CPU (exact param counts, attn_window=None, finite logits) and live-reloaded on MPS at exact logged batch sizes to 0.0000 pp parity on fixed_exam_v1 L1 (v3_500m_dense bs=16: 78.89%, v3_500m_moe_wreath bs=32: 66.67% [73.33% at zero-drop bs=8], philosopher_v3_500m_flagship bs=12 m_an=12: 75.56%)",
+      "exp10_ontology": "30/30 weights_only=True checkpoints verified; live CPU reloads on 10A M1_s42, 10A O1_s42, and 10B O2_s42 matched logged fixed_exam_v1 accuracy at 0.0000 pp + 10/10 frozen Part 10C backbones at exact 0.0 drift"
+    }
+  },
+  "documentation_and_education_audit": {
+    "lab_notebook": {
+      "path": "LAB_NOTEBOOK.md",
+      "sections_verified": "0 through 13 (complete v1.0 -> v3.0 lab notebook + final Executive Synthesis across exp0-exp10; all raw JSON numbers independently cross-checked, attn_window=24 & exp6 64-op & exp9 15,000/level pool verified, zero contradictions)",
+      "github_safe_math_bare_dollar_count": 0,
+      "privacy_clean": true
+    },
+    "figures": {
+      "generator_script": "scripts/generate_figures.py",
+      "json_driven": true,
+      "svg_count": 12,
+      "chrome_headless_dom_audit": {
+        "total_text_nodes": 1344,
+        "text_overlaps": 0,
+        "clipped_labels": 0,
+        "per_figure": {
+          "fig1_phase0_v1_audit.svg": {"texts": 65, "overlaps": 0, "clipped": 0},
+          "fig2_exp1_param_efficiency.svg": {"texts": 70, "overlaps": 0, "clipped": 0},
+          "fig3_exp2_token_efficiency.svg": {"texts": 87, "overlaps": 0, "clipped": 0},
+          "fig4_exp3_wreath_and_decoding.svg": {"texts": 148, "overlaps": 0, "clipped": 0},
+          "fig5_exp4_rsi_and_wsp.svg": {"texts": 133, "overlaps": 0, "clipped": 0},
+          "fig6_exp4c_v1_vs_v2_curated.svg": {"texts": 68, "overlaps": 0, "clipped": 0},
+          "fig7_exp5_reliability_and_ttc.svg": {"texts": 111, "overlaps": 0, "clipped": 0},
+          "fig8_exp6_scale_10m_50m.svg": {"texts": 144, "overlaps": 0, "clipped": 0},
+          "fig9_exp8_targeted_wsp_v2.svg": {"texts": 131, "overlaps": 0, "clipped": 0},
+          "fig10_exp10_ontology_ablation.svg": {"texts": 142, "overlaps": 0, "clipped": 0},
+          "fig11_exp7_genuine_rsi_and_abstention.svg": {"texts": 119, "overlaps": 0, "clipped": 0},
+          "fig12_exp9_scale_500m_v3.svg": {"texts": 126, "overlaps": 0, "clipped": 0}
+        }
+      },
+      "png_visual_inspection_passed": true,
+      "privacy_clean": true
+    },
+    "learning_guides": {
+      "directory": "learning/",
+      "guide_count": 11,
+      "guides": [
+        "learning/00_start_here.md",
+        "learning/01_catching_fake_thinking.md",
+        "learning/02_weight_sharing_and_muon.md",
+        "learning/03_wreath_v12_and_diffusion_vs_ar.md",
+        "learning/04_genuine_rsi_and_grpo.md",
+        "learning/05_weight_space_programming.md",
+        "learning/06_calibration_abstention_and_ttc.md",
+        "learning/07_scaling_10m_50m_and_saturated_rsi.md",
+        "learning/08_targeted_wsp_v2_and_ontology.md",
+        "learning/09_genuine_stepping_stone_rsi_and_abstention.md",
+        "learning/10_training_500m_on_24gb_mac.md"
+      ],
+      "cpu_snippets_executed": 27,
+      "cpu_snippets_byte_exact_pass": 27,
+      "cpu_snippets_errors_or_stderr": 0,
+      "relative_links_and_images_checked_across_all_14_md": 122,
+      "broken_links": 0,
+      "bare_dollar_count_across_all_14_md": 0,
+      "privacy_clean": true
+    }
+  },
+  "pytest_suite": {
+    "command": "python3 -m pytest tests/ -v",
+    "device_coverage": "CPU + Apple Silicon MPS",
+    "test_files": 19,
+    "total_tests": 61,
+    "passed": 61,
+    "failed": 0,
+    "skipped": 0,
+    "pass_rate_pct": 100.0
+  }
+}

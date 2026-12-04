@@ -1,0 +1,345 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 816" width="1180" height="816" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;">
+  <rect x="1" y="1" width="1178" height="814" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="590.0" y="34" text-anchor="middle" font-size="18.2" font-weight="800" fill="#0F172A">Figure 3: Token-Efficiency Scaling Curves Across 4 Controlled Axes (exp2, 70 Runs, 5 Seeds)</text>
+  <text x="590.0" y="54" text-anchor="middle" font-size="11.5" fill="#475569">Fixed looped_2x4 (~1.50M params); shared 0-32% y-axis; error bars = +/- 1 SD (n=5); Goldilocks SFT is honestly null (p=0.41)</text>
+  <text x="316.0" y="84.0" text-anchor="middle" font-size="13.8" font-weight="700" fill="#0F172A">(A) Axis 2A: Tokenizer Atomicity &amp; Compression</text>
+  <text x="316.0" y="101.0" text-anchor="middle" font-size="10.2" fill="#475569">superbpe_op_atomic vs bpe: +7.48 pp (p=0.0036); byte collapses to 0.0%</text>
+  <rect x="78" y="112" width="476" height="216" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <line x1="78" y1="328.0" x2="554" y2="328.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="70.0" y="331.8" text-anchor="end" font-size="10.4" fill="#475569">0%</text>
+  <line x1="78" y1="275.6" x2="554" y2="275.6" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="70.0" y="279.4" text-anchor="end" font-size="10.4" fill="#475569">8%</text>
+  <line x1="78" y1="223.3" x2="554" y2="223.3" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="70.0" y="227.1" text-anchor="end" font-size="10.4" fill="#475569">16%</text>
+  <line x1="78" y1="170.9" x2="554" y2="170.9" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="70.0" y="174.7" text-anchor="end" font-size="10.4" fill="#475569">24%</text>
+  <line x1="78" y1="118.5" x2="554" y2="118.5" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="70.0" y="122.3" text-anchor="end" font-size="10.4" fill="#475569">32%</text>
+  <text x="34.0" y="220.0" text-anchor="middle" font-size="11.0" font-weight="600" fill="#334155" transform="rotate(-90 34.0 220.0)">Avg(L1-L3) (%)</text>
+  <line x1="100.0" y1="112" x2="100.0" y2="328" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="100.0" y="344.0" text-anchor="middle" font-size="10.4" font-weight="600" fill="#334155">50K</text>
+  <line x1="228.6" y1="112" x2="228.6" y2="328" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="228.6" y="344.0" text-anchor="middle" font-size="10.4" font-weight="600" fill="#334155">150K</text>
+  <line x1="369.4" y1="112" x2="369.4" y2="328" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="369.4" y="344.0" text-anchor="middle" font-size="10.4" font-weight="600" fill="#334155">500K</text>
+  <line x1="498.0" y1="112" x2="498.0" y2="328" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="498.0" y="344.0" text-anchor="middle" font-size="10.4" font-weight="600" fill="#334155">1.5M</text>
+  <text x="299.0" y="361.0" text-anchor="middle" font-size="10.4" fill="#475569">Consumed Training Tokens (log10 scale)</text>
+  <polyline fill="none" stroke="#0072B2" stroke-width="2.8" points="100.0,328.0 228.6,317.3 369.4,282.9 498.0,199.5"/>
+  <circle cx="100.0" cy="328.0" r="4.0" fill="#0072B2" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="225.3" y1="319.5" x2="225.3" y2="315.2" stroke="#0072B2" stroke-width="1.35"/>
+  <line x1="222.5" y1="319.5" x2="228.1" y2="319.5" stroke="#0072B2" stroke-width="1.35"/>
+  <line x1="222.5" y1="315.2" x2="228.1" y2="315.2" stroke="#0072B2" stroke-width="1.35"/>
+  <circle cx="228.6" cy="317.3" r="4.0" fill="#0072B2" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="366.1" y1="298.4" x2="366.1" y2="267.4" stroke="#0072B2" stroke-width="1.35"/>
+  <line x1="363.3" y1="298.4" x2="368.9" y2="298.4" stroke="#0072B2" stroke-width="1.35"/>
+  <line x1="363.3" y1="267.4" x2="368.9" y2="267.4" stroke="#0072B2" stroke-width="1.35"/>
+  <circle cx="369.4" cy="282.9" r="4.0" fill="#0072B2" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="494.7" y1="206.6" x2="494.7" y2="192.5" stroke="#0072B2" stroke-width="1.35"/>
+  <line x1="491.9" y1="206.6" x2="497.5" y2="206.6" stroke="#0072B2" stroke-width="1.35"/>
+  <line x1="491.9" y1="192.5" x2="497.5" y2="192.5" stroke="#0072B2" stroke-width="1.35"/>
+  <circle cx="498.0" cy="199.5" r="4.0" fill="#0072B2" stroke="#ffffff" stroke-width="1.3"/>
+  <polyline fill="none" stroke="#009E73" stroke-width="2.8" stroke-dasharray="6,3" points="100.0,328.0 228.6,318.8 369.4,300.9 498.0,222.8"/>
+  <rect x="96.0" y="324.0" width="8.0" height="8.0" fill="#009E73" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="227.5" y1="322.0" x2="227.5" y2="315.6" stroke="#009E73" stroke-width="1.35"/>
+  <line x1="224.7" y1="322.0" x2="230.3" y2="322.0" stroke="#009E73" stroke-width="1.35"/>
+  <line x1="224.7" y1="315.6" x2="230.3" y2="315.6" stroke="#009E73" stroke-width="1.35"/>
+  <rect x="224.6" y="314.8" width="8.0" height="8.0" fill="#009E73" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="368.3" y1="310.0" x2="368.3" y2="291.7" stroke="#009E73" stroke-width="1.35"/>
+  <line x1="365.5" y1="310.0" x2="371.1" y2="310.0" stroke="#009E73" stroke-width="1.35"/>
+  <line x1="365.5" y1="291.7" x2="371.1" y2="291.7" stroke="#009E73" stroke-width="1.35"/>
+  <rect x="365.4" y="296.9" width="8.0" height="8.0" fill="#009E73" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="496.9" y1="243.0" x2="496.9" y2="202.6" stroke="#009E73" stroke-width="1.35"/>
+  <line x1="494.1" y1="243.0" x2="499.7" y2="243.0" stroke="#009E73" stroke-width="1.35"/>
+  <line x1="494.1" y1="202.6" x2="499.7" y2="202.6" stroke="#009E73" stroke-width="1.35"/>
+  <rect x="494.0" y="218.8" width="8.0" height="8.0" fill="#009E73" stroke="#ffffff" stroke-width="1.3"/>
+  <polyline fill="none" stroke="#D97706" stroke-width="2.4" stroke-dasharray="3,2" points="100.0,328.0 228.6,327.5 369.4,326.5 498.0,271.7"/>
+  <polygon points="100.0,323.0 105.0,332.2 95.0,332.2" fill="#D97706" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="229.7" y1="328.0" x2="229.7" y2="326.4" stroke="#D97706" stroke-width="1.35"/>
+  <line x1="226.9" y1="328.0" x2="232.5" y2="328.0" stroke="#D97706" stroke-width="1.35"/>
+  <line x1="226.9" y1="326.4" x2="232.5" y2="326.4" stroke="#D97706" stroke-width="1.35"/>
+  <polygon points="228.6,322.5 233.6,331.8 223.6,331.8" fill="#D97706" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="370.5" y1="327.9" x2="370.5" y2="325.2" stroke="#D97706" stroke-width="1.35"/>
+  <line x1="367.7" y1="327.9" x2="373.3" y2="327.9" stroke="#D97706" stroke-width="1.35"/>
+  <line x1="367.7" y1="325.2" x2="373.3" y2="325.2" stroke="#D97706" stroke-width="1.35"/>
+  <polygon points="369.4,321.5 374.4,330.8 364.4,330.8" fill="#D97706" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="499.1" y1="280.4" x2="499.1" y2="263.1" stroke="#D97706" stroke-width="1.35"/>
+  <line x1="496.3" y1="280.4" x2="501.9" y2="280.4" stroke="#D97706" stroke-width="1.35"/>
+  <line x1="496.3" y1="263.1" x2="501.9" y2="263.1" stroke="#D97706" stroke-width="1.35"/>
+  <polygon points="498.0,266.7 503.0,276.0 493.0,276.0" fill="#D97706" stroke="#ffffff" stroke-width="1.3"/>
+  <polyline fill="none" stroke="#D55E00" stroke-width="2.4" stroke-dasharray="2,3" points="100.0,328.0 228.6,328.0 369.4,328.0 498.0,328.0"/>
+  <polygon points="100.0,323.0 105.0,328.0 100.0,333.0 95.0,328.0" fill="#D55E00" stroke="#ffffff" stroke-width="1.3"/>
+  <polygon points="228.6,323.0 233.6,328.0 228.6,333.0 223.6,328.0" fill="#D55E00" stroke="#ffffff" stroke-width="1.3"/>
+  <polygon points="369.4,323.0 374.4,328.0 369.4,333.0 364.4,328.0" fill="#D55E00" stroke="#ffffff" stroke-width="1.3"/>
+  <polygon points="498.0,323.0 503.0,328.0 498.0,333.0 493.0,328.0" fill="#D55E00" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="507.0" y="203.0" font-size="9.8" font-weight="700" fill="#0072B2">19.6%</text>
+  <text x="507.0" y="226.3" font-size="9.8" font-weight="700" fill="#009E73">16.1%</text>
+  <text x="507.0" y="275.2" font-size="9.8" font-weight="700" fill="#D97706">8.6%</text>
+  <text x="507.0" y="325.5" font-size="9.8" font-weight="700" fill="#D55E00">0.0%</text>
+  <text x="88.0" y="130.0" font-size="9.8" font-weight="600" fill="#475569">v1 vs op_atomic: +3.55 pp (p=0.098 n.s.)</text>
+  <line x1="78.0" y1="380.0" x2="96.0" y2="380.0" stroke="#0072B2" stroke-width="2.6"/>
+  <circle cx="87.0" cy="380.0" r="3.3" fill="#0072B2" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="102.0" y="383.8" font-size="10.0" fill="#0F172A">philosopher_v1 (3.21 B/tok)</text>
+  <line x1="322.0" y1="380.0" x2="340.0" y2="380.0" stroke="#009E73" stroke-width="2.6" stroke-dasharray="6,3"/>
+  <rect x="327.7" y="376.7" width="6.6" height="6.6" fill="#009E73" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="346.0" y="383.8" font-size="10.0" fill="#0F172A">superbpe_op_atomic (2.97 B/tok)</text>
+  <line x1="78.0" y1="399.0" x2="96.0" y2="399.0" stroke="#D97706" stroke-width="2.6" stroke-dasharray="3,2"/>
+  <polygon points="87.0,394.9 91.1,402.5 82.9,402.5" fill="#D97706" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="102.0" y="402.8" font-size="10.0" fill="#0F172A">Standard BPE (2.30 B/tok)</text>
+  <line x1="322.0" y1="399.0" x2="340.0" y2="399.0" stroke="#D55E00" stroke-width="2.6" stroke-dasharray="2,3"/>
+  <polygon points="331.0,394.9 335.1,399.0 331.0,403.1 326.9,399.0" fill="#D55E00" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="346.0" y="402.8" font-size="10.0" fill="#0F172A">Raw Byte (1.12 B/tok) = 0.0%</text>
+  <text x="888.0" y="84.0" text-anchor="middle" font-size="13.8" font-weight="700" fill="#0F172A">(B) Axis 2B: Supervision Density</text>
+  <text x="888.0" y="101.0" text-anchor="middle" font-size="10.2" fill="#475569">Intermediate probes beat &lt;think&gt;+&lt;ans&gt; (+6.52 pp, p=0.00048) &amp; &lt;ans&gt;-only (+16.52 pp)</text>
+  <rect x="650" y="112" width="476" height="216" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <line x1="650" y1="328.0" x2="1126" y2="328.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="642.0" y="331.8" text-anchor="end" font-size="10.4" fill="#475569">0%</text>
+  <line x1="650" y1="275.6" x2="1126" y2="275.6" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="642.0" y="279.4" text-anchor="end" font-size="10.4" fill="#475569">8%</text>
+  <line x1="650" y1="223.3" x2="1126" y2="223.3" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="642.0" y="227.1" text-anchor="end" font-size="10.4" fill="#475569">16%</text>
+  <line x1="650" y1="170.9" x2="1126" y2="170.9" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="642.0" y="174.7" text-anchor="end" font-size="10.4" fill="#475569">24%</text>
+  <line x1="650" y1="118.5" x2="1126" y2="118.5" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="642.0" y="122.3" text-anchor="end" font-size="10.4" fill="#475569">32%</text>
+  <text x="606.0" y="220.0" text-anchor="middle" font-size="11.0" font-weight="600" fill="#334155" transform="rotate(-90 606.0 220.0)">Avg(L1-L3) (%)</text>
+  <line x1="672.0" y1="112" x2="672.0" y2="328" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="672.0" y="344.0" text-anchor="middle" font-size="10.4" font-weight="600" fill="#334155">50K</text>
+  <line x1="800.6" y1="112" x2="800.6" y2="328" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="800.6" y="344.0" text-anchor="middle" font-size="10.4" font-weight="600" fill="#334155">150K</text>
+  <line x1="941.4" y1="112" x2="941.4" y2="328" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="941.4" y="344.0" text-anchor="middle" font-size="10.4" font-weight="600" fill="#334155">500K</text>
+  <line x1="1070.0" y1="112" x2="1070.0" y2="328" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="1070.0" y="344.0" text-anchor="middle" font-size="10.4" font-weight="600" fill="#334155">1.5M</text>
+  <text x="871.0" y="361.0" text-anchor="middle" font-size="10.4" fill="#475569">Consumed Training Tokens (log10 scale)</text>
+  <polyline fill="none" stroke="#009E73" stroke-width="3.0" points="672.0,328.0 800.6,321.7 941.4,279.5 1070.0,172.8"/>
+  <circle cx="672.0" cy="328.0" r="4.0" fill="#009E73" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="797.3" y1="325.8" x2="797.3" y2="317.7" stroke="#009E73" stroke-width="1.35"/>
+  <line x1="794.5" y1="325.8" x2="800.1" y2="325.8" stroke="#009E73" stroke-width="1.35"/>
+  <line x1="794.5" y1="317.7" x2="800.1" y2="317.7" stroke="#009E73" stroke-width="1.35"/>
+  <circle cx="800.6" cy="321.7" r="4.0" fill="#009E73" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="938.1" y1="291.0" x2="938.1" y2="268.0" stroke="#009E73" stroke-width="1.35"/>
+  <line x1="935.3" y1="291.0" x2="940.9" y2="291.0" stroke="#009E73" stroke-width="1.35"/>
+  <line x1="935.3" y1="268.0" x2="940.9" y2="268.0" stroke="#009E73" stroke-width="1.35"/>
+  <circle cx="941.4" cy="279.5" r="4.0" fill="#009E73" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="1066.7" y1="181.6" x2="1066.7" y2="164.1" stroke="#009E73" stroke-width="1.35"/>
+  <line x1="1063.9" y1="181.6" x2="1069.5" y2="181.6" stroke="#009E73" stroke-width="1.35"/>
+  <line x1="1063.9" y1="164.1" x2="1069.5" y2="164.1" stroke="#009E73" stroke-width="1.35"/>
+  <circle cx="1070.0" cy="172.8" r="4.0" fill="#009E73" stroke="#ffffff" stroke-width="1.3"/>
+  <polyline fill="none" stroke="#0284C7" stroke-width="2.4" stroke-dasharray="6,3" points="672.0,328.0 800.6,318.8 941.4,277.6 1070.0,206.8"/>
+  <rect x="668.0" y="324.0" width="8.0" height="8.0" fill="#0284C7" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="799.5" y1="324.6" x2="799.5" y2="313.0" stroke="#0284C7" stroke-width="1.35"/>
+  <line x1="796.7" y1="324.6" x2="802.3" y2="324.6" stroke="#0284C7" stroke-width="1.35"/>
+  <line x1="796.7" y1="313.0" x2="802.3" y2="313.0" stroke="#0284C7" stroke-width="1.35"/>
+  <rect x="796.6" y="314.8" width="8.0" height="8.0" fill="#0284C7" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="940.3" y1="292.2" x2="940.3" y2="263.0" stroke="#0284C7" stroke-width="1.35"/>
+  <line x1="937.5" y1="292.2" x2="943.1" y2="292.2" stroke="#0284C7" stroke-width="1.35"/>
+  <line x1="937.5" y1="263.0" x2="943.1" y2="263.0" stroke="#0284C7" stroke-width="1.35"/>
+  <rect x="937.4" y="273.6" width="8.0" height="8.0" fill="#0284C7" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="1068.9" y1="223.4" x2="1068.9" y2="190.2" stroke="#0284C7" stroke-width="1.35"/>
+  <line x1="1066.1" y1="223.4" x2="1071.7" y2="223.4" stroke="#0284C7" stroke-width="1.35"/>
+  <line x1="1066.1" y1="190.2" x2="1071.7" y2="190.2" stroke="#0284C7" stroke-width="1.35"/>
+  <rect x="1066.0" y="202.8" width="8.0" height="8.0" fill="#0284C7" stroke="#ffffff" stroke-width="1.3"/>
+  <polyline fill="none" stroke="#0072B2" stroke-width="2.5" stroke-dasharray="3,2" points="672.0,328.0 800.6,318.3 941.4,295.5 1070.0,215.5"/>
+  <polygon points="672.0,323.0 677.0,332.2 667.0,332.2" fill="#0072B2" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="801.7" y1="323.2" x2="801.7" y2="313.5" stroke="#0072B2" stroke-width="1.35"/>
+  <line x1="798.9" y1="323.2" x2="804.5" y2="323.2" stroke="#0072B2" stroke-width="1.35"/>
+  <line x1="798.9" y1="313.5" x2="804.5" y2="313.5" stroke="#0072B2" stroke-width="1.35"/>
+  <polygon points="800.6,313.3 805.6,322.6 795.6,322.6" fill="#0072B2" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="942.5" y1="307.7" x2="942.5" y2="283.3" stroke="#0072B2" stroke-width="1.35"/>
+  <line x1="939.7" y1="307.7" x2="945.3" y2="307.7" stroke="#0072B2" stroke-width="1.35"/>
+  <line x1="939.7" y1="283.3" x2="945.3" y2="283.3" stroke="#0072B2" stroke-width="1.35"/>
+  <polygon points="941.4,290.5 946.4,299.8 936.4,299.8" fill="#0072B2" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="1071.1" y1="228.4" x2="1071.1" y2="202.6" stroke="#0072B2" stroke-width="1.35"/>
+  <line x1="1068.3" y1="228.4" x2="1073.9" y2="228.4" stroke="#0072B2" stroke-width="1.35"/>
+  <line x1="1068.3" y1="202.6" x2="1073.9" y2="202.6" stroke="#0072B2" stroke-width="1.35"/>
+  <polygon points="1070.0,210.5 1075.0,219.7 1065.0,219.7" fill="#0072B2" stroke="#ffffff" stroke-width="1.3"/>
+  <polyline fill="none" stroke="#D55E00" stroke-width="2.4" stroke-dasharray="2,3" points="672.0,328.0 800.6,326.1 941.4,314.9 1070.0,281.0"/>
+  <polygon points="672.0,323.0 677.0,328.0 672.0,333.0 667.0,328.0" fill="#D55E00" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="803.9" y1="328.0" x2="803.9" y2="324.0" stroke="#D55E00" stroke-width="1.35"/>
+  <line x1="801.1" y1="328.0" x2="806.7" y2="328.0" stroke="#D55E00" stroke-width="1.35"/>
+  <line x1="801.1" y1="324.0" x2="806.7" y2="324.0" stroke="#D55E00" stroke-width="1.35"/>
+  <polygon points="800.6,321.1 805.6,326.1 800.6,331.1 795.6,326.1" fill="#D55E00" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="944.7" y1="317.1" x2="944.7" y2="312.8" stroke="#D55E00" stroke-width="1.35"/>
+  <line x1="941.9" y1="317.1" x2="947.5" y2="317.1" stroke="#D55E00" stroke-width="1.35"/>
+  <line x1="941.9" y1="312.8" x2="947.5" y2="312.8" stroke="#D55E00" stroke-width="1.35"/>
+  <polygon points="941.4,309.9 946.4,314.9 941.4,319.9 936.4,314.9" fill="#D55E00" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="1073.3" y1="302.0" x2="1073.3" y2="259.9" stroke="#D55E00" stroke-width="1.35"/>
+  <line x1="1070.5" y1="302.0" x2="1076.1" y2="302.0" stroke="#D55E00" stroke-width="1.35"/>
+  <line x1="1070.5" y1="259.9" x2="1076.1" y2="259.9" stroke="#D55E00" stroke-width="1.35"/>
+  <polygon points="1070.0,276.0 1075.0,281.0 1070.0,286.0 1065.0,281.0" fill="#D55E00" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="1079.0" y="176.3" font-size="9.8" font-weight="700" fill="#009E73">23.7%</text>
+  <text x="1079.0" y="210.3" font-size="9.8" font-weight="700" fill="#0284C7">18.5%</text>
+  <text x="1079.0" y="223.8" font-size="9.8" font-weight="700" fill="#0072B2">17.2%</text>
+  <text x="1079.0" y="284.5" font-size="9.8" font-weight="700" fill="#D55E00">7.2%</text>
+  <text x="660.0" y="130.0" font-size="9.8" font-weight="600" fill="#475569">Self-distill vs think+ans: +1.33 pp (p=0.195 n.s.)</text>
+  <line x1="650.0" y1="380.0" x2="668.0" y2="380.0" stroke="#009E73" stroke-width="2.6"/>
+  <circle cx="659.0" cy="380.0" r="3.3" fill="#009E73" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="674.0" y="383.8" font-size="10.0" fill="#0F172A">Intermediate State Probes</text>
+  <line x1="894.0" y1="380.0" x2="912.0" y2="380.0" stroke="#0284C7" stroke-width="2.6" stroke-dasharray="6,3"/>
+  <rect x="899.7" y="376.7" width="6.6" height="6.6" fill="#0284C7" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="918.0" y="383.8" font-size="10.0" fill="#0F172A">Multi-Pass Self-Distill</text>
+  <line x1="650.0" y1="399.0" x2="668.0" y2="399.0" stroke="#0072B2" stroke-width="2.6" stroke-dasharray="3,2"/>
+  <polygon points="659.0,394.9 663.1,402.5 654.9,402.5" fill="#0072B2" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="674.0" y="402.8" font-size="10.0" fill="#0F172A">&lt;think&gt; + &lt;ans&gt; SFT</text>
+  <line x1="894.0" y1="399.0" x2="912.0" y2="399.0" stroke="#D55E00" stroke-width="2.6" stroke-dasharray="2,3"/>
+  <polygon points="903.0,394.9 907.1,399.0 903.0,403.1 898.9,399.0" fill="#D55E00" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="918.0" y="402.8" font-size="10.0" fill="#0F172A">&lt;ans&gt;-Only SFT (Sparse)</text>
+  <text x="316.0" y="448.0" text-anchor="middle" font-size="13.8" font-weight="700" fill="#0F172A">(C) Axis 2C: Muon Optimizer &amp; Curated Mix</text>
+  <text x="316.0" y="465.0" text-anchor="middle" font-size="10.2" fill="#475569">Muon hits 2.76x AdamW at 500K &amp; +6.44 pp at 1.5M (p=0.0042, 5/5 wins)</text>
+  <rect x="78" y="476" width="476" height="216" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <line x1="78" y1="692.0" x2="554" y2="692.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="70.0" y="695.8" text-anchor="end" font-size="10.4" fill="#475569">0%</text>
+  <line x1="78" y1="639.6" x2="554" y2="639.6" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="70.0" y="643.4" text-anchor="end" font-size="10.4" fill="#475569">8%</text>
+  <line x1="78" y1="587.3" x2="554" y2="587.3" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="70.0" y="591.1" text-anchor="end" font-size="10.4" fill="#475569">16%</text>
+  <line x1="78" y1="534.9" x2="554" y2="534.9" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="70.0" y="538.7" text-anchor="end" font-size="10.4" fill="#475569">24%</text>
+  <line x1="78" y1="482.5" x2="554" y2="482.5" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="70.0" y="486.3" text-anchor="end" font-size="10.4" fill="#475569">32%</text>
+  <text x="34.0" y="584.0" text-anchor="middle" font-size="11.0" font-weight="600" fill="#334155" transform="rotate(-90 34.0 584.0)">Avg(L1-L3) (%)</text>
+  <line x1="100.0" y1="476" x2="100.0" y2="692" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="100.0" y="708.0" text-anchor="middle" font-size="10.4" font-weight="600" fill="#334155">50K</text>
+  <line x1="228.6" y1="476" x2="228.6" y2="692" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="228.6" y="708.0" text-anchor="middle" font-size="10.4" font-weight="600" fill="#334155">150K</text>
+  <line x1="369.4" y1="476" x2="369.4" y2="692" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="369.4" y="708.0" text-anchor="middle" font-size="10.4" font-weight="600" fill="#334155">500K</text>
+  <line x1="498.0" y1="476" x2="498.0" y2="692" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="498.0" y="708.0" text-anchor="middle" font-size="10.4" font-weight="600" fill="#334155">1.5M</text>
+  <text x="299.0" y="725.0" text-anchor="middle" font-size="10.4" fill="#475569">Consumed Training Tokens (log10 scale)</text>
+  <polyline fill="none" stroke="#009E73" stroke-width="3.0" points="100.0,692.0 228.6,680.9 369.4,619.8 498.0,529.6"/>
+  <circle cx="100.0" cy="692.0" r="4.0" fill="#009E73" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="225.3" y1="686.2" x2="225.3" y2="675.6" stroke="#009E73" stroke-width="1.35"/>
+  <line x1="222.5" y1="686.2" x2="228.1" y2="686.2" stroke="#009E73" stroke-width="1.35"/>
+  <line x1="222.5" y1="675.6" x2="228.1" y2="675.6" stroke="#009E73" stroke-width="1.35"/>
+  <circle cx="228.6" cy="680.9" r="4.0" fill="#009E73" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="366.1" y1="629.5" x2="366.1" y2="610.0" stroke="#009E73" stroke-width="1.35"/>
+  <line x1="363.3" y1="629.5" x2="368.9" y2="629.5" stroke="#009E73" stroke-width="1.35"/>
+  <line x1="363.3" y1="610.0" x2="368.9" y2="610.0" stroke="#009E73" stroke-width="1.35"/>
+  <circle cx="369.4" cy="619.8" r="4.0" fill="#009E73" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="494.7" y1="539.1" x2="494.7" y2="520.0" stroke="#009E73" stroke-width="1.35"/>
+  <line x1="491.9" y1="539.1" x2="497.5" y2="539.1" stroke="#009E73" stroke-width="1.35"/>
+  <line x1="491.9" y1="520.0" x2="497.5" y2="520.0" stroke="#009E73" stroke-width="1.35"/>
+  <circle cx="498.0" cy="529.6" r="4.0" fill="#009E73" stroke="#ffffff" stroke-width="1.3"/>
+  <polyline fill="none" stroke="#882255" stroke-width="2.6" stroke-dasharray="6,3" points="100.0,692.0 228.6,684.7 369.4,617.8 498.0,529.6"/>
+  <rect x="96.0" y="688.0" width="8.0" height="8.0" fill="#882255" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="227.5" y1="688.6" x2="227.5" y2="680.9" stroke="#882255" stroke-width="1.35"/>
+  <line x1="224.7" y1="688.6" x2="230.3" y2="688.6" stroke="#882255" stroke-width="1.35"/>
+  <line x1="224.7" y1="680.9" x2="230.3" y2="680.9" stroke="#882255" stroke-width="1.35"/>
+  <rect x="224.6" y="680.7" width="8.0" height="8.0" fill="#882255" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="368.3" y1="623.9" x2="368.3" y2="611.7" stroke="#882255" stroke-width="1.35"/>
+  <line x1="365.5" y1="623.9" x2="371.1" y2="623.9" stroke="#882255" stroke-width="1.35"/>
+  <line x1="365.5" y1="611.7" x2="371.1" y2="611.7" stroke="#882255" stroke-width="1.35"/>
+  <rect x="365.4" y="613.8" width="8.0" height="8.0" fill="#882255" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="496.9" y1="548.5" x2="496.9" y2="510.6" stroke="#882255" stroke-width="1.35"/>
+  <line x1="494.1" y1="548.5" x2="499.7" y2="548.5" stroke="#882255" stroke-width="1.35"/>
+  <line x1="494.1" y1="510.6" x2="499.7" y2="510.6" stroke="#882255" stroke-width="1.35"/>
+  <rect x="494.0" y="525.6" width="8.0" height="8.0" fill="#882255" stroke="#ffffff" stroke-width="1.3"/>
+  <polyline fill="none" stroke="#0284C7" stroke-width="2.4" stroke-dasharray="3,2" points="100.0,692.0 228.6,678.0 369.4,618.3 498.0,537.3"/>
+  <polygon points="100.0,687.0 105.0,696.2 95.0,696.2" fill="#0284C7" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="229.7" y1="684.7" x2="229.7" y2="671.2" stroke="#0284C7" stroke-width="1.35"/>
+  <line x1="226.9" y1="684.7" x2="232.5" y2="684.7" stroke="#0284C7" stroke-width="1.35"/>
+  <line x1="226.9" y1="671.2" x2="232.5" y2="671.2" stroke="#0284C7" stroke-width="1.35"/>
+  <polygon points="228.6,673.0 233.6,682.2 223.6,682.2" fill="#0284C7" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="370.5" y1="630.2" x2="370.5" y2="606.4" stroke="#0284C7" stroke-width="1.35"/>
+  <line x1="367.7" y1="630.2" x2="373.3" y2="630.2" stroke="#0284C7" stroke-width="1.35"/>
+  <line x1="367.7" y1="606.4" x2="373.3" y2="606.4" stroke="#0284C7" stroke-width="1.35"/>
+  <polygon points="369.4,613.3 374.4,622.6 364.4,622.6" fill="#0284C7" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="499.1" y1="547.5" x2="499.1" y2="527.1" stroke="#0284C7" stroke-width="1.35"/>
+  <line x1="496.3" y1="547.5" x2="501.9" y2="547.5" stroke="#0284C7" stroke-width="1.35"/>
+  <line x1="496.3" y1="527.1" x2="501.9" y2="527.1" stroke="#0284C7" stroke-width="1.35"/>
+  <polygon points="498.0,532.3 503.0,541.6 493.0,541.6" fill="#0284C7" stroke="#ffffff" stroke-width="1.3"/>
+  <polyline fill="none" stroke="#475569" stroke-width="2.5" stroke-dasharray="4,4" points="100.0,692.0 228.6,682.8 369.4,665.8 498.0,571.7"/>
+  <polygon points="100.0,687.0 105.0,692.0 100.0,697.0 95.0,692.0" fill="#475569" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="231.9" y1="686.0" x2="231.9" y2="679.6" stroke="#475569" stroke-width="1.35"/>
+  <line x1="229.1" y1="686.0" x2="234.7" y2="686.0" stroke="#475569" stroke-width="1.35"/>
+  <line x1="229.1" y1="679.6" x2="234.7" y2="679.6" stroke="#475569" stroke-width="1.35"/>
+  <polygon points="228.6,677.8 233.6,682.8 228.6,687.8 223.6,682.8" fill="#475569" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="372.7" y1="676.2" x2="372.7" y2="655.5" stroke="#475569" stroke-width="1.35"/>
+  <line x1="369.9" y1="676.2" x2="375.5" y2="676.2" stroke="#475569" stroke-width="1.35"/>
+  <line x1="369.9" y1="655.5" x2="375.5" y2="655.5" stroke="#475569" stroke-width="1.35"/>
+  <polygon points="369.4,660.8 374.4,665.8 369.4,670.8 364.4,665.8" fill="#475569" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="501.3" y1="579.3" x2="501.3" y2="564.2" stroke="#475569" stroke-width="1.35"/>
+  <line x1="498.5" y1="579.3" x2="504.1" y2="579.3" stroke="#475569" stroke-width="1.35"/>
+  <line x1="498.5" y1="564.2" x2="504.1" y2="564.2" stroke="#475569" stroke-width="1.35"/>
+  <polygon points="498.0,566.7 503.0,571.7 498.0,576.7 493.0,571.7" fill="#475569" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="507.0" y="533.1" font-size="9.8" font-weight="700" fill="#009E73">24.8%</text>
+  <text x="507.0" y="546.6" font-size="9.8" font-weight="700" fill="#882255">24.8%</text>
+  <text x="507.0" y="560.1" font-size="9.8" font-weight="700" fill="#0284C7">23.6%</text>
+  <text x="507.0" y="575.2" font-size="9.8" font-weight="700" fill="#475569">18.4%</text>
+  <text x="88.0" y="494.0" font-size="9.8" font-weight="600" fill="#882255">Curated mix ties Muon mean (24.81%, higher std)</text>
+  <line x1="78.0" y1="744.0" x2="96.0" y2="744.0" stroke="#009E73" stroke-width="2.6"/>
+  <circle cx="87.0" cy="744.0" r="3.3" fill="#009E73" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="102.0" y="747.8" font-size="10.0" fill="#0F172A">Muon (2D Ortho + AdamW 1D)</text>
+  <line x1="322.0" y1="744.0" x2="340.0" y2="744.0" stroke="#882255" stroke-width="2.6" stroke-dasharray="6,3"/>
+  <rect x="327.7" y="740.7" width="6.6" height="6.6" fill="#882255" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="346.0" y="747.8" font-size="10.0" fill="#0F172A">Muon + Curated Mix (0 leaks)</text>
+  <line x1="78.0" y1="763.0" x2="96.0" y2="763.0" stroke="#0284C7" stroke-width="2.6" stroke-dasharray="3,2"/>
+  <polygon points="87.0,758.9 91.1,766.5 82.9,766.5" fill="#0284C7" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="102.0" y="766.8" font-size="10.0" fill="#0F172A">Muon + LS + Stdlib Mix</text>
+  <line x1="322.0" y1="763.0" x2="340.0" y2="763.0" stroke="#475569" stroke-width="2.6" stroke-dasharray="4,4"/>
+  <polygon points="331.0,758.9 335.1,763.0 331.0,767.1 326.9,763.0" fill="#475569" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="346.0" y="766.8" font-size="10.0" fill="#0F172A">AdamW Baseline</text>
+  <text x="888.0" y="448.0" text-anchor="middle" font-size="13.8" font-weight="700" fill="#0F172A">(D) Axis 2D: Goldilocks vs Uniform SFT (Honest Null)</text>
+  <text x="888.0" y="465.0" text-anchor="middle" font-size="10.2" fill="#475569">Both use Muon + &lt;think&gt;+&lt;ans&gt;; +1.04 pp delta is inside noise (t=0.93, p=0.407)</text>
+  <rect x="650" y="476" width="476" height="216" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <line x1="650" y1="692.0" x2="1126" y2="692.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="642.0" y="695.8" text-anchor="end" font-size="10.4" fill="#475569">0%</text>
+  <line x1="650" y1="639.6" x2="1126" y2="639.6" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="642.0" y="643.4" text-anchor="end" font-size="10.4" fill="#475569">8%</text>
+  <line x1="650" y1="587.3" x2="1126" y2="587.3" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="642.0" y="591.1" text-anchor="end" font-size="10.4" fill="#475569">16%</text>
+  <line x1="650" y1="534.9" x2="1126" y2="534.9" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="642.0" y="538.7" text-anchor="end" font-size="10.4" fill="#475569">24%</text>
+  <line x1="650" y1="482.5" x2="1126" y2="482.5" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="642.0" y="486.3" text-anchor="end" font-size="10.4" fill="#475569">32%</text>
+  <text x="606.0" y="584.0" text-anchor="middle" font-size="11.0" font-weight="600" fill="#334155" transform="rotate(-90 606.0 584.0)">Avg(L1-L3) (%)</text>
+  <line x1="672.0" y1="476" x2="672.0" y2="692" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="672.0" y="708.0" text-anchor="middle" font-size="10.4" font-weight="600" fill="#334155">50K</text>
+  <line x1="800.6" y1="476" x2="800.6" y2="692" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="800.6" y="708.0" text-anchor="middle" font-size="10.4" font-weight="600" fill="#334155">150K</text>
+  <line x1="941.4" y1="476" x2="941.4" y2="692" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="941.4" y="708.0" text-anchor="middle" font-size="10.4" font-weight="600" fill="#334155">500K</text>
+  <line x1="1070.0" y1="476" x2="1070.0" y2="692" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="1070.0" y="708.0" text-anchor="middle" font-size="10.4" font-weight="600" fill="#334155">1.5M</text>
+  <text x="871.0" y="725.0" text-anchor="middle" font-size="10.4" fill="#475569">Consumed Training Tokens (log10 scale)</text>
+  <polyline fill="none" stroke="#D97706" stroke-width="2.8" points="672.0,692.0 800.6,674.6 941.4,616.9 1070.0,511.1"/>
+  <circle cx="672.0" cy="692.0" r="4.0" fill="#D97706" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="799.5" y1="682.1" x2="799.5" y2="667.0" stroke="#D97706" stroke-width="1.35"/>
+  <line x1="796.7" y1="682.1" x2="802.3" y2="682.1" stroke="#D97706" stroke-width="1.35"/>
+  <line x1="796.7" y1="667.0" x2="802.3" y2="667.0" stroke="#D97706" stroke-width="1.35"/>
+  <circle cx="800.6" cy="674.6" r="4.0" fill="#D97706" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="940.3" y1="627.6" x2="940.3" y2="606.2" stroke="#D97706" stroke-width="1.35"/>
+  <line x1="937.5" y1="627.6" x2="943.1" y2="627.6" stroke="#D97706" stroke-width="1.35"/>
+  <line x1="937.5" y1="606.2" x2="943.1" y2="606.2" stroke="#D97706" stroke-width="1.35"/>
+  <circle cx="941.4" cy="616.9" r="4.0" fill="#D97706" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="1068.9" y1="530.6" x2="1068.9" y2="491.7" stroke="#D97706" stroke-width="1.35"/>
+  <line x1="1066.1" y1="530.6" x2="1071.7" y2="530.6" stroke="#D97706" stroke-width="1.35"/>
+  <line x1="1066.1" y1="491.7" x2="1071.7" y2="491.7" stroke="#D97706" stroke-width="1.35"/>
+  <circle cx="1070.0" cy="511.1" r="4.0" fill="#D97706" stroke="#ffffff" stroke-width="1.3"/>
+  <polyline fill="none" stroke="#0072B2" stroke-width="2.8" stroke-dasharray="6,3" points="672.0,692.0 800.6,680.9 941.4,605.7 1070.0,517.9"/>
+  <rect x="668.0" y="688.0" width="8.0" height="8.0" fill="#0072B2" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="801.7" y1="686.2" x2="801.7" y2="675.6" stroke="#0072B2" stroke-width="1.35"/>
+  <line x1="798.9" y1="686.2" x2="804.5" y2="686.2" stroke="#0072B2" stroke-width="1.35"/>
+  <line x1="798.9" y1="675.6" x2="804.5" y2="675.6" stroke="#0072B2" stroke-width="1.35"/>
+  <rect x="796.6" y="676.9" width="8.0" height="8.0" fill="#0072B2" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="942.5" y1="615.5" x2="942.5" y2="595.9" stroke="#0072B2" stroke-width="1.35"/>
+  <line x1="939.7" y1="615.5" x2="945.3" y2="615.5" stroke="#0072B2" stroke-width="1.35"/>
+  <line x1="939.7" y1="595.9" x2="945.3" y2="595.9" stroke="#0072B2" stroke-width="1.35"/>
+  <rect x="937.4" y="601.7" width="8.0" height="8.0" fill="#0072B2" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="1071.1" y1="527.8" x2="1071.1" y2="508.0" stroke="#0072B2" stroke-width="1.35"/>
+  <line x1="1068.3" y1="527.8" x2="1073.9" y2="527.8" stroke="#0072B2" stroke-width="1.35"/>
+  <line x1="1068.3" y1="508.0" x2="1073.9" y2="508.0" stroke="#0072B2" stroke-width="1.35"/>
+  <rect x="1066.0" y="513.9" width="8.0" height="8.0" fill="#0072B2" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="1079.0" y="514.6" font-size="9.8" font-weight="700" fill="#D97706">27.6%</text>
+  <text x="1079.0" y="528.1" font-size="9.8" font-weight="700" fill="#0072B2">26.6%</text>
+  <text x="660.0" y="494.0" font-size="9.8" font-weight="600" fill="#D55E00">Speedup = 1.045x (p=0.407 null; test in online RSI!)</text>
+  <line x1="650.0" y1="744.0" x2="668.0" y2="744.0" stroke="#D97706" stroke-width="2.6"/>
+  <circle cx="659.0" cy="744.0" r="3.3" fill="#D97706" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="674.0" y="747.8" font-size="10.0" fill="#0F172A">Active Goldilocks (20-75%)</text>
+  <line x1="894.0" y1="744.0" x2="912.0" y2="744.0" stroke="#0072B2" stroke-width="2.6" stroke-dasharray="6,3"/>
+  <rect x="899.7" y="740.7" width="6.6" height="6.6" fill="#0072B2" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="918.0" y="747.8" font-size="10.0" fill="#0F172A">Uniform Sampling Control</text>
+  <text x="590.0" y="802" text-anchor="middle" font-size="10.2" fill="#475569">Source: results/exp2_token_efficiency.json (70 runs, seeds [42,123,777,999,2026], actual tokens 1.500M-1.504M). Curated corpus bridge passed strict zero-leakage audit (max Jaccard 0.6984 &lt; 0.70; 2,771 train / 251 test).</text>
+</svg>
