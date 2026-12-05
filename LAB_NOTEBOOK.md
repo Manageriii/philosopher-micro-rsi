@@ -1,10 +1,11 @@
-# Research Lab Notebook: `Philosopher v1.0 → v3.0` (`philosopher-micro-rsi`)
+# Research Lab Notebook: `Philosopher v1.0 → v3.5` (`philosopher-micro-rsi`)
 
-> **Project Goal:** Investigate four flagship questions for compact-to-flagship (`0.5M–500M` parameter) reasoning models trained locally on a single 24 GB Apple Silicon laptop:
+> **Project Goal:** Investigate five flagship questions for compact-to-flagship (`0.5M–500M` parameter) reasoning models trained locally on a single 24 GB Apple Silicon laptop:
 > 1. **Parameter & Token Efficiency (Phase 1, `exp1`–`exp3`):** What architectural, tokenization, supervision, and optimization levers pack maximum verifiable reasoning capability per parameter and per `100K` tokens?
 > 2. **Genuine Recursive Self-Improvement & Reliability (Phase 2, `exp4`–`exp5`):** Can a `1.5M` model climb reliably beyond its bootstrap distribution via verified self-play—beating a compute-matched fixed-data control across `>= 5` seeds—with causal `<think>` traces, calibrated abstention, and test-time compute scaling?
 > 3. **Scaling to `10M–50M` & Saturated `12M` RSI (Phase 3, `exp6`):** How do reasoning, compositional OOD generalization, curated-trace grounding, saturated-bootstrap RSI, and calibration scale from `1.5M` to `50M` parameters within 24 GB unified memory?
 > 4. **Solving the v2.0 Open Frontiers (Phase 4 / v3.0, `exp7`–`exp10`):** Can skill-routed Weight-Space Programming (`exp8`), formal neuro-symbolic ontology (`exp10`), high-yield stepping-stone RSI & native verify-then-abstain (`exp7`), and `500M` Full-Attention MoE+Wreath / Dense scaling (`exp9`) break the remaining v2.0 ceilings under strict 5-seed falsification?
+> 5. **Continual Test-Time Memory on Frozen `500M` MoE+Wreath (Phase 5 / v3.5, `exp11`):** Can a lightweight (`1.79%`, `43.28 MB`), zero-drift Path A Wake–Sleep memory overlay learn new facts and idioms live across sequential sessions, persist via `weights_only=True`, and block self-poisoning without mutating a single base weight?
 >
 > **Reporting Standard:** Every figure and table is derived programmatically from raw JSON logs in `results/` with multi-seed `mean ± std [min, max]`, two-sided paired `t`-tests, exact seed outliers, and explicit negative/null results. No single-seed cherry-picking; no hidden failures.
 
@@ -705,4 +706,115 @@ Starting from `v3_500m_dense_latest.pt`, `part_posttrain` ran stepping-stone RSI
 | **Unsolved #3: Targeted Weight-Space Programming (`exp8`)** | Beat all 4 falsification controls (`C0`, `B_random_diag`, `B_shuffled_delta`, `B_grad_kstep`) + real discrete flips | **ALL `16/16` TARGET-NLL CONTROLS PASSED (`5/5`, $`p \le 0.0107`$) + `75–78×` LESS FORGETTING!** `ContrastiveSkillHyperLoRA` beat all 4 controls on `1.5M` & `12M` ID/OOD (`+0.32` to `+1.06` NLL gain, zero gold at synth), hit `4.00%` `12M` ID flips (`5/5, p=0.0057`), and cut `12M` forgetting `75.6×–78.1×` vs `B_grad_kstep` (`0.0` drift). | ID discrete flips vs noisy `B_random_diag`/`B_shuffled_delta` were n.s. ($`p \ge 0.073`$); OOD discrete flips stayed at `0.00–0.21%` (`overall_targeted_wsp_success = False` on OOD); 1-Round dominated 2-Round. |
 | **Unsolved #4 & `500M` Laptop Scaling (`exp9`, `exp10` Part 10A)** | Train `500M` on 24 GB Mac, audit formal ontology `O1`, and diagnose `curated_verifiable_strict = 0.0%` | **TRUE `500M` ON 24 GB LAPTOP (`5.24–7.14 GB` VRAM) + ALL-TIME LONG-HORIZON RECORD!** `v3_500m_dense` (Net2Net from `65M`) hit **`55%/53%` `16-op` (`3×` `50M`), `12%/16%` `32-op`, `3%/2%` `64-op`**, `-75 pp` causal `<think>`, `0.00 pp` FP8 drop; `v3_500m_moe_wreath` hit `0/256` dead experts + full Wreath lock in `5.24 GB`; `part_diag` proved exact `verifiable` truncation (`61.7%`) + English pretraining root cause! | `exp10` `O1` input sort bottleneck was null (`-0.30 pp`, `p=0.851`, GOFAI `unseen_fillers` caution); `curated_verifiable_strict` stayed `0.00%` (requires open-domain English pretraining); `exp9` is `n = 1` seed `[42]` and `part_posttrain` needs `L1..L3` replay to prevent `-17.8 pp` forgetting. |
 
-For beginner-friendly PyTorch walkthroughs and runnable CPU scripts covering the entire `Philosopher v1.0 → v3.0` journey (`exp0`–`exp10`), start at [learning/00_start_here.md](learning/00_start_here.md).
+---
+
+## 14. Phase 5 (`v3.5`) — Experiment 11: Path A Continual Test-Time Memory on Frozen `500.80M` MoE+Wreath (`exp11_path_a_moe_continual_memory.py`)
+
+**Artifact:** [results/exp11_path_a_moe_continual_memory.json](results/exp11_path_a_moe_continual_memory.json) (`3` seeds `[42, 123, 2026]` × `6` arms × `4` sequential sessions; `12` `weights_only=True` delta `memory_state.pt` checkpoints in gitignored `checkpoints_v2/exp11/` totaling `0.3807 GiB <= 1.5 GiB` cap; `leakage_audit.clean = True` across all `14` checks; `cpu_invariant_audit.passed = True`) · **Architecture & Research Brief:** [docs/v35_architecture_and_memory_research.md](docs/v35_architecture_and_memory_research.md) · **Implementation:** [philosopher_v2/continual_memory.py](philosopher_v2/continual_memory.py) · **Figure:** [figures/fig13_exp11_path_a_continual_memory.svg](figures/fig13_exp11_path_a_continual_memory.svg) · **Study Guide:** [learning/11_path_a_continual_memory_on_500m_moe.md](learning/11_path_a_continual_memory_on_500m_moe.md) · **Verification:** [tests/test_exp11_results_integrity.py](tests/test_exp11_results_integrity.py) (`9/9` live MPS reloads atop real `500.80M` `v3_500m_moe_wreath_latest.pt` matched logged metrics to exact **`0.0000 pp`**, live `500.80M` MPS Wake confirmed exact **`0.0`** base-weight drift, and independent `scipy.stats` recomputation matched every statistic to `max_stat_diff = 0.0`).
+
+### 14.1 Zero-Drop MoE Congestion Fix (`#268`) & Plastic-Below-Titans Architecture
+
+Before adding any continual-memory weights to the frozen `v3_500m_moe_wreath_latest.pt` backbone (`500,798,250` total / `82,416,426` active params; file SHA-256 `fe2e0686...`, combined tensor fingerprint `73b7b728...`, **never modified on disk**), `philosopher_v2/continual_memory.py` fixes the cached-decode congestion bottleneck uncovered during `exp9` QA (`#268`) and mounts two strictly non-destructive continual-memory modules:
+
+1. **Zero-Drop MoE Inference Dispatch (`zero_drop_sparse_moe_forward`, zero edits to `scale_500m.py`):**
+   * In `exp9`, fixed-capacity top-`k` dispatch dropped synchronized `<think>` tokens during 1-token cached decoding whenever `N > 8`, dropping `L1` (`n = 90`) from **`73.33%`** (`bs <= 8`) to **`66.67%`** (`bs = 32`, `cap = 16/32`) and **`45.56%`** (`bs = 16`, `cap = 4/16`).
+   * Replacing eval dispatch with static-shape `8`-token micro-chunking (`N <= 64`, zero `MPSGraph` dynamic-shape leaks) and bucketed max-load dispatch (`N > 64`) lifted **both** `bs = 16` and `bs = 32` to exact **`73.33%`** (`0.0000 pp` batch difference: **`+27.77 pp`** vs. legacy `bs = 16`, **`+6.66 pp`** vs. legacy `bs = 32`), with `0.00000` token drop across all `16` MoE layers during Wake and evaluation.
+2. **Wreath-Safe, Plastic-Below-Titans Layer Geometry (`8,947,236` add-on params = `8.95M` = `1.787%` of `500.80M` base):**
+   * **Protected Algebraic Lower Stack (`L0–L5`):** Completely untouched (`0.0` drift), keeping both locked Wreath v1.2 gears (`L1` CRT Clock $`\mathbb{Z}_4 \times \mathbb{Z}_3`$, `L2`/`L5` Unsigned Swap-Box $`S_4`$) inside their `5%` dead-zones.
+   * **Component B — `PlasticMoELoRAMemory` (`L7, L9, L11, L13`; `6,580,248` params = `6.58M`, `1.314%` of base):** Freezes all `16` base MoE experts (`478.28M` params) and adds `+4` compact zero-drop FP32 plastic SwiGLU experts (`d_exp = 256`, `top_k = 2`, `exp_w3 = 0` init) plus a `4`-slot orthogonal keyed LoRA bank (`rank = 16`, `lora_B = 0` init, cross-slot O-LoRA penalty `plastic_ortho_weight = 0.15`). Routing runs **autonomously with zero task IDs at test time** via unit-norm causal running prefix-mean cosine keys + session/core prototype resonance, per-slot isolated sigmoid gates (`plastic_gate`), consolidated-slot gradient protection (`old_scale = 0.0`), and a smooth residual trust-region cap $`1.5 \tanh(\Delta / 1.5)`$.
+   * **Component A — `TitansMemoryBlock` (`L13, L14, L15`; `2,366,988` params = `2.37M`, `0.473%` of base):** Persistent FP32 2-layer SwiGLU fast-weight neural memory (`d_mem = 256`, `d_hid = 512`, `mem_w_down = 0` init for bit-exact `0.0000 pp` step-0 parity + live step-1 gradients) updated via MIRAS/Yaad Huber associative + LM surprise momentum (`max_theta = 0.028`, $`\eta_t \in [0.50, 0.88]`$, tightly capped forgetting $`\alpha_t \le 0.010`$ anchored to $`M_0`$). Mounting `PlasticMoELoRAMemory` strictly *below* `TitansMemoryBlock` prevents fast-weight updates in `Titans` from drifting the upstream prefix-mean routing keys of `Plastic`!
+   * **Component C — Verified Wake–Sleep & Persistence (`WakeSleepMemoryEngine`):** 3-tier Wake write gate (`verify_trace` / explicit `user_verified` + prompt-only `O3` contradiction check), Wake surprise-floor stopping (`0.08`) + core KL anchoring, offline Sleep consolidation (`50%` core replay + `50%` accumulated verified episodic buffer, bounded Schulman reverse-KL `max_delta = 3.0` against the *same* frozen base with `use_memory = False` → zero extra `500M` RAM copy, automatic `val_exam_v2` rollback at `1.5 pp` tolerance), and atomic `weights_only=True` **`43.28 MB`** `memory_state.pt` persistence bound cryptographically by SHA-256 to `v3_500m_moe_wreath_latest.pt` (`2.26 GB` peak MPS driver VRAM, `0.0000 pp` reload parity).
+
+### 14.2 4-Session Continual Benchmark & Full 3-Seed (`42, 123, 2026`) 6-Arm Scoreboard
+
+Each arm ran sequentially through four strictly disjoint continual-use sessions (`S1 → S2 → S3 → S4`, `36` Wake steps + `16` Sleep steps/session where enabled, `180` core replay anchors, `24` `val_exam_v2` rollback items, `0` prompt or rule-signature leakage across all `14` checks):
+* **`S1_facts`** (`48` train / `16` eval): Strictly unseen synthetic project key-value facts (ports & ciphers taught on `3` phrasings, tested on a strictly unseen `4`th phrasing).
+* **`S2_ood_induce`** (`48` train / `24` eval): `4` strictly novel `4`-op `induce:` rules disjoint from all `<= 3`-op classes and `ood_induce_v2` (`2/3/4`-op), tested on unseen input triples.
+* **`S3_paraphrase_idioms`** (`48` train / `24` eval): `4–6`-op `py:`/`story:` tasks containing unseen multi-word filler idioms (`paraphrase = False`, strictly disjoint train vs. eval idiom phrases).
+* **`S4_multihop_corrections`** (`48` train / `24` eval): `10–13`-op conditional multi-hop `py:`/`story:` corrections tested on disjoint programs.
+* **Poison Injection (`M4` & `M5`):** `6` adversarial items per session (`24`/seed = **`72`** total across `3` seeds: `O3` contradictory `induce:`, contradictory `py:` `assert`, and wrong `story:` traces).
+
+| Arm (`n = 3` Seeds `[42, 123, 2026]`) | Add-On Params (`%`) | **`S_imm`** (%) `[min, max]` | **`S_final`** (%) `[min, max]` | `S1` / `S2` / `S3` / `S4` Final (%) | `BWT` (pp) | **`avg(L1–L3)`** (%) (`Δ` vs `M0`) | **`16-op`** (%) (`Δ` vs `M0`) | `O3` Poison Rej. | Ckpt / VRAM / Base Drift |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| `M0_frozen_base` *(Zero-Drop)* | `0` (`0.00%`) | `16.67 ± 0.00` `[16.7, 16.7]` | `16.67 ± 0.00` `[16.7, 16.7]` | `0.0 / 4.2 / 29.2 / 33.3` | `0.00` | `55.92 ± 0.00` *(ref)* | `22.50 ± 0.00` *(ref)* | — | `0 MB` / `2.20 GB` / **`0.0`** |
+| `M1_naive_online_sgd` *(Mutates 500M)* | `500.80M` *(full)* | `29.51 ± 2.62` `[27.1, 32.3]` | `31.25 ± 3.13` `[28.1, 34.4]` | **`0.0`** `/ 4.2 /` **`86.1`** `/ 34.7` | `+2.32` | `50.00 ± 1.61` (`-5.92`) | `19.44 ± 0.48` (`-3.06`) | — | `966 MB`† / `3.18 GB` / **MUTATED** |
+| `M2_titans_lmm_only` *(L13–15)* | `2.37M` (`0.47%`) | `18.40 ± 2.46` `[15.6, 20.3]` | `15.63 ± 1.81` `[13.5, 16.7]` | `0.0 / 2.8 / 29.2 / 30.6` | `-3.70` | **`57.90 ± 1.75`** (**`+1.98`**) | `22.22 ± 4.59` (`-0.28`) | — | `18.12 MB` / `2.25 GB` / **`0.0`** |
+| `M3_plastic_experts_lora` *(L7,9,11,13)* | `6.58M` (`1.31%`) | `30.73 ± 2.61` `[28.1, 33.3]` | `15.97 ± 1.83` `[14.1, 17.7]` | `8.3 / 0.0 / 27.8 / 27.8` | `-19.68` | `51.23 ± 0.93` (`-4.69`) | `20.00 ± 2.89` (`-2.50`) | — | `25.23 MB` / `2.23 GB` / **`0.0`** |
+| **`M4_path_a_full_wake_sleep`** | **`8.95M` (`1.79%`)** | **`38.37 ± 3.66`** `[34.9, 42.2]` | **`32.12 ± 2.87`** `[29.2, 34.9]` | **`52.1`** `/ 6.9 / 38.9 / 30.6` | **`-8.34`** | `52.47 ± 0.85` (`-3.45`)‡ | **`21.66 ± 0.00`** (`-0.84`) | **`100.0%`** (`72/72`) | **`43.28 MB`** / **`2.26 GB`** / **`0.0`** |
+| `M5_unverified_poison_control` *(No Gate)* | `8.95M` (`1.79%`) | `9.72 ± 3.18` `[6.3, 12.5]` | `8.34 ± 3.76` `[4.2, 11.5]` | `0.0 / 0.0 / 18.1 / 15.3` | `-1.85` | `38.76 ± 7.52` (**`-17.16`**) | `17.50 ± 4.41` (`-5.00`) | **`0.0%`** (`0/72`) | `43.30 MB` / `2.29 GB` / `0.0` |
+
+> †`M1_naive_online_sgd` permanently mutates the `500.80M` backbone (`exact_zero_base_drift = False`), requiring a full `~966 MB` checkpoint copy per session state rather than a `43.28 MB` delta file.
+> ‡`M4`'s `avg(L1–L3) = 52.47%` (`L1 = 70.37 ± 1.28%`, `L2 = 51.11 ± 2.22%`, `L3 = 35.93 ± 1.29%`; `py_16op = 18.89%`, `story_16op = 24.44%`) sits `-3.45 pp` below zero-drop `M0` (`55.92%`) while still remaining **`+1.73 pp` above `exp9`'s legacy `bs = 32` baseline (`50.74%`)**. All `M2`/`M3`/`M4` runs verified `max_step0_parity_diff_pp = 0.0` and `max_reload_parity_diff_pp = 0.0`; `M4` ran `12/12` Sleep cycles with `0` rollbacks, `bs8 = 1,390.08 ms/prompt` (`bs1 = 2,962.21 ms/prompt`), and `100.0%` (`576/576`) clean acceptance.
+
+#### Paired 3-Seed Statistical Tests (`M4_path_a_full_wake_sleep` vs. Every Control, $`df = 2`$)
+
+| Paired Comparison (`n = 3` Seeds `[42, 123, 2026]`) | Metric | Mean Δ (`M4 − Ctrl`) | Paired $`t`$ | Two-Sided $`p`$ | Cohen's $`d`$ | Seed Wins | Verdict |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **`M4` vs. `M0_frozen_base`** | `S_final` | **`+15.45 pp`** | `+9.33` | **`0.0113`** | `+5.39` | **`3/3`** | Significant continual learning gain |
+| **`M4` vs. `M2_titans_lmm_only`** | `S_final` | **`+16.49 pp`** | `+6.36` | **`0.0239`** | `+3.67` | **`3/3`** | Plastic MoE/LoRA + Sleep essential for retention |
+| **`M4` vs. `M3_plastic_experts_lora`** | `S_final` | **`+16.15 pp`** | `+26.89` | **`0.0014`** | `+15.53` | **`3/3`** | Sleep + Titans cuts BWT `+11.34 pp` (`-8.34` vs `-19.68`) |
+| **`M4` vs. `M5_unverified_poison_control`** | `S_final` | **`+23.78 pp`** | `+6.29` | **`0.0244`** | `+3.63` | **`3/3`** | `O3` + verifier gate prevents self-poison collapse |
+| `M4` vs. `M1_naive_online_sgd` *(overall)* | `S_final` | `+0.87 pp` | `+0.48` | `0.6786` | `+0.28` | `2/3` | **Honest tie overall** (`M1` mutates 500M to `86.1%` on `S3`) |
+| **`M4` vs. `M1_naive_online_sgd` (`S1_facts`)** | `S1_facts` final | **`+52.08 pp`** | **`+25.00`** | **`0.00160`** | `+14.43` | **`3/3`** | `M1` wipes `S1` to `0.00%`; `M4` retains `52.08%` (`0.0` drift) |
+| **`M4` vs. `M1_naive_online_sgd` (`16-op`)** | `avg_16op` | **`+2.22 pp`** | **`+7.93`** | **`0.01554`** | `+4.58` | **`3/3`** | `M4` preserves long-horizon tracking vs. `M1` decay |
+| `M4` vs. `M0_frozen_base` *(stability)* | `avg(L1–L3)` | `-3.45 pp` | `-7.00` | `0.0198` | `-4.04` | `0/3` | Honest `-3.45 pp` tax vs. zero-drop `M0` (`+1.73 pp > exp9`) |
+| `M4` vs. `M2_titans_lmm_only` *(stability)* | `avg(L1–L3)` | `-5.43 pp` | `-10.05` | `0.0098` | `-5.80` | `0/3` | `M2` Titans-only showed `+1.98 pp` positive forward transfer |
+| `M4` vs. `M5_unverified_poison_control` *(stability)* | `avg(L1–L3)` | `+13.70 pp` | `+2.83` | `0.1052` | `+1.64` | `3/3` | All `3/3` seeds beat `M5` (`+4.07` to `+19.26 pp`; high `M5` variance) |
+
+### 14.3 Brutally Honest Assessment: Verified Wins, Poisoning Collapse & Remaining Ceilings
+
+1. **Why Full Wake–Sleep (`M4`) Was Necessary (`M2` and `M3` Alone Failed Retention):**
+   * `M2_titans_lmm_only` (`2.37M`, `18.12 MB`) achieved a striking **`+1.98 pp` positive forward transfer** on core reasoning (`57.90 ± 1.75%` `avg(L1–L3)`: `L1 = 74.07%`, `L2 = 56.30%`, `L3 = 43.33%`) and near-zero `16-op` drift (`22.22%`, `-0.28 pp`), yet lacked slot-isolated capacity to retain new facts (`S1_facts = 0.00%`, `S_final = 15.63%`).
+   * `M3_plastic_experts_lora` (`6.58M`, `25.23 MB`) learned rapidly right after each session (`S_imm = 30.73%`, `S1_imm = 43.75%`) but suffered **`BWT = -19.68 pp`** without Sleep consolidation, decaying `S1_facts` to `8.33%` and `S_final` to `15.97%`.
+   * Combining both modules with verified Wake–Sleep (`M4`, `8.95M`, `43.28 MB`) achieved **`#1 S_imm = 38.37 ± 3.66%`** and **`#1 S_final = 32.12 ± 2.87%`** (`S_proc = 32.12%`, `100%` process-faithful!), slashing BWT by **`+11.34 pp`** vs. `M3` (`-8.34 pp`) and retaining **`52.08%` on `S1_facts`** after `3` intervening sessions.
+2. **Anti-Self-Poisoning Validated Empirically (`M4` vs. `M5`):**
+   * `M4`'s 3-tier `O3`/verifier gate accepted **`100.0%` (`576/576`)** of clean interactions while blocking **`100.0%` (`72/72`)** of contradictory/wrong poison injections. Disabling that gate in `M5` (`0/72` blocked) caused rapid collapse (`S_final = 8.34%`, `S1 = S2 = 0.00%`, `L1–L3 = 38.76%` = **`-17.16 pp`**, `16-op = 17.50%` = **`-5.00 pp`**), directly confirming Shumailov et al. (*Nature* 2024) on a live `500M` continual model.
+3. **Honest Trade-Offs & Remaining Limits (Zero Hype):**
+   * **`M4` vs. `M1` Overall `S_final` Tie (`p = 0.6786`):** `M1_naive_online_sgd` permanently overwrote `500.80M` weights to reach `86.11%` on `S3` filler idioms (nearly matching `M4`'s 4-session mean: `31.25%` vs. `32.12%`), at the cost of **completely erasing `S1_facts` (`0.00%` vs. `M4`'s `52.08%`, $`p = 0.00160`$)**, losing **`-5.92 pp`** on `L1–L3` (`50.00%`) and **`-3.06 pp`** on `16-op` (`19.44%` vs. `M4`'s `21.66%`, $`p = 0.01554`$), and mutating the base checkpoint (`3.18 GB` VRAM).
+   * **Modest `-3.45 pp` Stability Tax vs. Zero-Drop `M0`:** `M4`'s `52.47%` `L1–L3` still pays `-3.45 pp` vs. zero-drop `M0` (`55.92%`, $`p = 0.0198`$)—even though it beats `exp9`'s legacy `bs = 32` score (`50.74%`) by `+1.73 pp`—and `16-op` edges down `-0.84 pp` (`21.66%` vs. `22.50%`).
+   * **Hard Algorithmic Composition (`S2`, `S4`) & Exact `S3` Scope:** `S2_ood_induce` (`4`-op strictly unseen rules: `6.94 ± 2.40%` vs. `4.17%` `M0`) and `S4_multihop_corrections` (`10–13`-op conditional chains: `30.56 ± 2.40%` vs. `33.33%` `M0`) remain modest—confirming the pre-registered caveat in [docs/v35_architecture_and_memory_research.md](docs/v35_architecture_and_memory_research.md) that compact `1.79%` adapters excel at factual/idiom recall far more readily than synthesizing brand-new multi-step symbolic rules from `48` traces. Moreover, `S3_paraphrase_idioms` evaluates unseen multi-word filler idioms (`paraphrase = False`, `4–6` ops, `M0 = 29.17%`), not open-domain English paraphrasing.
+
+### 14.4 Interactive `WakeSleepMemoryEngine` Usage (`v3.5` API)
+
+```python
+import torch
+from philosopher_v2.continual_memory import load_path_a_session
+
+device = "mps" if torch.backends.mps.is_available() else "cpu"
+engine = load_path_a_session(
+    base_checkpoint_path="checkpoints_v2/exp9/v3_500m_moe_wreath_latest.pt",
+    tokenizer_path="checkpoints_v2/exp9/tokenizer_superbpe_op_atomic_v3.json",
+    device=device,
+)
+
+# 1. Live Wake teaching (3-tier verify_trace + O3 gate blocks contradictions; 0.0 base drift!)
+wake_stats = engine.learn_from_interaction(
+    [
+        {
+            "domain": "fact",
+            "prompt": "fact: Record port of Project Cobalt ->",
+            "think": "memory recall Project Cobalt port is 4812",
+            "ans": "4812",
+            "user_verified": True,
+        },
+    ],
+    session_slot=0,
+    n_steps=12,
+)
+
+# 2. Offline Sleep consolidation (50% core replay + Schulman reverse-KL + val_exam_v2 rollback)
+#    Pass fixed_exam-disjoint core_anchors & val_slice (built by build_exp11_benchmark_suite)
+sleep_stats = engine.sleep_consolidate(core_replay_records=core_anchors, val_exam_items=val_slice, steps=16)
+
+# 3. Save lightweight 43.28 MB delta state (weights_only=True + SHA-256 base binding) & reload
+engine.save_memory_state("checkpoints_v2/exp11/session_memory_state.pt", metadata={"note": "s1"})
+engine.load_memory_state("checkpoints_v2/exp11/session_memory_state.pt", strict_base_hash=True)
+
+# 4. Query with zero-drop MoE + persistent memory (exact 0.0000 pp save/reload parity)
+out = engine.generate_with_memory(["fact: Lookup assigned port for Project Cobalt ->"])
+print(out[0]["think"], "=>", out[0]["ans"])
+```
+
+---
+
+For beginner-friendly PyTorch walkthroughs and runnable CPU scripts covering the entire `Philosopher v1.0 → v3.5` journey (`exp0`–`exp11`), start at [learning/00_start_here.md](learning/00_start_here.md) (or jump straight to Guide 11: [learning/11_path_a_continual_memory_on_500m_moe.md](learning/11_path_a_continual_memory_on_500m_moe.md)).

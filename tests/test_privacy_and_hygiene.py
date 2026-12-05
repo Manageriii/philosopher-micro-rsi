@@ -275,14 +275,17 @@ def test_verification_summary_manifest_integrity() -> None:
     _assert_all_numeric_finite(vs, "results/verification_summary.json")
 
     assert vs["verification_status"] == "PASS"
-    assert vs["strictly_local"] is True
+    assert vs["v30_released_to_github_and_hf"] is True
+    assert vs["v35_released_to_github_and_hf"] is True
+    assert vs["v35_strictly_local"] is False
 
     gh = vs["git_and_hygiene"]
     assert gh["v1_checkpoint_sha256"] == _EXPECTED_BRAIN_V1_SHA256
     assert gh["v1_checkpoint_unchanged"] is True
     assert gh["checkpoints_v2_gitignored"] is True
-    assert gh["git_pushes_executed"] == 0
-    assert gh["hf_or_zenodo_uploads_executed"] == 0
+    assert gh["v35_release_approved_by_user"] is True
+    assert gh["v35_git_pushes_executed"] == 1
+    assert gh["v35_hf_uploads_executed"] == 1
     assert gh["git_tags_created"] == []
     assert gh["zero_eval_or_exec_in_verifiers"] is True
     assert gh["zero_third_party_corpora_copied"] is True
@@ -298,21 +301,21 @@ def test_verification_summary_manifest_integrity() -> None:
     dom = figs["chrome_headless_dom_audit"]
     assert dom["text_overlaps"] == 0
     assert dom["clipped_labels"] == 0
-    assert len(dom["per_figure"]) == figs["svg_count"] >= 12
+    assert len(dom["per_figure"]) == figs["svg_count"] >= 13
     for fname in dom["per_figure"]:
         assert (_REPO_ROOT / "figures" / fname).is_file(), f"Missing figure {fname}"
 
     guides = vs["documentation_and_education_audit"]["learning_guides"]
-    assert guides["cpu_snippets_executed"] == guides["cpu_snippets_byte_exact_pass"] >= 27
+    assert guides["cpu_snippets_executed"] == guides["cpu_snippets_byte_exact_pass"] >= 30
     assert guides["broken_links"] == 0
     bare_k = next(k for k in guides if k.startswith("bare_dollar_count"))
     assert guides[bare_k] == 0
-    assert len(guides["guides"]) == guides["guide_count"] >= 11
+    assert len(guides["guides"]) == guides["guide_count"] >= 12
     for gpath in guides["guides"]:
         assert (_REPO_ROOT / gpath).is_file(), f"Missing learning guide {gpath}"
 
     ps = vs["pytest_suite"]
     assert ps["failed"] == 0 and ps["skipped"] == 0
-    assert ps["passed"] == ps["total_tests"] >= 61
+    assert ps["passed"] == ps["total_tests"] >= 64
     assert ps["test_files"] == len(list((_REPO_ROOT / "tests").glob("test_*.py")))
 

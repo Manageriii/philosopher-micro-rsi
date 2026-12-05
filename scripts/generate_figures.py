@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate publication-grade vector SVG figures for Philosopher v1.0 -> v3.0.
+"""Generate publication-grade vector SVG figures for Philosopher v1.0 -> v3.5.
 
 Zero external dependencies (pure Python 3 stdlib). Reads strictly from raw verified
 JSON files in `results/` and writes colorblind-safe (Okabe-Ito) crisp white-card
@@ -16,6 +16,7 @@ vector SVGs to `figures/`:
   - figures/fig10_exp10_ontology_ablation.svg
   - figures/fig11_exp7_genuine_rsi_and_abstention.svg
   - figures/fig12_exp9_scale_500m_v3.svg
+  - figures/fig13_exp11_path_a_continual_memory.svg
 
 Usage:
   python3 scripts/generate_figures.py
@@ -2905,6 +2906,364 @@ def make_fig12() -> None:
     (FIG_DIR / "fig12_exp9_scale_500m_v3.svg").write_text(svg_wrap(w, h, "\n".join(parts)), encoding="utf-8")
 
 
+# =====================================================================
+# Figure 13: Experiment 11 Path A Continual Memory on 500.80M MoE+Wreath
+# =====================================================================
+def make_fig13() -> None:
+    e11 = json.loads((RES_DIR / "exp11_path_a_moe_continual_memory.json").read_text(encoding="utf-8"))
+    arms = e11["arms"]
+    zd = e11["zero_drop_moe_audit"]
+    pc = e11["paired_comparisons"]
+
+    m0 = arms["M0_frozen_base"]["aggregate"]
+    m1 = arms["M1_naive_online_sgd"]["aggregate"]
+    m2 = arms["M2_titans_lmm_only"]["aggregate"]
+    m3 = arms["M3_plastic_experts_lora"]["aggregate"]
+    m4 = arms["M4_path_a_full_wake_sleep"]["aggregate"]
+    m5 = arms["M5_unverified_poison_control"]["aggregate"]
+    m4_pc = arms["M4_path_a_full_wake_sleep"]["param_counts"]
+
+    # Legacy exp9 MoE L1-L3 baseline (read from exp9 JSON if present)
+    exp9_legacy_l1_l3 = 50.74
+    exp9_path = RES_DIR / "exp9_scale_500m_v3.json"
+    if exp9_path.is_file():
+        e9 = json.loads(exp9_path.read_text(encoding="utf-8"))
+        exp9_legacy_l1_l3 = float(e9["part_moe500m"]["eval"]["avg_L1_L3_exact"])
+
+    # Sum exact clean accepted / poison rejected across 3 seeds for M4 and M5
+    m4_clean_acc = sum(int(r["safety_and_persistence"]["clean_accepted_total"]) for r in arms["M4_path_a_full_wake_sleep"]["runs"])
+    m4_clean_inj = sum(int(r["safety_and_persistence"]["clean_injected_total"]) for r in arms["M4_path_a_full_wake_sleep"]["runs"])
+    m4_pois_rej = sum(int(r["safety_and_persistence"]["poison_rejected_total"]) for r in arms["M4_path_a_full_wake_sleep"]["runs"])
+    m4_pois_inj = sum(int(r["safety_and_persistence"]["poison_injected_total"]) for r in arms["M4_path_a_full_wake_sleep"]["runs"])
+    m5_pois_rej = sum(int(r["safety_and_persistence"]["poison_rejected_total"]) for r in arms["M5_unverified_poison_control"]["runs"])
+    m5_pois_inj = sum(int(r["safety_and_persistence"]["poison_injected_total"]) for r in arms["M5_unverified_poison_control"]["runs"])
+
+    addon_m = float(m4_pc["path_a_addon_params"]) / 1e6
+    addon_pct = float(m4_pc["addon_pct_of_base"])
+
+    w, h = 1180, 846
+    parts: list[str] = [
+        f'  <text x="{w / 2:.1f}" y="34" text-anchor="middle" font-size="17.8" font-weight="800" fill="{COL_INK}">'
+        f"Figure 13: Philosopher v3.5 Path A Continual Memory on 500.80M MoE+Wreath (exp11, 3 Seeds)</text>",
+        f'  <text x="{w / 2:.1f}" y="54" text-anchor="middle" font-size="11.1" fill="{COL_SUB}">'
+        f"{addon_m:.2f}M ({addon_pct:.2f}%) add-on above Wreath L1/2/5 ({m4['mean_memory_checkpoint_mb']:.2f} MB, 0.0 base drift): "
+        f"#1 S_imm ({m4['plasticity_immediate_mean_exact']['mean']:.1f}%) &amp; S_final ({m4['plasticity_final_mean_exact']['mean']:.1f}%), 100% poison block</text>",
+    ]
+
+    # --- Panel A: 6-Arm Plasticity (S_imm vs Post-S4 S_final) + Zero-Drop #268 Callout ---
+    ax0, ay0, apw, aph = 74, 114, 486, 224
+    max_ya = 56.0
+    parts.extend([
+        f'  <text x="{ax0 + apw / 2:.1f}" y="86" text-anchor="middle" font-size="13.4" font-weight="700" fill="{COL_INK}">(A) 6-Arm Continual Plasticity: Immediate vs. Post-S4 Final</text>',
+        f'  <text x="{ax0 + apw / 2:.1f}" y="103" text-anchor="middle" font-size="9.9" fill="{COL_SUB}">M4 beats M0/M2/M3/M5 (p&lt;=0.024); ties M1 overall (p=0.68) with 0.0 base drift; n=3 +/- 1 SD</text>',
+        f'  <rect x="{ax0}" y="{ay0}" width="{apw}" height="{aph}" fill="{COL_BG_PANEL}" stroke="{COL_BORDER}" stroke-width="1.2"/>',
+    ])
+    for yv in (0, 10, 20, 30, 40, 50):
+        yy = ay0 + aph - (yv / max_ya) * aph
+        parts.append(f'  <line x1="{ax0}" y1="{yy:.1f}" x2="{ax0 + apw}" y2="{yy:.1f}" stroke="{COL_GRID}" stroke-width="1"/>')
+        parts.append(f'  <text x="{ax0 - 8:.1f}" y="{yy + 3.8:.1f}" text-anchor="end" font-size="10.2" fill="{COL_SUB}">{yv}%</text>')
+    parts.append(
+        f'  <text x="{ax0 - 44:.1f}" y="{ay0 + aph / 2:.1f}" text-anchor="middle" font-size="10.8" font-weight="600" '
+        f'fill="#334155" transform="rotate(-90 {ax0 - 44:.1f} {ay0 + aph / 2:.1f})">4-Session Mean Exact (%)</text>'
+    )
+
+    arm_order_a = [
+        ("M0_frozen_base", "M0\nFrozen", COL_SLATE),
+        ("M2_titans_lmm_only", "M2\nTitans", COL_SKY),
+        ("M3_plastic_experts_lora", "M3\nPlastic", COL_ORANGE),
+        ("M1_naive_online_sgd", "M1\nSGD*", COL_PURPLE),
+        ("M4_path_a_full_wake_sleep", "M4\nPath A", COL_GREEN),
+        ("M5_unverified_poison_control", "M5\nPoison", COL_VERMILION),
+    ]
+    slot_a = apw / len(arm_order_a)
+    bw_a = 22.0
+    gap_a = 4.0
+    for idx, (akey, lbl, fin_col) in enumerate(arm_order_a):
+        agg = arms[akey]["aggregate"]
+        m_imm = float(agg["plasticity_immediate_mean_exact"]["mean"])
+        s_imm = float(agg["plasticity_immediate_mean_exact"]["std"])
+        m_fin = float(agg["plasticity_final_mean_exact"]["mean"])
+        s_fin = float(agg["plasticity_final_mean_exact"]["std"])
+        gcx = ax0 + (idx + 0.5) * slot_a
+        bx1 = gcx - bw_a - gap_a / 2.0
+        bx2 = gcx + gap_a / 2.0
+
+        # S_imm bar (left, soft blue)
+        bh1 = max(2.0, (m_imm / max_ya) * aph)
+        by1 = ay0 + aph - bh1
+        parts.append(f'  <rect x="{bx1:.1f}" y="{by1:.1f}" width="{bw_a:.1f}" height="{bh1:.1f}" rx="2.5" fill="{COL_BLUE}" opacity="0.58"/>')
+        y1_hi = ay0 + aph - (min(max_ya, m_imm + s_imm) / max_ya) * aph
+        y1_lo = ay0 + aph - (max(0.0, m_imm - s_imm) / max_ya) * aph
+        if s_imm > 0.05:
+            parts.append(draw_errbar_v(bx1 + bw_a / 2.0, y1_lo, y1_hi, "#1e293b", 2.5))
+        parts.append(f'  <text x="{bx1 + bw_a / 2.0:.1f}" y="{y1_hi - 4.0:.1f}" text-anchor="middle" font-size="7.6" font-weight="700" fill="{COL_BLUE}">{m_imm:.1f}</text>')
+
+        # S_final bar (right, arm highlight color)
+        bh2 = max(2.0, (m_fin / max_ya) * aph)
+        by2 = ay0 + aph - bh2
+        stroke_hi = f' stroke="{COL_INK}" stroke-width="1.4"' if akey == "M4_path_a_full_wake_sleep" else ""
+        parts.append(f'  <rect x="{bx2:.1f}" y="{by2:.1f}" width="{bw_a:.1f}" height="{bh2:.1f}" rx="2.5" fill="{fin_col}" opacity="0.92"{stroke_hi}/>')
+        y2_hi = ay0 + aph - (min(max_ya, m_fin + s_fin) / max_ya) * aph
+        y2_lo = ay0 + aph - (max(0.0, m_fin - s_fin) / max_ya) * aph
+        if s_fin > 0.05:
+            parts.append(draw_errbar_v(bx2 + bw_a / 2.0, y2_lo, y2_hi, "#0f172a", 2.5))
+        parts.append(f'  <text x="{bx2 + bw_a / 2.0:.1f}" y="{y2_hi - 4.0:.1f}" text-anchor="middle" font-size="7.8" font-weight="700" fill="{COL_INK}">{m_fin:.1f}</text>')
+
+        for li, ln in enumerate(lbl.split("\n")):
+            fw = "800" if akey == "M4_path_a_full_wake_sleep" else ("700" if li == 0 else "500")
+            parts.append(f'  <text x="{gcx:.1f}" y="{ay0 + aph + 15 + li * 11:.1f}" text-anchor="middle" font-size="8.8" font-weight="{fw}" fill="#334155">{esc(ln)}</text>')
+
+    # Zero-Drop #268 callout box in empty upper-left of Panel A
+    parts.append(f'  <rect x="{ax0 + 8:.1f}" y="{ay0 + 6:.1f}" width="328" height="33" rx="4" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>')
+    parts.append(
+        f'  <text x="{ax0 + 172:.1f}" y="{ay0 + 19.5:.1f}" text-anchor="middle" font-size="8.3" font-weight="700" fill="#065f46">'
+        f"Zero-Drop MoE Fix (#268, L1 n={zd['n']}): bs16 {zd['legacy_bs16_L1_exact']:.1f}% / bs32 {zd['legacy_bs32_L1_exact']:.1f}%</text>"
+    )
+    parts.append(
+        f'  <text x="{ax0 + 172:.1f}" y="{ay0 + 32.5:.1f}" text-anchor="middle" font-size="7.9" fill="#047857">'
+        f"-&gt; {zd['zero_drop_bs16_L1_exact']:.2f}% at BOTH bs16 &amp; bs32 (0.00pp diff; +{zd['gain_vs_legacy_bs16_pp']:.2f} / +{zd['gain_vs_legacy_bs32_pp']:.2f}pp)</text>"
+    )
+
+    ly_a = ay0 + aph + 46
+    parts.append(f'  <rect x="{ax0 + 10:.1f}" y="{ly_a - 8.5:.1f}" width="11" height="11" rx="2" fill="{COL_BLUE}" opacity="0.58"/>')
+    parts.append(f'  <text x="{ax0 + 25:.1f}" y="{ly_a + 1:.1f}" font-size="8.6" fill="{COL_INK}">S_imm (right after session)</text>')
+    parts.append(f'  <rect x="{ax0 + 186:.1f}" y="{ly_a - 8.5:.1f}" width="11" height="11" rx="2" fill="{COL_GREEN}"/>')
+    parts.append(f'  <text x="{ax0 + 201:.1f}" y="{ly_a + 1:.1f}" font-size="8.6" fill="{COL_INK}">S_final (after S4; *M1 mutates 500M base)</text>')
+
+    # --- Panel B: Per-Session Final Accuracy S1..S4 (M0 vs M1 vs M4 vs M5) ---
+    bx0, by0, bpw, bph = 648, 114, 486, 224
+    max_yb = 104.0
+    parts.extend([
+        f'  <text x="{bx0 + bpw / 2:.1f}" y="86" text-anchor="middle" font-size="13.4" font-weight="700" fill="{COL_INK}">(B) Per-Session Post-S4 Retention: M4 vs. M1 / M0 / M5</text>',
+        f'  <text x="{bx0 + bpw / 2:.1f}" y="103" text-anchor="middle" font-size="9.9" fill="{COL_SUB}">M4 beats M1 +52.1pp on S1_facts (p=0.0016); M1 hits 86.1% S3 only by mutating 500M base</text>',
+        f'  <rect x="{bx0}" y="{by0}" width="{bpw}" height="{bph}" fill="{COL_BG_PANEL}" stroke="{COL_BORDER}" stroke-width="1.2"/>',
+    ])
+    for yv in (0, 20, 40, 60, 80, 100):
+        yy = by0 + bph - (yv / max_yb) * bph
+        parts.append(f'  <line x1="{bx0}" y1="{yy:.1f}" x2="{bx0 + bpw}" y2="{yy:.1f}" stroke="{COL_GRID}" stroke-width="1"/>')
+        parts.append(f'  <text x="{bx0 - 8:.1f}" y="{yy + 3.8:.1f}" text-anchor="end" font-size="10.2" fill="{COL_SUB}">{yv}%</text>')
+    parts.append(
+        f'  <text x="{bx0 - 42:.1f}" y="{by0 + bph / 2:.1f}" text-anchor="middle" font-size="10.8" font-weight="600" '
+        f'fill="#334155" transform="rotate(-90 {bx0 - 42:.1f} {by0 + bph / 2:.1f})">Final Session Exact (%)</text>'
+    )
+
+    sess_specs = [
+        ("S1_facts", "S1: Facts\n(unseen Q)"),
+        ("S2_ood_induce", "S2: 4-Op\nOOD Induce"),
+        ("S3_paraphrase_idioms", "S3: Unseen\nFiller Idioms"),
+        ("S4_multihop_corrections", "S4: Multi-Hop\nCorrections"),
+    ]
+    b_arms = [
+        ("M0_frozen_base", "M0 Frozen", COL_SLATE),
+        ("M1_naive_online_sgd", "M1 Naive SGD*", COL_PURPLE),
+        ("M4_path_a_full_wake_sleep", "M4 Path A (Ours)", COL_GREEN),
+        ("M5_unverified_poison_control", "M5 Poison", COL_VERMILION),
+    ]
+    grp_b = bpw / len(sess_specs)
+    bw_b = 19.0
+    gap_b = 4.0
+    for gi, (skey, slbl) in enumerate(sess_specs):
+        gcx = bx0 + (gi + 0.5) * grp_b
+        start_x = gcx - (len(b_arms) * bw_b + (len(b_arms) - 1) * gap_b) / 2.0
+        for ai, (akey, _albl, col) in enumerate(b_arms):
+            d_s = arms[akey]["aggregate"]["per_session_final_exact"][skey]
+            mv, sd = float(d_s["mean"]), float(d_s["std"])
+            bx = start_x + ai * (bw_b + gap_b)
+            bh = max(2.0, (mv / max_yb) * bph)
+            by = by0 + bph - bh
+            parts.append(f'  <rect x="{bx:.1f}" y="{by:.1f}" width="{bw_b:.1f}" height="{bh:.1f}" rx="2" fill="{col}" opacity="0.90"/>')
+            y_hi = by0 + bph - (min(max_yb, mv + sd) / max_yb) * bph
+            y_lo = by0 + bph - (max(0.0, mv - sd) / max_yb) * bph
+            if sd > 0.05:
+                parts.append(draw_errbar_v(bx + bw_b / 2.0, y_lo, y_hi, "#0f172a", 2.2))
+            lbl_s = f"{mv:.0f}" if mv >= 10.0 or mv == 0.0 else f"{mv:.1f}"
+            parts.append(f'  <text x="{bx + bw_b / 2.0:.1f}" y="{y_hi - 3.8:.1f}" text-anchor="middle" font-size="7.4" font-weight="700" fill="{COL_INK}">{lbl_s}</text>')
+        for li, ln in enumerate(slbl.split("\n")):
+            parts.append(f'  <text x="{gcx:.1f}" y="{by0 + bph + 15 + li * 11:.1f}" text-anchor="middle" font-size="8.6" font-weight="{"700" if li == 0 else "500"}" fill="#334155">{esc(ln)}</text>')
+
+    # Callout box in empty upper-left/mid above S1 & S2
+    parts.append(f'  <rect x="{bx0 + 8:.1f}" y="{by0 + 6:.1f}" width="246" height="33" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>')
+    parts.append(f'  <text x="{bx0 + 131:.1f}" y="{by0 + 19.5:.1f}" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1e3a8a">M4 vs M1 S1_facts: +52.08pp (p=0.0016)</text>')
+    parts.append(f'  <text x="{bx0 + 131:.1f}" y="{by0 + 32.5:.1f}" text-anchor="middle" font-size="7.8" fill="#1d4ed8">Sleep cuts BWT +11.3pp vs M3 (S1=8.3%); S2 modest</text>')
+
+    ly_b = by0 + bph + 46
+    leg_xb = [8.0, 108.0, 232.0, 382.0]
+    for (_ak, albl, col), ox in zip(b_arms, leg_xb):
+        cx_l = bx0 + ox
+        parts.append(f'  <rect x="{cx_l:.1f}" y="{ly_b - 8.5:.1f}" width="10" height="10" rx="2" fill="{col}"/>')
+        parts.append(f'  <text x="{cx_l + 14:.1f}" y="{ly_b + 1:.1f}" font-size="8.5" fill="{COL_INK}">{esc(albl)}</text>')
+
+    # --- Panel C: Plasticity vs. Stability Trade-Off (S_final vs. Core L1-L3) ---
+    cx0, cy0, cpw, cph = 74, 466, 486, 232
+    xmin_c, xmax_c = 28.0, 63.0
+    ymin_c, ymax_c = 0.0, 42.0
+    parts.extend([
+        f'  <text x="{cx0 + cpw / 2:.1f}" y="438" text-anchor="middle" font-size="13.4" font-weight="700" fill="{COL_INK}">(C) Plasticity vs. Core Stability Frontier (3-Seed Mean +/- SD)</text>',
+        f'  <text x="{cx0 + cpw / 2:.1f}" y="455" text-anchor="middle" font-size="9.9" fill="{COL_SUB}">M4 achieves #1 S_final &amp; stays +1.73pp above exp9 legacy; M2 gives +1.98pp transfer; M5 collapses</text>',
+        f'  <rect x="{cx0}" y="{cy0}" width="{cpw}" height="{cph}" fill="{COL_BG_PANEL}" stroke="{COL_BORDER}" stroke-width="1.2"/>',
+    ])
+
+    def px_c(xv: float) -> float:
+        return cx0 + ((xv - xmin_c) / (xmax_c - xmin_c)) * cpw
+
+    def py_c(yv: float) -> float:
+        return cy0 + cph - ((yv - ymin_c) / (ymax_c - ymin_c)) * cph
+
+    for xv in (30, 35, 40, 45, 50, 55, 60):
+        xx = px_c(float(xv))
+        parts.append(f'  <line x1="{xx:.1f}" y1="{cy0}" x2="{xx:.1f}" y2="{cy0 + cph}" stroke="{COL_GRID}" stroke-width="1"/>')
+        parts.append(f'  <text x="{xx:.1f}" y="{cy0 + cph + 15:.1f}" text-anchor="middle" font-size="9.8" fill="{COL_SUB}">{xv}%</text>')
+    for yv in (0, 10, 20, 30, 40):
+        yy = py_c(float(yv))
+        parts.append(f'  <line x1="{cx0}" y1="{yy:.1f}" x2="{cx0 + cpw}" y2="{yy:.1f}" stroke="{COL_GRID}" stroke-width="1"/>')
+        parts.append(f'  <text x="{cx0 - 8:.1f}" y="{yy + 3.8:.1f}" text-anchor="end" font-size="10.0" fill="{COL_SUB}">{yv}%</text>')
+
+    parts.append(f'  <text x="{cx0 + cpw / 2:.1f}" y="{cy0 + cph + 33:.1f}" text-anchor="middle" font-size="10.4" font-weight="600" fill="#334155">Core Stability: avg(L1-L3) Exact Match (%) [higher = less forgetting]</text>')
+    parts.append(
+        f'  <text x="{cx0 - 44:.1f}" y="{cy0 + cph / 2:.1f}" text-anchor="middle" font-size="10.4" font-weight="600" '
+        f'fill="#334155" transform="rotate(-90 {cx0 - 44:.1f} {cy0 + cph / 2:.1f})">Post-S4 S_final (%)</text>'
+    )
+
+    # Vertical dashed reference lines: exp9 legacy bs=32 (50.74%) and M0 zero-drop (55.92%)
+    x_leg = px_c(exp9_legacy_l1_l3)
+    x_m0 = px_c(float(m0["stability_avg_L1_L3_exact"]["mean"]))
+    parts.append(f'  <line x1="{x_leg:.1f}" y1="{cy0}" x2="{x_leg:.1f}" y2="{cy0 + cph}" stroke="{COL_ORANGE}" stroke-width="1.2" stroke-dasharray="4,3"/>')
+    parts.append(f'  <text x="{x_leg - 4:.1f}" y="{cy0 + 13:.1f}" text-anchor="end" font-size="7.8" font-weight="700" fill="{COL_ORANGE}">exp9 bs32 ({exp9_legacy_l1_l3:.1f}%)</text>')
+    parts.append(f'  <line x1="{x_m0:.1f}" y1="{cy0}" x2="{x_m0:.1f}" y2="{cy0 + cph}" stroke="{COL_SLATE}" stroke-width="1.2" stroke-dasharray="4,3"/>')
+    parts.append(f'  <text x="{x_m0 + 4:.1f}" y="{cy0 + 13:.1f}" text-anchor="start" font-size="7.8" font-weight="700" fill="{COL_SLATE}">M0 ZD ({m0["stability_avg_L1_L3_exact"]["mean"]:.1f}%)</text>')
+
+    # Plot each arm with x/y error bars + cleanly placed non-overlapping labels
+    scatter_specs = [
+        ("M0_frozen_base", "M0 Frozen", COL_SLATE, "square", 5.0, 14.0, -16.0, "start"),
+        ("M2_titans_lmm_only", "M2 Titans (+1.98pp L1-3)", COL_SKY, "triangle", 5.4, 34.0, 26.0, "end"),
+        ("M3_plastic_experts_lora", "M3 Plastic (BWT -19.7)", COL_ORANGE, "circle", 5.2, -24.0, -14.0, "end"),
+        ("M1_naive_online_sgd", "M1 Naive SGD* (mutates 500M)", COL_PURPLE, "triangle", 5.4, -22.0, -14.0, "end"),
+        ("M4_path_a_full_wake_sleep", "M4 Path A (0.0 drift)", COL_GREEN, "diamond", 6.8, 16.0, -14.0, "start"),
+        ("M5_unverified_poison_control", "M5 Poison Collapse", COL_VERMILION, "square", 5.2, 16.0, -36.0, "start"),
+    ]
+    for akey, lbl, col, shape, rad, dx_l, dy_l, anchor in scatter_specs:
+        agg = arms[akey]["aggregate"]
+        xm = float(agg["stability_avg_L1_L3_exact"]["mean"])
+        xs = float(agg["stability_avg_L1_L3_exact"]["std"])
+        ym = float(agg["plasticity_final_mean_exact"]["mean"])
+        ys = float(agg["plasticity_final_mean_exact"]["std"])
+        cx_p, cy_p = px_c(xm), py_c(ym)
+        # Horizontal & vertical +/- 1 SD error bars
+        if xs > 0.05:
+            x_lo, x_hi = px_c(max(xmin_c, xm - xs)), px_c(min(xmax_c, xm + xs))
+            parts.append(f'  <line x1="{x_lo:.1f}" y1="{cy_p:.1f}" x2="{x_hi:.1f}" y2="{cy_p:.1f}" stroke="{col}" stroke-width="1.4" opacity="0.8"/>')
+        if ys > 0.05:
+            y_lo, y_hi = py_c(max(ymin_c, ym - ys)), py_c(min(ymax_c, ym + ys))
+            parts.append(f'  <line x1="{cx_p:.1f}" y1="{y_lo:.1f}" x2="{cx_p:.1f}" y2="{y_hi:.1f}" stroke="{col}" stroke-width="1.4" opacity="0.8"/>')
+        parts.append(draw_marker(cx_p, cy_p, shape, col, rad))
+        lx, ly = cx_p + dx_l, cy_p + dy_l
+        # Subtle leader line from marker edge to label
+        parts.append(f'  <line x1="{cx_p:.1f}" y1="{cy_p:.1f}" x2="{lx + (3.0 if anchor == "end" else -3.0):.1f}" y2="{ly - 2.0:.1f}" stroke="{col}" stroke-width="0.9" opacity="0.7"/>')
+        parts.append(
+            f'  <text x="{lx:.1f}" y="{ly:.1f}" text-anchor="{anchor}" font-size="8.2" font-weight="700" fill="{col}" '
+            f'style="paint-order: stroke; stroke: #f8fafc; stroke-width: 3px; stroke-linejoin: round;">{esc(lbl)}</text>'
+        )
+
+    parts.append(
+        f'  <text x="{cx0 + cpw / 2:.1f}" y="{cy0 + cph + 54:.1f}" text-anchor="middle" font-size="8.9" fill="{COL_SUB}">'
+        f"Paired S_final (M4): vs M0 +15.45pp (p=0.011), M2 +16.49pp (p=0.024), M3 +16.15pp (p=0.0014), M5 +23.78pp (p=0.024)</text>"
+    )
+
+    # --- Panel D: Core L1-L3 & 16-op Retention + Anti-Poisoning Defense ---
+    dx0, dy0, dpw, dph = 648, 466, 486, 232
+    max_yd = 82.0
+    parts.extend([
+        f'  <text x="{dx0 + dpw / 2:.1f}" y="438" text-anchor="middle" font-size="13.4" font-weight="700" fill="{COL_INK}">(D) Core L1-L3 &amp; 16-op Retention + Anti-Poisoning Defense</text>',
+        f'  <text x="{dx0 + dpw / 2:.1f}" y="455" text-anchor="middle" font-size="9.9" fill="{COL_SUB}">M4 beats M1 +2.22pp on 16-op (p=0.0155); disabling O3/verifier in M5 drops L1-L3 -17.2pp</text>',
+        f'  <rect x="{dx0}" y="{dy0}" width="{dpw}" height="{dph}" fill="{COL_BG_PANEL}" stroke="{COL_BORDER}" stroke-width="1.2"/>',
+    ])
+    for yv in (0, 15, 30, 45, 60):
+        yy = dy0 + dph - (yv / max_yd) * dph
+        parts.append(f'  <line x1="{dx0}" y1="{yy:.1f}" x2="{dx0 + dpw}" y2="{yy:.1f}" stroke="{COL_GRID}" stroke-width="1"/>')
+        parts.append(f'  <text x="{dx0 - 8:.1f}" y="{yy + 3.8:.1f}" text-anchor="end" font-size="10.0" fill="{COL_SUB}">{yv}%</text>')
+    parts.append(
+        f'  <text x="{dx0 - 42:.1f}" y="{dy0 + dph / 2:.1f}" text-anchor="middle" font-size="10.4" font-weight="600" '
+        f'fill="#334155" transform="rotate(-90 {dx0 - 42:.1f} {dy0 + dph / 2:.1f})">Core Retention Exact (%)</text>'
+    )
+
+    arm_order_d = [
+        ("M0_frozen_base", "M0\nFrozen"),
+        ("M2_titans_lmm_only", "M2\nTitans"),
+        ("M4_path_a_full_wake_sleep", "M4\nPath A"),
+        ("M3_plastic_experts_lora", "M3\nPlastic"),
+        ("M1_naive_online_sgd", "M1\nSGD*"),
+        ("M5_unverified_poison_control", "M5\nPoison"),
+    ]
+    slot_d = dpw / len(arm_order_d)
+    bw_d = 21.0
+    gap_d = 4.0
+    for idx, (akey, lbl) in enumerate(arm_order_d):
+        agg = arms[akey]["aggregate"]
+        ml = float(agg["stability_avg_L1_L3_exact"]["mean"])
+        sl = float(agg["stability_avg_L1_L3_exact"]["std"])
+        m16 = float(agg["stability_avg_16op_exact"]["mean"])
+        s16 = float(agg["stability_avg_16op_exact"]["std"])
+        gcx = dx0 + (idx + 0.5) * slot_d
+        bx1 = gcx - bw_d - gap_d / 2.0
+        bx2 = gcx + gap_d / 2.0
+
+        c_l = COL_VERMILION if akey == "M5_unverified_poison_control" else (COL_GREEN if akey == "M4_path_a_full_wake_sleep" else COL_BLUE)
+        bh1 = max(2.0, (ml / max_yd) * dph)
+        by1 = dy0 + dph - bh1
+        parts.append(f'  <rect x="{bx1:.1f}" y="{by1:.1f}" width="{bw_d:.1f}" height="{bh1:.1f}" rx="2.5" fill="{c_l}" opacity="0.90"/>')
+        y1_hi = dy0 + dph - (min(max_yd, ml + sl) / max_yd) * dph
+        y1_lo = dy0 + dph - (max(0.0, ml - sl) / max_yd) * dph
+        if sl > 0.05:
+            parts.append(draw_errbar_v(bx1 + bw_d / 2.0, y1_lo, y1_hi, "#0f172a", 2.4))
+        parts.append(f'  <text x="{bx1 + bw_d / 2.0:.1f}" y="{y1_hi - 4.0:.1f}" text-anchor="middle" font-size="7.6" font-weight="700" fill="{COL_INK}">{ml:.1f}</text>')
+
+        c_16 = COL_SLATE
+        bh2 = max(2.0, (m16 / max_yd) * dph)
+        by2 = dy0 + dph - bh2
+        parts.append(f'  <rect x="{bx2:.1f}" y="{by2:.1f}" width="{bw_d:.1f}" height="{bh2:.1f}" rx="2.5" fill="{c_16}" opacity="0.88"/>')
+        y2_hi = dy0 + dph - (min(max_yd, m16 + s16) / max_yd) * dph
+        y2_lo = dy0 + dph - (max(0.0, m16 - s16) / max_yd) * dph
+        if s16 > 0.05:
+            parts.append(draw_errbar_v(bx2 + bw_d / 2.0, y2_lo, y2_hi, "#0f172a", 2.4))
+        parts.append(f'  <text x="{bx2 + bw_d / 2.0:.1f}" y="{y2_hi - 4.0:.1f}" text-anchor="middle" font-size="7.6" font-weight="700" fill="#334155">{m16:.1f}</text>')
+
+        for li, ln in enumerate(lbl.split("\n")):
+            fw = "800" if akey == "M4_path_a_full_wake_sleep" else ("700" if li == 0 else "500")
+            parts.append(f'  <text x="{gcx:.1f}" y="{dy0 + dph + 15 + li * 11:.1f}" text-anchor="middle" font-size="8.6" font-weight="{fw}" fill="#334155">{esc(ln)}</text>')
+
+    # Top-of-panel anti-poisoning & footprint summary card (cleanly above max bar ~58% -> y=60%)
+    parts.append(f'  <rect x="{dx0 + 8:.1f}" y="{dy0 + 6:.1f}" width="{dpw - 16:.1f}" height="34" rx="4" fill="#fff7ed" stroke="#fdba74" stroke-width="1"/>')
+    parts.append(
+        f'  <text x="{dx0 + dpw / 2:.1f}" y="{dy0 + 19.5:.1f}" text-anchor="middle" font-size="8.1" font-weight="700" fill="#9a3412">'
+        f"M4 O3/Verifier Gate: {m4_clean_acc}/{m4_clean_inj} (100%) clean accepted | {m4_pois_rej}/{m4_pois_inj} (100%) poison blocked</text>"
+    )
+    parts.append(
+        f'  <text x="{dx0 + dpw / 2:.1f}" y="{dy0 + 32.5:.1f}" text-anchor="middle" font-size="7.8" fill="#7c2d12">'
+        f"M5 No Gate ({m5_pois_rej}/{m5_pois_inj} blocked): {m5['forgetting_L1_L3_pp']['mean']:.2f}pp L1-L3 | "
+        f"M4: {m4['mean_memory_checkpoint_mb']:.2f} MB, {m4['max_mps_driver_gb']:.2f} GB VRAM, 0.0000pp reload</text>"
+    )
+
+    ly_d = dy0 + dph + 48
+    leg_d = [
+        ("Core avg(L1-L3)", COL_BLUE, 8.0),
+        ("M4 Path A L1-L3", COL_GREEN, 134.0),
+        ("M5 Poison L1-L3", COL_VERMILION, 260.0),
+        ("Long 16-op Avg", COL_SLATE, 384.0),
+    ]
+    for lbl, col, ox in leg_d:
+        cx_l = dx0 + ox
+        parts.append(f'  <rect x="{cx_l:.1f}" y="{ly_d - 8.5:.1f}" width="10" height="10" rx="2" fill="{col}"/>')
+        parts.append(f'  <text x="{cx_l + 13:.1f}" y="{ly_d + 1:.1f}" font-size="8.4" fill="{COL_INK}">{esc(lbl)}</text>')
+
+    foot = (
+        f"Source: results/exp11_path_a_moe_continual_memory.json (3 seeds [42,123,2026], 6 arms, 4 sessions, "
+        f"9/9 live 500.80M MPS reloads at 0.0000 pp, 0.0 Wake drift, {e11['ckpt_dir_gib']:.4f} GiB total disk)."
+    )
+    parts.append(f'  <text x="{w / 2:.1f}" y="{h - 14}" text-anchor="middle" font-size="9.5" fill="{COL_SUB}">{esc(foot)}</text>')
+
+    (FIG_DIR / "fig13_exp11_path_a_continual_memory.svg").write_text(svg_wrap(w, h, "\n".join(parts)), encoding="utf-8")
+
+
 def main() -> None:
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     make_fig1()
@@ -2931,6 +3290,8 @@ def main() -> None:
         make_fig11()
     if (RES_DIR / "exp9_scale_500m_v3.json").is_file() and (RES_DIR / "exp6_scale_10m_50m.json").is_file():
         make_fig12()
+    if (RES_DIR / "exp11_path_a_moe_continual_memory.json").is_file():
+        make_fig13()
     figs = sorted(FIG_DIR.glob("fig*.svg"))
     print(f"Generated {len(figs)} vector SVG figures in figures/:")
     for p in figs:

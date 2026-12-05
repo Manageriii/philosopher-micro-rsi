@@ -1,21 +1,24 @@
 #!/usr/bin/env python3
-"""Upload Philosopher v3.0 checkpoints, tokenizer, model card, and verified artifacts to Hugging Face Hub.
+"""Upload Philosopher v3.0 / v3.5 checkpoints, tokenizer, model card, and verified artifacts to Hugging Face Hub.
 
 Prerequisites:
   1. Run `hf auth login` once in your terminal with a Hugging Face Write token
      (create one at https://huggingface.co/settings/tokens).
-  2. Run `python3 upload_to_hf.py` (optionally pass `--repo-name philosopher-micro-rsi` or `--dry-run`).
+  2. Run `HF_HUB_DISABLE_XET=1 python3 upload_to_hf.py` (optionally pass `--v35-only`,
+     `--repo-name philosopher-micro-rsi`, `--skip-weights`, or `--dry-run`).
 
 Safety guarantees:
   - Uses standard local Hugging Face CLI credentials via `HfApi().whoami()` (zero hardcoded tokens).
   - Scans every text/JSON/SVG artifact before upload to guarantee zero local home paths, zero PII,
     and strict finite JSON (no NaN/Infinity).
   - Never uploads third-party curated corpora (`ai_reasoning_think.jsonl`, `verifiable_frontier.jsonl`).
+  - Skips unchanged remote LFS weight blobs automatically via SHA-256 comparison unless `--force-weights`.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import io
 import json
 import math
@@ -41,12 +44,14 @@ tags:
   - net2net
   - weight-space-programming
   - neuro-symbolic
+  - continual-learning
+  - test-time-training
   - pytorch
 ---
 
 """
 
-# Small verified documentation, manifest, and figure files uploaded in one clean commit.
+# Small verified v3.0 documentation, manifest, and figure files.
 V3_DOCS_AND_FIGURES: list[tuple[str, str]] = [
     ("LICENSE", "LICENSE"),
     ("LAB_NOTEBOOK.md", "LAB_NOTEBOOK.md"),
@@ -70,7 +75,20 @@ V3_DOCS_AND_FIGURES: list[tuple[str, str]] = [
     ("figures/fig12_exp9_scale_500m_v3.svg", "figures/fig12_exp9_scale_500m_v3.svg"),
 ]
 
-# Large BF16 v3.0 500M checkpoints (~966-978 MB each), uploaded individually via LFS/Xet.
+# Verified v3.5 Path A continual-memory docs, raw results, figure, and best M4 sidecar.
+V35_DOCS_AND_FIGURES: list[tuple[str, str]] = [
+    ("LAB_NOTEBOOK.md", "LAB_NOTEBOOK.md"),
+    ("docs/v35_architecture_and_memory_research.md", "docs/v35_architecture_and_memory_research.md"),
+    ("results/exp11_path_a_moe_continual_memory.json", "results/exp11_path_a_moe_continual_memory.json"),
+    ("results/verification_summary.json", "results/verification_summary.json"),
+    ("figures/fig13_exp11_path_a_continual_memory.svg", "figures/fig13_exp11_path_a_continual_memory.svg"),
+    (
+        "checkpoints_v2/exp11/M4_path_a_full_wake_sleep_seed42_memory_state.json",
+        "v35/path_a_m4_best_memory_state.json",
+    ),
+]
+
+# Large BF16 v3.0 500M checkpoints (~966-978 MB each), uploaded individually via LFS.
 V3_WEIGHT_CHECKPOINTS: list[tuple[str, str, str]] = [
     (
         "checkpoints_v2/exp9/v3_500m_dense_latest.pt",
@@ -86,6 +104,15 @@ V3_WEIGHT_CHECKPOINTS: list[tuple[str, str, str]] = [
         "checkpoints_v2/exp9/philosopher_v3_500m_flagship.pt",
         "v3/philosopher_v3_500m_flagship.pt",
         "Upload v3.0 503.18M post-trained abstention/calibrated checkpoint (BF16)",
+    ),
+]
+
+# Lightweight v3.5 Path A continual-memory delta checkpoint (43.28 MB, weights_only=True, seed 42).
+V35_WEIGHT_CHECKPOINTS: list[tuple[str, str, str]] = [
+    (
+        "checkpoints_v2/exp11/M4_path_a_full_wake_sleep_seed42_memory_state.pt",
+        "v35/path_a_m4_best_memory_state.pt",
+        "Upload v3.5 Path A M4 best continual-memory state (seed 42, 43.28 MB, weights_only=True)",
     ),
 ]
 
@@ -105,11 +132,17 @@ V1_SEED_FILES: list[tuple[str, str]] = [
 ]
 
 # Relative links kept directly inside the HF repo (all other repo-relative links rewrite to GitHub).
-_HF_LOCAL_PATHS = {dst for _, dst in V3_DOCS_AND_FIGURES} | {
-    "README.md",
-    "brain.pt",
-    "tokenizer.json",
-}
+_HF_LOCAL_PATHS = (
+    {dst for _, dst in V3_DOCS_AND_FIGURES}
+    | {dst for _, dst in V35_DOCS_AND_FIGURES}
+    | {dst for _, dst, _ in V3_WEIGHT_CHECKPOINTS}
+    | {dst for _, dst, _ in V35_WEIGHT_CHECKPOINTS}
+    | {
+        "README.md",
+        "brain.pt",
+        "tokenizer.json",
+    }
+)
 
 
 def _home_path_pattern() -> re.Pattern[str]:
@@ -168,11 +201,40 @@ def build_hf_model_card(readme_path: Path) -> bytes:
     return full_card.encode("utf-8")
 
 
+def _file_sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(4 * 1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _dedupe_pairs(pairs: list[tuple[str, str]]) -> list[tuple[str, str]]:
+    seen: set[str] = set()
+    out: list[tuple[str, str]] = []
+    for local_rel, hf_path in pairs:
+        if hf_path in seen:
+            continue
+        seen.add(hf_path)
+        out.append((local_rel, hf_path))
+    return out
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Upload Philosopher v3.0 artifacts to Hugging Face Hub.")
+    parser = argparse.ArgumentParser(description="Upload Philosopher v3.0 / v3.5 artifacts to Hugging Face Hub.")
     parser.add_argument("--repo-name", default="philosopher-micro-rsi", help="Hugging Face model repo name.")
+    parser.add_argument(
+        "--v35-only",
+        action="store_true",
+        help="Upload only updated README.md and Philosopher v3.5 Path A docs/figure/checkpoint.",
+    )
     parser.add_argument("--include-v1", action="store_true", help="Also re-upload historical v1.0 seed files.")
-    parser.add_argument("--skip-weights", action="store_true", help="Skip large .pt weight uploads.")
+    parser.add_argument("--skip-weights", action="store_true", help="Skip .pt weight uploads.")
+    parser.add_argument(
+        "--force-weights",
+        action="store_true",
+        help="Re-upload .pt checkpoints even when remote LFS SHA-256 already matches locally.",
+    )
     parser.add_argument("--dry-run", action="store_true", help="Audit all files locally without contacting HF.")
     args = parser.parse_args()
 
@@ -182,24 +244,26 @@ def main() -> None:
         raise FileNotFoundError(f"Missing required model card source: {readme_fp}")
     card_bytes = build_hf_model_card(readme_fp)
 
+    raw_doc_list = V35_DOCS_AND_FIGURES if args.v35_only else _dedupe_pairs(V3_DOCS_AND_FIGURES + V35_DOCS_AND_FIGURES)
     doc_pairs: list[tuple[Path, str]] = []
-    for local_rel, hf_path in V3_DOCS_AND_FIGURES:
+    for local_rel, hf_path in raw_doc_list:
         fp = ROOT / local_rel
         if not fp.is_file():
             raise FileNotFoundError(f"Missing required artifact: {fp}")
         _audit_text_file(fp, local_rel)
         doc_pairs.append((fp, hf_path))
 
+    raw_weight_list = V35_WEIGHT_CHECKPOINTS if args.v35_only else (V3_WEIGHT_CHECKPOINTS + V35_WEIGHT_CHECKPOINTS)
     weight_triples: list[tuple[Path, str, str]] = []
     if not args.skip_weights:
-        for local_rel, hf_path, msg in V3_WEIGHT_CHECKPOINTS:
+        for local_rel, hf_path, msg in raw_weight_list:
             fp = ROOT / local_rel
             if not fp.is_file():
                 raise FileNotFoundError(f"Missing required checkpoint: {fp}")
             weight_triples.append((fp, hf_path, msg))
 
     v1_pairs: list[tuple[Path, str]] = []
-    if args.include_v1:
+    if args.include_v1 and not args.v35_only:
         for local_rel, hf_path in V1_SEED_FILES:
             fp = ROOT / local_rel
             if not fp.is_file():
@@ -208,9 +272,10 @@ def main() -> None:
                 _audit_text_file(fp, local_rel)
             v1_pairs.append((fp, hf_path))
 
+    mode_label = "v3.5-only" if args.v35_only else "v3.0+v3.5"
     print(
-        f"Pre-upload audit PASSED: model card ({len(card_bytes)} B), "
-        f"{len(doc_pairs)} docs/JSON/SVG artifacts, {len(weight_triples)} 500M checkpoints"
+        f"Pre-upload audit PASSED ({mode_label}): model card ({len(card_bytes)} B), "
+        f"{len(doc_pairs)} docs/JSON/SVG artifacts, {len(weight_triples)} weight checkpoints"
         + (f", {len(v1_pairs)} v1.0 seed files." if v1_pairs else ".")
     )
 
@@ -227,7 +292,7 @@ def main() -> None:
     print(f"Target model repo: https://huggingface.co/{repo_id}")
     api.create_repo(repo_id=repo_id, repo_type="model", exist_ok=True, private=False)
 
-    # 2. Upload Model Card + verified docs, JSON sidecars, tokenizer, and all 12 SVGs in one commit.
+    # 2. Upload Model Card + verified docs, JSON sidecars/results, and SVG figures in one commit.
     ops: list[CommitOperationAdd] = [
         CommitOperationAdd(path_in_repo="README.md", path_or_fileobj=io.BytesIO(card_bytes)),
     ]
@@ -236,19 +301,44 @@ def main() -> None:
     for fp, hf_path in v1_pairs:
         ops.append(CommitOperationAdd(path_in_repo=hf_path, path_or_fileobj=str(fp)))
 
-    print(f"Uploading {len(ops)} model-card/docs/tokenizer/JSON/SVG files in one commit...")
+    doc_msg = (
+        "Release Philosopher v3.5 Path A model card, lab notebook, research brief, exp11 results, fig13, and M4 sidecar"
+        if args.v35_only
+        else "Release Philosopher v3.0 + v3.5 model card, lab notebook, briefs, tokenizer, sidecars, exp11 results, and 13 SVG figures"
+    )
+    print(f"Uploading {len(ops)} model-card/docs/JSON/SVG files in one commit...")
     doc_commit = api.create_commit(
         repo_id=repo_id,
         repo_type="model",
         operations=ops,
-        commit_message="Release Philosopher v3.0 model card, lab notebook, tokenizer, sidecars, and 12 SVG figures",
+        commit_message=doc_msg,
     )
     print(f"  Docs/artifacts commit: {doc_commit.commit_url}")
 
-    # 3. Upload each ~970 MB BF16 500M checkpoint cleanly with LFS/Xet support.
+    # 3. Upload weight checkpoints cleanly via LFS, skipping remote blobs whose SHA-256 already matches.
+    remote_lfs_sha: dict[str, str] = {}
+    if weight_triples and not args.force_weights:
+        try:
+            infos = api.get_paths_info(
+                repo_id=repo_id,
+                paths=[hf_path for _, hf_path, _ in weight_triples],
+                repo_type="model",
+            )
+            for info in infos:
+                lfs = getattr(info, "lfs", None)
+                if lfs is not None and getattr(lfs, "sha256", None):
+                    remote_lfs_sha[info.path] = str(lfs.sha256)
+        except Exception:
+            remote_lfs_sha = {}
+
     for fp, hf_path, msg in weight_triples:
         size_mb = fp.stat().st_size / (1024 * 1024)
-        print(f"Uploading {hf_path} ({size_mb:.1f} MB)...")
+        if not args.force_weights and hf_path in remote_lfs_sha:
+            local_sha = _file_sha256(fp)
+            if local_sha == remote_lfs_sha[hf_path]:
+                print(f"Skipping unchanged {hf_path} ({size_mb:.2f} MB, SHA-256 matches remote).")
+                continue
+        print(f"Uploading {hf_path} ({size_mb:.2f} MB)...")
         w_commit = api.upload_file(
             path_or_fileobj=str(fp),
             path_in_repo=hf_path,
@@ -258,7 +348,7 @@ def main() -> None:
         )
         print(f"  Uploaded {hf_path}: {w_commit.commit_url}")
 
-    print(f"\nDONE! Philosopher v3.0 live at: https://huggingface.co/{repo_id}")
+    print(f"\nDONE! Philosopher v3.5 live at: https://huggingface.co/{repo_id}")
 
 
 if __name__ == "__main__":

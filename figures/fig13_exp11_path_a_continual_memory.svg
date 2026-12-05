@@ -1,0 +1,339 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 846" width="1180" height="846" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;">
+  <rect x="1" y="1" width="1178" height="844" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="590.0" y="34" text-anchor="middle" font-size="17.8" font-weight="800" fill="#0F172A">Figure 13: Philosopher v3.5 Path A Continual Memory on 500.80M MoE+Wreath (exp11, 3 Seeds)</text>
+  <text x="590.0" y="54" text-anchor="middle" font-size="11.1" fill="#475569">8.95M (1.79%) add-on above Wreath L1/2/5 (43.28 MB, 0.0 base drift): #1 S_imm (38.4%) &amp; S_final (32.1%), 100% poison block</text>
+  <text x="317.0" y="86" text-anchor="middle" font-size="13.4" font-weight="700" fill="#0F172A">(A) 6-Arm Continual Plasticity: Immediate vs. Post-S4 Final</text>
+  <text x="317.0" y="103" text-anchor="middle" font-size="9.9" fill="#475569">M4 beats M0/M2/M3/M5 (p&lt;=0.024); ties M1 overall (p=0.68) with 0.0 base drift; n=3 +/- 1 SD</text>
+  <rect x="74" y="114" width="486" height="224" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <line x1="74" y1="338.0" x2="560" y2="338.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="66.0" y="341.8" text-anchor="end" font-size="10.2" fill="#475569">0%</text>
+  <line x1="74" y1="298.0" x2="560" y2="298.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="66.0" y="301.8" text-anchor="end" font-size="10.2" fill="#475569">10%</text>
+  <line x1="74" y1="258.0" x2="560" y2="258.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="66.0" y="261.8" text-anchor="end" font-size="10.2" fill="#475569">20%</text>
+  <line x1="74" y1="218.0" x2="560" y2="218.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="66.0" y="221.8" text-anchor="end" font-size="10.2" fill="#475569">30%</text>
+  <line x1="74" y1="178.0" x2="560" y2="178.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="66.0" y="181.8" text-anchor="end" font-size="10.2" fill="#475569">40%</text>
+  <line x1="74" y1="138.0" x2="560" y2="138.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="66.0" y="141.8" text-anchor="end" font-size="10.2" fill="#475569">50%</text>
+  <text x="30.0" y="226.0" text-anchor="middle" font-size="10.8" font-weight="600" fill="#334155" transform="rotate(-90 30.0 226.0)">4-Session Mean Exact (%)</text>
+  <rect x="90.5" y="271.3" width="22.0" height="66.7" rx="2.5" fill="#0072B2" opacity="0.58"/>
+  <text x="101.5" y="267.3" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0072B2">16.7</text>
+  <rect x="116.5" y="271.3" width="22.0" height="66.7" rx="2.5" fill="#475569" opacity="0.92"/>
+  <text x="127.5" y="267.3" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">16.7</text>
+  <text x="114.5" y="353.0" text-anchor="middle" font-size="8.8" font-weight="700" fill="#334155">M0</text>
+  <text x="114.5" y="364.0" text-anchor="middle" font-size="8.8" font-weight="500" fill="#334155">Frozen</text>
+  <rect x="171.5" y="264.4" width="22.0" height="73.6" rx="2.5" fill="#0072B2" opacity="0.58"/>
+  <line x1="182.5" y1="274.2" x2="182.5" y2="254.6" stroke="#1e293b" stroke-width="1.35"/>
+  <line x1="180.0" y1="274.2" x2="185.0" y2="274.2" stroke="#1e293b" stroke-width="1.35"/>
+  <line x1="180.0" y1="254.6" x2="185.0" y2="254.6" stroke="#1e293b" stroke-width="1.35"/>
+  <text x="182.5" y="250.6" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0072B2">18.4</text>
+  <rect x="197.5" y="275.5" width="22.0" height="62.5" rx="2.5" fill="#0284C7" opacity="0.92"/>
+  <line x1="208.5" y1="282.7" x2="208.5" y2="268.2" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="206.0" y1="282.7" x2="211.0" y2="282.7" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="206.0" y1="268.2" x2="211.0" y2="268.2" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="208.5" y="264.2" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">15.6</text>
+  <text x="195.5" y="353.0" text-anchor="middle" font-size="8.8" font-weight="700" fill="#334155">M2</text>
+  <text x="195.5" y="364.0" text-anchor="middle" font-size="8.8" font-weight="500" fill="#334155">Titans</text>
+  <rect x="252.5" y="215.1" width="22.0" height="122.9" rx="2.5" fill="#0072B2" opacity="0.58"/>
+  <line x1="263.5" y1="225.5" x2="263.5" y2="204.6" stroke="#1e293b" stroke-width="1.35"/>
+  <line x1="261.0" y1="225.5" x2="266.0" y2="225.5" stroke="#1e293b" stroke-width="1.35"/>
+  <line x1="261.0" y1="204.6" x2="266.0" y2="204.6" stroke="#1e293b" stroke-width="1.35"/>
+  <text x="263.5" y="200.6" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0072B2">30.7</text>
+  <rect x="278.5" y="274.1" width="22.0" height="63.9" rx="2.5" fill="#D97706" opacity="0.92"/>
+  <line x1="289.5" y1="281.4" x2="289.5" y2="266.8" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="287.0" y1="281.4" x2="292.0" y2="281.4" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="287.0" y1="266.8" x2="292.0" y2="266.8" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="289.5" y="262.8" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">16.0</text>
+  <text x="276.5" y="353.0" text-anchor="middle" font-size="8.8" font-weight="700" fill="#334155">M3</text>
+  <text x="276.5" y="364.0" text-anchor="middle" font-size="8.8" font-weight="500" fill="#334155">Plastic</text>
+  <rect x="333.5" y="220.0" width="22.0" height="118.0" rx="2.5" fill="#0072B2" opacity="0.58"/>
+  <line x1="344.5" y1="230.4" x2="344.5" y2="209.5" stroke="#1e293b" stroke-width="1.35"/>
+  <line x1="342.0" y1="230.4" x2="347.0" y2="230.4" stroke="#1e293b" stroke-width="1.35"/>
+  <line x1="342.0" y1="209.5" x2="347.0" y2="209.5" stroke="#1e293b" stroke-width="1.35"/>
+  <text x="344.5" y="205.5" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0072B2">29.5</text>
+  <rect x="359.5" y="213.0" width="22.0" height="125.0" rx="2.5" fill="#882255" opacity="0.92"/>
+  <line x1="370.5" y1="225.5" x2="370.5" y2="200.5" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="368.0" y1="225.5" x2="373.0" y2="225.5" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="368.0" y1="200.5" x2="373.0" y2="200.5" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="370.5" y="196.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">31.2</text>
+  <text x="357.5" y="353.0" text-anchor="middle" font-size="8.8" font-weight="700" fill="#334155">M1</text>
+  <text x="357.5" y="364.0" text-anchor="middle" font-size="8.8" font-weight="500" fill="#334155">SGD*</text>
+  <rect x="414.5" y="184.5" width="22.0" height="153.5" rx="2.5" fill="#0072B2" opacity="0.58"/>
+  <line x1="425.5" y1="199.2" x2="425.5" y2="169.9" stroke="#1e293b" stroke-width="1.35"/>
+  <line x1="423.0" y1="199.2" x2="428.0" y2="199.2" stroke="#1e293b" stroke-width="1.35"/>
+  <line x1="423.0" y1="169.9" x2="428.0" y2="169.9" stroke="#1e293b" stroke-width="1.35"/>
+  <text x="425.5" y="165.9" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0072B2">38.4</text>
+  <rect x="440.5" y="209.5" width="22.0" height="128.5" rx="2.5" fill="#009E73" opacity="0.92" stroke="#0F172A" stroke-width="1.4"/>
+  <line x1="451.5" y1="221.0" x2="451.5" y2="198.0" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="449.0" y1="221.0" x2="454.0" y2="221.0" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="449.0" y1="198.0" x2="454.0" y2="198.0" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="451.5" y="194.0" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">32.1</text>
+  <text x="438.5" y="353.0" text-anchor="middle" font-size="8.8" font-weight="800" fill="#334155">M4</text>
+  <text x="438.5" y="364.0" text-anchor="middle" font-size="8.8" font-weight="800" fill="#334155">Path A</text>
+  <rect x="495.5" y="299.1" width="22.0" height="38.9" rx="2.5" fill="#0072B2" opacity="0.58"/>
+  <line x1="506.5" y1="311.8" x2="506.5" y2="286.4" stroke="#1e293b" stroke-width="1.35"/>
+  <line x1="504.0" y1="311.8" x2="509.0" y2="311.8" stroke="#1e293b" stroke-width="1.35"/>
+  <line x1="504.0" y1="286.4" x2="509.0" y2="286.4" stroke="#1e293b" stroke-width="1.35"/>
+  <text x="506.5" y="282.4" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0072B2">9.7</text>
+  <rect x="521.5" y="304.6" width="22.0" height="33.4" rx="2.5" fill="#D55E00" opacity="0.92"/>
+  <line x1="532.5" y1="319.7" x2="532.5" y2="289.6" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="530.0" y1="319.7" x2="535.0" y2="319.7" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="530.0" y1="289.6" x2="535.0" y2="289.6" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="532.5" y="285.6" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">8.3</text>
+  <text x="519.5" y="353.0" text-anchor="middle" font-size="8.8" font-weight="700" fill="#334155">M5</text>
+  <text x="519.5" y="364.0" text-anchor="middle" font-size="8.8" font-weight="500" fill="#334155">Poison</text>
+  <rect x="82.0" y="120.0" width="328" height="33" rx="4" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="246.0" y="133.5" text-anchor="middle" font-size="8.3" font-weight="700" fill="#065f46">Zero-Drop MoE Fix (#268, L1 n=90): bs16 45.6% / bs32 66.7%</text>
+  <text x="246.0" y="146.5" text-anchor="middle" font-size="7.9" fill="#047857">-&gt; 73.33% at BOTH bs16 &amp; bs32 (0.00pp diff; +27.77 / +6.66pp)</text>
+  <rect x="84.0" y="375.5" width="11" height="11" rx="2" fill="#0072B2" opacity="0.58"/>
+  <text x="99.0" y="385.0" font-size="8.6" fill="#0F172A">S_imm (right after session)</text>
+  <rect x="260.0" y="375.5" width="11" height="11" rx="2" fill="#009E73"/>
+  <text x="275.0" y="385.0" font-size="8.6" fill="#0F172A">S_final (after S4; *M1 mutates 500M base)</text>
+  <text x="891.0" y="86" text-anchor="middle" font-size="13.4" font-weight="700" fill="#0F172A">(B) Per-Session Post-S4 Retention: M4 vs. M1 / M0 / M5</text>
+  <text x="891.0" y="103" text-anchor="middle" font-size="9.9" fill="#475569">M4 beats M1 +52.1pp on S1_facts (p=0.0016); M1 hits 86.1% S3 only by mutating 500M base</text>
+  <rect x="648" y="114" width="486" height="224" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <line x1="648" y1="338.0" x2="1134" y2="338.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640.0" y="341.8" text-anchor="end" font-size="10.2" fill="#475569">0%</text>
+  <line x1="648" y1="294.9" x2="1134" y2="294.9" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640.0" y="298.7" text-anchor="end" font-size="10.2" fill="#475569">20%</text>
+  <line x1="648" y1="251.8" x2="1134" y2="251.8" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640.0" y="255.6" text-anchor="end" font-size="10.2" fill="#475569">40%</text>
+  <line x1="648" y1="208.8" x2="1134" y2="208.8" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640.0" y="212.6" text-anchor="end" font-size="10.2" fill="#475569">60%</text>
+  <line x1="648" y1="165.7" x2="1134" y2="165.7" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640.0" y="169.5" text-anchor="end" font-size="10.2" fill="#475569">80%</text>
+  <line x1="648" y1="122.6" x2="1134" y2="122.6" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640.0" y="126.4" text-anchor="end" font-size="10.2" fill="#475569">100%</text>
+  <text x="606.0" y="226.0" text-anchor="middle" font-size="10.8" font-weight="600" fill="#334155" transform="rotate(-90 606.0 226.0)">Final Session Exact (%)</text>
+  <rect x="664.8" y="336.0" width="19.0" height="2.0" rx="2" fill="#475569" opacity="0.90"/>
+  <text x="674.2" y="334.2" text-anchor="middle" font-size="7.4" font-weight="700" fill="#0F172A">0</text>
+  <rect x="687.8" y="336.0" width="19.0" height="2.0" rx="2" fill="#882255" opacity="0.90"/>
+  <text x="697.2" y="334.2" text-anchor="middle" font-size="7.4" font-weight="700" fill="#0F172A">0</text>
+  <rect x="710.8" y="225.8" width="19.0" height="112.2" rx="2" fill="#009E73" opacity="0.90"/>
+  <line x1="720.2" y1="233.6" x2="720.2" y2="218.1" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="718.0" y1="233.6" x2="722.5" y2="233.6" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="718.0" y1="218.1" x2="722.5" y2="218.1" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="720.2" y="214.3" text-anchor="middle" font-size="7.4" font-weight="700" fill="#0F172A">52</text>
+  <rect x="733.8" y="336.0" width="19.0" height="2.0" rx="2" fill="#D55E00" opacity="0.90"/>
+  <text x="743.2" y="334.2" text-anchor="middle" font-size="7.4" font-weight="700" fill="#0F172A">0</text>
+  <text x="708.8" y="353.0" text-anchor="middle" font-size="8.6" font-weight="700" fill="#334155">S1: Facts</text>
+  <text x="708.8" y="364.0" text-anchor="middle" font-size="8.6" font-weight="500" fill="#334155">(unseen Q)</text>
+  <rect x="786.2" y="329.0" width="19.0" height="9.0" rx="2" fill="#475569" opacity="0.90"/>
+  <text x="795.8" y="325.2" text-anchor="middle" font-size="7.4" font-weight="700" fill="#0F172A">4.2</text>
+  <rect x="809.2" y="329.0" width="19.0" height="9.0" rx="2" fill="#882255" opacity="0.90"/>
+  <line x1="818.8" y1="338.0" x2="818.8" y2="320.0" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="816.5" y1="338.0" x2="821.0" y2="338.0" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="816.5" y1="320.0" x2="821.0" y2="320.0" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="818.8" y="316.2" text-anchor="middle" font-size="7.4" font-weight="700" fill="#0F172A">4.2</text>
+  <rect x="832.2" y="323.1" width="19.0" height="14.9" rx="2" fill="#009E73" opacity="0.90"/>
+  <line x1="841.8" y1="328.2" x2="841.8" y2="317.9" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="839.5" y1="328.2" x2="844.0" y2="328.2" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="839.5" y1="317.9" x2="844.0" y2="317.9" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="841.8" y="314.1" text-anchor="middle" font-size="7.4" font-weight="700" fill="#0F172A">6.9</text>
+  <rect x="855.2" y="336.0" width="19.0" height="2.0" rx="2" fill="#D55E00" opacity="0.90"/>
+  <text x="864.8" y="334.2" text-anchor="middle" font-size="7.4" font-weight="700" fill="#0F172A">0</text>
+  <text x="830.2" y="353.0" text-anchor="middle" font-size="8.6" font-weight="700" fill="#334155">S2: 4-Op</text>
+  <text x="830.2" y="364.0" text-anchor="middle" font-size="8.6" font-weight="500" fill="#334155">OOD Induce</text>
+  <rect x="907.8" y="275.2" width="19.0" height="62.8" rx="2" fill="#475569" opacity="0.90"/>
+  <text x="917.2" y="271.4" text-anchor="middle" font-size="7.4" font-weight="700" fill="#0F172A">29</text>
+  <rect x="930.8" y="152.5" width="19.0" height="185.5" rx="2" fill="#882255" opacity="0.90"/>
+  <line x1="940.2" y1="166.2" x2="940.2" y2="138.8" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="938.0" y1="166.2" x2="942.5" y2="166.2" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="938.0" y1="138.8" x2="942.5" y2="138.8" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="940.2" y="135.0" text-anchor="middle" font-size="7.4" font-weight="700" fill="#0F172A">86</text>
+  <rect x="953.8" y="254.2" width="19.0" height="83.8" rx="2" fill="#009E73" opacity="0.90"/>
+  <line x1="963.2" y1="267.9" x2="963.2" y2="240.5" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="961.0" y1="267.9" x2="965.5" y2="267.9" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="961.0" y1="240.5" x2="965.5" y2="240.5" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="963.2" y="236.7" text-anchor="middle" font-size="7.4" font-weight="700" fill="#0F172A">39</text>
+  <rect x="976.8" y="299.1" width="19.0" height="38.9" rx="2" fill="#D55E00" opacity="0.90"/>
+  <line x1="986.2" y1="309.5" x2="986.2" y2="288.8" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="984.0" y1="309.5" x2="988.5" y2="309.5" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="984.0" y1="288.8" x2="988.5" y2="288.8" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="986.2" y="285.0" text-anchor="middle" font-size="7.4" font-weight="700" fill="#0F172A">18</text>
+  <text x="951.8" y="353.0" text-anchor="middle" font-size="8.6" font-weight="700" fill="#334155">S3: Unseen</text>
+  <text x="951.8" y="364.0" text-anchor="middle" font-size="8.6" font-weight="500" fill="#334155">Filler Idioms</text>
+  <rect x="1029.2" y="266.2" width="19.0" height="71.8" rx="2" fill="#475569" opacity="0.90"/>
+  <text x="1038.8" y="262.4" text-anchor="middle" font-size="7.4" font-weight="700" fill="#0F172A">33</text>
+  <rect x="1052.2" y="263.2" width="19.0" height="74.8" rx="2" fill="#882255" opacity="0.90"/>
+  <line x1="1061.8" y1="268.4" x2="1061.8" y2="258.0" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="1059.5" y1="268.4" x2="1064.0" y2="268.4" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="1059.5" y1="258.0" x2="1064.0" y2="258.0" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="1061.8" y="254.2" text-anchor="middle" font-size="7.4" font-weight="700" fill="#0F172A">35</text>
+  <rect x="1075.2" y="272.2" width="19.0" height="65.8" rx="2" fill="#009E73" opacity="0.90"/>
+  <line x1="1084.8" y1="277.3" x2="1084.8" y2="267.0" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="1082.5" y1="277.3" x2="1087.0" y2="277.3" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="1082.5" y1="267.0" x2="1087.0" y2="267.0" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="1084.8" y="263.2" text-anchor="middle" font-size="7.4" font-weight="700" fill="#0F172A">31</text>
+  <rect x="1098.2" y="305.1" width="19.0" height="32.9" rx="2" fill="#D55E00" opacity="0.90"/>
+  <line x1="1107.8" y1="327.7" x2="1107.8" y2="282.5" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="1105.5" y1="327.7" x2="1110.0" y2="327.7" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="1105.5" y1="282.5" x2="1110.0" y2="282.5" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="1107.8" y="278.7" text-anchor="middle" font-size="7.4" font-weight="700" fill="#0F172A">15</text>
+  <text x="1073.2" y="353.0" text-anchor="middle" font-size="8.6" font-weight="700" fill="#334155">S4: Multi-Hop</text>
+  <text x="1073.2" y="364.0" text-anchor="middle" font-size="8.6" font-weight="500" fill="#334155">Corrections</text>
+  <rect x="656.0" y="120.0" width="246" height="33" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="779.0" y="133.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1e3a8a">M4 vs M1 S1_facts: +52.08pp (p=0.0016)</text>
+  <text x="779.0" y="146.5" text-anchor="middle" font-size="7.8" fill="#1d4ed8">Sleep cuts BWT +11.3pp vs M3 (S1=8.3%); S2 modest</text>
+  <rect x="656.0" y="375.5" width="10" height="10" rx="2" fill="#475569"/>
+  <text x="670.0" y="385.0" font-size="8.5" fill="#0F172A">M0 Frozen</text>
+  <rect x="756.0" y="375.5" width="10" height="10" rx="2" fill="#882255"/>
+  <text x="770.0" y="385.0" font-size="8.5" fill="#0F172A">M1 Naive SGD*</text>
+  <rect x="880.0" y="375.5" width="10" height="10" rx="2" fill="#009E73"/>
+  <text x="894.0" y="385.0" font-size="8.5" fill="#0F172A">M4 Path A (Ours)</text>
+  <rect x="1030.0" y="375.5" width="10" height="10" rx="2" fill="#D55E00"/>
+  <text x="1044.0" y="385.0" font-size="8.5" fill="#0F172A">M5 Poison</text>
+  <text x="317.0" y="438" text-anchor="middle" font-size="13.4" font-weight="700" fill="#0F172A">(C) Plasticity vs. Core Stability Frontier (3-Seed Mean +/- SD)</text>
+  <text x="317.0" y="455" text-anchor="middle" font-size="9.9" fill="#475569">M4 achieves #1 S_final &amp; stays +1.73pp above exp9 legacy; M2 gives +1.98pp transfer; M5 collapses</text>
+  <rect x="74" y="466" width="486" height="232" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <line x1="101.8" y1="466" x2="101.8" y2="698" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="101.8" y="713.0" text-anchor="middle" font-size="9.8" fill="#475569">30%</text>
+  <line x1="171.2" y1="466" x2="171.2" y2="698" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="171.2" y="713.0" text-anchor="middle" font-size="9.8" fill="#475569">35%</text>
+  <line x1="240.6" y1="466" x2="240.6" y2="698" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="240.6" y="713.0" text-anchor="middle" font-size="9.8" fill="#475569">40%</text>
+  <line x1="310.1" y1="466" x2="310.1" y2="698" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="310.1" y="713.0" text-anchor="middle" font-size="9.8" fill="#475569">45%</text>
+  <line x1="379.5" y1="466" x2="379.5" y2="698" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="379.5" y="713.0" text-anchor="middle" font-size="9.8" fill="#475569">50%</text>
+  <line x1="448.9" y1="466" x2="448.9" y2="698" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="448.9" y="713.0" text-anchor="middle" font-size="9.8" fill="#475569">55%</text>
+  <line x1="518.3" y1="466" x2="518.3" y2="698" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="518.3" y="713.0" text-anchor="middle" font-size="9.8" fill="#475569">60%</text>
+  <line x1="74" y1="698.0" x2="560" y2="698.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="66.0" y="701.8" text-anchor="end" font-size="10.0" fill="#475569">0%</text>
+  <line x1="74" y1="642.8" x2="560" y2="642.8" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="66.0" y="646.6" text-anchor="end" font-size="10.0" fill="#475569">10%</text>
+  <line x1="74" y1="587.5" x2="560" y2="587.5" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="66.0" y="591.3" text-anchor="end" font-size="10.0" fill="#475569">20%</text>
+  <line x1="74" y1="532.3" x2="560" y2="532.3" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="66.0" y="536.1" text-anchor="end" font-size="10.0" fill="#475569">30%</text>
+  <line x1="74" y1="477.0" x2="560" y2="477.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="66.0" y="480.8" text-anchor="end" font-size="10.0" fill="#475569">40%</text>
+  <text x="317.0" y="731.0" text-anchor="middle" font-size="10.4" font-weight="600" fill="#334155">Core Stability: avg(L1-L3) Exact Match (%) [higher = less forgetting]</text>
+  <text x="30.0" y="582.0" text-anchor="middle" font-size="10.4" font-weight="600" fill="#334155" transform="rotate(-90 30.0 582.0)">Post-S4 S_final (%)</text>
+  <line x1="389.8" y1="466" x2="389.8" y2="698" stroke="#D97706" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="385.8" y="479.0" text-anchor="end" font-size="7.8" font-weight="700" fill="#D97706">exp9 bs32 (50.7%)</text>
+  <line x1="461.7" y1="466" x2="461.7" y2="698" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="465.7" y="479.0" text-anchor="start" font-size="7.8" font-weight="700" fill="#475569">M0 ZD (55.9%)</text>
+  <rect x="456.7" y="600.9" width="10.0" height="10.0" fill="#475569" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="461.7" y1="605.9" x2="472.7" y2="587.9" stroke="#475569" stroke-width="0.9" opacity="0.7"/>
+  <text x="475.7" y="589.9" text-anchor="start" font-size="8.2" font-weight="700" fill="#475569" style="paint-order: stroke; stroke: #f8fafc; stroke-width: 3px; stroke-linejoin: round;">M0 Frozen</text>
+  <line x1="464.9" y1="611.7" x2="513.5" y2="611.7" stroke="#0284C7" stroke-width="1.4" opacity="0.8"/>
+  <line x1="489.2" y1="621.7" x2="489.2" y2="601.7" stroke="#0284C7" stroke-width="1.4" opacity="0.8"/>
+  <polygon points="489.2,604.9 495.9,617.4 482.4,617.4" fill="#0284C7" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="489.2" y1="611.7" x2="526.2" y2="635.7" stroke="#0284C7" stroke-width="0.9" opacity="0.7"/>
+  <text x="523.2" y="637.7" text-anchor="end" font-size="8.2" font-weight="700" fill="#0284C7" style="paint-order: stroke; stroke: #f8fafc; stroke-width: 3px; stroke-linejoin: round;">M2 Titans (+1.98pp L1-3)</text>
+  <line x1="383.7" y1="609.8" x2="409.5" y2="609.8" stroke="#D97706" stroke-width="1.4" opacity="0.8"/>
+  <line x1="396.6" y1="619.9" x2="396.6" y2="599.7" stroke="#D97706" stroke-width="1.4" opacity="0.8"/>
+  <circle cx="396.6" cy="609.8" r="5.2" fill="#D97706" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="396.6" y1="609.8" x2="375.6" y2="593.8" stroke="#D97706" stroke-width="0.9" opacity="0.7"/>
+  <text x="372.6" y="595.8" text-anchor="end" font-size="8.2" font-weight="700" fill="#D97706" style="paint-order: stroke; stroke: #f8fafc; stroke-width: 3px; stroke-linejoin: round;">M3 Plastic (BWT -19.7)</text>
+  <line x1="357.1" y1="525.4" x2="401.8" y2="525.4" stroke="#882255" stroke-width="1.4" opacity="0.8"/>
+  <line x1="379.5" y1="542.7" x2="379.5" y2="508.1" stroke="#882255" stroke-width="1.4" opacity="0.8"/>
+  <polygon points="379.5,518.6 386.2,531.1 372.7,531.1" fill="#882255" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="379.5" y1="525.4" x2="360.5" y2="509.4" stroke="#882255" stroke-width="0.9" opacity="0.7"/>
+  <text x="357.5" y="511.4" text-anchor="end" font-size="8.2" font-weight="700" fill="#882255" style="paint-order: stroke; stroke: #f8fafc; stroke-width: 3px; stroke-linejoin: round;">M1 Naive SGD* (mutates 500M)</text>
+  <line x1="402.0" y1="520.6" x2="425.6" y2="520.6" stroke="#009E73" stroke-width="1.4" opacity="0.8"/>
+  <line x1="413.8" y1="536.4" x2="413.8" y2="504.7" stroke="#009E73" stroke-width="1.4" opacity="0.8"/>
+  <polygon points="413.8,512.1 422.3,520.6 413.8,529.1 405.3,520.6" fill="#009E73" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="413.8" y1="520.6" x2="426.8" y2="504.6" stroke="#009E73" stroke-width="0.9" opacity="0.7"/>
+  <text x="429.8" y="506.6" text-anchor="start" font-size="8.2" font-weight="700" fill="#009E73" style="paint-order: stroke; stroke: #f8fafc; stroke-width: 3px; stroke-linejoin: round;">M4 Path A (0.0 drift)</text>
+  <line x1="119.0" y1="651.9" x2="327.8" y2="651.9" stroke="#D55E00" stroke-width="1.4" opacity="0.8"/>
+  <line x1="223.4" y1="672.7" x2="223.4" y2="631.2" stroke="#D55E00" stroke-width="1.4" opacity="0.8"/>
+  <rect x="218.2" y="646.7" width="10.4" height="10.4" fill="#D55E00" stroke="#ffffff" stroke-width="1.3"/>
+  <line x1="223.4" y1="651.9" x2="236.4" y2="613.9" stroke="#D55E00" stroke-width="0.9" opacity="0.7"/>
+  <text x="239.4" y="615.9" text-anchor="start" font-size="8.2" font-weight="700" fill="#D55E00" style="paint-order: stroke; stroke: #f8fafc; stroke-width: 3px; stroke-linejoin: round;">M5 Poison Collapse</text>
+  <text x="317.0" y="752.0" text-anchor="middle" font-size="8.9" fill="#475569">Paired S_final (M4): vs M0 +15.45pp (p=0.011), M2 +16.49pp (p=0.024), M3 +16.15pp (p=0.0014), M5 +23.78pp (p=0.024)</text>
+  <text x="891.0" y="438" text-anchor="middle" font-size="13.4" font-weight="700" fill="#0F172A">(D) Core L1-L3 &amp; 16-op Retention + Anti-Poisoning Defense</text>
+  <text x="891.0" y="455" text-anchor="middle" font-size="9.9" fill="#475569">M4 beats M1 +2.22pp on 16-op (p=0.0155); disabling O3/verifier in M5 drops L1-L3 -17.2pp</text>
+  <rect x="648" y="466" width="486" height="232" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <line x1="648" y1="698.0" x2="1134" y2="698.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640.0" y="701.8" text-anchor="end" font-size="10.0" fill="#475569">0%</text>
+  <line x1="648" y1="655.6" x2="1134" y2="655.6" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640.0" y="659.4" text-anchor="end" font-size="10.0" fill="#475569">15%</text>
+  <line x1="648" y1="613.1" x2="1134" y2="613.1" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640.0" y="616.9" text-anchor="end" font-size="10.0" fill="#475569">30%</text>
+  <line x1="648" y1="570.7" x2="1134" y2="570.7" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640.0" y="574.5" text-anchor="end" font-size="10.0" fill="#475569">45%</text>
+  <line x1="648" y1="528.2" x2="1134" y2="528.2" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640.0" y="532.0" text-anchor="end" font-size="10.0" fill="#475569">60%</text>
+  <text x="606.0" y="582.0" text-anchor="middle" font-size="10.4" font-weight="600" fill="#334155" transform="rotate(-90 606.0 582.0)">Core Retention Exact (%)</text>
+  <rect x="665.5" y="539.8" width="21.0" height="158.2" rx="2.5" fill="#0072B2" opacity="0.90"/>
+  <text x="676.0" y="535.8" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0F172A">55.9</text>
+  <rect x="690.5" y="634.3" width="21.0" height="63.7" rx="2.5" fill="#475569" opacity="0.88"/>
+  <text x="701.0" y="630.3" text-anchor="middle" font-size="7.6" font-weight="700" fill="#334155">22.5</text>
+  <text x="688.5" y="713.0" text-anchor="middle" font-size="8.6" font-weight="700" fill="#334155">M0</text>
+  <text x="688.5" y="724.0" text-anchor="middle" font-size="8.6" font-weight="500" fill="#334155">Frozen</text>
+  <rect x="746.5" y="534.2" width="21.0" height="163.8" rx="2.5" fill="#0072B2" opacity="0.90"/>
+  <line x1="757.0" y1="539.1" x2="757.0" y2="529.2" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="754.6" y1="539.1" x2="759.4" y2="539.1" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="754.6" y1="529.2" x2="759.4" y2="529.2" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="757.0" y="525.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0F172A">57.9</text>
+  <rect x="771.5" y="635.1" width="21.0" height="62.9" rx="2.5" fill="#475569" opacity="0.88"/>
+  <line x1="782.0" y1="648.1" x2="782.0" y2="622.1" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="779.6" y1="648.1" x2="784.4" y2="648.1" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="779.6" y1="622.1" x2="784.4" y2="622.1" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="782.0" y="618.1" text-anchor="middle" font-size="7.6" font-weight="700" fill="#334155">22.2</text>
+  <text x="769.5" y="713.0" text-anchor="middle" font-size="8.6" font-weight="700" fill="#334155">M2</text>
+  <text x="769.5" y="724.0" text-anchor="middle" font-size="8.6" font-weight="500" fill="#334155">Titans</text>
+  <rect x="827.5" y="549.5" width="21.0" height="148.5" rx="2.5" fill="#009E73" opacity="0.90"/>
+  <line x1="838.0" y1="552.0" x2="838.0" y2="547.1" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="835.6" y1="552.0" x2="840.4" y2="552.0" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="835.6" y1="547.1" x2="840.4" y2="547.1" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="838.0" y="543.1" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0F172A">52.5</text>
+  <rect x="852.5" y="636.7" width="21.0" height="61.3" rx="2.5" fill="#475569" opacity="0.88"/>
+  <text x="863.0" y="632.7" text-anchor="middle" font-size="7.6" font-weight="700" fill="#334155">21.7</text>
+  <text x="850.5" y="713.0" text-anchor="middle" font-size="8.6" font-weight="800" fill="#334155">M4</text>
+  <text x="850.5" y="724.0" text-anchor="middle" font-size="8.6" font-weight="800" fill="#334155">Path A</text>
+  <rect x="908.5" y="553.1" width="21.0" height="144.9" rx="2.5" fill="#0072B2" opacity="0.90"/>
+  <line x1="919.0" y1="555.7" x2="919.0" y2="550.4" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="916.6" y1="555.7" x2="921.4" y2="555.7" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="916.6" y1="550.4" x2="921.4" y2="550.4" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="919.0" y="546.4" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0F172A">51.2</text>
+  <rect x="933.5" y="641.4" width="21.0" height="56.6" rx="2.5" fill="#475569" opacity="0.88"/>
+  <line x1="944.0" y1="649.6" x2="944.0" y2="633.2" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="941.6" y1="649.6" x2="946.4" y2="649.6" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="941.6" y1="633.2" x2="946.4" y2="633.2" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="944.0" y="629.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#334155">20.0</text>
+  <text x="931.5" y="713.0" text-anchor="middle" font-size="8.6" font-weight="700" fill="#334155">M3</text>
+  <text x="931.5" y="724.0" text-anchor="middle" font-size="8.6" font-weight="500" fill="#334155">Plastic</text>
+  <rect x="989.5" y="556.5" width="21.0" height="141.5" rx="2.5" fill="#0072B2" opacity="0.90"/>
+  <line x1="1000.0" y1="561.1" x2="1000.0" y2="552.0" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="997.6" y1="561.1" x2="1002.4" y2="561.1" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="997.6" y1="552.0" x2="1002.4" y2="552.0" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="1000.0" y="548.0" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0F172A">50.0</text>
+  <rect x="1014.5" y="643.0" width="21.0" height="55.0" rx="2.5" fill="#475569" opacity="0.88"/>
+  <line x1="1025.0" y1="644.4" x2="1025.0" y2="641.6" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="1022.6" y1="644.4" x2="1027.4" y2="644.4" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="1022.6" y1="641.6" x2="1027.4" y2="641.6" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="1025.0" y="637.6" text-anchor="middle" font-size="7.6" font-weight="700" fill="#334155">19.4</text>
+  <text x="1012.5" y="713.0" text-anchor="middle" font-size="8.6" font-weight="700" fill="#334155">M1</text>
+  <text x="1012.5" y="724.0" text-anchor="middle" font-size="8.6" font-weight="500" fill="#334155">SGD*</text>
+  <rect x="1070.5" y="588.3" width="21.0" height="109.7" rx="2.5" fill="#D55E00" opacity="0.90"/>
+  <line x1="1081.0" y1="609.6" x2="1081.0" y2="567.1" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="1078.6" y1="609.6" x2="1083.4" y2="609.6" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="1078.6" y1="567.1" x2="1083.4" y2="567.1" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="1081.0" y="563.1" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0F172A">38.8</text>
+  <rect x="1095.5" y="648.5" width="21.0" height="49.5" rx="2.5" fill="#475569" opacity="0.88"/>
+  <line x1="1106.0" y1="661.0" x2="1106.0" y2="636.0" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="1103.6" y1="661.0" x2="1108.4" y2="661.0" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="1103.6" y1="636.0" x2="1108.4" y2="636.0" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="1106.0" y="632.0" text-anchor="middle" font-size="7.6" font-weight="700" fill="#334155">17.5</text>
+  <text x="1093.5" y="713.0" text-anchor="middle" font-size="8.6" font-weight="700" fill="#334155">M5</text>
+  <text x="1093.5" y="724.0" text-anchor="middle" font-size="8.6" font-weight="500" fill="#334155">Poison</text>
+  <rect x="656.0" y="472.0" width="470.0" height="34" rx="4" fill="#fff7ed" stroke="#fdba74" stroke-width="1"/>
+  <text x="891.0" y="485.5" text-anchor="middle" font-size="8.1" font-weight="700" fill="#9a3412">M4 O3/Verifier Gate: 576/576 (100%) clean accepted | 72/72 (100%) poison blocked</text>
+  <text x="891.0" y="498.5" text-anchor="middle" font-size="7.8" fill="#7c2d12">M5 No Gate (0/72 blocked): -17.16pp L1-L3 | M4: 43.28 MB, 2.26 GB VRAM, 0.0000pp reload</text>
+  <rect x="656.0" y="737.5" width="10" height="10" rx="2" fill="#0072B2"/>
+  <text x="669.0" y="747.0" font-size="8.4" fill="#0F172A">Core avg(L1-L3)</text>
+  <rect x="782.0" y="737.5" width="10" height="10" rx="2" fill="#009E73"/>
+  <text x="795.0" y="747.0" font-size="8.4" fill="#0F172A">M4 Path A L1-L3</text>
+  <rect x="908.0" y="737.5" width="10" height="10" rx="2" fill="#D55E00"/>
+  <text x="921.0" y="747.0" font-size="8.4" fill="#0F172A">M5 Poison L1-L3</text>
+  <rect x="1032.0" y="737.5" width="10" height="10" rx="2" fill="#475569"/>
+  <text x="1045.0" y="747.0" font-size="8.4" fill="#0F172A">Long 16-op Avg</text>
+  <text x="590.0" y="832" text-anchor="middle" font-size="9.5" fill="#475569">Source: results/exp11_path_a_moe_continual_memory.json (3 seeds [42,123,2026], 6 arms, 4 sessions, 9/9 live 500.80M MPS reloads at 0.0000 pp, 0.0 Wake drift, 0.3807 GiB total disk).</text>
+</svg>

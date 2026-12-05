@@ -1,6 +1,6 @@
-# Start Here: From 5-Line PyTorch to `Philosopher v3.0`
+# Start Here: From 5-Line PyTorch to `Philosopher v3.5`
 
-If you know Python `for` loops, `%` modulo, `def`/`if`, `[B, L, d]` tensor shapes, `nn.Linear`, `torch.sigmoid`, `.clamp()`, and the 5-line PyTorch training loop, you already have every building block needed to understand `Philosopher v1.0 → v3.0`.
+If you know Python `for` loops, `%` modulo, `def`/`if`, `[B, L, d]` tensor shapes, `nn.Linear`, `torch.sigmoid`, `.clamp()`, and the 5-line PyTorch training loop, you already have every building block needed to understand `Philosopher v1.0 → v3.5`.
 
 These study guides explain every real finding from this project—including the bugs we caught, the ideas that won, and the ideas that failed—using short PyTorch scripts you can run on any CPU in under one second.
 
@@ -21,7 +21,8 @@ These study guides explain every real finding from this project—including the 
 | **08** | **Targeted WSP v2.0 & Formal Ontology** (`exp8`, `exp10`) | `ContrastiveSkillHyperLoRA` (`M=8` skill-basis bank, `16/16` NLL wins, `75×–78×` less forgetting), why `O1` hit GOFAI brittleness while `O2` Skill-DAG RSI & `O3` consistency (`0.974` AUROC) won `5/5` | [08_targeted_wsp_v2_and_ontology.md](08_targeted_wsp_v2_and_ontology.md) |
 | **09** | **Stepping-Stone Genuine RSI & Native Abstention** (`exp7`) | `90.2` discoveries/sess (`18×` `exp6`) solving Unsolved #1 `5/5`, safe bounded KL & replay-only KL (`+9.3 pp` `L2` gain!), and why `attn_window=24` created `12M`'s `~50%` abstention ceiling | [09_genuine_stepping_stone_rsi_and_abstention.md](09_genuine_stepping_stone_rsi_and_abstention.md) |
 | **10** | **Training `500M` on a 24 GB Mac** (`exp9`) | Pure `BF16` + single-buffer `BF16-Muon` bitwise stochastic rounding (`5.24–7.14 GB` VRAM), `65M→503M` Net2Net upcycling (`55%/53%` `16-op`, `3%/2%` `64-op`), Sparse MoE `bs<=8` zero-drop congestion, `O3` `1.67%` hallucination, and `curated_verifiable` forensic wall | [10_training_500m_on_24gb_mac.md](10_training_500m_on_24gb_mac.md) |
-| **Log** | **Full Research Lab Notebook** | Every multi-seed table (`mean ± std [min, max]`), paired $`t/p`$ test, executive synthesis, and negative result (`exp0`–`exp10`) | [../LAB_NOTEBOOK.md](../LAB_NOTEBOOK.md) |
+| **11** | **Path A Continual Memory on `500M` MoE** (`exp11`, `v3.5`) | Zero-drop MoE micro-chunking (`45.6/66.7% → 73.3%`), Plastic-below-Titans geometry (`8.95M` above Wreath `L1/2/5`), cosine prefix-mean prototype routing + `1.5*tanh` cap, `O3`/verifier-gated Wake–Sleep (`43.28 MB`, `0.0` drift, `100%` poison block) vs. `M5` collapse | [11_path_a_continual_memory_on_500m_moe.md](11_path_a_continual_memory_on_500m_moe.md) |
+| **Log** | **Full Research Lab Notebook** | Every multi-seed table (`mean ± std [min, max]`), paired $`t/p`$ test, executive synthesis, and negative result (`exp0`–`exp11`) | [../LAB_NOTEBOOK.md](../LAB_NOTEBOOK.md) |
 
 ---
 
