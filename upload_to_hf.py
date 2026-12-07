@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Upload Philosopher v3.0 / v3.5 checkpoints, tokenizer, model card, and verified artifacts to Hugging Face Hub.
+"""Upload Philosopher v3.0 / v3.5 / v4.0 checkpoints, tokenizers, model card, and verified artifacts to Hugging Face Hub.
 
 Prerequisites:
   1. Run `hf auth login` once in your terminal with a Hugging Face Write token
      (create one at https://huggingface.co/settings/tokens).
-  2. Run `HF_HUB_DISABLE_XET=1 python3 upload_to_hf.py` (optionally pass `--v35-only`,
-     `--repo-name philosopher-micro-rsi`, `--skip-weights`, or `--dry-run`).
+  2. Run `HF_HUB_DISABLE_XET=1 python3 upload_to_hf.py` (optionally pass `--v4-only`,
+     `--v35-only`, `--repo-name philosopher-micro-rsi`, `--skip-weights`, or `--dry-run`).
 
 Safety guarantees:
   - Uses standard local Hugging Face CLI credentials via `HfApi().whoami()` (zero hardcoded tokens).
@@ -46,6 +46,9 @@ tags:
   - neuro-symbolic
   - continual-learning
   - test-time-training
+  - multi-token-prediction
+  - alphaedit
+  - tool-use
   - pytorch
 ---
 
@@ -88,6 +91,38 @@ V35_DOCS_AND_FIGURES: list[tuple[str, str]] = [
     ),
 ]
 
+# Verified v4.0 docs, raw exp12-exp16 results, fig14-fig16 SVGs, V=8192 tokenizer, and sidecars.
+V4_DOCS_AND_FIGURES: list[tuple[str, str]] = [
+    ("LAB_NOTEBOOK.md", "LAB_NOTEBOOK.md"),
+    ("docs/v40_research_and_corpus_blueprint.md", "docs/v40_research_and_corpus_blueprint.md"),
+    ("results/verification_summary.json", "results/verification_summary.json"),
+    ("results/exp12_v4_architecture_and_pretrain.json", "results/exp12_v4_architecture_and_pretrain.json"),
+    ("results/exp13_v4_rsi_and_wsp.json", "results/exp13_v4_rsi_and_wsp.json"),
+    ("results/exp14_v4_continual_memory_and_evo.json", "results/exp14_v4_continual_memory_and_evo.json"),
+    ("results/exp15_v4_tools_research_and_abstention.json", "results/exp15_v4_tools_research_and_abstention.json"),
+    (
+        "results/exp16_v4_specialist_posttrain_and_wsp_calib.json",
+        "results/exp16_v4_specialist_posttrain_and_wsp_calib.json",
+    ),
+    ("figures/fig14_exp12_v4_500m_architecture_and_mtp.svg", "figures/fig14_exp12_v4_500m_architecture_and_mtp.svg"),
+    (
+        "figures/fig15_exp13_exp14_v4_rsi_wsp_continual_evo.svg",
+        "figures/fig15_exp13_exp14_v4_rsi_wsp_continual_evo.svg",
+    ),
+    (
+        "figures/fig16_exp15_exp16_tools_research_rust_abstention.svg",
+        "figures/fig16_exp15_exp16_tools_research_rust_abstention.svg",
+    ),
+    ("checkpoints_v2/exp12/tokenizer_v4.json", "v4/tokenizer_v4.json"),
+    ("checkpoints_v2/exp12/v4_500m_moe_wreath_best.json", "v4/v4_500m_moe_wreath_best.json"),
+    ("checkpoints_v2/exp16/v4_500m_specialist_best.json", "v4/v4_500m_specialist_best.json"),
+    ("checkpoints_v2/exp14/v4_evo_lineage.json", "v4/v4_evo_gen1_delta.json"),
+    (
+        "checkpoints_v2/exp14/v4_path_a_M4_v4_alphaedit_wake_sleep_seed123.json",
+        "v4/v4_path_a_m4_best_memory_state.json",
+    ),
+]
+
 # Large BF16 v3.0 500M checkpoints (~966-978 MB each), uploaded individually via LFS.
 V3_WEIGHT_CHECKPOINTS: list[tuple[str, str, str]] = [
     (
@@ -116,6 +151,30 @@ V35_WEIGHT_CHECKPOINTS: list[tuple[str, str, str]] = [
     ),
 ]
 
+# Verified v4.0 501.67M BF16 checkpoints + compact continual-memory & gen_1 evolution deltas (weights_only=True).
+V4_WEIGHT_CHECKPOINTS: list[tuple[str, str, str]] = [
+    (
+        "checkpoints_v2/exp12/v4_500m_moe_wreath_best.pt",
+        "v4/v4_500m_moe_wreath_best.pt",
+        "Upload v4.0 501.67M (67.10M/88.33M active) Prelude-Firewalled Huginn MoE+Wreath flagship checkpoint (BF16)",
+    ),
+    (
+        "checkpoints_v2/exp16/v4_500m_specialist_best.pt",
+        "v4/v4_500m_specialist_best.pt",
+        "Upload v4.0 501.67M Frozen-Prelude Specialist post-trained checkpoint (BF16, 0.0 Prelude drift)",
+    ),
+    (
+        "checkpoints_v2/exp14/v4_evo_gen1_delta.pt",
+        "v4/v4_evo_gen1_delta.pt",
+        "Upload v4.0 Zero-Shock Evolution Arena gen_1 delta (expand_plastic_slots 4->6, 40.85 MB, weights_only=True)",
+    ),
+    (
+        "checkpoints_v2/exp14/v4_path_a_M4_v4_alphaedit_wake_sleep_seed123.pt",
+        "v4/v4_path_a_m4_best_memory_state.pt",
+        "Upload v4.0 Path A M4 best continual-memory state (seed 123, 35.42% mean_final, 40.90 MB, weights_only=True)",
+    ),
+]
+
 # Optional v1.0 starter files (already mirrored on initial release; pass --include-v1 to re-sync).
 V1_SEED_FILES: list[tuple[str, str]] = [
     ("checkpoints/brain.pt", "brain.pt"),
@@ -135,8 +194,10 @@ V1_SEED_FILES: list[tuple[str, str]] = [
 _HF_LOCAL_PATHS = (
     {dst for _, dst in V3_DOCS_AND_FIGURES}
     | {dst for _, dst in V35_DOCS_AND_FIGURES}
+    | {dst for _, dst in V4_DOCS_AND_FIGURES}
     | {dst for _, dst, _ in V3_WEIGHT_CHECKPOINTS}
     | {dst for _, dst, _ in V35_WEIGHT_CHECKPOINTS}
+    | {dst for _, dst, _ in V4_WEIGHT_CHECKPOINTS}
     | {
         "README.md",
         "brain.pt",
@@ -221,9 +282,17 @@ def _dedupe_pairs(pairs: list[tuple[str, str]]) -> list[tuple[str, str]]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Upload Philosopher v3.0 / v3.5 artifacts to Hugging Face Hub.")
+    parser = argparse.ArgumentParser(
+        description="Upload Philosopher v3.0 / v3.5 / v4.0 artifacts to Hugging Face Hub."
+    )
     parser.add_argument("--repo-name", default="philosopher-micro-rsi", help="Hugging Face model repo name.")
-    parser.add_argument(
+    mode_group = parser.add_mutually_exclusive_group()
+    mode_group.add_argument(
+        "--v4-only",
+        action="store_true",
+        help="Upload only updated README.md and Philosopher v4.0 docs/results/fig14-16/tokenizer/sidecars/checkpoints.",
+    )
+    mode_group.add_argument(
         "--v35-only",
         action="store_true",
         help="Upload only updated README.md and Philosopher v3.5 Path A docs/figure/checkpoint.",
@@ -244,7 +313,19 @@ def main() -> None:
         raise FileNotFoundError(f"Missing required model card source: {readme_fp}")
     card_bytes = build_hf_model_card(readme_fp)
 
-    raw_doc_list = V35_DOCS_AND_FIGURES if args.v35_only else _dedupe_pairs(V3_DOCS_AND_FIGURES + V35_DOCS_AND_FIGURES)
+    if args.v4_only:
+        raw_doc_list = V4_DOCS_AND_FIGURES
+        raw_weight_list = V4_WEIGHT_CHECKPOINTS
+        mode_label = "v4.0-only"
+    elif args.v35_only:
+        raw_doc_list = V35_DOCS_AND_FIGURES
+        raw_weight_list = V35_WEIGHT_CHECKPOINTS
+        mode_label = "v3.5-only"
+    else:
+        raw_doc_list = _dedupe_pairs(V3_DOCS_AND_FIGURES + V35_DOCS_AND_FIGURES + V4_DOCS_AND_FIGURES)
+        raw_weight_list = V3_WEIGHT_CHECKPOINTS + V35_WEIGHT_CHECKPOINTS + V4_WEIGHT_CHECKPOINTS
+        mode_label = "v3.0+v3.5+v4.0"
+
     doc_pairs: list[tuple[Path, str]] = []
     for local_rel, hf_path in raw_doc_list:
         fp = ROOT / local_rel
@@ -253,7 +334,6 @@ def main() -> None:
         _audit_text_file(fp, local_rel)
         doc_pairs.append((fp, hf_path))
 
-    raw_weight_list = V35_WEIGHT_CHECKPOINTS if args.v35_only else (V3_WEIGHT_CHECKPOINTS + V35_WEIGHT_CHECKPOINTS)
     weight_triples: list[tuple[Path, str, str]] = []
     if not args.skip_weights:
         for local_rel, hf_path, msg in raw_weight_list:
@@ -263,7 +343,7 @@ def main() -> None:
             weight_triples.append((fp, hf_path, msg))
 
     v1_pairs: list[tuple[Path, str]] = []
-    if args.include_v1 and not args.v35_only:
+    if args.include_v1 and not args.v35_only and not args.v4_only:
         for local_rel, hf_path in V1_SEED_FILES:
             fp = ROOT / local_rel
             if not fp.is_file():
@@ -272,7 +352,6 @@ def main() -> None:
                 _audit_text_file(fp, local_rel)
             v1_pairs.append((fp, hf_path))
 
-    mode_label = "v3.5-only" if args.v35_only else "v3.0+v3.5"
     print(
         f"Pre-upload audit PASSED ({mode_label}): model card ({len(card_bytes)} B), "
         f"{len(doc_pairs)} docs/JSON/SVG artifacts, {len(weight_triples)} weight checkpoints"
@@ -301,11 +380,21 @@ def main() -> None:
     for fp, hf_path in v1_pairs:
         ops.append(CommitOperationAdd(path_in_repo=hf_path, path_or_fileobj=str(fp)))
 
-    doc_msg = (
-        "Release Philosopher v3.5 Path A model card, lab notebook, research brief, exp11 results, fig13, and M4 sidecar"
-        if args.v35_only
-        else "Release Philosopher v3.0 + v3.5 model card, lab notebook, briefs, tokenizer, sidecars, exp11 results, and 13 SVG figures"
-    )
+    if args.v4_only:
+        doc_msg = (
+            "Release Philosopher v4.0 model card, lab notebook, blueprint, exp12-exp16 results, "
+            "fig14-fig16 SVGs, V=8192 tokenizer, and v4 checkpoint sidecars"
+        )
+    elif args.v35_only:
+        doc_msg = (
+            "Release Philosopher v3.5 Path A model card, lab notebook, research brief, "
+            "exp11 results, fig13, and M4 sidecar"
+        )
+    else:
+        doc_msg = (
+            "Release Philosopher v3.0 + v3.5 + v4.0 model card, lab notebook, briefs, tokenizers, "
+            "sidecars, exp11-exp16 results, and 16 SVG figures"
+        )
     print(f"Uploading {len(ops)} model-card/docs/JSON/SVG files in one commit...")
     doc_commit = api.create_commit(
         repo_id=repo_id,
@@ -348,7 +437,7 @@ def main() -> None:
         )
         print(f"  Uploaded {hf_path}: {w_commit.commit_url}")
 
-    print(f"\nDONE! Philosopher v3.5 live at: https://huggingface.co/{repo_id}")
+    print(f"\nDONE! Philosopher v4.0 live at: https://huggingface.co/{repo_id}")
 
 
 if __name__ == "__main__":

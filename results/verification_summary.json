@@ -1,20 +1,35 @@
 {
   "schema_version": "1.0.0",
   "project": "philosopher-micro-rsi",
-  "scope": "Philosopher v1.0 -> v3.5 (Phase 0 Forensic Audit, Phase 1 Efficiency & Wreath v1.2, Phase 2 Genuine RSI/WSP/Curated/Reliability, Phase 3 10M-50M Scaling & Saturated 12M RSI, Phase 4 v3.0 Targeted WSP v2.0, Formal Ontology Ablations, High-Yield Stepping-Stone RSI & Abstention, 500M Laptop Scaling + GitHub/HF Release, and Phase 5 v3.5 Path A Continual Test-Time Memory on 500.80M MoE+Wreath + GitHub/HF Release)",
+  "scope": "Philosopher v1.0 -> v4.0 (Phase 0 Forensic Audit, Phase 1 Efficiency & Wreath v1.2, Phase 2 Genuine RSI/WSP/Curated/Reliability, Phase 3 10M-50M Scaling & Saturated 12M RSI, Phase 4 v3.0 Targeted WSP v2.0, Formal Ontology Ablations, High-Yield Stepping-Stone RSI & Abstention, 500M Laptop Scaling + GitHub/HF Release, Phase 5 v3.5 Path A Continual Test-Time Memory on 500.80M MoE+Wreath + GitHub/HF Release, and Phase 6 v4.0 501.67M Huginn MoE+Wreath, DeltaProduct, Aux-Free MoE, Dynamic YaRN, ReplaySSM MTP, AlphaEdit WSP/Memory, Zero-Shock Evolution, Sandboxed Tools/Research/Rust, 3-Stage Abstention, Frozen-Prelude Specialist Post-Training & Local CLI + GitHub/HF Release)",
   "verification_status": "PASS",
   "v30_released_to_github_and_hf": true,
   "v35_released_to_github_and_hf": true,
   "v35_strictly_local": false,
+  "v40_released_to_github_and_hf": true,
+  "v40_strictly_local": false,
   "git_and_hygiene": {
     "branch": "main",
-    "base_commit_head": "152bb14f7e7f03d7bdb3cad6d89d368b09e7f85b",
+    "base_commit_head": "e44d0749ea496f303426125c5f9bc73c87fcc185",
     "v30_release_commit": "152bb14f7e7f03d7bdb3cad6d89d368b09e7f85b",
+    "v35_release_commit": "e44d0749ea496f303426125c5f9bc73c87fcc185",
     "v30_hf_repo": "Manageriii/philosopher-micro-rsi",
     "v35_hf_repo": "Manageriii/philosopher-micro-rsi",
+    "v40_hf_repo": "Manageriii/philosopher-micro-rsi",
     "v35_hf_best_memory_state": "v35/path_a_m4_best_memory_state.pt",
     "v35_hf_best_memory_state_source": "checkpoints_v2/exp11/M4_path_a_full_wake_sleep_seed42_memory_state.pt",
     "v35_hf_best_memory_state_sha256": "5bb5b071dea058e5430a2271626ee503cb216c37a8c0b8f003d69c1dfbe6c060",
+    "v40_hf_flagship_base": "v4/v4_500m_moe_wreath_best.pt",
+    "v40_hf_flagship_base_sha256": "3917dba41df46d8d62c2f08078f0f0db4bb2b64bee9a907f006f0f7a6bb0899e",
+    "v40_hf_specialist": "v4/v4_500m_specialist_best.pt",
+    "v40_hf_specialist_sha256": "74df8a4a97a95d88628f3bbc228db213a1f82b03a89c74a7542c71f2e71e4c46",
+    "v40_hf_evo_gen1_delta": "v4/v4_evo_gen1_delta.pt",
+    "v40_hf_evo_gen1_delta_sha256": "5dc708313bee9221113fc3a90af0dd733e91408d9445ef424c30ce2e4c072d48",
+    "v40_hf_best_memory_state": "v4/v4_path_a_m4_best_memory_state.pt",
+    "v40_hf_best_memory_state_source": "checkpoints_v2/exp14/v4_path_a_M4_v4_alphaedit_wake_sleep_seed123.pt",
+    "v40_hf_best_memory_state_sha256": "37bb8707657de9eed58f7086a4f154ec3fed985a867d54a885d5f0480928f40c",
+    "v40_hf_tokenizer": "v4/tokenizer_v4.json",
+    "v40_hf_tokenizer_sha256": "fd740152b428ba1fe306e7c7cdd443fe0fcb58c1f87b0cf06fc9e838a496cb99",
     "tracked_files_modified": [
       "LAB_NOTEBOOK.md",
       "README.md",
@@ -26,10 +41,13 @@
     ],
     "git_tags_created": [],
     "v35_release_approved_by_user": true,
-    "git_pushes_executed": 2,
-    "hf_or_zenodo_uploads_executed": 2,
+    "v40_release_approved_by_user": true,
+    "git_pushes_executed": 3,
+    "hf_or_zenodo_uploads_executed": 3,
     "v35_git_pushes_executed": 1,
     "v35_hf_uploads_executed": 1,
+    "v40_git_pushes_executed": 1,
+    "v40_hf_uploads_executed": 1,
     "wreath_deltanet_sibling_git_clean": true,
     "v1_checkpoint_path": "checkpoints/brain.pt",
     "v1_checkpoint_sha256": "89ff83c1b6c836cba3458cb759e004321409c3da0699d3fa3d275c55214ab1a5",
@@ -41,23 +59,25 @@
     "zero_pii_or_home_paths": true,
     "all_repo_json_strict_and_finite": true,
     "all_checkpoints_v2_sidecar_jsons_privacy_clean": true,
-    "sidecar_jsons_audited": 448
+    "sidecar_jsons_audited": 456
   },
   "repository_inventory": {
-    "philosopher_v2_modules": 23,
-    "experiment_scripts": 14,
-    "result_json_files": 16,
-    "test_files": 20,
-    "docs_briefs": 2,
-    "svg_figures": 13,
-    "learning_guides": 12,
+    "philosopher_v2_modules": 30,
+    "experiment_scripts": 19,
+    "result_json_files": 21,
+    "test_files": 25,
+    "docs_briefs": 3,
+    "svg_figures": 16,
+    "learning_guides": 14,
     "checkpoints_v2": {
       "gitignored": true,
-      "production_pt_files": 390,
+      "production_pt_files": 397,
       "smoke_pt_files": 31,
-      "total_pt_files": 421,
-      "total_json_sidecars": 448,
-      "total_pt_size_gb": 8.81,
+      "total_pt_files": 428,
+      "total_json_sidecars": 456,
+      "total_pt_size_gb": 10.89,
+      "v40_total_dir_gib": 2.085,
+      "v40_disk_budget_cap_gib": 6.0,
       "by_experiment": {
         "exp1": {"production_pt": 69, "smoke_pt": 0, "json_sidecars": 70, "pt_mb": 471.74},
         "exp2": {"production_pt": 70, "smoke_pt": 0, "json_sidecars": 73, "pt_mb": 455.74},
@@ -72,7 +92,12 @@
         "exp8": {"production_pt": 10, "smoke_pt": 1, "json_sidecars": 12, "pt_mb": 57.38},
         "exp9": {"production_pt": 3, "smoke_pt": 0, "json_sidecars": 4, "pt_mb": 2923.09},
         "exp10": {"production_pt": 30, "smoke_pt": 6, "json_sidecars": 39, "pt_mb": 173.42},
-        "exp11": {"production_pt": 12, "smoke_pt": 0, "json_sidecars": 12, "pt_mb": 389.78}
+        "exp11": {"production_pt": 12, "smoke_pt": 0, "json_sidecars": 12, "pt_mb": 389.78},
+        "exp12": {"production_pt": 2, "smoke_pt": 0, "json_sidecars": 3, "pt_mb": 998.59, "dir_gib": 0.9759},
+        "exp13": {"production_pt": 0, "smoke_pt": 0, "json_sidecars": 0, "pt_mb": 0.0, "dir_gib": 0.0},
+        "exp14": {"production_pt": 4, "smoke_pt": 0, "json_sidecars": 4, "pt_mb": 163.54, "dir_gib": 0.1597},
+        "exp15": {"production_pt": 0, "smoke_pt": 0, "json_sidecars": 0, "pt_mb": 0.0, "dir_gib": 0.0},
+        "exp16": {"production_pt": 1, "smoke_pt": 0, "json_sidecars": 1, "pt_mb": 972.17, "dir_gib": 0.9494}
       }
     }
   },
@@ -342,6 +367,89 @@
         "M4_path_a_full_wake_sleep (8.95M = 1.787% add-on strictly above Wreath L1/L2/L5, 43.28 MB memory_state.pt, 2.26 GB MPS VRAM, 0.0 frozen base drift): ranked #1 on S_imm (38.37 +/- 3.66%) and #1 on post-S4 S_final (32.12 +/- 2.87%, 3/3 wins vs M0 +15.45 pp p=0.0113, M2 +16.49 pp p=0.0239, M3 +16.15 pp p=0.0014, and M5 +23.78 pp p=0.0244); Sleep cut cross-session BWT by +11.34 pp vs M3 (-8.34 vs -19.68 pp); 3-tier O3/verifier gate accepted 576/576 (100.0%) clean items and blocked 72/72 (100.0%) poison items while M5 collapsed (-17.16 pp L1-L3 to 38.76%, S_final 8.34%).",
         "Honest M4 vs M1_naive_online_sgd & stability caveats: overall 4-session S_final tied M1 (+0.87 pp, 32.12% vs 31.25%, p=0.6786) because M1 mutated 500M weights to 86.11% on S3 idioms while scoring 0.00% on S1_facts (M4 beat M1 +52.08 pp on S1_facts p=0.00160, +2.22 pp on 16-op p=0.01554, 0.0 vs mutated base drift, and 43.28 MB vs 966 MB); M4 incurred an honest -3.45 pp L1-L3 stability cost vs zero-drop M0 (52.47% vs 55.92%, p=0.0198; still +1.73 pp above exp9 legacy 50.74%) while M2_titans_lmm_only showed +1.98 pp positive transfer (57.90%) at low plasticity (15.63%); S2_ood_induce (6.94%) and S4_multihop (30.56%) remained modest."
       ]
+    },
+    "exp12_v4_architecture_and_pretrain": {
+      "artifact": "results/exp12_v4_architecture_and_pretrain.json",
+      "status": "VERIFIED",
+      "ablation_runs_12m": 15,
+      "flagship_total_params": 501669354,
+      "flagship_active_1pass_params": 67097066,
+      "flagship_active_eff_r2_params": 88334522,
+      "vocab_size": 8192,
+      "flagship_tokens_seen": 8002091,
+      "peak_mps_driver_gb": 6.262,
+      "disk_usage_gib": 0.9759,
+      "zero_leakage_verified": true,
+      "zero_drop_batch_parity_max_delta_pp": 0.0,
+      "mtp_exact_token_parity_pct": 100.0,
+      "mtp_rollback_leakage": 0.0,
+      "live_mps_reload_max_diff_pp": 0.0,
+      "key_findings": [
+        "Part 12A (15 runs, 12M, 3 seeds [42, 137, 2026], 750K tok/seed): A2 (+DeltaProduct n_h=2) beat A0 rigorously (+2.72 pp, 15.43% vs 12.72%, t=+10.94, p=0.00825, 3/3 wins); A3 (Full v4 Prelude-Firewalled) scored +2.22 pp vs A0 (2 wins + 1 tie, p=0.254), beat A3_bad_loop_wreath (+1.23 pp, 2/3) validating the Prelude Wreath firewall, and delivered 100.0% MTP parity with 1.42x mean B=1 MPS speedup.",
+        "Part 12B (v4_500m_moe_wreath_best.pt, 501.67M, 972.17 MB BF16, 6.262 GB MPS driver VRAM, 8.00M tok): avg_L1_L3=63.70% (82.22/70.00/38.89% = +12.96 pp raw / +7.78 pp zero-drop vs v3_500m_moe), bs=1/16/32 exact 75.00% parity (0.0000 pp diff, 0 pad theft), Huginn R1->R2 +6.67 pp on both L2 (63.33->70.00%) & L3 (40.00->46.67%), -68.75/-70.83 pp causal <think>, locked Wreath Prelude (crt=0.01612, swap_neg=0.0), and real 1.3486x lossless B=1 MPS speedup via MTP+PromptLookup (100% parity, 0.0 rollback leak, 755 KB state).",
+        "Brutally honest exp12 guardrails: standalone 500M MTP D=2 ran at 0.6966x wall-clock despite 99.62% draft acceptance (MoE B=1 launch overhead); ablations_L2 tracker-disabled scored 72.92% vs 70.83% intact (-2.09 pp); 10/288 experts were cold on 16-sample L2 health probe (CV=1.3384); zero-shot unseen ai_knowledge_qa/tool_math_json/internet_research exact was 0.0% immediately after 8M-tok pretrain."
+      ]
+    },
+    "exp13_v4_rsi_and_wsp": {
+      "artifact": "results/exp13_v4_rsi_and_wsp.json",
+      "status": "VERIFIED",
+      "seeds": [42, 123, 2026],
+      "disk_usage_gib": 0.0,
+      "paired_tests_verified": 24,
+      "prelude_wreath_max_drift": 0.0,
+      "key_findings": [
+        "Part 13A (3-seed 501.67M RSI, 36 matched steps): R2 (Ontology-DAG + Bounded DFT p_min=0.06) lifted avg_L1_L3 +2.10 pp over R1 (63.09% vs 60.99%) while tightening cross-seed std 4.86x (0.77% vs 3.74%), achieved best L1 (88.15%, +5.93 pp), and led OOD 2-3op (10.00% = 1.80x R0's 5.55%); honestly, fixed-data control R0 (64.94%) beat R2 on ID (-1.86 pp, p=0.0812) and beyond_L1 (-3.15 pp, p=0.02296), and zero-shot Rust remained 0.0%.",
+        "Part 13B (Post-Prelude one-sided AlphaEdit WSP on Coda L10-L11): W4 achieved exact 0.000000 keep-subspace leak (vs W3=0.580893, W1=0.451778), 0.00 pp keep forgetting (vs W3=2.78 pp), 0.0 Prelude drift, and beat W3 significantly on target NLL (+0.00371, t=+4.4374, p=0.047218); honestly remained neutral vs untouched W0_base (d_tgt_ex=-1.04 pp, p=0.4227; d_tgt_nll=-0.00029, p=0.2690)."
+      ]
+    },
+    "exp14_v4_continual_memory_and_evo": {
+      "artifact": "results/exp14_v4_continual_memory_and_evo.json",
+      "status": "VERIFIED",
+      "seeds": [42, 123, 2026],
+      "sessions": 6,
+      "prod_delta_checkpoints": 4,
+      "disk_usage_gib": 0.1597,
+      "paired_tests_verified": 15,
+      "step0_max_logit_diff": 0.0,
+      "prelude_wreath_drift": 0.0,
+      "adversarial_corrupt_mutant_rejected": true,
+      "live_mps_reload_max_diff_pp": 0.0,
+      "key_findings": [
+        "Part 14A (6-session Path A continual memory S1..S6 adding S5_rust_for_rsi & S6_ai_research_facts): M4 (40.90 MB delta, 0.0 base drift, 0.0000 pp reload) hit 29.58% final, BWT=-1.00 pp (2/3 positive), +8.33 pp final & +17.78 pp less stability tax vs M3 (-8.89 vs -26.67 pp), and 100.0% (126/126) poison rejection vs M5=0.0%; honest caveats: 6-session stability tax (-8.89 pp, p=0.0262) exceeded v3.5's 4-session -3.45 pp, M4 tied M5 on raw avg (29.58% vs 29.86%, separated by 100% vs 0% poison block), and S5_rust stayed 0.0%.",
+        "Part 14B (Zero-Shock Evolution Arena gen_0 -> gen_1): all 3 structural mutations achieved exact step0=0.0 and prelude_drift=0.0; expand_plastic_slots (4->6 on L9-L11) earned gen_1 promotion (+1.1974 NLL drop, 0.0 pp val regression, 40.85 MB delta, 0.0000 pp reload parity); adversarial_corrupt_mutant was genuinely caught and rolled back (step0_shock=21.218609); honest caveat: discrete target exact stayed 0.0% -> 0.0%."
+      ]
+    },
+    "exp15_v4_tools_research_and_abstention": {
+      "artifact": "results/exp15_v4_tools_research_and_abstention.json",
+      "status": "VERIFIED",
+      "seed": 42,
+      "disk_usage_gib": 0.0,
+      "hostile_ast_rust_block_rate_pct": 100.0,
+      "live_internet_network_reached": true,
+      "contradiction_hallucination_pct": 0.0,
+      "key_findings": [
+        "Part 15A (AST & Rust Sandbox): 10/10 (100.0%) hostile injection/DoS/jail/unsafe blocks with zero eval/exec; verifiable_formal_probe=62.50% strict exact; tool_math_json_test achieved 77.78% (7/9) valid AST syntax; honest guardrail: curated_verifiable_clean_v3 proc_valid shift (88.33->96.67%) had 0 tool calls and json_valid dropped 75.83->23.33% from 96-tok cap, and pre-exp16 zero-shot tool/research/Rust exact was 0.0%.",
+        "Part 15B (Autonomous Research): 0.0% hallucinated citations offline, 3/3 citation-guard checks passed, and SSRF-safe live-internet hybrid trace reached live arXiv (3 papers) and live OpenAlex (3 papers), verifying grounding and rejecting injected hallucination.",
+        "Part 15C (Unified 3-Stage Cascaded Abstention): U2 calibration cut ECE 0.12091 -> 0.09211 (-23.8%); 3-stage cascade achieved 0.0% contradiction hallucination (vs raw=100%, Native_only=55%) while Stage-3 K=4 rescued 10 TrueAssert items, lifting strict exact above raw on both TrueAssertSpec (57.50->60.00%) and fixed_exam_v1 (65.00->65.83%)."
+      ]
+    },
+    "exp16_v4_specialist_posttrain_and_wsp_calib": {
+      "artifact": "results/exp16_v4_specialist_posttrain_and_wsp_calib.json",
+      "status": "VERIFIED",
+      "seeds": [42, 123, 2026],
+      "specialist_checkpoint_mb": 972.17,
+      "disk_usage_gib": 0.9494,
+      "dual_zero_leakage_both_clean": true,
+      "obs_masked_tokens": 65297,
+      "obs_unmasked_leaks": 0,
+      "prelude_wreath_max_drift": 0.0,
+      "base_emb_max_drift": 0.0,
+      "paired_tests_verified": 16,
+      "live_mps_reload_max_diff_pp": 0.0,
+      "key_findings": [
+        "Part 16A (Frozen-Prelude Specialist Post-Training, 2.00M tok, 248.53M Prelude+Emb bit-exact frozen, 65,297 <obs> tokens masked with 0 leaks, both_clean=True): lifted AST tool syntax 63.64->90.00% (+26.36 pp, 11->30 calls), unseen tool_math_json exact 0.00->1.67% (JSON 4.17%), research query relevance 0.00->30.77% (2->10 calls), rust_check: calls 0->19, ai_knowledge keyword recall 0.72->3.26%, and fixed_exam L1 strict 80.00->82.22% (83.33% ans); honest caveats: L2 dipped 67.78->60.00% (avg 62.22->60.37%), offline research 5.88->0.0% (11.76% halluc. blocked), and Rust/AI prose exact remained 0.0% at 10M total tokens (0.02 tok/param, ~1,000x below Chinchilla).",
+        "Part 16B (Calibrated AlphaEdit WSP v3 on U6-U11, 3 seeds): W4 achieved 0.000000 FP32 and 0.024930 live BF16 keep-subspace leak (23.7x below W3=0.591703, 11.3x below W1=0.281328), 5x lower keep forgetting (0.52 vs 2.60 pp), 0.00 vs -6.25 pp target exact drop, and 0.0 Prelude/rollback drift across 15/15 runs; honest null vs untouched W0_base (d_tgt_ex=0.00 pp, d_tgt_nll=-0.00027, p=0.4997)."
+      ]
     }
   },
   "live_checkpoint_reload_audit": {
@@ -349,7 +457,7 @@
     "all_reloaded_metrics_exact_zero_pp_diff": true,
     "max_abs_metric_diff_pp": 0.0,
     "max_frozen_backbone_weight_drift": 0.0,
-    "verified_frozen_backbone_checkpoints": 48,
+    "verified_frozen_backbone_checkpoints": 53,
     "summary_by_experiment": {
       "exp0_v1_brain_pt": "0.000000 pp on MPS & CPU",
       "exp1": "5/5 MPS-trained checkpoints reloaded on CPU at 0.0000 pp",
@@ -365,7 +473,10 @@
       "exp8_wsp_v2": "10/10 weights_only=True checkpoints verified (1.5m + 12m, 5 seeds); live CPU synthesis confirmed 0.0 gold_poison_diff, <= 1.25 Frob norm, functional-vs-inplace < 1e-5, and exact 0.0 post-revert backbone drift",
       "exp9_scale_500m_v3": "3/3 500M weights_only=True checkpoints verified on CPU (exact param counts, attn_window=None, finite logits) and live-reloaded on MPS at exact logged batch sizes to 0.0000 pp parity on fixed_exam_v1 L1 (v3_500m_dense bs=16: 78.89%, v3_500m_moe_wreath bs=32: 66.67% [73.33% at zero-drop bs=8], philosopher_v3_500m_flagship bs=12 m_an=12: 75.56%)",
       "exp10_ontology": "30/30 weights_only=True checkpoints verified; live CPU reloads on 10A M1_s42, 10A O1_s42, and 10B O2_s42 matched logged fixed_exam_v1 accuracy at 0.0000 pp + 10/10 frozen Part 10C backbones at exact 0.0 drift",
-      "exp11_path_a_continual_memory": "12/12 weights_only=True memory_state.pt checkpoints verified (exact base_checkpoint_sha256 & combined_sha256 binding, 0.3807 GiB <= 1.5 GiB); 9/9 live MPS reloads atop real 500.80M v3_500m_moe_wreath_latest.pt (M4_s42 S1/S2/S3/S4/L1, M0 zero-drop L1, M2_s42 L1, M3_s42 S1, M5_s42 S3) matched logged metrics at exact 0.0000 pp + live 500M MPS Wake verified exact 0.0 base drift"
+      "exp11_path_a_continual_memory": "12/12 weights_only=True memory_state.pt checkpoints verified (exact base_checkpoint_sha256 & combined_sha256 binding, 0.3807 GiB <= 1.5 GiB); 9/9 live MPS reloads atop real 500.80M v3_500m_moe_wreath_latest.pt (M4_s42 S1/S2/S3/S4/L1, M0 zero-drop L1, M2_s42 L1, M3_s42 S1, M5_s42 S3) matched logged metrics at exact 0.0000 pp + live 500M MPS Wake verified exact 0.0 base drift",
+      "exp12_v4_500m_pretrain": "v4_500m_moe_wreath_best.pt (972.17 MB, 237 tensors, 0 non-finite, weights_only=True) live-reloaded on MPS reproducing full 270-item fixed_exam_v1 at exact 0.0000 pp parity (L1=82.22%, L2=70.00%, L3=38.89%, avg=63.70%), L2[:32] 75.00% bs=1==bs=8, Huginn R1=63.33% -> R2=70.00%, and 100.0% MTP D=2 token parity with 0.0 rollback leakage",
+      "exp14_v4_continual_and_evo": "4/4 weights_only=True delta checkpoints (<= 50 MB, 95 tensors each, 0 non-finite) audited; live MPS reloads of M4 s123 (fixed_exam=60.00%, S1=12.50%, S6=50.00%) and v4_evo_gen1_delta.pt (val_exam=65.00%, prelude_drift=0.0) matched at exact 0.0000 pp parity",
+      "exp16_v4_specialist_posttrain": "v4_500m_specialist_best.pt (972.17 MB, 237 tensors, 0 non-finite, weights_only=True) direct disk tensor diff vs exp12 confirmed prelude_L0_L5 max_diff=0.00000000e+00 and base_emb max_diff=0.00000000e+00 (core_coda_L6_L11 max_diff=0.239016); live MPS reload matched 32-probe (81.25%) and full 90-item L1 (82.22% strict / 83.33% ans) at exact 0.0000 pp parity"
     }
   },
   "documentation_and_education_audit": {
@@ -379,20 +490,28 @@
         "relative_links_checked": 19,
         "broken_links": 0,
         "privacy_clean": true
+      },
+      "v40_research_and_corpus_blueprint": {
+        "path": "docs/v40_research_and_corpus_blueprint.md",
+        "lines": 332,
+        "bare_dollar_count": 0,
+        "relative_links_checked": 9,
+        "broken_links": 0,
+        "privacy_clean": true
       }
     },
     "lab_notebook": {
       "path": "LAB_NOTEBOOK.md",
-      "sections_verified": "0 through 14 (complete v1.0 -> v3.5 lab notebook across exp0-exp11 including Section 14 Path A Continual Memory on 500.80M MoE+Wreath; all raw JSON numbers independently cross-checked, zero contradictions)",
+      "sections_verified": "0 through 19 (complete v1.0 -> v4.0 lab notebook across exp0-exp16 including Sections 15-19 covering v4.0 architecture, RSI, AlphaEdit WSP, 6-session continual memory, zero-shock evolution, AST/Rust/live-research tools, 3-stage abstention, frozen-prelude specialist post-training, and local CLI; all raw JSON numbers independently cross-checked, zero contradictions)",
       "github_safe_math_bare_dollar_count": 0,
       "privacy_clean": true
     },
     "figures": {
       "generator_script": "scripts/generate_figures.py",
       "json_driven": true,
-      "svg_count": 13,
+      "svg_count": 16,
       "chrome_headless_dom_audit": {
-        "total_text_nodes": 1486,
+        "total_text_nodes": 1854,
         "text_overlaps": 0,
         "clipped_labels": 0,
         "per_figure": {
@@ -408,7 +527,10 @@
           "fig10_exp10_ontology_ablation.svg": {"texts": 142, "overlaps": 0, "clipped": 0},
           "fig11_exp7_genuine_rsi_and_abstention.svg": {"texts": 119, "overlaps": 0, "clipped": 0},
           "fig12_exp9_scale_500m_v3.svg": {"texts": 126, "overlaps": 0, "clipped": 0},
-          "fig13_exp11_path_a_continual_memory.svg": {"texts": 142, "overlaps": 0, "clipped": 0}
+          "fig13_exp11_path_a_continual_memory.svg": {"texts": 142, "overlaps": 0, "clipped": 0},
+          "fig14_exp12_v4_500m_architecture_and_mtp.svg": {"texts": 113, "overlaps": 0, "clipped": 0},
+          "fig15_exp13_exp14_v4_rsi_wsp_continual_evo.svg": {"texts": 122, "overlaps": 0, "clipped": 0},
+          "fig16_exp15_exp16_tools_research_rust_abstention.svg": {"texts": 133, "overlaps": 0, "clipped": 0}
         }
       },
       "png_visual_inspection_passed": true,
@@ -416,7 +538,7 @@
     },
     "learning_guides": {
       "directory": "learning/",
-      "guide_count": 12,
+      "guide_count": 14,
       "guides": [
         "learning/00_start_here.md",
         "learning/01_catching_fake_thinking.md",
@@ -429,23 +551,25 @@
         "learning/08_targeted_wsp_v2_and_ontology.md",
         "learning/09_genuine_stepping_stone_rsi_and_abstention.md",
         "learning/10_training_500m_on_24gb_mac.md",
-        "learning/11_path_a_continual_memory_on_500m_moe.md"
+        "learning/11_path_a_continual_memory_on_500m_moe.md",
+        "learning/12_v4_huginn_deltaproduct_auxfree_mtp.md",
+        "learning/13_v4_rsi_alphaedit_evo_tools_rust.md"
       ],
-      "cpu_snippets_executed": 30,
-      "cpu_snippets_byte_exact_pass": 30,
+      "cpu_snippets_executed": 36,
+      "cpu_snippets_byte_exact_pass": 36,
       "cpu_snippets_errors_or_stderr": 0,
-      "relative_links_and_images_checked_across_all_17_md": 227,
+      "relative_links_and_images_checked_across_all_20_md": 302,
       "broken_links": 0,
-      "bare_dollar_count_across_all_17_md": 0,
+      "bare_dollar_count_across_all_20_md": 0,
       "privacy_clean": true
     }
   },
   "pytest_suite": {
     "command": "python3 -m pytest tests/ -v",
     "device_coverage": "CPU + Apple Silicon MPS",
-    "test_files": 20,
-    "total_tests": 64,
-    "passed": 64,
+    "test_files": 25,
+    "total_tests": 198,
+    "passed": 198,
     "failed": 0,
     "skipped": 0,
     "pass_rate_pct": 100.0

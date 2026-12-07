@@ -1,0 +1,1461 @@
+{
+  "arxiv_count": 47,
+  "eval_holdout_count": 13,
+  "format_version": "philosopher_v4_offline_research_index_1",
+  "openalex_count": 19,
+  "paper_count": 66,
+  "papers": [
+    {
+      "arxiv_id": "2310.14152",
+      "authors": [
+        "Xiao Wang",
+        "Tianze Chen",
+        "Qiming Ge",
+        "Han Xia",
+        "Rong Bao",
+        "Rui Zheng"
+      ],
+      "corpus_split": "train",
+      "source": "arxiv",
+      "source_id": "arXiv:2310.14152",
+      "summary": "Benefiting from massive corpora and advanced hardware, large language models (LLMs) exhibit remarkable capabilities in language understanding and generation. However, their performance degrades in scenarios where multiple tasks are encountered sequentially, also known as catastrophic forgetting. In this paper, we propose orthogonal low-rank adaptation (O-LoRA), a simple and efficient approach for continual learnin...",
+      "title": "Orthogonal Subspace Learning for Language Model Continual Learning",
+      "topics": [
+        "continual_learning",
+        "olora",
+        "orthogonal_lora"
+      ],
+      "url": "https://arxiv.org/abs/2310.14152",
+      "year": 2023
+    },
+    {
+      "arxiv_id": "2407.04620",
+      "authors": [
+        "Yu Sun",
+        "Xinhao Li",
+        "Karan Dalal",
+        "Jiarui Xu",
+        "Arjun Vikram",
+        "Genghan Zhang"
+      ],
+      "corpus_split": "train",
+      "source": "arxiv",
+      "source_id": "arXiv:2407.04620",
+      "summary": "Self-attention performs well in long context but has quadratic complexity. Existing RNN layers have linear complexity, but their performance in long context is limited by the expressive power of their hidden states. We present a practical framework for instantiating sequence modeling layers with linear complexity and expressive hidden states. The key idea is to make the hidden state a machine learning model itself...",
+      "title": "Learning to (Learn at Test Time): RNNs with Expressive Hidden States",
+      "topics": [
+        "continual_memory",
+        "test_time_training",
+        "ttt"
+      ],
+      "url": "https://arxiv.org/abs/2407.04620",
+      "year": 2024
+    },
+    {
+      "arxiv_id": "2406.06484",
+      "authors": [
+        "Songlin Yang",
+        "Bailin Wang",
+        "Yu Zhang",
+        "Yikang Shen",
+        "Yoon Kim"
+      ],
+      "corpus_split": "train",
+      "source": "arxiv",
+      "source_id": "arXiv:2406.06484",
+      "summary": "Transformers with linear attention (i.e., linear transformers) and state-space models have recently been suggested as a viable linear-time alternative to transformers with softmax attention. However, these models still underperform transformers especially on tasks that require in-context retrieval. While more expressive variants of linear transformers which replace the additive update in linear transformers with t...",
+      "title": "Parallelizing Linear Transformers with the Delta Rule over Sequence Length",
+      "topics": [
+        "deltanet",
+        "linear_attention",
+        "sequence_mixing"
+      ],
+      "url": "https://arxiv.org/abs/2406.06484",
+      "year": 2024
+    },
+    {
+      "arxiv_id": "2502.10297",
+      "authors": [
+        "Julien Siems",
+        "Timur Carstensen",
+        "Arber Zela",
+        "Frank Hutter",
+        "Massimiliano Pontil",
+        "Riccardo Grazzi"
+      ],
+      "corpus_split": "eval_holdout",
+      "source": "arxiv",
+      "source_id": "arXiv:2502.10297",
+      "summary": "Linear Recurrent Neural Networks (linear RNNs) have emerged as competitive alternatives to Transformers for sequence modeling, offering efficient training and linear-time inference. However, existing architectures face a fundamental trade-off between expressivity and efficiency, dictated by the structure of their state-transition matrices. Diagonal matrices, used in models such as Mamba, GLA, or mLSTM, yield fast...",
+      "title": "DeltaProduct: Improving State-Tracking in Linear RNNs via Householder Products",
+      "topics": [
+        "deltanet",
+        "deltaproduct",
+        "householder",
+        "state_tracking"
+      ],
+      "url": "https://arxiv.org/abs/2502.10297",
+      "year": 2025
+    },
+    {
+      "arxiv_id": "2505.23884",
+      "authors": [
+        "Tianyuan Zhang",
+        "Sai Bi",
+        "Yicong Hong",
+        "Kai Zhang",
+        "Fujun Luan",
+        "Songlin Yang"
+      ],
+      "corpus_split": "eval_holdout",
+      "source": "arxiv",
+      "source_id": "arXiv:2505.23884",
+      "summary": "Test-Time Training (TTT) models context dependencies by adapting part of the model's weights (referred to as fast weights) during inference. This fast weight, akin to recurrent states in RNNs, stores temporary memories of past tokens in the current sequence. Existing TTT methods struggled to show effectiveness in handling long-context data, due to their inefficiency on modern GPUs. The TTT layers in many of these...",
+      "title": "Test-Time Training Done Right",
+      "topics": [
+        "continual_memory",
+        "lact",
+        "test_time_training"
+      ],
+      "url": "https://arxiv.org/abs/2505.23884",
+      "year": 2025
+    },
+    {
+      "arxiv_id": "2501.00663",
+      "authors": [
+        "Ali Behrouz",
+        "Peilin Zhong",
+        "Vahab Mirrokni"
+      ],
+      "corpus_split": "train",
+      "source": "arxiv",
+      "source_id": "arXiv:2501.00663",
+      "summary": "Over more than a decade there has been an extensive research effort on how to effectively utilize recurrent models and attention. While recurrent models aim to compress the data into a fixed-size memory (called hidden state), attention allows attending to the entire context window, capturing the direct dependencies of all tokens. This more accurate modeling of dependencies, however, comes with a quadratic cost, li...",
+      "title": "Titans: Learning to Memorize at Test Time",
+      "topics": [
+        "continual_memory",
+        "test_time_training",
+        "titans"
+      ],
+      "url": "https://arxiv.org/abs/2501.00663",
+      "year": 2024
+    },
+    {
+      "arxiv_id": "2504.13173",
+      "authors": [
+        "Ali Behrouz",
+        "Meisam Razaviyayn",
+        "Peilin Zhong",
+        "Vahab Mirrokni"
+      ],
+      "corpus_split": "train",
+      "source": "arxiv",
+      "source_id": "arXiv:2504.13173",
+      "summary": "Designing efficient and effective architectural backbones has been in the core of research efforts to enhance the capability of foundation models. Inspired by the human cognitive phenomenon of attentional bias-the natural tendency to prioritize certain events or stimuli-we reconceptualize neural architectures, including Transformers, Titans, and modern linear recurrent neural networks as associative memory modules...",
+      "title": "It's All Connected: A Journey Through Test-Time Memorization, Attentional Bias, Retention, and Online Optimization",
+      "topics": [
+        "continual_memory",
+        "huber_loss",
+        "miras"
+      ],
+      "url": "https://arxiv.org/abs/2504.13173",
+      "year": 2025
+    },
+    {
+      "arxiv_id": "2412.19437",
+      "authors": [
+        "DeepSeek-AI",
+        "Aixin Liu",
+        "Bei Feng",
+        "Bing Xue",
+        "Bingxuan Wang",
+        "Bochao Wu"
+      ],
+      "corpus_split": "train",
+      "source": "arxiv",
+      "source_id": "arXiv:2412.19437",
+      "summary": "We present DeepSeek-V3, a strong Mixture-of-Experts (MoE) language model with 671B total parameters with 37B activated for each token. To achieve efficient inference and cost-effective training, DeepSeek-V3 adopts Multi-head Latent Attention (MLA) and DeepSeekMoE architectures, which were thoroughly validated in DeepSeek-V2. Furthermore, DeepSeek-V3 pioneers an auxiliary-loss-free strategy for load balancing and s...",
+      "title": "DeepSeek-V3 Technical Report",
+      "topics": [
+        "aux_loss_free",
+        "deepseek_v3",
+        "moe",
+        "mtp"
+      ],
+      "url": "https://arxiv.org/abs/2412.19437",
+      "year": 2024
+    },
+    {
+      "arxiv_id": "2410.02355",
+      "authors": [
+        "Junfeng Fang",
+        "Houcheng Jiang",
+        "Kun Wang",
+        "Yunshan Ma",
+        "Shi Jie",
+        "Xiang Wang"
+      ],
+      "corpus_split": "eval_holdout",
+      "source": "arxiv",
+      "source_id": "arXiv:2410.02355",
+      "summary": "Large language models (LLMs) often exhibit hallucinations due to incorrect or outdated knowledge. Hence, model editing methods have emerged to enable targeted knowledge updates. To achieve this, a prevailing paradigm is the locating-then-editing approach, which first locates influential parameters and then edits them by introducing a perturbation. While effective, current studies have demonstrated that this pertur...",
+      "title": "AlphaEdit: Null-Space Constrained Knowledge Editing for Language Models",
+      "topics": [
+        "alphaedit",
+        "null_space",
+        "weight_editing",
+        "wsp"
+      ],
+      "url": "https://arxiv.org/abs/2410.02355",
+      "year": 2024
+    },
+    {
+      "arxiv_id": "2408.15664",
+      "authors": [
+        "Lean Wang",
+        "Huazuo Gao",
+        "Chenggang Zhao",
+        "Xu Sun",
+        "Damai Dai"
+      ],
+      "corpus_split": "eval_holdout",
+      "source": "arxiv",
+      "source_id": "arXiv:2408.15664",
+      "summary": "For Mixture-of-Experts (MoE) models, an unbalanced expert load will lead to routing collapse or increased computational overhead. Existing methods commonly employ an auxiliary loss to encourage load balance, but a large auxiliary loss will introduce non-negligible interference gradients into training and thus impair the model performance. In order to control load balance while not producing undesired gradients dur...",
+      "title": "Auxiliary-Loss-Free Load Balancing Strategy for Mixture-of-Experts",
+      "topics": [
+        "aux_loss_free",
+        "load_balancing",
+        "moe"
+      ],
+      "url": "https://arxiv.org/abs/2408.15664",
+      "year": 2024
+    },
+    {
+      "arxiv_id": "2412.06464",
+      "authors": [
+        "Songlin Yang",
+        "Jan Kautz",
+        "Ali Hatamizadeh"
+      ],
+      "corpus_split": "train",
+      "source": "arxiv",
+      "source_id": "arXiv:2412.06464",
+      "summary": "Linear Transformers have gained attention as efficient alternatives to standard Transformers, but their performance in retrieval and long-context tasks has been limited. To address these limitations, recent work has explored two distinct mechanisms: gating for adaptive memory control and the delta update rule for precise memory modifications. We observe that these mechanisms are complementary: gating enables rapid...",
+      "title": "Gated Delta Networks: Improving Mamba2 with Delta Rule",
+      "topics": [
+        "deltanet",
+        "gated_deltanet",
+        "linear_attention"
+      ],
+      "url": "https://arxiv.org/abs/2412.06464",
+      "year": 2024
+    },
+    {
+      "arxiv_id": "2404.19737",
+      "authors": [
+        "Fabian Gloeckle",
+        "Badr Youbi Idrissi",
+        "Baptiste Rozière",
+        "David Lopez-Paz",
+        "Gabriel Synnaeve"
+      ],
+      "corpus_split": "eval_holdout",
+      "source": "arxiv",
+      "source_id": "arXiv:2404.19737",
+      "summary": "Large language models such as GPT and Llama are trained with a next-token prediction loss. In this work, we suggest that training language models to predict multiple future tokens at once results in higher sample efficiency. More specifically, at each position in the training corpus, we ask the model to predict the following n tokens using n independent output heads, operating on top of a shared model trunk. Consi...",
+      "title": "Better & Faster Large Language Models via Multi-token Prediction",
+      "topics": [
+        "mtp",
+        "multi_token_prediction",
+        "speculative_decode"
+      ],
+      "url": "https://arxiv.org/abs/2404.19737",
+      "year": 2024
+    },
+    {
+      "arxiv_id": "2305.12281",
+      "authors": [
+        "Wuyang Chen",
+        "Yanqi Zhou",
+        "Nan Du",
+        "Yanping Huang",
+        "James Laudon",
+        "Zhifeng Chen"
+      ],
+      "corpus_split": "train",
+      "source": "arxiv",
+      "source_id": "arXiv:2305.12281",
+      "summary": "Pretraining on a large-scale corpus has become a standard method to build general language models (LMs). Adapting a model to new data distributions targeting different downstream tasks poses significant challenges. Naive fine-tuning may incur catastrophic forgetting when the over-parameterized LMs overfit the new data but fail to preserve the pretrained features. Lifelong learning (LLL) aims to enable information...",
+      "title": "Lifelong Language Pretraining with Distribution-Specialized Experts",
+      "topics": [
+        "continual_learning",
+        "lifelong_moe",
+        "moe"
+      ],
+      "url": "https://arxiv.org/abs/2305.12281",
+      "year": 2023
+    },
+    {
+      "arxiv_id": "2404.01413",
+      "authors": [
+        "Matthias Gerstgrasser",
+        "Rylan Schaeffer",
+        "Apratim Dey",
+        "Rafael Rafailov",
+        "Henry Sleight",
+        "John Hughes"
+      ],
+      "corpus_split": "eval_holdout",
+      "source": "arxiv",
+      "source_id": "arXiv:2404.01413",
+      "summary": "The proliferation of generative models, combined with pretraining on web-scale data, raises a timely question: what happens when these models are trained on their own generated outputs? Recent investigations into model-data feedback loops proposed that such loops would lead to a phenomenon termed model collapse, under which performance progressively degrades with each model-data feedback iteration until fitted mod...",
+      "title": "Is Model Collapse Inevitable? Breaking the Curse of Recursion by Accumulating Real and Synthetic Data",
+      "topics": [
+        "data_accumulation",
+        "model_collapse",
+        "rsi"
+      ],
+      "url": "https://arxiv.org/abs/2404.01413",
+      "year": 2024
+    },
+    {
+      "arxiv_id": "2210.03629",
+      "authors": [
+        "Shunyu Yao",
+        "Jeffrey Zhao",
+        "Dian Yu",
+        "Nan Du",
+        "Izhak Shafran",
+        "Karthik Narasimhan"
+      ],
+      "corpus_split": "train",
+      "source": "arxiv",
+      "source_id": "arXiv:2210.03629",
+      "summary": "While large language models (LLMs) have demonstrated impressive capabilities across tasks in language understanding and interactive decision making, their abilities for reasoning (e.g. chain-of-thought prompting) and acting (e.g. action plan generation) have primarily been studied as separate topics. In this paper, we explore the use of LLMs to generate both reasoning traces and task-specific actions in an interle...",
+      "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "topics": [
+        "agentic_search",
+        "react",
+        "tool_use"
+      ],
+      "url": "https://arxiv.org/abs/2210.03629",
+      "year": 2022
+    },
+    {
+      "arxiv_id": "2502.16982",
+      "authors": [
+        "Jingyuan Liu",
+        "Jianlin Su",
+        "Xingcheng Yao",
+        "Zhejun Jiang",
+        "Guokun Lai",
+        "Yulun Du"
+      ],
+      "corpus_split": "train",
+      "source": "arxiv",
+      "source_id": "arXiv:2502.16982",
+      "summary": "Recently, the Muon optimizer based on matrix orthogonalization has demonstrated strong results in training small-scale language models, but the scalability to larger models has not been proven. We identify two crucial techniques for scaling up Muon: (1) adding weight decay and (2) carefully adjusting the per-parameter update scale. These techniques allow Muon to work out-of-the-box on large-scale training without...",
+      "title": "Muon is Scalable for LLM Training",
+      "topics": [
+        "moonlight",
+        "muon",
+        "optimizer",
+        "scaling"
+      ],
+      "url": "https://arxiv.org/abs/2502.16982",
+      "year": 2025
+    },
+    {
+      "arxiv_id": "2412.06769",
+      "authors": [
+        "Shibo Hao",
+        "Sainbayar Sukhbaatar",
+        "DiJia Su",
+        "Xian Li",
+        "Zhiting Hu",
+        "Jason Weston"
+      ],
+      "corpus_split": "train",
+      "source": "arxiv",
+      "source_id": "arXiv:2412.06769",
+      "summary": "Large language models (LLMs) are typically constrained to reason in the language space, where they express the reasoning process through a chain-of-thought (CoT) to solve complex problems. However, the language space may not always be optimal for reasoning. Most word tokens primarily ensure textual coherence and are not essential for reasoning, while some critical tokens require complex planning and pose challenge...",
+      "title": "Training Large Language Models to Reason in a Continuous Latent Space",
+      "topics": [
+        "coconut",
+        "cot",
+        "latent_reasoning"
+      ],
+      "url": "https://arxiv.org/abs/2412.06769",
+      "year": 2024
+    },
+    {
+      "arxiv_id": "2302.04761",
+      "authors": [
+        "Timo Schick",
+        "Jane Dwivedi-Yu",
+        "Roberto Dessì",
+        "Roberta Raileanu",
+        "Maria Lomeli",
+        "Luke Zettlemoyer"
+      ],
+      "corpus_split": "train",
+      "source": "arxiv",
+      "source_id": "arXiv:2302.04761",
+      "summary": "Language models (LMs) exhibit remarkable abilities to solve new tasks from just a few examples or textual instructions, especially at scale. They also, paradoxically, struggle with basic functionality, such as arithmetic or factual lookup, where much simpler and smaller models excel. In this paper, we show that LMs can teach themselves to use external tools via simple APIs and achieve the best of both worlds. We i...",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "topics": [
+        "self_supervised",
+        "tool_use",
+        "toolformer"
+      ],
+      "url": "https://arxiv.org/abs/2302.04761",
+      "year": 2023
+    },
+    {
+      "arxiv_id": "2309.17452",
+      "authors": [
+        "Zhibin Gou",
+        "Zhihong Shao",
+        "Yeyun Gong",
+        "Yelong Shen",
+        "Yujiu Yang",
+        "Minlie Huang"
+      ],
+      "corpus_split": "train",
+      "source": "arxiv",
+      "source_id": "arXiv:2309.17452",
+      "summary": "Large language models have made significant progress in various language tasks, yet they still struggle with complex mathematics. In this paper, we propose ToRA a series of Tool-integrated Reasoning Agents designed to solve challenging mathematical problems by seamlessly integrating natural language reasoning with the utilization of external tools (e.g., computation libraries and symbolic solvers), thereby amalgam...",
+      "title": "ToRA: A Tool-Integrated Reasoning Agent for Mathematical Problem Solving",
+      "topics": [
+        "math_reasoning",
+        "tool_use",
+        "tora"
+      ],
+      "url": "https://arxiv.org/abs/2309.17452",
+      "year": 2023
+    },
+    {
+      "arxiv_id": "2506.10943",
+      "authors": [
+        "Adam Zweiger",
+        "Jyothish Pari",
+        "Han Guo",
+        "Ekin Akyürek",
+        "Yoon Kim",
+        "Pulkit Agrawal"
+      ],
+      "corpus_split": "train",
+      "source": "arxiv",
+      "source_id": "arXiv:2506.10943",
+      "summary": "Large language models (LLMs) are powerful but static; they lack mechanisms to adapt their weights in response to new tasks, knowledge, or examples. We introduce Self-Adapting LLMs (SEAL), a framework that enables LLMs to self-adapt by generating their own finetuning data and update directives. Given a new input, the model produces a self-edit-a generation that may restructure the information in different ways, spe...",
+      "title": "Self-Adapting Language Models",
+      "topics": [
+        "rsi",
+        "seal",
+        "self_adapting"
+      ],
+      "url": "https://arxiv.org/abs/2506.10943",
+      "year": 2025
+    },
+    {
+      "arxiv_id": "2502.05171",
+      "authors": [
+        "Jonas Geiping",
+        "Sean McLeish",
+        "Neel Jain",
+        "John Kirchenbauer",
+        "Siddharth Singh",
+        "Brian R. Bartoldson"
+      ],
+      "corpus_split": "eval_holdout",
+      "source": "arxiv",
+      "source_id": "arXiv:2502.05171",
+      "summary": "We study a novel language model architecture that is capable of scaling test-time computation by implicitly reasoning in latent space. Our model works by iterating a recurrent block, thereby unrolling to arbitrary depth at test-time. This stands in contrast to mainstream reasoning models that scale up compute by producing more tokens. Unlike approaches based on chain-of-thought, our approach does not require any s...",
+      "title": "Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach",
+      "topics": [
+        "huginn",
+        "latent_reasoning",
+        "recurrent_depth"
+      ],
+      "url": "https://arxiv.org/abs/2502.05171",
+      "year": 2025
+    },
+    {
+      "arxiv_id": "2312.09979",
+      "authors": [
+        "Shihan Dou",
+        "Enyu Zhou",
+        "Yan Liu",
+        "Songyang Gao",
+        "Jun Zhao",
+        "Wei Shen"
+      ],
+      "corpus_split": "train",
+      "source": "arxiv",
+      "source_id": "arXiv:2312.09979",
+      "summary": "Supervised fine-tuning (SFT) is a crucial step for large language models (LLMs), enabling them to align with human instructions and enhance their capabilities in downstream tasks. Increasing instruction data substantially is a direct solution to align the model with a broader range of downstream tasks or notably improve its performance on a specific task. However, we find that large-scale increases in instruction...",
+      "title": "LoRAMoE: Alleviate World Knowledge Forgetting in Large Language Models via MoE-Style Plugin",
+      "topics": [
+        "continual_learning",
+        "loramoe",
+        "moe"
+      ],
+      "url": "https://arxiv.org/abs/2312.09979",
+      "year": 2023
+    },
+    {
+      "arxiv_id": "2503.09516",
+      "authors": [
+        "Bowen Jin",
+        "Hansi Zeng",
+        "Zhenrui Yue",
+        "Jinsung Yoon",
+        "Sercan Arik",
+        "Dong Wang"
+      ],
+      "corpus_split": "eval_holdout",
+      "source": "arxiv",
+      "source_id": "arXiv:2503.09516",
+      "summary": "Efficiently acquiring external knowledge and up-to-date information is essential for effective reasoning and text generation in large language models (LLMs). Prompting advanced LLMs with reasoning capabilities to use search engines during inference is often suboptimal, as the LLM might not fully possess the capability on how to interact optimally with the search engine. This paper introduces Search-R1, an extensio...",
+      "title": "Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning",
+      "topics": [
+        "internet_research",
+        "rl",
+        "search_r1",
+        "tool_use"
+      ],
+      "url": "https://arxiv.org/abs/2503.09516",
+      "year": 2025
+    },
+    {
+      "arxiv_id": "2309.00071",
+      "authors": [
+        "Bowen Peng",
+        "Jeffrey Quesnelle",
+        "Honglu Fan",
+        "Enrico Shippole"
+      ],
+      "corpus_split": "train",
+      "source": "arxiv",
+      "source_id": "arXiv:2309.00071",
+      "summary": "Rotary Position Embeddings (RoPE) have been shown to effectively encode positional information in transformer-based language models. However, these models fail to generalize past the sequence length they were trained on. We present YaRN (Yet another RoPE extensioN method), a compute-efficient method to extend the context window of such models, requiring 10x less tokens and 2.5x less training steps than previous me...",
+      "title": "YaRN: Efficient Context Window Extension of Large Language Models",
+      "topics": [
+        "long_context",
+        "rope",
+        "yarn"
+      ],
+      "url": "https://arxiv.org/abs/2309.00071",
+      "year": 2023
+    },
+    {
+      "arxiv_id": "1511.05641",
+      "authors": [
+        "Tianqi Chen",
+        "Ian Goodfellow",
+        "Jonathon Shlens"
+      ],
+      "corpus_split": "train",
+      "source": "arxiv",
+      "source_id": "arXiv:1511.05641",
+      "summary": "We introduce techniques for rapidly transferring the information stored in one neural net into another neural net. The main purpose is to accelerate the training of a significantly larger neural net. During real-world workflows, one often trains very many different neural networks during the experimentation and design process. This is a wasteful process in which each new model is trained from scratch. Our Net2Net...",
+      "title": "Net2Net: Accelerating Learning via Knowledge Transfer",
+      "topics": [
+        "architecture_growth",
+        "function_preserving",
+        "net2net"
+      ],
+      "url": "https://arxiv.org/abs/1511.05641",
+      "year": 2015
+    },
+    {
+      "arxiv_id": "2302.05442",
+      "authors": [
+        "Mostafa Dehghani",
+        "Josip Djolonga",
+        "Basil Mustafa",
+        "Piotr Padlewski",
+        "Jonathan Heek",
+        "Justin Gilmer"
+      ],
+      "corpus_split": "train",
+      "source": "arxiv",
+      "source_id": "arXiv:2302.05442",
+      "summary": "The scaling of Transformers has driven breakthrough capabilities for language models. At present, the largest large language models (LLMs) contain upwards of 100B parameters. Vision Transformers (ViT) have introduced the same architecture to image and video modelling, but these have not yet been successfully scaled to nearly the same degree; the largest dense ViT contains 4B parameters (Chen et al., 2022). We pres...",
+      "title": "Scaling Vision Transformers to 22 Billion Parameters",
+      "topics": [
+        "attention",
+        "qk_norm",
+        "stability"
+      ],
+      "url": "https://arxiv.org/abs/2302.05442",
+      "year": 2023
+    },
+    {
+      "arxiv_id": "2405.14734",
+      "authors": [
+        "Yu Meng",
+        "Mengzhou Xia",
+        "Danqi Chen"
+      ],
+      "corpus_split": "train",
+      "source": "arxiv",
+      "source_id": "arXiv:2405.14734",
+      "summary": "Direct Preference Optimization (DPO) is a widely used offline preference optimization algorithm that reparameterizes reward functions in reinforcement learning from human feedback (RLHF) to enhance simplicity and training stability. In this work, we propose SimPO, a simpler yet more effective approach. The effectiveness of SimPO is attributed to a key design: using the average log probability of a sequence as the...",
+      "title": "SimPO: Simple Preference Optimization with a Reference-Free Reward",
+      "topics": [
+        "alignment",
+        "preference_optimization",
+        "simpo"
+      ],
+      "url": "https://arxiv.org/abs/2405.14734",
+      "year": 2024
+    },
+    {
+      "arxiv_id": "2506.13131",
+      "authors": [
+        "Alexander Novikov",
+        "Ngân Vũ",
+        "Marvin Eisenberger",
+        "Emilien Dupont",
+        "Po-Sen Huang",
+        "Adam Zsolt Wagner"
+      ],
+      "corpus_split": "train",
+      "source": "arxiv",
+      "source_id": "arXiv:2506.13131",
+      "summary": "In this white paper, we present AlphaEvolve, an evolutionary coding agent that substantially enhances capabilities of state-of-the-art LLMs on highly challenging tasks such as tackling open scientific problems or optimizing critical pieces of computational infrastructure. AlphaEvolve orchestrates an autonomous pipeline of LLMs, whose task is to improve an algorithm by making direct changes to the code. Using an ev...",
+      "title": "AlphaEvolve: A coding agent for scientific and algorithmic discovery",
+      "topics": [
+        "alphaevolve",
+        "evolutionary_coding",
+        "rsi"
+      ],
+      "url": "https://arxiv.org/abs/2506.13131",
+      "year": 2025
+    },
+    {
+      "arxiv_id": "2402.03300",
+      "authors": [
+        "Zhihong Shao",
+        "Peiyi Wang",
+        "Qihao Zhu",
+        "Runxin Xu",
+        "Junxiao Song",
+        "Xiao Bi"
+      ],
+      "corpus_split": "train",
+      "source": "arxiv",
+      "source_id": "arXiv:2402.03300",
+      "summary": "Mathematical reasoning poses a significant challenge for language models due to its complex and structured nature. In this paper, we introduce DeepSeekMath 7B, which continues pre-training DeepSeek-Coder-Base-v1.5 7B with 120B math-related tokens sourced from Common Crawl, together with natural language and code data. DeepSeekMath 7B has achieved an impressive score of 51.7% on the competition-level MATH benchmark...",
+      "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+      "topics": [
+        "deepseekmath",
+        "grpo",
+        "reasoning",
+        "rl"
+      ],
+      "url": "https://arxiv.org/abs/2402.03300",
+      "year": 2024
+    },
+    {
+      "arxiv_id": "2505.22954",
+      "authors": [
+        "Jenny Zhang",
+        "Shengran Hu",
+        "Cong Lu",
+        "Robert Lange",
+        "Jeff Clune"
+      ],
+      "corpus_split": "eval_holdout",
+      "source": "arxiv",
+      "source_id": "arXiv:2505.22954",
+      "summary": "Today's AI systems have human-designed, fixed architectures and cannot autonomously and continuously improve themselves. The advance of AI could itself be automated. If done safely, that would accelerate AI development and allow us to reap its benefits much sooner. Meta-learning can automate the discovery of novel algorithms, but is limited by first-order improvements and the human design of a suitable search spac...",
+      "title": "Darwin Godel Machine: Open-Ended Evolution of Self-Improving Agents",
+      "topics": [
+        "darwin_godel_machine",
+        "rsi",
+        "self_improving"
+      ],
+      "url": "https://arxiv.org/abs/2505.22954",
+      "year": 2025
+    },
+    {
+      "arxiv_id": "2412.09764",
+      "authors": [
+        "Vincent-Pierre Berges",
+        "Barlas Oğuz",
+        "Daniel Haziza",
+        "Wen-tau Yih",
+        "Luke Zettlemoyer",
+        "Gargi Ghosh"
+      ],
+      "corpus_split": "train",
+      "source": "arxiv",
+      "source_id": "arXiv:2412.09764",
+      "summary": "Memory layers use a trainable key-value lookup mechanism to add extra parameters to a model without increasing FLOPs. Conceptually, sparsely activated memory layers complement compute-heavy dense feed-forward layers, providing dedicated capacity to store and retrieve information cheaply. This work takes memory layers beyond proof-of-concept, proving their utility at contemporary scale. On downstream tasks, languag...",
+      "title": "Memory Layers at Scale",
+      "topics": [
+        "continual_memory",
+        "memory_layers",
+        "sparse_memory"
+      ],
+      "url": "https://arxiv.org/abs/2412.09764",
+      "year": 2024
+    },
+    {
+      "arxiv_id": "2212.04089",
+      "authors": [
+        "Gabriel Ilharco",
+        "Marco Tulio Ribeiro",
+        "Mitchell Wortsman",
+        "Suchin Gururangan",
+        "Ludwig Schmidt",
+        "Hannaneh Hajishirzi"
+      ],
+      "corpus_split": "train",
+      "source": "arxiv",
+      "source_id": "arXiv:2212.04089",
+      "summary": "Changing how pre-trained models behave -- e.g., improving their performance on a downstream task or mitigating biases learned during pre-training -- is a common practice when developing machine learning systems. In this work, we propose a new paradigm for steering the behavior of neural networks, centered around \\textit{task vectors}. A task vector specifies a direction in the weight space of a pre-trained model,...",
+      "title": "Editing Models with Task Arithmetic",
+      "topics": [
+        "task_arithmetic",
+        "weight_space",
+        "wsp"
+      ],
+      "url": "https://arxiv.org/abs/2212.04089",
+      "year": 2022
+    },
+    {
+      "arxiv_id": "2504.13171",
+      "authors": [
+        "Kevin Lin",
+        "Charlie Snell",
+        "Yu Wang",
+        "Charles Packer",
+        "Sarah Wooders",
+        "Ion Stoica"
+      ],
+      "corpus_split": "train",
+      "source": "arxiv",
+      "source_id": "arXiv:2504.13171",
+      "summary": "Scaling test-time compute has emerged as a key ingredient for enabling large language models (LLMs) to solve difficult problems, but comes with high latency and inference cost. We introduce sleep-time compute, which allows models to \"think\" offline about contexts before queries are presented: by anticipating what queries users might ask and pre-computing useful quantities, we can significantly reduce the compute r...",
+      "title": "Sleep-time Compute: Beyond Inference Scaling at Test-time",
+      "topics": [
+        "continual_memory",
+        "sleep_time_compute",
+        "wake_sleep"
+      ],
+      "url": "https://arxiv.org/abs/2504.13171",
+      "year": 2025
+    },
+    {
+      "arxiv_id": "2408.10188",
+      "authors": [
+        "Yukang Chen",
+        "Fuzhao Xue",
+        "Dacheng Li",
+        "Qinghao Hu",
+        "Ligeng Zhu",
+        "Xiuyu Li"
+      ],
+      "corpus_split": "train",
+      "source": "arxiv",
+      "source_id": "arXiv:2408.10188",
+      "summary": "Long-context capability is critical for multi-modal foundation models, especially for long video understanding. We introduce LongVILA, a full-stack solution for long-context visual-language models by co-designing the algorithm and system. For model training, we upgrade existing VLMs to support long video understanding by incorporating two additional stages, i.e., long context extension and long video supervised fi...",
+      "title": "LongVILA: Scaling Long-Context Visual Language Models for Long Videos",
+      "topics": [
+        "distillation",
+        "linearization",
+        "mohawk",
+        "ssm"
+      ],
+      "url": "https://arxiv.org/abs/2408.10188",
+      "year": 2024
+    },
+    {
+      "arxiv_id": "2410.10254",
+      "authors": [
+        "Michael Zhang",
+        "Simran Arora",
+        "Rahul Chalamala",
+        "Alan Wu",
+        "Benjamin Spector",
+        "Aaryan Singhal"
+      ],
+      "corpus_split": "train",
+      "source": "arxiv",
+      "source_id": "arXiv:2410.10254",
+      "summary": "Recent works show we can linearize large language models (LLMs) -- swapping the quadratic attentions of popular Transformer-based LLMs with subquadratic analogs, such as linear attention -- avoiding the expensive pretraining costs. However, linearizing LLMs often significantly degrades model quality, still requires training over billions of tokens, and remains limited to smaller 1.3B to 7B LLMs. We thus propose Lo...",
+      "title": "LoLCATs: On Low-Rank Linearizing of Large Language Models",
+      "topics": [
+        "linear_attention",
+        "linearization",
+        "lolcats"
+      ],
+      "url": "https://arxiv.org/abs/2410.10254",
+      "year": 2024
+    },
+    {
+      "arxiv_id": "2506.06105",
+      "authors": [
+        "Rujikorn Charakorn",
+        "Edoardo Cetin",
+        "Yujin Tang",
+        "Robert Tjarko Lange"
+      ],
+      "corpus_split": "eval_holdout",
+      "source": "arxiv",
+      "source_id": "arXiv:2506.06105",
+      "summary": "While Foundation Models provide a general tool for rapid content creation, they regularly require task-specific adaptation. Traditionally, this exercise involves careful curation of datasets and repeated fine-tuning of the underlying model. Fine-tuning techniques enable practitioners to adapt foundation models for many new applications but require expensive and lengthy training while being notably sensitive to hyp...",
+      "title": "Text-to-LoRA: Instant Transformer Adaption",
+      "topics": [
+        "hypernetwork",
+        "lora",
+        "text_to_lora",
+        "wsp"
+      ],
+      "url": "https://arxiv.org/abs/2506.06105",
+      "year": 2025
+    },
+    {
+      "arxiv_id": "1707.09430",
+      "authors": [
+        "Christian A. Hammerschmidt",
+        "Radu State",
+        "Sicco Verwer"
+      ],
+      "corpus_split": "train",
+      "source": "arxiv",
+      "source_id": "arXiv:1707.09430",
+      "summary": "We present an interactive version of an evidence-driven state-merging (EDSM) algorithm for learning variants of finite state automata. Learning these automata often amounts to recovering or reverse engineering the model generating the data despite noisy, incomplete, or imperfectly sampled data sources rather than optimizing a purely numeric target function. Domain expertise and human knowledge about the target dom...",
+      "title": "Human in the Loop: Interactive Passive Automata Learning via Evidence-Driven State-Merging Algorithms",
+      "topics": [
+        "deltanet",
+        "state_tracking"
+      ],
+      "url": "https://arxiv.org/abs/1707.09430",
+      "year": 2017
+    },
+    {
+      "arxiv_id": "2609.32447",
+      "authors": [
+        "Julien Brandoit",
+        "Arthur Fyon",
+        "Thomas Braipson",
+        "Tom Clara",
+        "Florent De Geeter",
+        "Pierre Sacré"
+      ],
+      "corpus_split": "train",
+      "source": "arxiv",
+      "source_id": "arXiv:2609.32447",
+      "summary": "Learning robust and scalable finite-state tracking is fundamental to sequence processing. While linear recurrent neural networks (RNNs), linear attention, and state space models enable scalable parallel training through affine recurrences, their theoretical expressivity guarantees assume idealized arithmetic and do not extend to finite precision, where the parallel scan that makes them fast is itself a source of p...",
+      "title": "Length-Independent State Tracking Under a Parallel Scan",
+      "topics": [
+        "deltanet",
+        "state_tracking"
+      ],
+      "url": "https://arxiv.org/abs/2609.32447",
+      "year": 2026
+    },
+    {
+      "arxiv_id": "2603.11114",
+      "authors": [
+        "Mynampati Sri Ranganadha Avinash"
+      ],
+      "corpus_split": "train",
+      "source": "arxiv",
+      "source_id": "arXiv:2603.11114",
+      "summary": "Sparse Mixture-of-Experts (MoE) architectures enable efficient scaling of large language models through conditional computation, yet the routing mechanisms responsible for expert selection remain poorly understood. In this work, we introduce routing signatures, a vector representation summarizing expert activation patterns across layers for a given prompt, and use them to study whether MoE routing exhibits task-co...",
+      "title": "Task-Conditioned Routing Signatures in Sparse Mixture-of-Experts Transformers",
+      "topics": [
+        "moe",
+        "routing"
+      ],
+      "url": "https://arxiv.org/abs/2603.11114",
+      "year": 2026
+    },
+    {
+      "arxiv_id": "2410.17954",
+      "authors": [
+        "Xin He",
+        "Shunkang Zhang",
+        "Kaijie Tang",
+        "Shaohuai Shi",
+        "Yuxin Wang",
+        "Zihao Zeng"
+      ],
+      "corpus_split": "train",
+      "source": "arxiv",
+      "source_id": "arXiv:2410.17954",
+      "summary": "Sparse Mixture-of-Experts (MoE) models can outperform dense large language models at similar computation by activating only a small set of experts per token. However, stacking many expert modules introduces substantial parameter memory, which makes MoE models difficult to deploy in memory-constrained environments such as single-GPU devices. Offloading alleviates this issue by storing inactive experts in CPU memory...",
+      "title": "ExpertFlow: Efficient Mixture-of-Experts Inference via Predictive Expert Caching and Token Scheduling",
+      "topics": [
+        "moe",
+        "routing"
+      ],
+      "url": "https://arxiv.org/abs/2410.17954",
+      "year": 2024
+    },
+    {
+      "arxiv_id": "1406.5761",
+      "authors": [
+        "A B M Moniruzzaman",
+        "Syed Akther Hossain"
+      ],
+      "corpus_split": "train",
+      "source": "arxiv",
+      "source_id": "arXiv:1406.5761",
+      "summary": "This article proposes a design and implementation of a low cost two-tier architecture model for high availability cluster combined with load-balancing and shared storage technology to achieve desired scale of three-tier architecture for application load balancing e.g. web servers. The research work proposes a design that physically omits Network File System (NFS) server nodes and implements NFS server functionalit...",
+      "title": "A Low Cost Two-Tier Architecture Model For High Availability Clusters Application Load Balancing",
+      "topics": [
+        "moe",
+        "routing"
+      ],
+      "url": "https://arxiv.org/abs/1406.5761",
+      "year": 2014
+    },
+    {
+      "arxiv_id": "2504.16021",
+      "authors": [
+        "Dinithi Dissanayake",
+        "Suranga Nanayakkara"
+      ],
+      "corpus_split": "train",
+      "source": "arxiv",
+      "source_id": "arXiv:2504.16021",
+      "summary": "Flow theory describes an optimal cognitive state where individuals experience deep focus and intrinsic motivation when a task's difficulty aligns with their skill level. In AI-augmented reasoning, interventions that disrupt the state of cognitive flow can hinder rather than enhance decision-making. This paper proposes a context-aware cognitive augmentation framework that adapts interventions based on three key con...",
+      "title": "Navigating the State of Cognitive Flow: Context-Aware AI Interventions for Effective Reasoning Support",
+      "topics": [
+        "internet_research",
+        "tool_use"
+      ],
+      "url": "https://arxiv.org/abs/2504.16021",
+      "year": 2025
+    },
+    {
+      "arxiv_id": "2504.13684",
+      "authors": [
+        "Xiangrong",
+        "Zhu",
+        "Yuan Xu",
+        "Tianjian Liu",
+        "Jingwei Sun",
+        "Yu Zhang"
+      ],
+      "corpus_split": "train",
+      "source": "arxiv",
+      "source_id": "arXiv:2504.13684",
+      "summary": "Human cognition is constrained by processing limitations, leading to cognitive overload and inefficiencies in knowledge synthesis and decision-making. Large Language Models (LLMs) present an opportunity for cognitive augmentation, but their current reactive nature limits their real-world applicability. This position paper explores the potential of context-aware cognitive augmentation, where LLMs dynamically adapt...",
+      "title": "Intelligent Interaction Strategies for Context-Aware Cognitive Augmentation",
+      "topics": [
+        "internet_research",
+        "tool_use"
+      ],
+      "url": "https://arxiv.org/abs/2504.13684",
+      "year": 2025
+    },
+    {
+      "arxiv_id": "2504.17204",
+      "authors": [
+        "Chitralekha Gupta",
+        "Hanjun Wu",
+        "Praveen Sasikumar",
+        "Shreyas Sridhar",
+        "Priambudi Bagaskara",
+        "Suranga Nanayakkara"
+      ],
+      "corpus_split": "train",
+      "source": "arxiv",
+      "source_id": "arXiv:2504.17204",
+      "summary": "Wearable devices are transforming human capabilities by seamlessly augmenting cognitive functions. In this position paper, we propose a voice-based, interactive learning companion designed to amplify and extend cognitive abilities through informal learning. Our vision is threefold: (1) to enable users to discover new knowledge on-the-go through contextual interactive quizzes, fostering critical thinking and mindfu...",
+      "title": "Factually: Exploring Wearable Fact-Checking for Augmented Truth Discernment",
+      "topics": [
+        "internet_research",
+        "tool_use"
+      ],
+      "url": "https://arxiv.org/abs/2504.17204",
+      "year": 2025
+    },
+    {
+      "arxiv_id": "2011.12216",
+      "authors": [
+        "Shuang Li",
+        "Yilun Du",
+        "Gido M. van de Ven",
+        "Igor Mordatch"
+      ],
+      "corpus_split": "train",
+      "source": "arxiv",
+      "source_id": "arXiv:2011.12216",
+      "summary": "We motivate Energy-Based Models (EBMs) as a promising model class for continual learning problems. Instead of tackling continual learning via the use of external memory, growing models, or regularization, EBMs change the underlying training objective to cause less interference with previously learned information. Our proposed version of EBMs for continual learning is simple, efficient, and outperforms baseline met...",
+      "title": "Energy-Based Models for Continual Learning",
+      "topics": [
+        "continual_learning",
+        "hypernetwork",
+        "wsp"
+      ],
+      "url": "https://arxiv.org/abs/2011.12216",
+      "year": 2020
+    },
+    {
+      "arxiv_id": "1905.12588",
+      "authors": [
+        "Khurram Javed",
+        "Martha White"
+      ],
+      "corpus_split": "train",
+      "source": "arxiv",
+      "source_id": "arXiv:1905.12588",
+      "summary": "A continual learning agent should be able to build on top of existing knowledge to learn on new data quickly while minimizing forgetting. Current intelligent systems based on neural network function approximators arguably do the opposite---they are highly prone to forgetting and rarely trained to facilitate future learning. One reason for this poor behavior is that they learn from a representation that is not expl...",
+      "title": "Meta-Learning Representations for Continual Learning",
+      "topics": [
+        "continual_learning",
+        "hypernetwork",
+        "wsp"
+      ],
+      "url": "https://arxiv.org/abs/1905.12588",
+      "year": 2019
+    },
+    {
+      "arxiv_id": "2308.16567",
+      "authors": [
+        "Fei Yang",
+        "Kai Wang",
+        "Joost van de Weijer"
+      ],
+      "corpus_split": "train",
+      "source": "arxiv",
+      "source_id": "arXiv:2308.16567",
+      "summary": "The principle underlying most existing continual learning (CL) methods is to prioritize stability by penalizing changes in parameters crucial to old tasks, while allowing for plasticity in other parameters. The importance of weights for each task can be determined either explicitly through learning a task-specific mask during training (e.g., parameter isolation-based approaches) or implicitly by introducing a regu...",
+      "title": "ScrollNet: Dynamic Weight Importance for Continual Learning",
+      "topics": [
+        "continual_learning",
+        "hypernetwork",
+        "wsp"
+      ],
+      "url": "https://arxiv.org/abs/2308.16567",
+      "year": 2023
+    },
+    {
+      "authors": [
+        "Masahiro Kada",
+        "Ryota Yoshihashi",
+        "Satoshi Ikehata",
+        "Rei Kawakami",
+        "Ikuro Sato"
+      ],
+      "cited_by_count": 2,
+      "corpus_split": "eval_holdout",
+      "doi": "https://doi.org/10.1109/ojsp.2025.3536853",
+      "openalex_id": "W4407007789",
+      "source": "openalex",
+      "source_id": "OpenAlex:W4407007789",
+      "summary": "Mixture of experts with a sparse expert selection rule has been gaining much attention recently because of its scalability without compromising inference time. However, unlike standard neural networks, sparse mixture-of-experts models inherently exhibit discontinuities in the output space, which may impede the acquisition of appropriate invariance to the input perturbations, leading to a deterioration of model per...",
+      "title": "Robustifying Routers Against Input Perturbations for Sparse Mixture-of-Experts Vision Transformers",
+      "topics": [
+        "moe",
+        "routing"
+      ],
+      "url": "https://doi.org/10.1109/ojsp.2025.3536853",
+      "year": 2025
+    },
+    {
+      "authors": [
+        "Fuli Qiao",
+        "Mehrdad Mahdavi"
+      ],
+      "cited_by_count": 18,
+      "corpus_split": "eval_holdout",
+      "doi": "https://doi.org/10.48550/arxiv.2512.23017",
+      "openalex_id": "W7117689555",
+      "source": "openalex",
+      "source_id": "OpenAlex:W7117689555",
+      "summary": "Parameter-efficient continual learning has emerged as a promising approach for large language models (LLMs) to mitigate catastrophic forgetting while enabling adaptation to new tasks. Current Low-Rank Adaptation (LoRA) continual learning techniques often retain and freeze previously learned LoRAs or generate data representations to overcome forgetting, typically utilizing these to support new LoRAs learn new tasks...",
+      "title": "Merge before Forget: A Single LoRA Continual Learning via Continual Merging",
+      "topics": [
+        "continual_learning",
+        "olora"
+      ],
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/0dedca10992d34035c9a9776254cfa8c-Abstract-Conference.html",
+      "year": 2026
+    },
+    {
+      "authors": [
+        "Pratik Rakesh Singh",
+        "Mohammadi Zaki",
+        "Akash Saha",
+        "Aneesh Mukkamala",
+        "Pankaj Wasnik"
+      ],
+      "cited_by_count": 1,
+      "corpus_split": "eval_holdout",
+      "doi": "https://doi.org/10.48550/arxiv.2610.16664",
+      "openalex_id": "W7221794565",
+      "source": "openalex",
+      "source_id": "OpenAlex:W7221794565",
+      "summary": "There is growing interest in applying Parameter-Efficient Fine-Tuning (PEFT) to Continual Learning, as it enables faster training, mitigates catastrophic forgetting, and facilitates better adaptation to new tasks. Prior approaches have explored a range of strategies, including extending new LoRA branches for each incoming task, training under orthogonal loss objectives across all task-specific LoRA modules, and em...",
+      "title": "Making LoRA Identifiable: Orthogonal Alignment for Continual Learning",
+      "topics": [
+        "continual_learning",
+        "olora"
+      ],
+      "url": "https://arxiv.org/abs/2610.16664",
+      "year": 2026
+    },
+    {
+      "authors": [
+        "Johannes von Oswald",
+        "Nino Scherrer",
+        "Seijin Kobayashi",
+        "Luca Versari",
+        "Songlin Yang",
+        "Sarthak Mittal"
+      ],
+      "cited_by_count": 91,
+      "corpus_split": "train",
+      "doi": "https://doi.org/10.48550/arxiv.2506.05233",
+      "openalex_id": "W4416076766",
+      "source": "openalex",
+      "source_id": "OpenAlex:W4416076766",
+      "summary": "Sequence modeling is currently dominated by causal transformer architectures that use softmax self-attention. Although widely adopted, transformers require scaling memory and compute linearly during inference. A recent stream of work linearized the softmax operation, resulting in powerful recurrent neural network (RNN) models with constant memory and compute costs such as DeltaNet, Mamba or xLSTM. These models can...",
+      "title": "MesaNet: Sequence Modeling by Locally Optimal Test-Time Training",
+      "topics": [
+        "continual_memory",
+        "ttt"
+      ],
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/2c3d5a4eff20d24390a445762d61bfbb-Abstract-Conference.html",
+      "year": 2026
+    },
+    {
+      "authors": [
+        "Marc’Aurelio Ranzato",
+        "Sumit Chopra",
+        "Michael Auli",
+        "Wojciech Zaremba"
+      ],
+      "cited_by_count": 1360,
+      "corpus_split": "train",
+      "doi": "https://doi.org/10.48550/arxiv.1511.06732",
+      "openalex_id": "W2176263492",
+      "source": "openalex",
+      "source_id": "OpenAlex:W2176263492",
+      "summary": "Many natural language processing applications use language models to generate text. These models are typically trained to predict the next word in a sequence, given the previous words and some context such as an image. However, at test time the model is expected to generate the entire sequence from scratch. This discrepancy makes generation brittle, as errors may accumulate along the way. We address this issue by...",
+      "title": "Sequence Level Training with Recurrent Neural Networks",
+      "topics": [
+        "continual_memory",
+        "ttt"
+      ],
+      "url": "http://arxiv.org/abs/1511.06732",
+      "year": 2015
+    },
+    {
+      "authors": [
+        "Michael Erik Hasselmo",
+        "James Lloyd McClelland"
+      ],
+      "cited_by_count": 170,
+      "corpus_split": "train",
+      "doi": "https://doi.org/10.1016/s0959-4388(99)80025-7",
+      "openalex_id": "W2009299802",
+      "source": "openalex",
+      "source_id": "OpenAlex:W2009299802",
+      "summary": "Neural models assist in characterizing the processes carried out by cortical and hippocampal memory circuits. Recent models of memory have addressed issues including recognition and recall dynamics, sequences of activity as the unit of storage, and consolidation of intermediate-term episodic memory into long-term memory.",
+      "title": "Neural models of memory",
+      "topics": [
+        "continual_memory",
+        "ttt"
+      ],
+      "url": "https://doi.org/10.1016/s0959-4388(99)80025-7",
+      "year": 1999
+    },
+    {
+      "authors": [
+        "Yilun Du",
+        "Shuang Li",
+        "Antonio B. Torralba",
+        "Joshua B. Tenenbaum",
+        "Igor Mordatch"
+      ],
+      "cited_by_count": 3054,
+      "corpus_split": "train",
+      "doi": "https://doi.org/10.48550/arxiv.2305.14325",
+      "openalex_id": "W4378509427",
+      "source": "openalex",
+      "source_id": "OpenAlex:W4378509427",
+      "summary": "Large language models (LLMs) have demonstrated remarkable capabilities in language generation, understanding, and few-shot learning in recent years. An extensive body of work has explored how their performance may be further improved through the tools of prompting, ranging from verification, self-consistency, or intermediate scratchpads. In this paper, we present a complementary approach to improve language respon...",
+      "title": "Improving Factuality and Reasoning in Language Models through Multiagent Debate",
+      "topics": [
+        "tool_use",
+        "verification"
+      ],
+      "url": "https://proceedings.mlr.press/v235/du24e.html",
+      "year": 2024
+    },
+    {
+      "authors": [
+        "Bhargavi Paranjape",
+        "Scott Lundberg",
+        "Sameer Singh",
+        "Hannaneh Hajishirzi",
+        "Luke Zettlemoyer",
+        "Marco Túlio Ribeiro"
+      ],
+      "cited_by_count": 452,
+      "corpus_split": "train",
+      "doi": "https://doi.org/10.48550/arxiv.2303.09014",
+      "openalex_id": "W4327810433",
+      "source": "openalex",
+      "source_id": "OpenAlex:W4327810433",
+      "summary": "Large language models (LLMs) can perform complex reasoning in few- and zero-shot settings by generating intermediate chain of thought (CoT) reasoning steps. Further, each reasoning step can rely on external tools to support computation beyond the core LLM capabilities (e.g. search/running code). Prior work on CoT prompting and tool use typically requires hand-crafting task-specific demonstrations and carefully scr...",
+      "title": "ART: Automatic multi-step reasoning and tool-use for large language models",
+      "topics": [
+        "tool_use",
+        "verification"
+      ],
+      "url": "http://arxiv.org/abs/2303.09014",
+      "year": 2023
+    },
+    {
+      "authors": [
+        "Mohamed El Amine Seddik",
+        "Suei-Wen Chen",
+        "Soufiane Hayou",
+        "Pierre Youssef",
+        "Merouane Abdelkader Debbah"
+      ],
+      "cited_by_count": 141,
+      "corpus_split": "train",
+      "doi": "https://doi.org/10.48550/arxiv.2404.05090",
+      "openalex_id": "W4394672701",
+      "source": "openalex",
+      "source_id": "OpenAlex:W4394672701",
+      "summary": "The phenomenon of model collapse, introduced in (Shumailov et al., 2023), refers to the deterioration in performance that occurs when new models are trained on synthetic data generated from previously trained models. This recursive training loop makes the tails of the original distribution disappear, thereby making future-generation models forget about the initial (real) distribution. With the aim of rigorously un...",
+      "title": "How Bad is Training on Synthetic Data? A Statistical Analysis of Language Model Collapse",
+      "topics": [
+        "model_collapse",
+        "rsi"
+      ],
+      "url": "http://arxiv.org/abs/2404.05090",
+      "year": 2024
+    },
+    {
+      "authors": [
+        "Mingguang Chen",
+        "Licheng Wang",
+        "Bo Qu"
+      ],
+      "cited_by_count": 73,
+      "corpus_split": "train",
+      "doi": "https://doi.org/10.48550/arxiv.2607.07663",
+      "openalex_id": "W7167835225",
+      "source": "openalex",
+      "source_id": "OpenAlex:W7167835225",
+      "summary": "AI systems increasingly participate in their own improvement: revising their outputs, adapting their harnesses during deployment, training on data they generate, and conducting AI research itself. This literature uses a vocabulary (\"self-refine,\" \"self-reward,\" \"self-play,\" \"self-evolve\") that conflates fundamentally different ambitions. We survey 1,250 arXiv papers (2024-2026) along two axes: what the system impr...",
+      "title": "Recursive Self-Improvement in AI: From Bounded Self-Refinement to Autonomous Research Loops",
+      "topics": [
+        "model_collapse",
+        "rsi"
+      ],
+      "url": "https://arxiv.org/abs/2607.07663",
+      "year": 2026
+    },
+    {
+      "authors": [
+        "Sina Alemohammad",
+        "Ahmed Imtiaz Humayun",
+        "Shruti Agarwal",
+        "John P. Collomosse",
+        "Richard G. Baraniuk"
+      ],
+      "cited_by_count": 53,
+      "corpus_split": "train",
+      "doi": "https://doi.org/10.48550/arxiv.2408.16333",
+      "openalex_id": "W4402711977",
+      "source": "openalex",
+      "source_id": "OpenAlex:W4402711977",
+      "summary": "The artificial intelligence (AI) world is running out of real data for training increasingly large generative models, resulting in accelerating pressure to train on synthetic data. Unfortunately, training new generative models with synthetic data from current or past generation models creates an autophagous (self-consuming) loop that degrades the quality and/or diversity of the synthetic data in what has been term...",
+      "title": "Self-Improving Diffusion Models with Synthetic Data",
+      "topics": [
+        "model_collapse",
+        "rsi"
+      ],
+      "url": "http://arxiv.org/abs/2408.16333",
+      "year": 2024
+    },
+    {
+      "authors": [
+        "Fabio Fehr",
+        "Philip Torr"
+      ],
+      "cited_by_count": 0,
+      "corpus_split": "train",
+      "doi": "https://doi.org/10.48550/arxiv.2610.00820",
+      "openalex_id": "W7216149377",
+      "source": "openalex",
+      "source_id": "OpenAlex:W7216149377",
+      "summary": "General-purpose models can adapt to many tasks from context, while specialised models can execute individual functions with less capacity. Yet obtaining such specialists requires task-specific training or adaptation. We ask whether they can instead be generated directly from a few demonstrations. Using ARC-1D as a controlled testbed, we show that individual transformations can be represented by tiny specialist mod...",
+      "title": "On-the-fly Weight Generation: A Hypernetwork Proof of Concept on ARC-1D",
+      "topics": [
+        "hypernetwork",
+        "wsp"
+      ],
+      "url": "https://arxiv.org/abs/2610.00820",
+      "year": 2026
+    },
+    {
+      "authors": [
+        "Andrew Brock",
+        "Theodore Lim",
+        "Ritchie, J. M.",
+        "Nick J. Weston"
+      ],
+      "cited_by_count": 600,
+      "corpus_split": "train",
+      "doi": "https://doi.org/10.48550/arxiv.1708.05344",
+      "openalex_id": "W2748513770",
+      "source": "openalex",
+      "source_id": "OpenAlex:W2748513770",
+      "summary": "Designing architectures for deep neural networks requires expert knowledge and substantial computation time. We propose a technique to accelerate architecture selection by learning an auxiliary HyperNet that generates the weights of a main model conditioned on that model's architecture. By comparing the relative validation performance of networks with HyperNet-generated weights, we can effectively search over a wi...",
+      "title": "SMASH: One-Shot Model Architecture Search through HyperNetworks",
+      "topics": [
+        "hypernetwork",
+        "wsp"
+      ],
+      "url": "http://arxiv.org/abs/1708.05344",
+      "year": 2017
+    },
+    {
+      "authors": [
+        "Vuk Rosić"
+      ],
+      "cited_by_count": 0,
+      "corpus_split": "train",
+      "doi": "https://doi.org/10.5281/zenodo.24790385",
+      "openalex_id": "W7242466167",
+      "source": "openalex",
+      "source_id": "OpenAlex:W7242466167",
+      "summary": "We let an AI agent write the weights of a LoRA adapter by hand instead of training them. The agent looks at the model's activations and the training examples, and then computes the weights with simple linear algebra. It uses no gradients. We test two uses. First, the agent edits the adapter once, early in normal fine-tuning, and training then continues. On Qwen3-0.6B, this single edit makes fine-tuning reach its f...",
+      "title": "Weight-Space Programming of LoRA Adapters",
+      "topics": [
+        "hypernetwork",
+        "wsp"
+      ],
+      "url": "https://doi.org/10.5281/zenodo.24790385",
+      "year": 2026
+    },
+    {
+      "authors": [
+        "Sina Tayebati",
+        "Divake Kumar",
+        "Nastaran Darabi",
+        "Dinithi Jayasuriya",
+        "Ranganath Krishnan",
+        "Amit Ranjan Trivedi"
+      ],
+      "cited_by_count": 32,
+      "corpus_split": "train",
+      "doi": "https://doi.org/10.48550/arxiv.2502.06884",
+      "openalex_id": "W4407422998",
+      "source": "openalex",
+      "source_id": "OpenAlex:W4407422998",
+      "summary": "Large Language and Vision-Language Models (LLMs/VLMs) are increasingly used in safety-critical applications, yet their opaque decision-making complicates risk assessment and reliability. Uncertainty quantification (UQ) helps assess prediction confidence and enables abstention when uncertainty is high. Conformal prediction (CP), a leading UQ method, provides statistical guarantees but relies on static thresholds, w...",
+      "title": "Learning Conformal Abstention Policies for Adaptive Risk Management in Large Language and Vision-Language Models",
+      "topics": [
+        "abstention",
+        "calibration"
+      ],
+      "url": "http://arxiv.org/abs/2502.06884",
+      "year": 2025
+    },
+    {
+      "authors": [
+        "Bingbing Wen",
+        "Jihan Yao",
+        "Shangbin Feng",
+        "Chenjun Xu",
+        "Yulia Tsvetkov",
+        "Bill Howe"
+      ],
+      "cited_by_count": 381,
+      "corpus_split": "train",
+      "doi": "https://doi.org/10.1162/tacl_a_00754",
+      "openalex_id": "W4411934268",
+      "source": "openalex",
+      "source_id": "OpenAlex:W4411934268",
+      "summary": "Abstention, the refusal of large language models (LLMs) to provide an answer, is increasingly recognized for its potential to mitigate hallucinations and enhance safety in LLM systems. In this survey, we introduce a framework to examine abstention from three perspectives: the query, the model, and human values. We organize the literature on abstention methods, benchmarks, and evaluation metrics using this framewor...",
+      "title": "Know Your Limits: A Survey of Abstention in Large Language Models",
+      "topics": [
+        "abstention",
+        "calibration"
+      ],
+      "url": "https://doi.org/10.1162/tacl_a_00754",
+      "year": 2025
+    },
+    {
+      "authors": [
+        "Kevin Ariel Zen"
+      ],
+      "cited_by_count": 0,
+      "corpus_split": "train",
+      "doi": "https://doi.org/10.63913/xaih.v1i1.2",
+      "openalex_id": "W7235045484",
+      "source": "openalex",
+      "source_id": "OpenAlex:W7235045484",
+      "summary": "Medical Large Language Models (LLMs) can draft triage summaries rapidly, yet their clinical value is limited by overconfidence, unsupported claims, and weak patient-specific reliability. This study proposes Bayesian Uncertainty Auditing (BUA), a safety-oriented framework that couples Bayesian predictive approximations (ensembles/MC sampling) with (i) probability calibration, (ii) risk–coverage selective prediction...",
+      "title": "Bayesian Uncertainty Auditing for Medical LLMs: Calibrated, Evidence-Grounded Triage Summaries with Selective Abstention",
+      "topics": [
+        "abstention",
+        "calibration"
+      ],
+      "url": "https://doi.org/10.63913/xaih.v1i1.2",
+      "year": 2026
+    },
+    {
+      "authors": [
+        "Florian Haslauer"
+      ],
+      "cited_by_count": 0,
+      "corpus_split": "train",
+      "doi": "",
+      "openalex_id": "W7234695042",
+      "source": "openalex",
+      "source_id": "OpenAlex:W7234695042",
+      "summary": "Autoregressive language models generate one token at a time, which limits inference throughput because each new token requires a complete forward pass. Multi-token prediction and speculative decoding address this limitation by proposing several future tokens and verifying them in parallel. The practical benefit, however, depends on a trade-off between draft quality and the computational overhead required to produc...",
+      "title": "Lightweight dependency modeling for multi-token prediction in speculative decoding",
+      "topics": [
+        "mtp",
+        "speculative_decode"
+      ],
+      "url": "https://resolver.obvsg.at/urn:nbn:at:at-ubl:1-109798",
+      "year": 2026
+    },
+    {
+      "authors": [
+        "Ansar Aynetdinov",
+        "Alan Akbik"
+      ],
+      "cited_by_count": 2,
+      "corpus_split": "train",
+      "doi": "https://doi.org/10.18653/v1/2025.acl-long.1243",
+      "openalex_id": "W4412889967",
+      "source": "openalex",
+      "source_id": "OpenAlex:W4412889967",
+      "summary": "Multi-token prediction (MTP) is a recently proposed pre-training objective for language models. Rather than predicting only the next token (NTP), MTP predicts the next *k* tokens at each prediction step, using multiple prediction heads. MTP has shown promise in improving downstream performance, inference speed, and training efficiency, particularly for large models. However, prior work has shown that smaller langu...",
+      "title": "Pre-Training Curriculum for Multi-Token Prediction in Language Models",
+      "topics": [
+        "mtp",
+        "speculative_decode"
+      ],
+      "url": "https://doi.org/10.18653/v1/2025.acl-long.1243",
+      "year": 2025
+    }
+  ],
+  "sources": [
+    "export.arxiv.org",
+    "api.openalex.org"
+  ],
+  "train_split_count": 53
+}

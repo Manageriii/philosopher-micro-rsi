@@ -1,14 +1,14 @@
-# Philosopher (`v1.0 → v3.5`): From `1.52M` Forensic Audit to `500M` Reasoning, Genuine RSI, Neuro-Symbolic Ontology & Path A Continual Memory on a 24 GB Laptop
+# Philosopher (`v1.0 → v4.0`): From `1.52M` Forensic Audit to `501.67M` Recurrent MoE+Wreath, AlphaEdit Continual Evolution, Safe Tools & 3-Stage Abstention on a 24 GB Laptop
 
-**An open, end-to-end, rigorously falsified research codebase exploring how far compact-to-`500M` from-scratch PyTorch reasoning models—and non-destructive continual test-time memory overlays—can go on a single 24 GB Apple Silicon laptop, complete with multi-seed statistical tests (`exp0`–`exp11`), `13` Chrome-verified vector figures, `12` beginner-friendly PyTorch study guides, and `64/64` automated verification tests.**
+**An open, end-to-end, rigorously falsified research codebase exploring how far compact-to-`500M` from-scratch PyTorch reasoning models—plus continual memory, zero-shock architecture evolution, and sandboxed tools—can go on a single 24 GB Apple Silicon laptop, complete with multi-seed statistical tests (`exp0`–`exp16`), `16` Chrome-verified vector figures, and `14` beginner-friendly PyTorch study guides (`36/36` verified CPU snippets).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Release: v3.5](https://img.shields.io/badge/Release-v3.5-blueviolet.svg)](LAB_NOTEBOOK.md)
+[![Release: v4.0](https://img.shields.io/badge/Release-v4.0%20%28exp0--exp16%29-blueviolet.svg)](LAB_NOTEBOOK.md)
+[![Tests: 198/198 Passing](https://img.shields.io/badge/Tests-198%2F198%20Passing-teal.svg)](#1-install--run-full-verification-suite)
 [![Scale: 0.5M–503.18M](https://img.shields.io/badge/Scale-0.5M%20to%20503.18M%20%2824GB%20Mac%29-orange.svg)](#500m-flagship-checkpoints-hugging-face)
-[![Tests: 64/64 Passing](https://img.shields.io/badge/Pytest-64%2F64%20Passing%20%28CPU%2BMPS%29-brightgreen.svg)](results/verification_summary.json)
-[![Hugging Face: Weights](https://img.shields.io/badge/Hugging%20Face-Manageriii%2Fphilosopher--micro--rsi-yellow.svg)](https://huggingface.co/Manageriii/philosopher-micro-rsi)
+[![Hugging Face: v3.0–v4.0 Weights](https://img.shields.io/badge/Hugging%20Face-Manageriii%2Fphilosopher--micro--rsi%20%28v4.0%29-yellow.svg)](https://huggingface.co/Manageriii/philosopher-micro-rsi)
 
-> **Honest Scope (Zero Hype):** Philosopher is **not** a general-purpose chat LLM trained on web trillions. It is an open, fully reproducible from-scratch reasoning & recursive self-improvement (RSI) research suite built on a single 24 GB M4 Pro laptop (`0.5M → 503.18M` parameters) under strict deterministic verification, zero-leakage audits, multi-seed paired `t`-tests, and explicit reporting of every null result, capacity wall, and architectural failure. See [Manageriii/wreath-deltanet](https://github.com/Manageriii/wreath-deltanet) for the companion algebraic proofs and `682×` state-tracking extrapolation suite.
+> **Honest Scope (Zero Hype) & Release Status:** Philosopher is **not** a general-purpose chat LLM trained on web trillions. It is an open, fully reproducible from-scratch reasoning & recursive self-improvement (RSI) research suite built on a single 24 GB M4 Pro laptop (`0.5M → 503.18M` parameters) under strict deterministic verification, zero-leakage audits, multi-seed paired `t`-tests, and explicit reporting of every null result, capacity wall, and architectural failure. All **`v1.0 → v4.0` (`exp0`–`exp16`)** code, multi-seed JSON results, `16` vector figures, `14` study guides, and `198/198` tests are published on GitHub, with verified `v3.0`, `v3.5`, and **`v4.0` `501.67M` checkpoints, continual-memory/evolution deltas, and tokenizers** hosted on [Hugging Face Hub](https://huggingface.co/Manageriii/philosopher-micro-rsi). See [Manageriii/wreath-deltanet](https://github.com/Manageriii/wreath-deltanet) for the companion algebraic proofs and `682×` state-tracking extrapolation suite.
 
 <p align="center">
   <img src="figures/fig12_exp9_scale_500m_v3.svg" alt="Philosopher v3.0 500M Laptop Scaling Summary (exp9)" width="100%" />
@@ -34,10 +34,10 @@ Every headline number below is programmatically verified against [results/verifi
    * **`O1` (Soft Input Sort Bottleneck):** Honest statistical **null** (`-0.30 pp`, `p = 0.8505`) with a GOFAI schema-boundary warning on `unseen_fillers` (`-2.66 pp`, `p = 0.121`; disabling `O1` recovered `unseen_fillers`).
    * **`O2` (Prerequisite Skill-DAG RSI):** Rigorous **`5/5` win** over both `C0` and `A2`.
    * **`O3` (Prompt-Only Ontological Consistency Gate, zero simulator, `0.0` drift):** Massive **`5/5` jump** from random-chance statistical baselines (`U2 0.558` / `U3 0.515` / `O3_neural 0.567`) to `O3_hybrid` **`0.949` AUROC** (`p <= 0.00046`, F1 `80.4%`) and `O3_symbolic_only` **`0.974` AUROC** (**`87.6%` F1**, **`1.0%` hallucination at `cov80`**, **`0.0%` paraphrase FP**).
-5. **Complete Verification, Visuals & Education Suite:**
-   * **`64/64` pytest tests passing** across `20` test modules (`CPU + MPS`, zero PII/home paths, zero `eval()`/`exec()` in verifiers, strict finite JSONs).
-   * **`13` Chrome-headless-verified vector SVGs** ([figures/](figures/), `1,486` text nodes audited: **`0` text overlaps, `0` clipped labels**).
-   * **`12` beginner-friendly PyTorch study guides** ([learning/00_start_here.md](learning/00_start_here.md) through [learning/11_path_a_continual_memory_on_500m_moe.md](learning/11_path_a_continual_memory_on_500m_moe.md)), with **`30/30` runnable CPU code snippets** verified byte-exact.
+5. **Complete Verification, Visuals & Education Suite (`v1.0 → v4.0`):**
+   * **`198/198` pytest tests passing** across `25` test modules (`CPU + MPS`, zero PII/home paths, zero `eval()`/`exec()` in verifiers, strict finite JSONs).
+   * **`16` Chrome-headless-verified vector SVGs** ([figures/](figures/), `1,854` text nodes audited: **`0` text overlaps, `0` clipped labels**).
+   * **`14` beginner-friendly PyTorch study guides** ([learning/00_start_here.md](learning/00_start_here.md) through [learning/13_v4_rsi_alphaedit_evo_tools_rust.md](learning/13_v4_rsi_alphaedit_evo_tools_rust.md)), with **`36/36` runnable CPU code snippets** verified byte-exact.
 
 ---
 
@@ -57,9 +57,37 @@ Mounted strictly non-destructively atop the frozen `500.80M` `v3_500m_moe_wreath
 
 ---
 
-## Complete Experiment Arc (`exp0`–`exp11`)
+## Philosopher v4.0 (`exp12`–`exp16`)
 
-Full multi-seed tables (`mean ± std [min, max]`), paired `t`/`p` statistics, and raw negative results are documented in [LAB_NOTEBOOK.md](LAB_NOTEBOOK.md) (Sections 0–14) and backed by raw JSON artifacts in [results/](results/).
+> **Verified Release:** All `v4.0` experiments (`exp12`–`exp16`), `501.67M` checkpoints (`v4/v4_500m_moe_wreath_best.pt`, `v4/v4_500m_specialist_best.pt`), compact `~40.9 MB` continual-memory & `gen_1` evolution deltas (`weights_only=True`), `V = 8192` `v4/tokenizer_v4.json`, and [philosopher_chat.py](philosopher_chat.py) are independently Post-MPS verified (`198/198` tests passing, `0.0000 pp` reload parity, `0.0` Prelude drift) and published on GitHub and [Hugging Face Hub](https://huggingface.co/Manageriii/philosopher-micro-rsi).
+
+Built from the blueprint in [docs/v40_research_and_corpus_blueprint.md](docs/v40_research_and_corpus_blueprint.md), Philosopher `v4.0` upgrades the `500M` MoE+Wreath backbone (`501.67M` unique / `67.10M` 1-pass / `88.33M` `R = 2` effective active params; `V = 8192` `superbpe_op_atomic_v4`) and falsifies five end-to-end capabilities locally on a 24 GB M4 Pro:
+
+<p align="center">
+  <img src="figures/fig14_exp12_v4_500m_architecture_and_mtp.svg" alt="Philosopher v4.0 501.67M Architecture, Huginn Depth and Lossless MTP (exp12)" width="100%" />
+</p>
+<p align="center">
+  <img src="figures/fig15_exp13_exp14_v4_rsi_wsp_continual_evo.svg" alt="Philosopher v4.0 RSI, AlphaEdit WSP, 6-Session Memory and Zero-Shock Evolution (exp13-14)" width="100%" />
+</p>
+<p align="center">
+  <img src="figures/fig16_exp15_exp16_tools_research_rust_abstention.svg" alt="Philosopher v4.0 Unified 3-Stage Abstention, Tools/Research, Specialist Post-Train and WSP v3 (exp15-16)" width="100%" />
+</p>
+
+* **Next-Gen `501.67M` Architecture & Lossless MTP (`exp12`, [v4_model.py](philosopher_v2/v4_model.py)):** `12A` 15-seed ablations verified `A2 (+DeltaProduct n_h=2)` vs. `A0` (**`+2.72 pp`**, $`p = 0.0083`$, `3/3`) and Prelude Wreath firewall (`A3` beat `A3_bad_loop_wreath` `+1.23 pp`; `2` wins + `1` tie vs. `A0`). The `501.67M` flagship (`8.00M` tok, `6.26 GiB` MPS VRAM, `972.17 MB` BF16) hit **`63.70%` avg `L1–L3`** (`82.22 / 70.00 / 38.89%` = **`+12.96 pp`** raw / **`+7.78 pp`** zero-drop over `v3_500m_moe`), Huginn **`R1 → R2` `+6.67 pp`** on both `L2` & `L3`, **`-68.75/-70.83 pp`** causal `<think>`, locked Wreath Prelude, `0.0000 pp` `bs = 1/16/32` & reload parity, and **`1.3486×` real lossless `B = 1` MPS speedup via MTP + PromptLookup** (`100%` parity, `0.0` rollback leak; **honest:** standalone `500M` MTP `D = 2` ran at `0.6966×` despite `99.62%` acc, `ablations_L2` tracker-disabled scored `72.92%` vs. `70.83%`, `10/288` experts cold on 16-sample probe, and zero-shot unseen QA/tool/research was `0.0%` pre-`exp16`).
+* **`501.67M` RSI, AlphaEdit WSP, 6-Session Memory & Zero-Shock Evolution (`exp13`–`exp14`):**
+  * `exp13` `13A`: `R2` (Ontology-DAG + Bounded DFT) beat `R1` `+2.10 pp` with **`~4.9×` tighter std (`0.77%`)**, best `L1` (`88.15%`), and highest `ood_avg = 10.00%` (`1.8×` `R0`)—while **honestly** `R0_C0_fixed_data` (`64.94%`) beat `R2` (`63.09%`) on ID (`-1.86 pp`, $`p = 0.081`$) & `beyond_L1` (`-3.15 pp`, $`p = 0.023`$) and zero-shot Rust stayed `0.0%`.
+  * `exp13` `13B` & `exp16` `16B`: One-sided AlphaEdit `W4` hit exact **`0.000000` FP32** keep-subspace leak (`2.49%` live BF16 = **`23.7×` < `W3`**), `0.00` / `0.52 pp` keep forgetting (`5×` < `W3`), beat `W3` (`exp13B` NLL $`p = 0.0472`$; `exp16B` `0.00` vs `-6.25 pp` target drop), and **honestly** stayed neutral vs. untouched `W0_base` ($`p = 0.50`$), proving AlphaEdit as a surgical anti-forgetting guardrail.
+  * `exp14` `14A` & `14B`: Over `6` continual sessions (`S1..S6`), `M4` (`40.90 MB`, `0.0` drift, `0.0000 pp` reload) hit `29.58%` final, `BWT = -1.00 pp` (`2/3` positive), `+17.78 pp` less stability tax than `M3`, and **`100%` poison block vs. `M5 = 0%`** (**honest:** `-8.89 pp` 6-session tax > v3.5 `-3.45 pp`, `M4` vs. `M5` tied on raw avg `29.58%` vs. `29.86%`, `S5_rust = 0.0%`). In the Evolution Arena (`gen_0 → gen_1`), all `3` structural mutations achieved exact **`step0 = 0.0` & `prelude_drift = 0.0`**, `expand_plastic_slots` won promotion (`+1.1974` NLL, `0.0 pp` val reg, `40.85 MB`, `0.0000 pp` reload; **honest:** discrete target exact `0.0% → 0.0%`), and `adversarial_corrupt_mutant` was genuinely rejected (`step0_shock = 21.22`).
+* **AST/Rust Tools, Live Research, 3-Stage Abstention & Frozen-Prelude Specialist (`exp15`–`exp16`):**
+  * `exp15`: **`100%` (`10/10`)** hostile AST/`rust_check` block, `62.50%` formal probe, `0.0%` hallucinated citations, **`3/3` citation guard**, verified **live-internet HTTPS arXiv + OpenAlex hybrid trace** (`6` real papers grounded), and **Unified 3-Stage Cascaded Abstention** (`ECE 0.1209 → 0.0921`, **`0.0%` contradiction hallucination**, Stage-3 `K = 4` rescuing `10` `TrueAssert` items to beat `raw` on **both** `TrueAssert` `57.5 → 60.0%` and `fixed_exam` `65.00 → 65.83%`; **honest:** `15A` curated `proc_valid` had `0` tool calls & `json_valid` dropped `75.8 → 23.3%` from `96`-tok cap).
+  * `exp16` `16A`: Post-training Core+Coda+MTP for `2.00M` tok with **bit-exact frozen Prelude (`max_diff = 0.0`)**, **`65,297` `<obs>` masked (`0` leaks)**, and dual zero-leakage (`both_clean = True`) lifted AST tool syntax **`63.64 → 90.00%` (`+26.36 pp`, `11 → 30` calls)**, unseen `tool_math_json` exact `0.00 → 1.67%` (`JSON 4.17%`), research query relevance **`0.00 → 30.77%` (`2 → 10` calls)**, `rust_check:` calls **`0 → 19`**, and `L1` **`80.00 → 82.22%`** (**honest:** `L2` dipped `67.78 → 60.00%`, Rust/AI prose exact remained `0.0%` at `10M` total from-scratch tokens = `0.02 tok/param`, ~`1,000×` below Chinchilla).
+* **Read More:** [LAB_NOTEBOOK.md](LAB_NOTEBOOK.md) (Sections 15–19) · [docs/v40_research_and_corpus_blueprint.md](docs/v40_research_and_corpus_blueprint.md) · [Guide 12](learning/12_v4_huginn_deltaproduct_auxfree_mtp.md) · [Guide 13](learning/13_v4_rsi_alphaedit_evo_tools_rust.md) · [philosopher_chat.py](philosopher_chat.py).
+
+---
+
+## Complete Experiment Arc (`exp0`–`exp16`)
+
+Full multi-seed tables (`mean ± std [min, max]`), paired `t`/`p` statistics, and raw negative results are documented in [LAB_NOTEBOOK.md](LAB_NOTEBOOK.md) (Sections 0–19) and backed by raw JSON artifacts in [results/](results/).
 
 | Exp | Phase & Script | Verified Core Finding | Honest Caveat / Negative Result | Artifact & Figure |
 | :---: | :--- | :--- | :--- | :--- |
@@ -75,41 +103,93 @@ Full multi-seed tables (`mean ± std [min, max]`), paired `t`/`p` statistics, an
 | **`exp9`** | **v3.0** `500M` Laptop Scaling ([exp9_scale_500m_v3.py](exp9_scale_500m_v3.py), `seed = 42`, `n = 1`) | Trained real `500.80M` MoE+Wreath (`5.24 GB` VRAM, `0/256` dead experts, `73.33%` zero-drop `bs<=8` L1) & `503.18M` Dense Net2Net (`7.14 GB` VRAM, `72.22%` avg, record **`55%/53%` `16-op`**, **`12%/16%` `32-op`**, **`3%/2%` `64-op`**, `-75 pp` causal `<think>`, `0.00 pp` FP8 drop); `Native+O3` hit **`1.67%` hallucination**; diagnosed `61.7%` upstream truncation in `ver_test`. | `n = 1` flagship budget (`0.002–0.012 tok/p`), trailing `50M` (`78.52%`) on short-horizon ID/OOD; `verifiable_clean_v3` stayed `0.00%` strict (needs English pretraining); `120`-step post-train forgot `-17.77 pp` on `L1..L3` without procedural replay. | [exp9 JSON](results/exp9_scale_500m_v3.json) · [Fig 12](figures/fig12_exp9_scale_500m_v3.svg) |
 | **`exp10`** | **v3.0** Formal Ontology Ablations ([exp10_ontology_ablation.py](exp10_ontology_ablation.py), `5` seeds) | `O2` Skill-DAG RSI beat **both** `C0` (`+1.78 pp`, `p = 0.00776`) & `A2` (`+1.55 pp`, `p = 0.00197`) `5/5`; `O3` consistency gate jumped from chance (`0.515–0.567`) to **`0.949` (`O3_hybrid`) / `0.974` (`O3_symbolic`) AUROC** (`87.6%` F1, `1.0%` halluc@cov80, `0.0%` para FP, zero simulator, `0.0` drift). | `O1` input sort encoder was **null** (`-0.30 pp`, `p = 0.8505`) with GOFAI `unseen_fillers` caution (`-2.66 pp`); `O3` `valid_assert` FP (`26–29%`) tracks base-model accuracy; `O2` OOD remained null at `1.4M`. | [exp10 JSON](results/exp10_ontology_ablation.json) · [Fig 10](figures/fig10_exp10_ontology_ablation.svg) |
 | **`exp11`** | **v3.5** Path A Continual Memory ([exp11_path_a_moe_continual_memory.py](exp11_path_a_moe_continual_memory.py), `3` seeds × `6` arms) | Zero-drop MoE `#268` fix hit **`73.33%`** `L1` at both `bs=16/32` (`0.00 pp` diff); `M4` (`8.95M` = `1.79%`, `43.28 MB`, `2.26 GB` VRAM, `0.0` drift) ranked **`#1 S_imm 38.37%` / `#1 S_final 32.12%`** beating `M0/M2/M3/M5` (`p <= 0.0244`), beat `M1` `+52.08 pp` on `S1_facts` (`p = 0.00160`) & `+2.22 pp` on `16-op` (`p = 0.01554`), and blocked **`100%` (`72/72`)** poison vs. `M5` collapse (`-17.16 pp` `L1–L3`). | Overall `M4` vs. `M1` `S_final` tied (`+0.87 pp`, `p = 0.6786`; `M1` mutates 500M to `86.11%` on `S3` while wiping `S1` to `0.00%`); `M4` pays `-3.45 pp` `L1–L3` vs. zero-drop `M0` (`+1.73 pp > exp9`); `S2` (`6.94%`) & `S4` (`30.56%`) remain modest. | [exp11 JSON](results/exp11_path_a_moe_continual_memory.json) · [Fig 13](figures/fig13_exp11_path_a_continual_memory.svg) |
+| **`exp12`** | **v4.0** `501.67M` Architecture & MTP ([exp12_v4_architecture_and_pretrain.py](exp12_v4_architecture_and_pretrain.py), `15`-seed `12M` + `501.67M`) | `12A` `A2 vs A0` **`+2.72 pp (p = 0.0083)`**; `v4_500m_moe_wreath` (`6.26 GB` VRAM, `972.17 MB`) hit **`63.70%`** avg (`82.2 / 70.0 / 38.9%` = **`+12.96 pp`** raw / **`+7.78 pp`** ZD vs `v3 MoE`), Huginn **`R1→R2 +6.67 pp`** on `L2` & `L3`, **`-68.8/-70.8 pp`** causal `<think>`, `0.0000 pp` `bs=1/16/32` & reload parity, **MTP+PromptLookup `1.3486×`** real lossless `B=1` MPS speedup. | Standalone `500M` MTP `D=2` ran at **`0.6966×`** (`99.62%` acc); `ablations_L2` tracker-off `72.92%` vs `70.83%`; `10/288` cold experts on 16-sample probe (`CV = 1.34`); `0.0%` zero-shot unseen QA/tool/research pre-`exp16`. | [exp12 JSON](results/exp12_v4_architecture_and_pretrain.json) · [Fig 14](figures/fig14_exp12_v4_500m_architecture_and_mtp.svg) |
+| **`exp13`** | **v4.0** `501.67M` RSI & AlphaEdit WSP ([exp13_v4_rsi_and_wsp.py](exp13_v4_rsi_and_wsp.py), `3` seeds) | `13A` `R2` beat `R1` `+2.10 pp` (`~4.9×` tighter std `0.77%`), best `L1` (`88.15%`), highest `ood_avg = 10.00%` (`1.8×` `R0`); `13B` `W4` hit **`0.000000`** leak, **`0.00 pp`** keep forgetting, & beat `W3` on target NLL (`p = 0.0472`, `0.0` Prelude drift). | `R0_C0_fixed_data` (`64.94%`) beat `R2` (`63.09%`) on ID (`-1.86 pp`, `p = 0.081`) & `beyond_L1` (`-3.15 pp`, `p = 0.023`); zero-shot Rust `0.0%`; single-shot `W4` neutral vs `W0_base` (`-1.04 pp`, `p = 0.42`). | [exp13 JSON](results/exp13_v4_rsi_and_wsp.json) · [Fig 15](figures/fig15_exp13_exp14_v4_rsi_wsp_continual_evo.svg) |
+| **`exp14`** | **v4.0** 6-Session Memory & Evolution ([exp14_v4_continual_memory_and_evo.py](exp14_v4_continual_memory_and_evo.py), `3` seeds + `gen_0→1`) | `14A` `M4` `29.58%` final, `BWT = -1.00 pp` (`2/3` pos), `+17.78 pp` less tax than `M3`, **`100%` poison block** vs `M5 = 0%`, `40.90 MB` `0.0000 pp` reload; `14B` all `3` mutations exact **`step0 = 0.0`**, `expand_plastic_slots` promoted (`+1.1974` NLL, `0.0 pp` val reg, `40.85 MB`), `adversarial_corrupt` rejected (`shock = 21.22`). | `M4` 6-session stability tax (`-8.89 pp`) > v3.5 `-3.45 pp`; `M4` vs `M5` tied on raw avg (`29.58%` vs `29.86%`, separated by `100%` vs `0%` poison block); `S5_rust = 0.0%`; `14B` discrete target exact `0.0% → 0.0%`. | [exp14 JSON](results/exp14_v4_continual_memory_and_evo.json) · [Fig 15](figures/fig15_exp13_exp14_v4_rsi_wsp_continual_evo.svg) |
+| **`exp15`** | **v4.0** Tools, Research & 3-Stage Abstention ([exp15_v4_tools_research_and_abstention.py](exp15_v4_tools_research_and_abstention.py)) | `15A` **`100%` (`10/10`)** hostile AST/Rust block, `62.5%` formal probe, `77.8%` AST syntax; `15B` `0%` hallucinated cites, `3/3` guard, live HTTPS arXiv+OpenAlex hybrid trace; `15C` `ECE 0.1209 → 0.0921`, **`0.0%` contradiction hallucination**, Stage-3 `K = 4` lifted strict exact **above raw** (`TrueAssert 57.5 → 60.0%`, `Fixed-Exam 65.0 → 65.8%`). | `15A` curated `proc_valid 88.3 → 96.7%` had `0` tool calls & `json_valid` dropped `75.8 → 23.3%` (`96`-tok cap); zero-shot unseen `tool_math`, offline research & Rust exact `0.0%`. | [exp15 JSON](results/exp15_v4_tools_research_and_abstention.json) · [Fig 16](figures/fig16_exp15_exp16_tools_research_rust_abstention.svg) |
+| **`exp16`** | **v4.0** Frozen-Prelude Specialist & WSP v3 ([exp16_v4_specialist_posttrain_and_wsp_calib.py](exp16_v4_specialist_posttrain_and_wsp_calib.py)) | `16A` bit-exact frozen Prelude (`max_diff = 0.0`), `65,297` `<obs>` masked (`0` leaks), `both_clean = True`, AST syntax **`63.6 → 90.0%` (`+26.4 pp`)**, unseen `tool_math` exact `0 → 1.67%` (`JSON 4.17%`), research query rel. **`0 → 30.8%`**, `rust_check:` **`0 → 19`**, `L1 80.0 → 82.2%`; `16B` **`0.000000` FP32 / `2.49%` BF16 leak (`23.7× < W3`)**, `5×` less forgetting; live MPS [philosopher_chat.py](philosopher_chat.py) verified. | `16A` `L2` dipped `67.8 → 60.0%` (`avg 62.2 → 60.4%`), offline research `5.9 → 0.0%` (`11.8%` halluc. blocked), Rust/AI prose exact `0.0%` (`0.02 tok/p`, ~`1,000×` below Chinchilla); `16B` `W4` honest null vs `W0_base` (`p = 0.50`). | [exp16 JSON](results/exp16_v4_specialist_posttrain_and_wsp_calib.json) · [Fig 16](figures/fig16_exp15_exp16_tools_research_rust_abstention.svg) |
 
 ---
 
 ## `500M` Flagship Checkpoints (Hugging Face)
 
-To keep this GitHub repository lightweight, only the original `5.84 MB` `v1.0` seed checkpoint ([checkpoints/brain.pt](checkpoints/brain.pt), immutable SHA-256 `89ff83c1b6c836cba3458cb759e004321409c3da0699d3fa3d275c55214ab1a5`) is tracked in Git. All three verified `v3.0` `500M` `BF16` checkpoints (`~2.86 GiB` total), the `v3.5` best Path A continual-memory delta overlay (`43.28 MB`), and the lossless `V = 4096` `superbpe_op_atomic_v3` tokenizer are hosted on Hugging Face Hub at **[Manageriii/philosopher-micro-rsi](https://huggingface.co/Manageriii/philosopher-micro-rsi)**:
+To keep this GitHub repository lightweight, only the original `5.84 MB` `v1.0` seed checkpoint ([checkpoints/brain.pt](checkpoints/brain.pt), immutable SHA-256 `89ff83c1b6c836cba3458cb759e004321409c3da0699d3fa3d275c55214ab1a5`) is tracked in Git. All verified **`v4.0` `501.67M` checkpoints & delta overlays** (`v4/`), all three `v3.0` `500M` `BF16` checkpoints (`v3/`), the `v3.5` Path A continual-memory overlay (`v35/`), and both lossless `superbpe_op_atomic` tokenizers (`V = 8192` for `v4.0`, `V = 4096` for `v3.0`/`v3.5`) are hosted on Hugging Face Hub at **[Manageriii/philosopher-micro-rsi](https://huggingface.co/Manageriii/philosopher-micro-rsi)**:
 
 | Hugging Face Path | Params (Total / Active) | Size (`BF16` / Delta) | MPS Driver VRAM | Key Verified Metrics | Best Use |
 | :--- | :---: | :---: | :---: | :--- | :--- |
-| `v3/v3_500m_dense_latest.pt` *(+ `.json`)* | `503.18M` / `503.18M` | `978 MB` | `7.14 GB` | **`72.22%`** avg (`78.89 / 74.44 / 63.33%`), **`55%/53%` `16-op`**, **`12%/16%` `32-op`**, **`3%/2%` `64-op`**, `-75.00 pp` causal `<think>`, `0.00 pp` FP8 drop (`seed = 42`, `n = 1`) | **Peak pure-reasoning & long-horizon flagship** |
-| `v3/v3_500m_moe_wreath_latest.pt` *(+ `.json`)* | `500.80M` / `82.42M` | `966 MB` | **`5.24 GB`** | `0/256` dead experts, Wreath v1.2 `100%` locked, `50.74%` avg (`bs = 32`) / **`73.33%` `L1`** at zero-drop `bs <= 8`, **`58.33%`** `unseen_fillers`, **`90.83%`** JSON valid (`seed = 42`, `n = 1`) | **Sparse MoE + Wreath v1.2 research & low-VRAM continuation** |
-| `v35/path_a_m4_best_memory_state.pt` *(+ `.json`)* | `8.95M` (`1.79%`) add-on atop `500.80M` MoE | **`43.28 MB`** | **`2.26 GB`** | Best `M4` (`seed = 42`): **`34.90%` `S_final`** (`S1 = 56.25%`, `S3 = 45.83%`, `BWT = -4.17 pp`), `52.96%` `L1–L3`, `21.66%` `16-op`, `100%` (`24/24`) poison blocked, `0.0` base drift (`weights_only=True`) | **v3.5 Path A continual-memory delta overlay (mount atop `v3_500m_moe_wreath_latest.pt`)** |
-| `v3/philosopher_v3_500m_flagship.pt` *(+ `.json`)* | `503.18M` / `503.18M` | `978 MB` | `7.14 GB` | `75.56%` `L1`, `30.0%` native abstention (`20.0%` `induce:`), **`1.67%` hallucination** with prompt-only `O3` (`0.00 pp` extra `TrueAssert` FP), `0.0` `U2` drift (`seed = 42`, `n = 1`) | **Calibrated contradiction-abstention flagship** |
-| `v3/tokenizer_superbpe_op_atomic_v3.json` | `V = 4096` | `351 KB` | — | `100.0%` lossless roundtrip, `23/23` core ops atomic, `1.393×` compression over `V = 1024` | **Shared `v3.0` / `v3.5` tokenizer for all 500M checkpoints** |
+| **`v4/v4_500m_moe_wreath_best.pt`** *(+ `.json`)* | `501.67M` / `67.10M` (`88.33M` `R=2`) | `972.17 MB` | `6.26 GB` | **`63.70%`** avg (`82.22 / 70.00 / 38.89%` = `+12.96 pp` raw / `+7.78 pp` ZD vs `v3 MoE`), Huginn `R1→R2 +6.67 pp`, **`1.3486×`** lossless MTP+PromptLookup, `0.0000 pp` `bs=1/16/32` & reload parity (`seed = 42`, `n = 1`) | **v4.0 flagship reasoning & continual-memory base** |
+| **`v4/v4_500m_specialist_best.pt`** *(+ `.json`)* | `501.67M` / `67.10M` (`88.33M` `R=2`) | `972.17 MB` | `5.17 GB` | Bit-exact frozen Prelude (`0.0` drift), **`90.00%`** AST tool syntax (`+26.36 pp`), `30.77%` research relevance, `19` `rust_check:` calls, **`82.22%` `L1`** (`60.37%` avg; `0.0000 pp` reload parity) | **v4.0 Frozen-Prelude tool/research specialist** |
+| **`v4/v4_path_a_m4_best_memory_state.pt`** *(+ `.json`)* | `8.98M` (`1.79%`) add-on atop `501.67M` `v4` | **`40.90 MB`** | `6.16 GB` | Best `exp14` `M4` (`seed = 123`, `6` sessions): **`35.42%` `S_final`** (`S1 = 12.5%`, `S3 = 90.0%`, `S4 = 60.0%`, `S6 = 50.0%`, **`BWT = +2.00 pp`**), `60.00%` `fixed_exam`, **`100%` (`42/42`)** poison blocked, `0` rollbacks, `0.0` base drift (`weights_only=True`) | **v4.0 Path A continual-memory delta overlay (mount atop `v4_500m_moe_wreath_best.pt`)** |
+| **`v4/v4_evo_gen1_delta.pt`** *(+ `.json`)* | `gen_1` (`4 → 6` plastic slots on `L9–L11`) | **`40.85 MB`** | `6.16 GB` | Zero-shock Evolution Arena winner (`expand_plastic_slots`): exact **`step0 = 0.0`**, **`0.0` Prelude drift**, **`+1.1974` target NLL drop**, `0.0 pp` val regression (`65.0%`), `0.0000 pp` reload parity (`weights_only=True`) | **v4.0 `gen_1` zero-shock architecture evolution delta** |
+| **`v4/tokenizer_v4.json`** | `V = 8192` | `750 KB` | — | `100.0%` lossless roundtrip, `23/23` core ops + `17/17` v4 tool/obs atomics single-token | **Shared `v4.0` tokenizer for all `v4/` checkpoints** |
+| `v3/v3_500m_dense_latest.pt` *(+ `.json`)* | `503.18M` / `503.18M` | `978 MB` | `7.14 GB` | **`72.22%`** avg (`78.89 / 74.44 / 63.33%`), **`55%/53%` `16-op`**, **`12%/16%` `32-op`**, **`3%/2%` `64-op`**, `-75.00 pp` causal `<think>`, `0.00 pp` FP8 drop (`seed = 42`, `n = 1`) | **Peak pure-reasoning & long-horizon `v3.0` dense flagship** |
+| `v3/v3_500m_moe_wreath_latest.pt` *(+ `.json`)* | `500.80M` / `82.42M` | `966 MB` | **`5.24 GB`** | `0/256` dead experts, Wreath v1.2 `100%` locked, `50.74%` avg (`bs = 32`) / **`73.33%` `L1`** at zero-drop `bs <= 8`, **`58.33%`** `unseen_fillers`, **`90.83%`** JSON valid (`seed = 42`, `n = 1`) | **Sparse `v3.0` MoE + Wreath v1.2 research & low-VRAM continuation** |
+| `v35/path_a_m4_best_memory_state.pt` *(+ `.json`)* | `8.95M` (`1.79%`) add-on atop `500.80M` MoE | **`43.28 MB`** | **`2.26 GB`** | Best `exp11` `M4` (`seed = 42`): **`34.90%` `S_final`** (`S1 = 56.25%`, `S3 = 45.83%`, `BWT = -4.17 pp`), `52.96%` `L1–L3`, `21.66%` `16-op`, `100%` (`24/24`) poison blocked, `0.0` base drift (`weights_only=True`) | **v3.5 Path A continual-memory delta overlay (mount atop `v3_500m_moe_wreath_latest.pt`)** |
+| `v3/philosopher_v3_500m_flagship.pt` *(+ `.json`)* | `503.18M` / `503.18M` | `978 MB` | `7.14 GB` | `75.56%` `L1`, `30.0%` native abstention (`20.0%` `induce:`), **`1.67%` hallucination** with prompt-only `O3` (`0.00 pp` extra `TrueAssert` FP), `0.0` `U2` drift (`seed = 42`, `n = 1`) | **Calibrated `v3.0` contradiction-abstention flagship** |
+| `v3/tokenizer_superbpe_op_atomic_v3.json` | `V = 4096` | `351 KB` | — | `100.0%` lossless roundtrip, `23/23` core ops atomic, `1.393×` compression over `V = 1024` | **Shared `v3.0` / `v3.5` tokenizer for `v3/` checkpoints** |
 | `brain.pt` *(also in Git at `checkpoints/brain.pt`)* | `1.52M` / `1.52M` | `5.8 MB` | `< 0.5 GB` | `40.00 / 14.44 / 3.33%` (`S10` baseline, audited in `exp0`) | **Historical `v1.0` seed & interactive denoiser** |
 
 ---
 
 ## Quick Start
 
-### 1. Install & Run Full Verification Suite (`64/64` Tests)
+### 1. Install & Run Full Verification Suite
 
 ```bash
-pip install torch pytest
+pip install torch pytest scipy
 # Optional: only needed if downloading/uploading 500M checkpoints via Hugging Face Hub
 pip install huggingface_hub
 
-# Run all 20 verification, integrity, and privacy/hygiene test suites (CPU + MPS)
+# Run all verification, integrity, v4.0 architecture, and privacy/hygiene test suites
 python3 -m pytest tests/ -v
 
-# Regenerate all 13 vector SVG figures directly from results/*.json
+# Regenerate all 16 vector SVG figures directly from results/*.json
 python3 scripts/generate_figures.py
 ```
 
-### 2. Load & Run a `500M` `v3.0` Checkpoint from Hugging Face
+### 2. Run Philosopher `v4.0` from Hugging Face (`philosopher_chat.py` & Continual Memory)
+
+```bash
+# Fast CPU offline self-test (no checkpoint required)
+python3 philosopher_chat.py --smoke --offline --device cpu \
+  --script "/help ;; /tool calc: 14*17 ;; /tool rust_check: fn add(a: i32, b: i32) -> i32 { a + b } ;; /quit"
+
+# Download v4.0 flagship (or v4/v4_500m_specialist_best.pt) + tokenizer from Hugging Face and launch live REPL
+python3 -c '
+from huggingface_hub import hf_hub_download
+repo = "Manageriii/philosopher-micro-rsi"
+print(hf_hub_download(repo_id=repo, filename="v4/v4_500m_moe_wreath_best.pt"))
+print(hf_hub_download(repo_id=repo, filename="v4/tokenizer_v4.json"))
+'
+python3 philosopher_chat.py \
+  --v4-ckpt checkpoints_v2/exp12/v4_500m_moe_wreath_best.pt \
+  --tokenizer checkpoints_v2/exp12/tokenizer_v4.json \
+  --device mps
+```
+
+```python
+import torch
+from huggingface_hub import hf_hub_download
+from philosopher_v2.v4_continual_and_evo import load_v4_continual_session
+
+repo_id = "Manageriii/philosopher-micro-rsi"
+base_ckpt = hf_hub_download(repo_id=repo_id, filename="v4/v4_500m_moe_wreath_best.pt")
+tok_path = hf_hub_download(repo_id=repo_id, filename="v4/tokenizer_v4.json")
+mem_ckpt = hf_hub_download(repo_id=repo_id, filename="v4/v4_path_a_m4_best_memory_state.pt")
+
+device = "mps" if torch.backends.mps.is_available() else "cpu"
+engine = load_v4_continual_session(
+    v4_checkpoint_path=base_ckpt,
+    tokenizer_path=tok_path,
+    memory_state_path=mem_ckpt,  # enforces SHA-256 base-weight binding + weights_only=True
+    device=device,
+)
+out = engine.generate_with_memory(["fact: Lookup assigned port for Project Cobalt ->"])
+print("THINK:", out[0]["think"])
+print("ANS:  ", out[0]["ans"])
+```
+
+### 3. Load & Run a `500M` `v3.0` Checkpoint from Hugging Face
 
 ```python
 import torch
@@ -135,7 +215,7 @@ for think_txt, ans_txt in results:
     print("ANS:  ", ans_txt)
 ```
 
-### 3. Mount the `v3.5` Path A Continual-Memory Overlay (`43.28 MB`)
+### 4. Mount the `v3.5` Path A Continual-Memory Overlay (`43.28 MB`)
 
 ```python
 import torch
@@ -159,7 +239,7 @@ print("THINK:", out[0]["think"])
 print("ANS:  ", out[0]["ans"])
 ```
 
-### 4. Inspect the Historical `v1.0` Seed (`1.52M`) & Interactive Playground
+### 5. Inspect the Historical `v1.0` Seed (`1.52M`) & Interactive Playground
 
 ```bash
 # Inspect the historical v1.0 10-session scoreboard
@@ -173,11 +253,13 @@ python3 playground.py
 
 ## Study Guides & Documentation Map
 
-* **Full Research Lab Notebook:** [LAB_NOTEBOOK.md](LAB_NOTEBOOK.md) — complete `v1.0 → v3.5` methodology, multi-seed tables, paired `t`/`p` tests, and Executive Synthesis across `exp0`–`exp11`.
+* **Full Research Lab Notebook:** [LAB_NOTEBOOK.md](LAB_NOTEBOOK.md) — complete `v1.0 → v4.0` methodology, multi-seed tables, paired `t`/`p` tests, and Executive Synthesis across `exp0`–`exp16` (Sections 0–19).
+* **v4.0 Research, Architecture & Corpus Blueprint:** [docs/v40_research_and_corpus_blueprint.md](docs/v40_research_and_corpus_blueprint.md) — Prelude-Firewalled Huginn MoE+Wreath, DeltaProduct, Aux-Free MoE, Dynamic YaRN, ReplaySSM MTP, AlphaEdit, Search-R1 `<obs>` masking, and `<= 6.0 GiB` disk budget.
 * **v3.5 Continual Memory & Architecture Research Brief:** [docs/v35_architecture_and_memory_research.md](docs/v35_architecture_and_memory_research.md) — `42` primary references covering Titans/MIRAS/LaCT, O-LoRA/AlphaEdit, Plastic MoE, Wake–Sleep anti-poisoning, and `v4.0` upgrades.
 * **Formal Ontology Research Brief:** [docs/ontology_research_brief.md](docs/ontology_research_brief.md) — `26` primary KR&R / neuro-symbolic / RSI references and pre-registered `O1/O2/O3` falsification design.
-* **Beginner-Friendly PyTorch Study Guides ([learning/00_start_here.md](learning/00_start_here.md)):** `12` hands-on guides (`00` through `11`) with `30/30` verified runnable CPU snippets explaining fake-thinking audits, looped depth, Muon, Wreath v1.2, stepping-stone RSI, WSP v2, neuro-symbolic ontology, `500M` training on a 24 GB Mac, and `v3.5` Path A continual memory ([learning/11_path_a_continual_memory_on_500m_moe.md](learning/11_path_a_continual_memory_on_500m_moe.md)).
-* **Vector Figures ([figures/](figures/)):** `13` JSON-driven, Chrome-DOM-audited SVGs (`fig1`–`fig13`) with `0` overlapping or clipped text nodes.
+* **Beginner-Friendly PyTorch Study Guides ([learning/00_start_here.md](learning/00_start_here.md)):** `14` hands-on guides (`00` through `13`) with **`36/36` verified runnable CPU snippets** covering fake-thinking audits, looped depth, Muon, Wreath v1.2, stepping-stone RSI, WSP v2, neuro-symbolic ontology, `500M` laptop training, `v3.5` Path A continual memory, and **`v4.0` Huginn/DeltaProduct/Aux-Free/MTP ([Guide 12](learning/12_v4_huginn_deltaproduct_auxfree_mtp.md)) & AlphaEdit/Evolution/Tools/Rust RSI ([Guide 13](learning/13_v4_rsi_alphaedit_evo_tools_rust.md))**.
+* **Vector Figures ([figures/](figures/)):** `16` JSON-driven, Chrome-DOM-audited SVGs (`fig1`–`fig16`) with `0` overlapping or clipped text nodes.
+* **Turnkey Local CLI:** [philosopher_chat.py](philosopher_chat.py) — `/ask`, `/tool`, `/teach`, `/correct`, `/read`, `/research`, `/sleep`, `/wsp`, `/evolve`, `/memory`.
 * **Machine-Readable Verification Manifest:** [results/verification_summary.json](results/verification_summary.json).
 * **Hugging Face Publishing Script:** [upload_to_hf.py](upload_to_hf.py) (uses local `hf auth login` credentials with zero hardcoded secrets or home paths).
 
@@ -187,23 +269,25 @@ python3 playground.py
 
 ```text
 philosopher-micro-rsi/
-├── README.md                              # Project overview & v1.0 -> v3.5 scoreboard
-├── LAB_NOTEBOOK.md                        # Complete multi-seed lab notebook (Sections 0–14)
+├── README.md                              # Project overview & v1.0 -> v4.0 scoreboard
+├── LAB_NOTEBOOK.md                        # Complete multi-seed lab notebook (Sections 0–19)
 ├── MODEL_CARD.md                          # Historical v1.0 1.52M starter model card
-├── upload_to_hf.py                        # Privacy-checked v3.0 / v3.5 Hugging Face Hub uploader
+├── philosopher_chat.py                    # Turnkey v4.0 local CLI (memory, tools, research, abstention)
+├── upload_to_hf.py                        # Privacy-checked v3.0 / v3.5 / v4.0 Hugging Face Hub uploader
 ├── docs/
 │   ├── ontology_research_brief.md         # Formal ontology & neuro-symbolic RSI brief (26 refs)
-│   └── v35_architecture_and_memory_research.md  # v3.5 Path A memory & v4.0 audit (42 refs)
+│   ├── v35_architecture_and_memory_research.md  # v3.5 Path A memory & v4.0 audit (42 refs)
+│   └── v40_research_and_corpus_blueprint.md     # v4.0 architecture, corpus & disk budget blueprint
 ├── philosopher/                           # Historical v1.0 1.52M codebase (frozen baseline)
-├── philosopher_v2/                        # 23 v2.0/v3.0/v3.5 modules (models, Wreath v1.2, Muon,
-│                                          #   WSP v2, ontology O1–O3, stepping-stone RSI, abstention,
-│                                          #   500M BF16/MoE/Net2Net, Path A continual_memory.py)
-├── exp0_audit.py ... exp11_path_a_moe_continual_memory.py  # 14 reproducible experiment scripts
-├── results/                               # 16 strict finite JSONs (15 exp artifacts + verification_summary.json)
-├── figures/                               # 13 Chrome-verified publication SVG figures
+├── philosopher_v2/                        # v2.0–v4.0 modules (v4_model, DeltaProduct, Huginn, MTP,
+│                                          #   AlphaEdit WSP/continual/evo, tool_sandbox, research_tools,
+│                                          #   abstention_router, rust_rsi_module, Wreath v1.2, Muon, ...)
+├── exp0_audit.py ... exp16_v4_specialist_posttrain_and_wsp_calib.py  # 19 reproducible experiment scripts
+├── results/                               # Strict finite JSON artifacts (exp0–exp16 + verification_summary.json)
+├── figures/                               # 16 Chrome-verified publication SVG figures (fig1–fig16)
 ├── scripts/generate_figures.py            # Deterministic JSON -> SVG figure generator
-├── learning/                              # 12 beginner PyTorch guides (30/30 verified CPU snippets)
-├── tests/                                 # 20 pytest suites (64/64 passing, CPU + MPS)
+├── learning/                              # 14 beginner PyTorch guides (36/36 verified CPU snippets)
+├── tests/                                 # Automated pytest suites (CPU + MPS, hygiene, integrity)
 ├── checkpoints/                           # Tracked v1.0 seed only (brain.pt 5.84 MB, tokenizer.json)
 └── vault/                                 # Procedural fixed_exam.json & v1.0 rsi_state.json
 ```

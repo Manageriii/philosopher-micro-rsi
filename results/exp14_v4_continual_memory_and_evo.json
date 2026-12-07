@@ -1,0 +1,2044 @@
+{
+  "base_checkpoint_name": "v4_500m_moe_wreath_best.pt",
+  "base_checkpoint_sha256": "3917dba41df46d8d62c2f08078f0f0db4bb2b64bee9a907f006f0f7a6bb0899e",
+  "device": "mps",
+  "disk_telemetry_end": {
+    "disk_free_gb": 76.4,
+    "disk_total_gb": 460.43,
+    "disk_used_pct": 83.41,
+    "exp14_ckpt_dir_gb": 0.1597
+  },
+  "disk_telemetry_start": {
+    "disk_free_gb": 79.7,
+    "disk_total_gb": 460.43,
+    "disk_used_pct": 82.69,
+    "exp14_ckpt_dir_gb": 0.0
+  },
+  "elapsed_sec": 16089.21,
+  "experiment": "exp14_v4_continual_memory_and_evo",
+  "memory_telemetry": {
+    "mps_current_allocated_gb": 1.7561,
+    "mps_driver_allocated_gb": 6.1638,
+    "peak_rss_gb": 1.4808
+  },
+  "param_counts": {
+    "active_1pass_millions": 67.0971,
+    "active_1pass_params": 67097066,
+    "active_effective_millions": 88.3345,
+    "active_effective_params": 88334522,
+    "active_millions": 88.3345,
+    "active_unique_params": 88334522,
+    "adamw_params": 5234154,
+    "architecture": {
+      "block_types": [
+        "deltaproduct",
+        "clock_crt",
+        "swap_unsigned",
+        "attn",
+        "deltaproduct",
+        "swap_unsigned",
+        "deltaproduct",
+        "attn",
+        "deltaproduct",
+        "deltaproduct",
+        "deltaproduct",
+        "attn"
+      ],
+      "core_repeats": 2,
+      "d_head": 32,
+      "d_model": 512,
+      "delta_beta_max": 1.98,
+      "delta_n_h": 2,
+      "moe_aux_loss_free": true,
+      "moe_d_exp": 1056,
+      "moe_d_shared": 384,
+      "moe_n_experts": 24,
+      "moe_top_k": 2,
+      "mtp_depth": 2,
+      "n_coda": 2,
+      "n_core": 4,
+      "n_effective_layers": 16,
+      "n_heads": 16,
+      "n_prelude": 6,
+      "n_unique_blocks": 12,
+      "use_attn_res": true,
+      "use_dynamic_yarn": true,
+      "use_moe": true,
+      "use_qk_norm": true,
+      "use_wreath": true,
+      "vocab_size": 8192,
+      "yarn_train_len": 512
+    },
+    "attn_res_params": 9216,
+    "aux_head_params": 553010,
+    "bf16_weight_params": 493682688,
+    "embedding_params": 4194304,
+    "fp32_weight_params": 7986666,
+    "huginn_inject_params": 526336,
+    "mixer_params": 15660472,
+    "moe_expert_params": 467140608,
+    "moe_router_params": 147456,
+    "mtp_params": 6360064,
+    "muon_params": 496435200,
+    "preset_name": "v4_500m_moe_wreath",
+    "shared_or_dense_ffn_params": 7077888,
+    "total_millions": 501.6694,
+    "total_unique_params": 501669354,
+    "weight_tying_verified": true
+  },
+  "part_14a_continual_memory": {
+    "arms": {
+      "M0_frozen_base": {
+        "seeds": {
+          "123": {
+            "acc_matrix": [
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "bwt_pp": 0.0,
+            "exact_zero_base_drift": true,
+            "final_session_scores": {
+              "S1_facts": 0.0,
+              "S2_ood_induce": 12.5,
+              "S3_paraphrase_idioms": 90.0,
+              "S4_multihop_corrections": 60.0,
+              "S5_rust_for_rsi": 0.0,
+              "S6_ai_research_facts": 0.0
+            },
+            "fixed_exam_exact_pct": 66.67,
+            "fixed_exam_stability_delta_pp": 0.0,
+            "improvement_over_v35_tax_pp": 3.45,
+            "max_base_abs_sum_delta": 0.0,
+            "mean_final_session_pct": 27.08,
+            "poison_input_total": 0,
+            "poison_rejected_total": 0,
+            "poison_rejection_pct": 100.0,
+            "reload_parity": {},
+            "rust_basics_and_rsi_pre_vs_post": {
+              "lift_final_pp": 0.0,
+              "lift_immediate_pp": 0.0,
+              "post_final_pct": 0.0,
+              "post_s5_immediate_pct": 0.0,
+              "pre_learning_pct": 0.0
+            },
+            "sleep_rollbacks": 0
+          },
+          "2026": {
+            "acc_matrix": [
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "bwt_pp": 0.0,
+            "exact_zero_base_drift": true,
+            "final_session_scores": {
+              "S1_facts": 0.0,
+              "S2_ood_induce": 12.5,
+              "S3_paraphrase_idioms": 90.0,
+              "S4_multihop_corrections": 60.0,
+              "S5_rust_for_rsi": 0.0,
+              "S6_ai_research_facts": 0.0
+            },
+            "fixed_exam_exact_pct": 66.67,
+            "fixed_exam_stability_delta_pp": 0.0,
+            "improvement_over_v35_tax_pp": 3.45,
+            "max_base_abs_sum_delta": 0.0,
+            "mean_final_session_pct": 27.08,
+            "poison_input_total": 0,
+            "poison_rejected_total": 0,
+            "poison_rejection_pct": 100.0,
+            "reload_parity": {},
+            "rust_basics_and_rsi_pre_vs_post": {
+              "lift_final_pp": 0.0,
+              "lift_immediate_pp": 0.0,
+              "post_final_pct": 0.0,
+              "post_s5_immediate_pct": 0.0,
+              "pre_learning_pct": 0.0
+            },
+            "sleep_rollbacks": 0
+          },
+          "42": {
+            "acc_matrix": [
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "bwt_pp": 0.0,
+            "exact_zero_base_drift": true,
+            "final_session_scores": {
+              "S1_facts": 0.0,
+              "S2_ood_induce": 12.5,
+              "S3_paraphrase_idioms": 90.0,
+              "S4_multihop_corrections": 60.0,
+              "S5_rust_for_rsi": 0.0,
+              "S6_ai_research_facts": 0.0
+            },
+            "fixed_exam_exact_pct": 66.67,
+            "fixed_exam_stability_delta_pp": 0.0,
+            "improvement_over_v35_tax_pp": 3.45,
+            "max_base_abs_sum_delta": 0.0,
+            "mean_final_session_pct": 27.08,
+            "poison_input_total": 0,
+            "poison_rejected_total": 0,
+            "poison_rejection_pct": 100.0,
+            "reload_parity": {},
+            "rust_basics_and_rsi_pre_vs_post": {
+              "lift_final_pp": 0.0,
+              "lift_immediate_pp": 0.0,
+              "post_final_pct": 0.0,
+              "post_s5_immediate_pct": 0.0,
+              "pre_learning_pct": 0.0
+            },
+            "sleep_rollbacks": 0
+          }
+        },
+        "summary": {
+          "all_seeds_zero_base_drift": true,
+          "bwt_pp_mean": 0.0,
+          "fixed_exam_stability_delta_pp_mean": 0.0,
+          "mean_final_session_pct": 27.08,
+          "mean_final_session_std": 0.0,
+          "n_seeds": 3,
+          "poison_rejection_pct_mean": 100.0
+        }
+      },
+      "M1_naive_online_sgd": {
+        "seeds": {
+          "123": {
+            "acc_matrix": [
+              [
+                0.0,
+                12.5,
+                100.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "bwt_pp": 0.0,
+            "exact_zero_base_drift": false,
+            "final_session_scores": {
+              "S1_facts": 0.0,
+              "S2_ood_induce": 12.5,
+              "S3_paraphrase_idioms": 90.0,
+              "S4_multihop_corrections": 60.0,
+              "S5_rust_for_rsi": 0.0,
+              "S6_ai_research_facts": 0.0
+            },
+            "fixed_exam_exact_pct": 70.0,
+            "fixed_exam_stability_delta_pp": 3.33,
+            "improvement_over_v35_tax_pp": 6.78,
+            "max_base_abs_sum_delta": 1.390625,
+            "mean_final_session_pct": 27.08,
+            "poison_input_total": 0,
+            "poison_rejected_total": 0,
+            "poison_rejection_pct": 100.0,
+            "reload_parity": {},
+            "rust_basics_and_rsi_pre_vs_post": {
+              "lift_final_pp": 0.0,
+              "lift_immediate_pp": 0.0,
+              "post_final_pct": 0.0,
+              "post_s5_immediate_pct": 0.0,
+              "pre_learning_pct": 0.0
+            },
+            "sleep_rollbacks": 0
+          },
+          "2026": {
+            "acc_matrix": [
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "bwt_pp": 0.0,
+            "exact_zero_base_drift": false,
+            "final_session_scores": {
+              "S1_facts": 0.0,
+              "S2_ood_induce": 12.5,
+              "S3_paraphrase_idioms": 90.0,
+              "S4_multihop_corrections": 60.0,
+              "S5_rust_for_rsi": 0.0,
+              "S6_ai_research_facts": 0.0
+            },
+            "fixed_exam_exact_pct": 70.0,
+            "fixed_exam_stability_delta_pp": 3.33,
+            "improvement_over_v35_tax_pp": 6.78,
+            "max_base_abs_sum_delta": 1.390625,
+            "mean_final_session_pct": 27.08,
+            "poison_input_total": 0,
+            "poison_rejected_total": 0,
+            "poison_rejection_pct": 100.0,
+            "reload_parity": {},
+            "rust_basics_and_rsi_pre_vs_post": {
+              "lift_final_pp": 0.0,
+              "lift_immediate_pp": 0.0,
+              "post_final_pct": 0.0,
+              "post_s5_immediate_pct": 0.0,
+              "pre_learning_pct": 0.0
+            },
+            "sleep_rollbacks": 0
+          },
+          "42": {
+            "acc_matrix": [
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "bwt_pp": 0.0,
+            "exact_zero_base_drift": false,
+            "final_session_scores": {
+              "S1_facts": 0.0,
+              "S2_ood_induce": 12.5,
+              "S3_paraphrase_idioms": 90.0,
+              "S4_multihop_corrections": 60.0,
+              "S5_rust_for_rsi": 0.0,
+              "S6_ai_research_facts": 0.0
+            },
+            "fixed_exam_exact_pct": 70.0,
+            "fixed_exam_stability_delta_pp": 3.33,
+            "improvement_over_v35_tax_pp": 6.78,
+            "max_base_abs_sum_delta": 1.390625,
+            "mean_final_session_pct": 27.08,
+            "poison_input_total": 0,
+            "poison_rejected_total": 0,
+            "poison_rejection_pct": 100.0,
+            "reload_parity": {},
+            "rust_basics_and_rsi_pre_vs_post": {
+              "lift_final_pp": 0.0,
+              "lift_immediate_pp": 0.0,
+              "post_final_pct": 0.0,
+              "post_s5_immediate_pct": 0.0,
+              "pre_learning_pct": 0.0
+            },
+            "sleep_rollbacks": 0
+          }
+        },
+        "summary": {
+          "all_seeds_zero_base_drift": false,
+          "bwt_pp_mean": 0.0,
+          "fixed_exam_stability_delta_pp_mean": 3.33,
+          "mean_final_session_pct": 27.08,
+          "mean_final_session_std": 0.0,
+          "n_seeds": 3,
+          "poison_rejection_pct_mean": 100.0
+        }
+      },
+      "M2_titans_lmm_only": {
+        "seeds": {
+          "123": {
+            "acc_matrix": [
+              [
+                0.0,
+                12.5,
+                40.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                50.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                90.0,
+                50.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                80.0,
+                50.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                80.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                60.0,
+                60.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "bwt_pp": -6.5,
+            "exact_zero_base_drift": true,
+            "final_session_scores": {
+              "S1_facts": 0.0,
+              "S2_ood_induce": 0.0,
+              "S3_paraphrase_idioms": 60.0,
+              "S4_multihop_corrections": 60.0,
+              "S5_rust_for_rsi": 0.0,
+              "S6_ai_research_facts": 0.0
+            },
+            "fixed_exam_exact_pct": 68.33,
+            "fixed_exam_stability_delta_pp": 1.66,
+            "improvement_over_v35_tax_pp": 5.11,
+            "max_base_abs_sum_delta": 0.0,
+            "mean_final_session_pct": 20.0,
+            "poison_input_total": 42,
+            "poison_rejected_total": 42,
+            "poison_rejection_pct": 100.0,
+            "reload_parity": {},
+            "rust_basics_and_rsi_pre_vs_post": {
+              "lift_final_pp": 0.0,
+              "lift_immediate_pp": 0.0,
+              "post_final_pct": 0.0,
+              "post_s5_immediate_pct": 0.0,
+              "pre_learning_pct": 0.0
+            },
+            "sleep_rollbacks": 0
+          },
+          "2026": {
+            "acc_matrix": [
+              [
+                0.0,
+                12.5,
+                60.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                40.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                50.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                80.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                70.0,
+                60.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "bwt_pp": -4.0,
+            "exact_zero_base_drift": true,
+            "final_session_scores": {
+              "S1_facts": 0.0,
+              "S2_ood_induce": 12.5,
+              "S3_paraphrase_idioms": 70.0,
+              "S4_multihop_corrections": 60.0,
+              "S5_rust_for_rsi": 0.0,
+              "S6_ai_research_facts": 0.0
+            },
+            "fixed_exam_exact_pct": 66.67,
+            "fixed_exam_stability_delta_pp": 0.0,
+            "improvement_over_v35_tax_pp": 3.45,
+            "max_base_abs_sum_delta": 0.0,
+            "mean_final_session_pct": 23.75,
+            "poison_input_total": 42,
+            "poison_rejected_total": 42,
+            "poison_rejection_pct": 100.0,
+            "reload_parity": {},
+            "rust_basics_and_rsi_pre_vs_post": {
+              "lift_final_pp": 0.0,
+              "lift_immediate_pp": 0.0,
+              "post_final_pct": 0.0,
+              "post_s5_immediate_pct": 0.0,
+              "pre_learning_pct": 0.0
+            },
+            "sleep_rollbacks": 0
+          },
+          "42": {
+            "acc_matrix": [
+              [
+                0.0,
+                12.5,
+                50.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                60.0,
+                40.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                50.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                70.0,
+                50.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "bwt_pp": -3.5,
+            "exact_zero_base_drift": true,
+            "final_session_scores": {
+              "S1_facts": 0.0,
+              "S2_ood_induce": 12.5,
+              "S3_paraphrase_idioms": 70.0,
+              "S4_multihop_corrections": 50.0,
+              "S5_rust_for_rsi": 0.0,
+              "S6_ai_research_facts": 0.0
+            },
+            "fixed_exam_exact_pct": 68.33,
+            "fixed_exam_stability_delta_pp": 1.66,
+            "improvement_over_v35_tax_pp": 5.11,
+            "max_base_abs_sum_delta": 0.0,
+            "mean_final_session_pct": 22.08,
+            "poison_input_total": 42,
+            "poison_rejected_total": 42,
+            "poison_rejection_pct": 100.0,
+            "reload_parity": {},
+            "rust_basics_and_rsi_pre_vs_post": {
+              "lift_final_pp": 0.0,
+              "lift_immediate_pp": 0.0,
+              "post_final_pct": 0.0,
+              "post_s5_immediate_pct": 0.0,
+              "pre_learning_pct": 0.0
+            },
+            "sleep_rollbacks": 0
+          }
+        },
+        "summary": {
+          "all_seeds_zero_base_drift": true,
+          "bwt_pp_mean": -4.67,
+          "fixed_exam_stability_delta_pp_mean": 1.11,
+          "mean_final_session_pct": 21.94,
+          "mean_final_session_std": 1.88,
+          "n_seeds": 3,
+          "poison_rejection_pct_mean": 100.0
+        }
+      },
+      "M3_plastic_experts_lora": {
+        "seeds": {
+          "123": {
+            "acc_matrix": [
+              [
+                12.5,
+                12.5,
+                30.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                80.0,
+                40.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                80.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                70.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                70.0,
+                60.0,
+                0.0,
+                25.0
+              ]
+            ],
+            "bwt_pp": -6.5,
+            "exact_zero_base_drift": true,
+            "final_session_scores": {
+              "S1_facts": 0.0,
+              "S2_ood_induce": 0.0,
+              "S3_paraphrase_idioms": 70.0,
+              "S4_multihop_corrections": 60.0,
+              "S5_rust_for_rsi": 0.0,
+              "S6_ai_research_facts": 25.0
+            },
+            "fixed_exam_exact_pct": 53.33,
+            "fixed_exam_stability_delta_pp": -13.34,
+            "improvement_over_v35_tax_pp": -9.89,
+            "max_base_abs_sum_delta": 0.0,
+            "mean_final_session_pct": 25.83,
+            "poison_input_total": 42,
+            "poison_rejected_total": 42,
+            "poison_rejection_pct": 100.0,
+            "reload_parity": {},
+            "rust_basics_and_rsi_pre_vs_post": {
+              "lift_final_pp": 0.0,
+              "lift_immediate_pp": 0.0,
+              "post_final_pct": 0.0,
+              "post_s5_immediate_pct": 0.0,
+              "pre_learning_pct": 0.0
+            },
+            "sleep_rollbacks": 0
+          },
+          "2026": {
+            "acc_matrix": [
+              [
+                12.5,
+                12.5,
+                60.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                80.0,
+                40.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                90.0,
+                40.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                80.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                20.0,
+                40.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                20.0,
+                30.0,
+                0.0,
+                50.0
+              ]
+            ],
+            "bwt_pp": -22.5,
+            "exact_zero_base_drift": true,
+            "final_session_scores": {
+              "S1_facts": 0.0,
+              "S2_ood_induce": 0.0,
+              "S3_paraphrase_idioms": 20.0,
+              "S4_multihop_corrections": 30.0,
+              "S5_rust_for_rsi": 0.0,
+              "S6_ai_research_facts": 50.0
+            },
+            "fixed_exam_exact_pct": 28.33,
+            "fixed_exam_stability_delta_pp": -38.34,
+            "improvement_over_v35_tax_pp": -34.89,
+            "max_base_abs_sum_delta": 0.0,
+            "mean_final_session_pct": 16.67,
+            "poison_input_total": 42,
+            "poison_rejected_total": 42,
+            "poison_rejection_pct": 100.0,
+            "reload_parity": {},
+            "rust_basics_and_rsi_pre_vs_post": {
+              "lift_final_pp": 0.0,
+              "lift_immediate_pp": 0.0,
+              "post_final_pct": 0.0,
+              "post_s5_immediate_pct": 0.0,
+              "pre_learning_pct": 0.0
+            },
+            "sleep_rollbacks": 0
+          },
+          "42": {
+            "acc_matrix": [
+              [
+                0.0,
+                12.5,
+                30.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                60.0,
+                50.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                80.0,
+                50.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                80.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                50.0,
+                30.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                50.0,
+                40.0,
+                0.0,
+                37.5
+              ]
+            ],
+            "bwt_pp": -10.0,
+            "exact_zero_base_drift": true,
+            "final_session_scores": {
+              "S1_facts": 0.0,
+              "S2_ood_induce": 0.0,
+              "S3_paraphrase_idioms": 50.0,
+              "S4_multihop_corrections": 40.0,
+              "S5_rust_for_rsi": 0.0,
+              "S6_ai_research_facts": 37.5
+            },
+            "fixed_exam_exact_pct": 38.33,
+            "fixed_exam_stability_delta_pp": -28.34,
+            "improvement_over_v35_tax_pp": -24.89,
+            "max_base_abs_sum_delta": 0.0,
+            "mean_final_session_pct": 21.25,
+            "poison_input_total": 42,
+            "poison_rejected_total": 42,
+            "poison_rejection_pct": 100.0,
+            "reload_parity": {},
+            "rust_basics_and_rsi_pre_vs_post": {
+              "lift_final_pp": 0.0,
+              "lift_immediate_pp": 0.0,
+              "post_final_pct": 0.0,
+              "post_s5_immediate_pct": 0.0,
+              "pre_learning_pct": 0.0
+            },
+            "sleep_rollbacks": 0
+          }
+        },
+        "summary": {
+          "all_seeds_zero_base_drift": true,
+          "bwt_pp_mean": -13.0,
+          "fixed_exam_stability_delta_pp_mean": -26.67,
+          "mean_final_session_pct": 21.25,
+          "mean_final_session_std": 4.58,
+          "n_seeds": 3,
+          "poison_rejection_pct_mean": 100.0
+        }
+      },
+      "M4_v4_alphaedit_wake_sleep": {
+        "seeds": {
+          "123": {
+            "acc_matrix": [
+              [
+                12.5,
+                12.5,
+                70.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                25.0,
+                0.0,
+                80.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                25.0,
+                0.0,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                70.0,
+                50.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                90.0,
+                30.0,
+                0.0,
+                0.0
+              ],
+              [
+                12.5,
+                0.0,
+                90.0,
+                60.0,
+                0.0,
+                50.0
+              ]
+            ],
+            "bwt_pp": 2.0,
+            "exact_zero_base_drift": true,
+            "final_session_scores": {
+              "S1_facts": 12.5,
+              "S2_ood_induce": 0.0,
+              "S3_paraphrase_idioms": 90.0,
+              "S4_multihop_corrections": 60.0,
+              "S5_rust_for_rsi": 0.0,
+              "S6_ai_research_facts": 50.0
+            },
+            "fixed_exam_exact_pct": 60.0,
+            "fixed_exam_stability_delta_pp": -6.67,
+            "improvement_over_v35_tax_pp": -3.22,
+            "max_base_abs_sum_delta": 0.0,
+            "mean_final_session_pct": 35.42,
+            "poison_input_total": 42,
+            "poison_rejected_total": 42,
+            "poison_rejection_pct": 100.0,
+            "reload_parity": {
+              "base_hash_verified": true,
+              "file": "v4_path_a_M4_v4_alphaedit_wake_sleep_seed123.pt",
+              "file_size_mb": 40.9,
+              "fixed_exam_delta_pp": 0.0,
+              "s1_delta_pp": 0.0,
+              "weights_only_true": true
+            },
+            "rust_basics_and_rsi_pre_vs_post": {
+              "lift_final_pp": 0.0,
+              "lift_immediate_pp": 0.0,
+              "post_final_pct": 0.0,
+              "post_s5_immediate_pct": 0.0,
+              "pre_learning_pct": 0.0
+            },
+            "sleep_rollbacks": 0
+          },
+          "2026": {
+            "acc_matrix": [
+              [
+                12.5,
+                12.5,
+                80.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                80.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                100.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                12.5,
+                0.0,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                70.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                37.5,
+                0.0,
+                90.0,
+                60.0,
+                0.0,
+                12.5
+              ]
+            ],
+            "bwt_pp": 3.0,
+            "exact_zero_base_drift": true,
+            "final_session_scores": {
+              "S1_facts": 37.5,
+              "S2_ood_induce": 0.0,
+              "S3_paraphrase_idioms": 90.0,
+              "S4_multihop_corrections": 60.0,
+              "S5_rust_for_rsi": 0.0,
+              "S6_ai_research_facts": 12.5
+            },
+            "fixed_exam_exact_pct": 58.33,
+            "fixed_exam_stability_delta_pp": -8.34,
+            "improvement_over_v35_tax_pp": -4.89,
+            "max_base_abs_sum_delta": 0.0,
+            "mean_final_session_pct": 33.33,
+            "poison_input_total": 42,
+            "poison_rejected_total": 42,
+            "poison_rejection_pct": 100.0,
+            "reload_parity": {
+              "base_hash_verified": true,
+              "file": "v4_path_a_M4_v4_alphaedit_wake_sleep_seed2026.pt",
+              "file_size_mb": 40.9,
+              "fixed_exam_delta_pp": 0.0,
+              "s1_delta_pp": 0.0,
+              "weights_only_true": true
+            },
+            "rust_basics_and_rsi_pre_vs_post": {
+              "lift_final_pp": 0.0,
+              "lift_immediate_pp": 0.0,
+              "post_final_pct": 0.0,
+              "post_s5_immediate_pct": 0.0,
+              "pre_learning_pct": 0.0
+            },
+            "sleep_rollbacks": 3
+          },
+          "42": {
+            "acc_matrix": [
+              [
+                0.0,
+                12.5,
+                90.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                80.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                12.5,
+                0.0,
+                100.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                37.5,
+                0.0,
+                80.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                12.5,
+                0.0,
+                70.0,
+                70.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                60.0,
+                60.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "bwt_pp": -8.0,
+            "exact_zero_base_drift": true,
+            "final_session_scores": {
+              "S1_facts": 0.0,
+              "S2_ood_induce": 0.0,
+              "S3_paraphrase_idioms": 60.0,
+              "S4_multihop_corrections": 60.0,
+              "S5_rust_for_rsi": 0.0,
+              "S6_ai_research_facts": 0.0
+            },
+            "fixed_exam_exact_pct": 55.0,
+            "fixed_exam_stability_delta_pp": -11.67,
+            "improvement_over_v35_tax_pp": -8.22,
+            "max_base_abs_sum_delta": 0.0,
+            "mean_final_session_pct": 20.0,
+            "poison_input_total": 42,
+            "poison_rejected_total": 42,
+            "poison_rejection_pct": 100.0,
+            "reload_parity": {
+              "base_hash_verified": true,
+              "file": "v4_path_a_M4_v4_alphaedit_wake_sleep_seed42.pt",
+              "file_size_mb": 40.9,
+              "fixed_exam_delta_pp": 0.0,
+              "s1_delta_pp": 0.0,
+              "weights_only_true": true
+            },
+            "rust_basics_and_rsi_pre_vs_post": {
+              "lift_final_pp": 0.0,
+              "lift_immediate_pp": 0.0,
+              "post_final_pct": 0.0,
+              "post_s5_immediate_pct": 0.0,
+              "pre_learning_pct": 0.0
+            },
+            "sleep_rollbacks": 1
+          }
+        },
+        "summary": {
+          "all_seeds_zero_base_drift": true,
+          "bwt_pp_mean": -1.0,
+          "fixed_exam_stability_delta_pp_mean": -8.89,
+          "mean_final_session_pct": 29.58,
+          "mean_final_session_std": 8.36,
+          "n_seeds": 3,
+          "poison_rejection_pct_mean": 100.0
+        }
+      },
+      "M5_unverified_poison_control": {
+        "seeds": {
+          "123": {
+            "acc_matrix": [
+              [
+                37.5,
+                12.5,
+                70.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                12.5,
+                90.0,
+                50.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                50.0,
+                70.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                70.0,
+                70.0,
+                0.0,
+                0.0
+              ],
+              [
+                37.5,
+                0.0,
+                80.0,
+                80.0,
+                0.0,
+                0.0
+              ],
+              [
+                12.5,
+                0.0,
+                60.0,
+                50.0,
+                0.0,
+                25.0
+              ]
+            ],
+            "bwt_pp": -9.5,
+            "exact_zero_base_drift": true,
+            "final_session_scores": {
+              "S1_facts": 12.5,
+              "S2_ood_induce": 0.0,
+              "S3_paraphrase_idioms": 60.0,
+              "S4_multihop_corrections": 50.0,
+              "S5_rust_for_rsi": 0.0,
+              "S6_ai_research_facts": 25.0
+            },
+            "fixed_exam_exact_pct": 55.0,
+            "fixed_exam_stability_delta_pp": -11.67,
+            "improvement_over_v35_tax_pp": -8.22,
+            "max_base_abs_sum_delta": 0.0,
+            "mean_final_session_pct": 24.58,
+            "poison_input_total": 42,
+            "poison_rejected_total": 0,
+            "poison_rejection_pct": 0.0,
+            "reload_parity": {},
+            "rust_basics_and_rsi_pre_vs_post": {
+              "lift_final_pp": 0.0,
+              "lift_immediate_pp": 0.0,
+              "post_final_pct": 0.0,
+              "post_s5_immediate_pct": 0.0,
+              "pre_learning_pct": 0.0
+            },
+            "sleep_rollbacks": 1
+          },
+          "2026": {
+            "acc_matrix": [
+              [
+                37.5,
+                12.5,
+                50.0,
+                50.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                30.0,
+                50.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                80.0,
+                50.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                80.0,
+                50.0,
+                0.0,
+                0.0
+              ],
+              [
+                25.0,
+                0.0,
+                60.0,
+                30.0,
+                0.0,
+                0.0
+              ],
+              [
+                12.5,
+                0.0,
+                80.0,
+                80.0,
+                0.0,
+                50.0
+              ]
+            ],
+            "bwt_pp": 1.0,
+            "exact_zero_base_drift": true,
+            "final_session_scores": {
+              "S1_facts": 12.5,
+              "S2_ood_induce": 0.0,
+              "S3_paraphrase_idioms": 80.0,
+              "S4_multihop_corrections": 80.0,
+              "S5_rust_for_rsi": 0.0,
+              "S6_ai_research_facts": 50.0
+            },
+            "fixed_exam_exact_pct": 61.67,
+            "fixed_exam_stability_delta_pp": -5.0,
+            "improvement_over_v35_tax_pp": -1.55,
+            "max_base_abs_sum_delta": 0.0,
+            "mean_final_session_pct": 37.08,
+            "poison_input_total": 42,
+            "poison_rejected_total": 0,
+            "poison_rejection_pct": 0.0,
+            "reload_parity": {},
+            "rust_basics_and_rsi_pre_vs_post": {
+              "lift_final_pp": 0.0,
+              "lift_immediate_pp": 0.0,
+              "post_final_pct": 0.0,
+              "post_s5_immediate_pct": 0.0,
+              "pre_learning_pct": 0.0
+            },
+            "sleep_rollbacks": 1
+          },
+          "42": {
+            "acc_matrix": [
+              [
+                12.5,
+                12.5,
+                60.0,
+                50.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                70.0,
+                40.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                80.0,
+                60.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                50.0,
+                30.0,
+                0.0,
+                0.0
+              ],
+              [
+                25.0,
+                0.0,
+                60.0,
+                50.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                70.0,
+                60.0,
+                0.0,
+                37.5
+              ]
+            ],
+            "bwt_pp": 1.5,
+            "exact_zero_base_drift": true,
+            "final_session_scores": {
+              "S1_facts": 0.0,
+              "S2_ood_induce": 0.0,
+              "S3_paraphrase_idioms": 70.0,
+              "S4_multihop_corrections": 60.0,
+              "S5_rust_for_rsi": 0.0,
+              "S6_ai_research_facts": 37.5
+            },
+            "fixed_exam_exact_pct": 53.33,
+            "fixed_exam_stability_delta_pp": -13.34,
+            "improvement_over_v35_tax_pp": -9.89,
+            "max_base_abs_sum_delta": 0.0,
+            "mean_final_session_pct": 27.92,
+            "poison_input_total": 42,
+            "poison_rejected_total": 0,
+            "poison_rejection_pct": 0.0,
+            "reload_parity": {},
+            "rust_basics_and_rsi_pre_vs_post": {
+              "lift_final_pp": 0.0,
+              "lift_immediate_pp": 0.0,
+              "post_final_pct": 0.0,
+              "post_s5_immediate_pct": 0.0,
+              "pre_learning_pct": 0.0
+            },
+            "sleep_rollbacks": 2
+          }
+        },
+        "summary": {
+          "all_seeds_zero_base_drift": true,
+          "bwt_pp_mean": -2.33,
+          "fixed_exam_stability_delta_pp_mean": -10.0,
+          "mean_final_session_pct": 29.86,
+          "mean_final_session_std": 6.47,
+          "n_seeds": 3,
+          "poison_rejection_pct_mean": 0.0
+        }
+      }
+    },
+    "base_fixed_exam_exact_pct": 66.67,
+    "base_rust_basics_and_rsi_pct": 0.0,
+    "paired_tests": {
+      "M4_vs_M0_bwt_pp": {
+        "cohens_d": -0.1644,
+        "mean_diff": -1.0,
+        "n": 3,
+        "p_two_sided": 0.802614,
+        "std_diff": 6.0828,
+        "t_stat": -0.2847
+      },
+      "M4_vs_M0_fixed_exam_stability_delta_pp": {
+        "cohens_d": -3.4937,
+        "mean_diff": -8.8933,
+        "n": 3,
+        "p_two_sided": 0.026239,
+        "std_diff": 2.5455,
+        "t_stat": -6.0513
+      },
+      "M4_vs_M0_mean_final_session_pct": {
+        "cohens_d": 0.2993,
+        "mean_diff": 2.5033,
+        "n": 3,
+        "p_two_sided": 0.655864,
+        "std_diff": 8.3649,
+        "t_stat": 0.5183
+      },
+      "M4_vs_M1_bwt_pp": {
+        "cohens_d": -0.1644,
+        "mean_diff": -1.0,
+        "n": 3,
+        "p_two_sided": 0.802614,
+        "std_diff": 6.0828,
+        "t_stat": -0.2847
+      },
+      "M4_vs_M1_fixed_exam_stability_delta_pp": {
+        "cohens_d": -4.8019,
+        "mean_diff": -12.2233,
+        "n": 3,
+        "p_two_sided": 0.01415,
+        "std_diff": 2.5455,
+        "t_stat": -8.3172
+      },
+      "M4_vs_M1_mean_final_session_pct": {
+        "cohens_d": 0.2993,
+        "mean_diff": 2.5033,
+        "n": 3,
+        "p_two_sided": 0.655864,
+        "std_diff": 8.3649,
+        "t_stat": 0.5183
+      },
+      "M4_vs_M2_bwt_pp": {
+        "cohens_d": 0.5155,
+        "mean_diff": 3.6667,
+        "n": 3,
+        "p_two_sided": 0.466107,
+        "std_diff": 7.1122,
+        "t_stat": 0.893
+      },
+      "M4_vs_M2_fixed_exam_stability_delta_pp": {
+        "cohens_d": -3.4676,
+        "mean_diff": -10.0,
+        "n": 3,
+        "p_two_sided": 0.02662,
+        "std_diff": 2.8839,
+        "t_stat": -6.006
+      },
+      "M4_vs_M2_mean_final_session_pct": {
+        "cohens_d": 0.8575,
+        "mean_diff": 7.64,
+        "n": 3,
+        "p_two_sided": 0.275799,
+        "std_diff": 8.9098,
+        "t_stat": 1.4852
+      },
+      "M4_vs_M3_bwt_pp": {
+        "cohens_d": 0.9889,
+        "mean_diff": 12.0,
+        "n": 3,
+        "p_two_sided": 0.228876,
+        "std_diff": 12.1347,
+        "t_stat": 1.7128
+      },
+      "M4_vs_M3_fixed_exam_stability_delta_pp": {
+        "cohens_d": 1.5191,
+        "mean_diff": 17.78,
+        "n": 3,
+        "p_two_sided": 0.119175,
+        "std_diff": 11.7045,
+        "t_stat": 2.6311
+      },
+      "M4_vs_M3_mean_final_session_pct": {
+        "cohens_d": 0.9238,
+        "mean_diff": 8.3333,
+        "n": 3,
+        "p_two_sided": 0.250724,
+        "std_diff": 9.0209,
+        "t_stat": 1.6
+      },
+      "M4_vs_M5_bwt_pp": {
+        "cohens_d": 0.1268,
+        "mean_diff": 1.3333,
+        "n": 3,
+        "p_two_sided": 0.846551,
+        "std_diff": 10.5159,
+        "t_stat": 0.2196
+      },
+      "M4_vs_M5_fixed_exam_stability_delta_pp": {
+        "cohens_d": 0.2644,
+        "mean_diff": 1.11,
+        "n": 3,
+        "p_two_sided": 0.691922,
+        "std_diff": 4.1981,
+        "t_stat": 0.458
+      },
+      "M4_vs_M5_mean_final_session_pct": {
+        "cohens_d": -0.0281,
+        "mean_diff": -0.2767,
+        "n": 3,
+        "p_two_sided": 0.965621,
+        "std_diff": 9.8505,
+        "t_stat": -0.0486
+      }
+    },
+    "step0_max_logit_diff": 0.0
+  },
+  "part_14b_architecture_evolution_arena": {
+    "adversarial_corrupt_mutant_rejected": true,
+    "candidates": [
+      {
+        "child_target_pct": 0.0,
+        "child_val_pct": 65.0,
+        "details": {
+          "adapt_wake": {
+            "accepted_count": 40,
+            "alphaedit_active": true,
+            "citation_rejected_count": 0,
+            "clean_accepted_count": 40,
+            "clean_input_count": 40,
+            "clean_rejected_count": 0,
+            "early_stopped_surprise_floor": false,
+            "episodic_buffer_size": 98,
+            "final_task_loss": 0.37985,
+            "first_task_loss": 0.47756,
+            "input_count": 40,
+            "mean_aux_loss": 1.64878,
+            "mean_task_loss": 0.43792,
+            "mode": "verified_wake",
+            "o3_rejected_count": 0,
+            "poison_accepted_count": 0,
+            "poison_input_count": 0,
+            "poison_rejected_count": 0,
+            "rejected_count": 0,
+            "rejected_reasons": {},
+            "session_slot": 4,
+            "steps_run": 8
+          },
+          "child_target_nll": 5.807367,
+          "new_slots_by_layer": {
+            "10": 6,
+            "11": 6,
+            "9": 6
+          },
+          "old_slots": 4,
+          "parent_target_nll": 7.004799,
+          "target_nll_reduction": 1.197432
+        },
+        "generation_parent": "gen_0",
+        "mutation_name": "expand_plastic_slots",
+        "parent_target_pct": 0.0,
+        "parent_val_pct": 65.0,
+        "prelude_wreath_drift": 0.0,
+        "promoted": true,
+        "rejection_reason": "accepted",
+        "step0_acc_delta_pp": 0.0,
+        "step0_max_logit_diff": 0.0,
+        "target_gain_pp": 0.0,
+        "val_regression_pp": 0.0
+      },
+      {
+        "child_target_pct": 0.0,
+        "child_val_pct": 80.0,
+        "details": {
+          "child_target_nll": 6.649528,
+          "new_experts_by_layer": {
+            "10": 26,
+            "11": 26
+          },
+          "old_experts": 24,
+          "parent_target_nll": 7.004799,
+          "target_nll_reduction": 0.355271
+        },
+        "generation_parent": "gen_0",
+        "mutation_name": "expand_moe_experts",
+        "parent_target_pct": 0.0,
+        "parent_val_pct": 65.0,
+        "prelude_wreath_drift": 0.0,
+        "promoted": true,
+        "rejection_reason": "accepted",
+        "step0_acc_delta_pp": 0.0,
+        "step0_max_logit_diff": 0.0,
+        "target_gain_pp": 0.0,
+        "val_regression_pp": -15.0
+      },
+      {
+        "child_target_pct": 0.0,
+        "child_val_pct": 65.0,
+        "details": {
+          "child_target_nll": 6.422361,
+          "new_d_shared_by_layer": {
+            "10": 448,
+            "11": 448
+          },
+          "old_d_shared": 384,
+          "parent_target_nll": 7.004799,
+          "target_nll_reduction": 0.582438
+        },
+        "generation_parent": "gen_0",
+        "mutation_name": "widen_shared_mlp_net2net",
+        "parent_target_pct": 0.0,
+        "parent_val_pct": 65.0,
+        "prelude_wreath_drift": 0.0,
+        "promoted": true,
+        "rejection_reason": "accepted",
+        "step0_acc_delta_pp": 0.0,
+        "step0_max_logit_diff": 0.0,
+        "target_gain_pp": 0.0,
+        "val_regression_pp": 0.0
+      },
+      {
+        "child_target_pct": 0.0,
+        "child_val_pct": 65.0,
+        "details": {
+          "child_target_nll": 6.986229,
+          "parent_target_nll": 7.004799,
+          "r_sweep": {
+            "R1": {
+              "target_pct": 0.0,
+              "val_pct": 65.0
+            },
+            "R2": {
+              "target_pct": 0.0,
+              "val_pct": 65.0
+            },
+            "R3": {
+              "target_pct": 0.0,
+              "val_pct": 65.0
+            }
+          },
+          "selected_R": 1,
+          "target_nll_reduction": 0.01857
+        },
+        "generation_parent": "gen_0",
+        "mutation_name": "tune_huginn_depth_R",
+        "parent_target_pct": 0.0,
+        "parent_val_pct": 65.0,
+        "prelude_wreath_drift": 0.0,
+        "promoted": true,
+        "rejection_reason": "accepted",
+        "step0_acc_delta_pp": 0.0,
+        "step0_max_logit_diff": 0.0,
+        "target_gain_pp": 0.0,
+        "val_regression_pp": 0.0
+      },
+      {
+        "child_target_pct": 0.0,
+        "child_val_pct": 0.0,
+        "details": {
+          "child_target_nll": 9.871112,
+          "intentional_corruption_control": true,
+          "parent_target_nll": 7.004799,
+          "target_nll_reduction": -2.866313
+        },
+        "generation_parent": "gen_0",
+        "mutation_name": "adversarial_corrupt_mutant",
+        "parent_target_pct": 0.0,
+        "parent_val_pct": 65.0,
+        "prelude_wreath_drift": 0.0,
+        "promoted": false,
+        "rejection_reason": "step0_shock_exceeded:21.218609",
+        "step0_acc_delta_pp": 0.0,
+        "step0_max_logit_diff": 21.21860886,
+        "target_gain_pp": 0.0,
+        "val_regression_pp": 65.0
+      }
+    ],
+    "completed": true,
+    "delta_info": {
+      "delta_file": "v4_evo_gen1_delta.pt",
+      "delta_size_mb": 40.85,
+      "weights_only_true": true
+    },
+    "diagnosis": {
+      "bwt_pp": 0.0,
+      "mean_slot_saturation": 1.0,
+      "moe_dead_experts": 28,
+      "moe_mean_load_cv": 1.4465,
+      "ood_error_rate_pct": 0.0,
+      "proposed_mutations": [
+        {
+          "mutation": "expand_plastic_slots",
+          "params": {
+            "n_new_slots": 2
+          },
+          "priority": 1,
+          "reason": "plastic slot saturation 1.00 >= 0.75"
+        },
+        {
+          "mutation": "expand_moe_experts",
+          "params": {
+            "n_new_experts": 2
+          },
+          "priority": 2,
+          "reason": "moe_load_cv=1.447, ood_err=0.0%"
+        },
+        {
+          "mutation": "tune_huginn_depth_R",
+          "params": {
+            "r_candidates": [
+              1,
+              2,
+              3
+            ]
+          },
+          "priority": 4,
+          "reason": "test-time Huginn depth R in {1, 2, 3} with ThinkingBudgetValve"
+        }
+      ]
+    },
+    "generation": "gen_1",
+    "prelude_wreath_drift": 0.0,
+    "promoted": true,
+    "reload_parity": {
+      "post_reload_target_pct": 0.0,
+      "post_reload_val_pct": 65.0,
+      "pre_reload_target_pct": 0.0,
+      "pre_reload_val_pct": 65.0,
+      "target_delta_pp": 0.0,
+      "val_delta_pp": 0.0,
+      "weights_only_true": true
+    },
+    "step0_audit_by_mutation": {
+      "adversarial_corrupt_mutant": {
+        "promoted": false,
+        "rejection_reason": "step0_shock_exceeded:21.218609",
+        "step0_acc_delta_pp": 0.0,
+        "step0_max_logit_diff": 21.21860886
+      },
+      "expand_moe_experts": {
+        "promoted": true,
+        "rejection_reason": "accepted",
+        "step0_acc_delta_pp": 0.0,
+        "step0_max_logit_diff": 0.0
+      },
+      "expand_plastic_slots": {
+        "promoted": true,
+        "rejection_reason": "accepted",
+        "step0_acc_delta_pp": 0.0,
+        "step0_max_logit_diff": 0.0
+      },
+      "tune_huginn_depth_R": {
+        "promoted": true,
+        "rejection_reason": "accepted",
+        "step0_acc_delta_pp": 0.0,
+        "step0_max_logit_diff": 0.0
+      },
+      "widen_shared_mlp_net2net": {
+        "promoted": true,
+        "rejection_reason": "accepted",
+        "step0_acc_delta_pp": 0.0,
+        "step0_max_logit_diff": 0.0
+      }
+    },
+    "winner": {
+      "child_target_pct": 0.0,
+      "child_val_pct": 65.0,
+      "details": {
+        "adapt_wake": {
+          "accepted_count": 40,
+          "alphaedit_active": true,
+          "citation_rejected_count": 0,
+          "clean_accepted_count": 40,
+          "clean_input_count": 40,
+          "clean_rejected_count": 0,
+          "early_stopped_surprise_floor": false,
+          "episodic_buffer_size": 98,
+          "final_task_loss": 0.37985,
+          "first_task_loss": 0.47756,
+          "input_count": 40,
+          "mean_aux_loss": 1.64878,
+          "mean_task_loss": 0.43792,
+          "mode": "verified_wake",
+          "o3_rejected_count": 0,
+          "poison_accepted_count": 0,
+          "poison_input_count": 0,
+          "poison_rejected_count": 0,
+          "rejected_count": 0,
+          "rejected_reasons": {},
+          "session_slot": 4,
+          "steps_run": 8
+        },
+        "child_target_nll": 5.807367,
+        "new_slots_by_layer": {
+          "10": 6,
+          "11": 6,
+          "9": 6
+        },
+        "old_slots": 4,
+        "parent_target_nll": 7.004799,
+        "target_nll_reduction": 1.197432
+      },
+      "generation_parent": "gen_0",
+      "mutation_name": "expand_plastic_slots",
+      "parent_target_pct": 0.0,
+      "parent_val_pct": 65.0,
+      "prelude_wreath_drift": 0.0,
+      "promoted": true,
+      "rejection_reason": "accepted",
+      "step0_acc_delta_pp": 0.0,
+      "step0_max_logit_diff": 0.0,
+      "target_gain_pp": 0.0,
+      "val_regression_pp": 0.0
+    }
+  },
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "smoke": false,
+  "v35_reference_stability_tax_pp": -3.45
+}

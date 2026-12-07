@@ -1,11 +1,12 @@
-# Research Lab Notebook: `Philosopher v1.0 → v3.5` (`philosopher-micro-rsi`)
+# Research Lab Notebook: `Philosopher v1.0 → v4.0` (`philosopher-micro-rsi`)
 
-> **Project Goal:** Investigate five flagship questions for compact-to-flagship (`0.5M–500M` parameter) reasoning models trained locally on a single 24 GB Apple Silicon laptop:
+> **Project Goal:** Investigate six flagship questions for compact-to-flagship (`0.5M–503M` parameter) reasoning models trained locally on a single 24 GB Apple Silicon laptop:
 > 1. **Parameter & Token Efficiency (Phase 1, `exp1`–`exp3`):** What architectural, tokenization, supervision, and optimization levers pack maximum verifiable reasoning capability per parameter and per `100K` tokens?
 > 2. **Genuine Recursive Self-Improvement & Reliability (Phase 2, `exp4`–`exp5`):** Can a `1.5M` model climb reliably beyond its bootstrap distribution via verified self-play—beating a compute-matched fixed-data control across `>= 5` seeds—with causal `<think>` traces, calibrated abstention, and test-time compute scaling?
 > 3. **Scaling to `10M–50M` & Saturated `12M` RSI (Phase 3, `exp6`):** How do reasoning, compositional OOD generalization, curated-trace grounding, saturated-bootstrap RSI, and calibration scale from `1.5M` to `50M` parameters within 24 GB unified memory?
 > 4. **Solving the v2.0 Open Frontiers (Phase 4 / v3.0, `exp7`–`exp10`):** Can skill-routed Weight-Space Programming (`exp8`), formal neuro-symbolic ontology (`exp10`), high-yield stepping-stone RSI & native verify-then-abstain (`exp7`), and `500M` Full-Attention MoE+Wreath / Dense scaling (`exp9`) break the remaining v2.0 ceilings under strict 5-seed falsification?
 > 5. **Continual Test-Time Memory on Frozen `500M` MoE+Wreath (Phase 5 / v3.5, `exp11`):** Can a lightweight (`1.79%`, `43.28 MB`), zero-drift Path A Wake–Sleep memory overlay learn new facts and idioms live across sequential sessions, persist via `weights_only=True`, and block self-poisoning without mutating a single base weight?
+> 6. **Next-Gen `501.67M` Architecture, AlphaEdit WSP/Memory, Zero-Shock Evolution, Sandboxed Tools/Research, 3-Stage Abstention & Frozen-Prelude Specialist Post-Training (Phase 6 / v4.0, `exp12`–`exp16`):** Can a Prelude-Firewalled Huginn Recurrent MoE+Wreath (`501.67M`) with DeltaProduct (`n_h = 2`), Aux-Loss-Free MoE, Dynamic YaRN, and lossless ReplaySSM MTP (`D = 2`) combine with AlphaEdit null-space projection, zero-shock architecture evolution, AST/Rust/live-research tools, unified 3-stage abstention, and a turnkey local CLI (`philosopher_chat.py`) within a `<= 6.0 GiB` disk budget and `<= 6.5 GiB` MPS driver VRAM—under zero-hype multi-seed falsification?
 >
 > **Reporting Standard:** Every figure and table is derived programmatically from raw JSON logs in `results/` with multi-seed `mean ± std [min, max]`, two-sided paired `t`-tests, exact seed outliers, and explicit negative/null results. No single-seed cherry-picking; no hidden failures.
 
@@ -817,4 +818,227 @@ print(out[0]["think"], "=>", out[0]["ans"])
 
 ---
 
-For beginner-friendly PyTorch walkthroughs and runnable CPU scripts covering the entire `Philosopher v1.0 → v3.5` journey (`exp0`–`exp11`), start at [learning/00_start_here.md](learning/00_start_here.md) (or jump straight to Guide 11: [learning/11_path_a_continual_memory_on_500m_moe.md](learning/11_path_a_continual_memory_on_500m_moe.md)).
+## 15. Phase 6 (`v4.0`) — Experiment 12: Next-Gen `501.67M` MoE+Wreath Architecture, 15-Seed Ablations & Lossless MTP (`exp12_v4_architecture_and_pretrain.py`)
+
+**Artifact:** [results/exp12_v4_architecture_and_pretrain.json](results/exp12_v4_architecture_and_pretrain.json) (`15`-run `12M` micro-ablation suite + `501.67M` flagship MPS pretrain; `checkpoints_v2/exp12/` = `0.9759 GiB <= 2.2 GiB` cap, `80.76 GiB` SSD free; `v4_500m_moe_wreath_best.pt` = `972.17 MB < 1.0 GB` BF16 `weights_only=True`; 5-axis `zero_leakage_audit.clean = True`) · **Blueprint:** [docs/v40_research_and_corpus_blueprint.md](docs/v40_research_and_corpus_blueprint.md) · **Implementation:** [philosopher_v2/v4_model.py](philosopher_v2/v4_model.py) · **Figure:** [figures/fig14_exp12_v4_500m_architecture_and_mtp.svg](figures/fig14_exp12_v4_500m_architecture_and_mtp.svg) · **Study Guide:** [learning/12_v4_huginn_deltaproduct_auxfree_mtp.md](learning/12_v4_huginn_deltaproduct_auxfree_mtp.md) · **Independent Post-MPS Verification:** Independent `scipy.stats.ttest_rel` matched all pairs to 6 decimals; `weights_only=True` MPS reload (`237` tensors, `0` NaN/Inf) reproduced the full `270`-item `fixed_exam_v1` to exact **`0.0000 pp` parity** (`avg_L1_L3 = 63.70%`), `bs = 1/8/16/32` parity, Huginn `R1 → R2 +6.67 pp`, and `100.0%` MTP token parity (`0.0` rollback leakage).
+
+### 15.1 `v4_500m_moe_wreath` Architecture, Tokenizer & Zero-Leakage Corpus Audit (`part_diag`)
+
+`v4_500m_moe_wreath` (`501,669,354` unique params = `501.67M`, `67,097,066` 1-pass active = `67.10M`, `88,334,522` `R = 2` effective active = `88.33M`; `493.68M` BF16 / `7.99M` FP32; `weight_tying_verified = True`) upgrades `v3_500m_moe_wreath` (`500.80M`) across seven verified mechanisms while hard-enforcing every invariant learned in `exp0`–`exp11`:
+
+1. **Prelude-Firewalled Huginn Recurrent Depth (`12` unique → `16` effective layers at `R = 2`, `d_model = 512`, `16` heads, `d_head = 32`):**
+   * **Strictly Unlooped Prelude (`L0–L5`):** Houses all three `FP32` Wreath v1.2 algebraic gears (`L1` CRT Clock $`\mathbb{Z}_4 \times \mathbb{Z}_3`$, `L2` and `L5` Unsigned Householder Swap-Boxes $`S_4`$) interleaved with DeltaProduct (`L0, L4`) and full causal attention (`L3`). Never looped (`allow_unsafe_wreath_loop = False`), preventing the $`G^2`$ double-application interference that cost `exp3` `M2b` `-9.34 pp`.
+   * **Huginn Recurrent Semantic Core (`C0–C3` = `L6–L9`):** `4` unique blocks (`deltaproduct, attn, deltaproduct, deltaproduct`) looped `R = 2` times by default with input injection (`526,336` params) and dynamically scalable to `R ∈ {1, 2, 3}` at test time while preserving a `3:1` hybrid cadence.
+   * **Coda (`D0–D1` = `L10–L11`) + Dynamic Variable-`R` Cross-Layer `AttnRes` (`9,216` params):** Zero-gated depth-axis readout over `[h_L3, h_prelude, *h_core_passes]` across any `R`.
+2. **DeltaProduct (`n_h = 2`, $`\beta \in (0, 1.98]`$):** Rank-2 generalized Householder transition with `FP32` L2 normalization and Schur-complement WY triangular inverse for BF16 numerical stability (`exp12` smoke zero-dead audit: `132/132` trainable tensors live, `0` non-finite grads).
+3. **DeepSeek-V3 Aux-Loss-Free MoE (`E = 24`, `top-2`, `d_exp = 1056`, `d_shared = 384`, `467.14M` expert + `7.08M` shared params):** Bias-driven load balancing (`moe_aux_lb_weight = 0.0`, `moe_bias_gamma = 0.001`, `FP32` zero-WD router `147,456` params, `0` pad theft) + static `8`-token zero-drop eval dispatch (`max_delta_pp = 0.0` across `bs = 1 / 16 / 32`).
+4. **QK-Norm + Dynamic YaRN RoPE (`L_train = 512`, `d_head // 2` ramp) + Moonlight RMS-Matched Muon ($`0.2 \sqrt{\max(r, c)}`$, `496.44M` Muon / `5.23M` AdamW):** Exact `s = 1.0, m_scale = 1.0` for all sequences $`T \le 512`$ (zero short-context distortion).
+5. **Stateless Multi-Token Prediction (`D = 2`, `6.36M` params) + ReplaySSM Exact State Rewind (`772,736 B` / `755 KB`):** Shares the tied `FP32` LM head and snapshots exact `(S_dp, cbuf, Wreath)` recurrent state before verifying `D + 1` tokens, guaranteeing `100.0%` exact greedy token parity and `0.0` rollback leakage.
+6. **`V = 8192` `superbpe_op_atomic_v4` Tokenizer & 5-Axis Zero-Leakage Audit:** `100.0%` lossless roundtrip, `23/23` formal core ops + `17/17` v4 atomics (`<tool>` = `8175`, `</tool>` = `8176`, `<obs>` = `8177`, `</obs>` = `8178`) single-token atomic; `29,129` pretrain records (`24,300` formal + `810` abstention + `2,740` runtime-only curated + `206` AI knowledge + `900` tool calc/JSON + `120` tool abstain + `53` tool research) passed all 5 zero-leakage axes (`0` exact/norm/OOD/entity/paper/numeric leaks after filtering `31` external curated near-dups; `max_3gram_jaccard = 0.3556`, `max_word_jaccard = 0.6452`).
+
+### 15.2 Part `12A`: `12M` 15-Seed Micro-Ablation Ladder (`n = 3` Seeds `[42, 137, 2026]`, `750K` Tok/Seed)
+
+| Arm (`12M` Scale, `~439` Steps, `751K` Tok/Seed) | Unique / Eff. Active Params | `L1` (%) | `L2` (%) | `L3` (%) | **`Avg(L1–L3)` (%) `[min, max]`** | `Δ` vs `A0` (`t`, `p`, Wins) | MoE Dead (`CV`) / Notes |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| `A0_v3_baseline` | `11.84M` / `5.21M` | `21.48 ± 6.32` | `10.37 ± 2.31` | `6.30 ± 1.28` | `12.72 ± 1.55` `[11.48, 14.45]` | `0.00 pp` *(ref)* | `0/96` (`0.22`) · `v3` control |
+| `A1_auxfree_qk_moonlight` | `11.84M` / `5.21M` | **`26.30 ± 1.70`** | `10.00 ± 2.94` | **`9.63 ± 1.70`** | `15.31 ± 1.13` `[14.08, 16.29]` | `+2.59 pp` (`+3.04`, `0.0936`, `3/3`) | `0/96` (`0.38`) on `3/3` seeds |
+| **`A2_plus_deltaproduct_nh2`** | `11.97M` / `5.48M` | `24.82 ± 4.21` | **`13.70 ± 0.64`** | `7.78 ± 1.92` | **`15.43 ± 1.13`** `[14.44, 16.67]` | **`+2.72 pp`** (**`+10.94`, `0.00825`**, **`3/3`**) | `0–3/96` (`0.48`) · `A2 vs A1`: `+0.12 pp (p=0.867)` |
+| **`A3_full_v4_huginn_mtp_yarn`** | `12.10M` / `6.77M` | `24.82 ± 2.32` | `11.48 ± 2.56` | `8.52 ± 1.28` | `14.94 ± 1.19` `[14.07, 16.30]` | `+2.22 pp` (`+1.58`, `0.2541`, **`2W/1T`**) | `0–1/96` (`0.32`) · MTP `100%` parity, **`1.42×`** `B=1` |
+| `A3_bad_loop_wreath` *(Negative Ctrl)* | `12.10M` / `7.31M` | `24.45 ± 1.93` | `9.26 ± 2.31` | `7.41 ± 0.64` | `13.71 ± 0.98` `[12.97, 14.82]` | `+0.99 pp` (`A3 vs bad: +1.23 pp, p=0.377`) | Looping Wreath degrades `L2` (`-2.22 pp`) & avg (`-1.23 pp`) |
+
+* **Honest `12A` Notes:** `A2 vs A0` reached statistical significance at $`p < 0.01`$ (`+2.72 pp`, $`t = +10.94, p = 0.00825`$, `3/3` wins). `A3 vs A0` recorded **`2` wins + `1` exact tie** (`seed 42` tied at `14.45%` vs `14.45%`, accurately logged as `wins = 2`), while confirming the Prelude Wreath firewall (`A3` beat `A3_bad_loop_wreath` by `+1.23 pp`, `2/3` seeds) and delivering **`100.0%` MTP `D = 2` greedy parity**, `0.0` rollback leakage, `92.1%` mean acceptance (`93.18 / 92.61 / 90.45%`), and **`1.42×` mean `B = 1` MPS wall-clock speedup** (`1.335× / 1.534× / 1.382×`) on all `3/3` seeds.
+
+### 15.3 Part `12B`: `v4_500m_moe_wreath` (`501.67M`) Flagship Pretrain, Huginn Scaling & MTP Audit
+
+Trained for **`8,002,091` tokens** (`2,343` steps, `bs = 32` via `micro = 4 × accum = 8`, `244.4 tok/s`, `32,735.7 s`, exact `40.00 / 15.01 / 20.00 / 25.00%` pillar shares, `0.01595 tok/total_param` / `0.09059 tok/eff_active_param`) in **`6.262 GiB` peak MPS driver VRAM** (`2.950 GiB` active, `1.846 GiB` RSS — well within the `<= 6.5 GiB` target):
+
+| Metric / Probe (`v4_500m_moe_wreath_best.pt`, `n = 1` Flagship) | `v3_500m_moe` (`exp9` bs32 / `exp11` ZD) | **`v4_500m_moe_wreath` (`exp12`)** | Delta & Verified Invariant Status |
+| :--- | :---: | :---: | :--- |
+| **`fixed_exam_v1` `L1` / `L2` / `L3` Exact (%)** | `66.67 / 46.67 / 38.89` *(raw)* · `73.33 / 54.44 / 40.00` *(ZD)* | **`82.22 / 70.00 / 38.89`** | Proc-exact: `80.00 / 67.78 / 38.89%`; `val_L2 = 68.33%` |
+| **`fixed_exam_v1` `Avg(L1–L3)` Exact (%)** | `50.74` *(raw)* · `55.92` *(ZD)* | **`63.70`** | **`+12.96 pp`** vs raw / **`+7.78 pp`** vs ZD; `0.0000 pp` reload parity |
+| **Zero-Drop Batch Parity (`bs = 1 / 16 / 32`)** | Legacy `bs16 = 45.56%` (`exp9`) → `73.33%` (`exp11`) | **`75.00 / 75.00 / 75.00`** | **`max_delta_pp = 0.0`**, `mean_drop_rate = 0.0`, `pad_theft = 0` |
+| **Huginn Test-Time Depth (`n = 60` `L2 / L3`)** | Static `16L` (not variable-$`R`$) | `R1: 63.33 / 40.00` → **`R2: 70.00 / 46.67`** → `R3: 70.00 / 45.00` | **`R1 → R2` lifts BOTH `L2` & `L3` by `+6.67 pp`** (`178.6 → 186.2 ms/p`) |
+| **Causal `<think>` Ablation (`L2`, `n = 48`)** | `-21.67 pp` mask / `-46.67 pp` shuf | **`-68.75 pp`** mask (`2.08%`) / **`-70.83 pp`** shuf (`0.00%`) | Overwhelmingly causal `<think>` (`intact = 70.83%`) |
+| **Wreath Prelude Lock & `FP8 E4M3` (`L2`, `n = 48`)** | `crt = 0.02019`, `swap_neg = 0.0` | `crt = 0.01612`, `swap_neg = 0.0`, `swap_val = 0.00054`; **`FP8 = 72.92%`** | `snap_box_ready = snap_clk_ready = True`; `snapped == unsnapped == 70.83%`; **`-2.09 pp`** FP8 drop |
+| **Adversarial & OOD (`unseen_fillers` / `contra_abstain` / `ood_2,3,4`)** | `58.33%` fillers | `58.33%` / `43.33%` native (`56.67%` halluc) / `7.78 / 11.11 / 0.00%` | Long-horizon: `py 10.0/6.7/0.0%`, `story 16.7/10.0/0.0%` (`16/32/64-op`) |
+| **Standalone MTP `D = 2` (`B = 1` MPS, `n = 16`, `402` tok)** | — | **`100.0%` parity**, `99.62%` acc (`263/264`, `3.05` tok/pass), **`0.6966×`** | **`0.0` rollback leak**, `755 KB` state; **honest `0.6966×` wall-clock slowdown** (`55.35s vs 38.55s`) |
+| **MTP + PromptLookup Hybrid (`B = 1` MPS, `n = 16`, `402` tok)** | — | **`100.0%` parity**, `85.62%` acc (`250/292`, `2.75` tok/pass), **`1.3486×`** | **`0.0` rollback leak**; real **`1.3486×` `B = 1` MPS speedup** (`50.51s vs 68.12s`) |
+
+#### Brutally Honest `exp12` Guardrails (Zero Spin)
+1. **Standalone MTP vs. Hybrid Speedup:** On `501.67M` MPS at `B = 1`, standalone MTP `D = 2` achieved near-perfect `99.62%` draft acceptance (`3.0455` tok/verify pass) yet ran at **`0.6966×` wall-clock** because drafting 2 sequential MTP passes + verifying 3 tokens through `24`-expert MoE dispatch outweighed Python/MPS launch savings. Adding zero-cost `PromptLookup` suffix drafting delivered the real **`1.3486×` lossless `B = 1` MPS speedup** (`100.0%` exact token parity, `0.0` rollback leakage).
+2. **`ablations_L2` Tracker-Disabled Gap (`-2.09 pp`):** Disabling the Prelude Wreath tracker channels on the `48`-item L2 slice scored **`72.92%` vs. `70.83%` intact** (`tracker_causal_gap_pp = -2.09`). While the Prelude gears locked cleanly (`crt_valley = 0.01612`, `swap_neg = 0.0`) and `<think>` was massively causal (`-68.75 / -70.83 pp`), the `8M`-token `500M` model leaned heavily on its autoregressive `<think>` chain and DeltaProduct mixers on short L2 traces rather than relying strictly on the Wreath shortcut.
+3. **Cold Experts on Small Eval Probes & Zero-Shot Unseen-Prefix Gap:** On the 16-sample L2 health probe, **`10/288` experts were cold (`load_cv = 1.3384`, `norm_entropy = 0.8072`)** (compared with `0/256` in `v3` at `CV = 0.20`), and immediately after `8.0M`-token pretraining, unseen-prefix zero-shot `ai_knowledge_qa_test` (`0.0%` pass, `0.18%` F1), `tool_math_json_test` (`0.0%` exact, `75.0%` valid tool-call syntax `6/8`), and `internet_research_test` (`0.0%` pass, `100.0%` zero hallucinated citations) were all `0.0%` end-to-end—motivating `exp15`–`exp16`.
+
+---
+
+## 16. Phase 6 (`v4.0`) — Experiment 13: `501.67M` Ontology-DAG + Bounded-DFT RSI & Post-Prelude AlphaEdit WSP (`exp13_v4_rsi_and_wsp.py`)
+
+**Artifact:** [results/exp13_v4_rsi_and_wsp.json](results/exp13_v4_rsi_and_wsp.json) (`3` seeds `[42, 123, 2026]` atop frozen `v4_500m_moe_wreath_best.pt`; `7,197.4 s`; `2.08 GiB` MPS driver VRAM; `0.0 GiB` extra checkpoints) · **Figure:** [figures/fig15_exp13_exp14_v4_rsi_wsp_continual_evo.svg](figures/fig15_exp13_exp14_v4_rsi_wsp_continual_evo.svg) (Panels A–B) · **Study Guide:** [learning/13_v4_rsi_alphaedit_evo_tools_rust.md](learning/13_v4_rsi_alphaedit_evo_tools_rust.md) · **Independent Verification:** All `24/24` paired `scipy.stats.ttest_rel` pairs (`12` in `13A`, `12` in `13B`) reproduced to 6 decimal places.
+
+### 16.1 Part `13A`: 3-Seed `501.67M` RSI (`36` Matched Steps) — Honest ID Control Loss vs. Stability & OOD Gains
+
+Starting from `v4_500m_moe_wreath_best.pt` (`base_metrics`: `L1 = 82.22%`, `L2 = 71.11%`, `L3 = 38.89%`, `avg = 64.07%`, `beyond_L1 = 55.00%`, `ood_avg = 13.34%`, `rust = 0.0%`), we compared step-matched fixed-data control `R0_C0_fixed_data`, stepping-stone SFT `R1_stepping_stone_sft`, and `R2_v4_ontology_dag_bounded_dft_rsi` (combining Ontology Skill-DAG scheduling + Bounded DFT $`p_{\min} = 0.06`$ + rollback guard):
+
+| Arm (`n = 3` Seeds `[42, 123, 2026]`, `36` Steps) | `L1` Exact (%) (`Δ` vs Base) | `L2` / `L3` (%) | **`Avg(L1–L3)` (%) `[min, max]`** | **`Beyond-L1` (%)** | **`OOD(2–3op)` (%)** | `Rust` (%) | Verified Wins / Rollbacks |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`R0_C0_fixed_data`** *(Control)* | `87.41` (`+5.19`) | `65.93 / 41.48` | **`64.94 ± 1.71`** `[62.97, 65.93]` | **`53.71`** | `5.55` `[3.3, 10.0]` | `0.00` | `0` / `0` |
+| `R1_stepping_stone_sft` | `81.85` (`-0.37`) | `64.45 / 36.67` | `60.99 ± 3.74` `[56.67, 63.33]` | `50.56` | `9.45` `[6.7, 11.7]` | `0.00` | `64–73` / `0` |
+| **`R2_v4_ontology_dag_bounded_dft_rsi`** | **`88.15`** (**`+5.93`**) | `65.19 / 35.93` | `63.09 ± 0.77` `[62.22, 63.71]` | `50.56` | **`10.00`** `[6.7, 13.3]` | `0.00` | `65–73` (+`2` Rust wins) / `0–3` |
+
+* **Paired 3-Seed Tests & Brutal Honesty:**
+  * **Honest ID Loss vs. Fixed-Data Control (`R0`):** `R0_C0_fixed_data` (`64.94%`) beat `R2` (`63.09%`) on in-distribution `avg_L1_L3` (**`-1.86 pp`**, $`t = -3.2914, p = 0.0812`$) and significantly on `beyond_L1_avg` (**`-3.15 pp`**, $`t = -6.4855, p = 0.02296`$), because `R0` trained purely on clean gold traces while `R1/R2` allocated rollouts and updates to self-generated stepping-stone and Rust traces.
+  * **Real Stability, `L1`, and OOD Gains of `R2`:** Compared with unregularized `R1`, `R2`'s Ontology-DAG + Bounded DFT lifted `avg_L1_L3` by **`+2.10 pp`** ($`p = 0.486`$) while tightening cross-seed std **`4.86×`** (`0.77%` vs `3.74%`), achieved the best `L1` gain (**`+5.93 pp → 88.15%`**, zero L1 forgetting), and achieved the highest **`ood_avg = 10.00%`** (**`1.80×`** `R0`'s `5.55%`, `+4.45 pp`, $`p = 0.383`$).
+  * **Zero-Shot Rust Wall:** Although `R2` discovered `1` verified Rust self-play win on seeds `42` and `123`, held-out `rust_basics_and_rsi_pct` remained **`0.0%`** across all three arms.
+
+### 16.2 Part `13B`: Post-Prelude Targeted WSP + One-Sided AlphaEdit (`P_perp`, Coda `L10–L11`)
+
+Targeting four Coda projections strictly *above* the frozen Wreath Prelude (`enc.L10.mlp_down`, `enc.L10.wreath_out`, `enc.L11.attn_o`, `enc.L11.mlp_down`; empirical keep-activation SVD retaining `88.03–88.13%` variance over `1,024` samples → `269–465` null-space dimensions per layer), `W4_v4_alphaedit_wsp` projects every single-shot weight delta onto the one-sided input-activation null space $`\Delta W_{\text{proj}} = \Delta W P_\perp`$ (`exp13` `8` episodes/seed × `3` seeds):
+
+| Arm (`n = 3` Seeds, `8` Episodes/Seed) | `Δ Target Exact` (pp) | `Δ Target NLL` (+ = better) | **`Keep Forgetting` (pp)** | **`Keep NLL Drift`** | **`Keep Subspace Leak`** | `Prelude Drift` / `Rollback` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `W0_base` *(Untouched)* | `0.00` | `0.00000` | `0.00` | `0.00000` | `0.000000` | `0.0` / `0.0` |
+| `W1_random_diag` | `0.00` | `0.00000` | `0.00` | `-0.00002` | `0.451778` | `0.0` / `0.0` |
+| `W2_shuffled_delta` *(Projected)* | `-1.04` | `-0.00008` | `0.00` | `-0.00001` | `0.000000` | `0.0` / `0.0` |
+| `W3_naive_grad_kstep` *(Unprojected)* | `-5.21` | `-0.00400` | **`2.78`** | `+0.00054` | **`0.580893`** | `0.0` / `0.0` |
+| **`W4_v4_alphaedit_wsp`** | `-1.04` | `-0.00029` | **`0.00`** | **`0.00000`** | **`0.000000`** | **`0.0`** / **`0.0`** |
+
+* **Verified Anti-Forgetting Win vs. `W3` & Honest Neutral vs. `W0_base`:** `W4` eliminated keep-subspace leakage (**`0.000000`** vs. `W3 = 0.580893` and `W1 = 0.451778`), held keep forgetting to **`0.00 pp`** and keep NLL drift to **`0.00000`** (vs. `W3`'s `2.78 pp` forgetting), and significantly beat unprojected `W3` on target NLL (**`+0.00371`**, $`t = +4.4374, p = 0.047218`$; target exact `+4.17 pp`, $`p = 0.1835`$). **Brutally honest caveat:** Against untouched `W0_base`, single-shot `W4` remained neutral/slightly negative (`d_tgt_nll = -0.00029`, $`p = 0.2690`$; `d_tgt_ex = -1.04 pp`, $`p = 0.4227`$)—tested further with calibrated multi-step line search in `exp16` Part `16B`.
+
+---
+
+## 17. Phase 6 (`v4.0`) — Experiment 14: 6-Session Path A Continual Memory & Zero-Shock Architecture Evolution Arena (`exp14_v4_continual_memory_and_evo.py`)
+
+**Artifact:** [results/exp14_v4_continual_memory_and_evo.json](results/exp14_v4_continual_memory_and_evo.json) (`3` seeds `[42, 123, 2026]` × `6` arms × `6` sequential sessions + `gen_0 → gen_1` Evolution Arena; `16,089.2 s`; `6.16 GiB` MPS driver VRAM; `0.1597 GiB <= 1.4 GiB` `exp14` disk; `4` `weights_only=True` delta checkpoints `40.85–40.90 MB <= 50 MB`) · **Implementation:** [philosopher_v2/v4_continual_and_evo.py](philosopher_v2/v4_continual_and_evo.py) · **Figure:** [figures/fig15_exp13_exp14_v4_rsi_wsp_continual_evo.svg](figures/fig15_exp13_exp14_v4_rsi_wsp_continual_evo.svg) (Panels C–D) · **Independent MPS Reload Verification:** All `15/15` paired `t`-tests & `6×6` `acc_matrix` values verified; live MPS reloads of `M4 s123` (`fixed_exam = 60.00%`, `S1 = 12.50%`, `S6 = 50.00%`) and `v4_evo_gen1_delta.pt` (`val_exam = 65.00%`) matched to exact **`0.0000 pp` parity** with `exact_zero_base_drift = True` and `prelude_wreath_drift = 0.0`.
+
+### 17.1 Part `14A`: 6-Session Continual Memory (`S1..S6`, Adding `S5_rust_for_rsi` & `S6_ai_research_facts`)
+
+Extending `v3.5`'s 4-session Path A benchmark to **6 sequential sessions** (`S1_facts → S2_ood_induce → S3_paraphrase_idioms → S4_multihop_corrections → S5_rust_for_rsi → S6_ai_research_facts`, `42` poison injections per seed = `126` total) atop frozen `v4_500m_moe_wreath_best.pt` (`step0_max_logit_diff = 0.0`, `base_fixed_exam = 66.67%`, `gen_0` add-on = `6,513,178` params = `1.30%`):
+
+| Arm (`n = 3` Seeds `[42, 123, 2026]`, `6` Sessions) | **`Mean Final (S1..S6)` (%) `[min, max]`** | **`BWT` (pp)** | **`Fixed-Exam` Final (%)** | **`Stability Δ` (pp)** | **`Poison Block` (%)** | `Base Drift` / `Delta Size` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `M0_frozen_base` | `27.08 ± 0.00` `[27.1, 27.1]` | `0.00` | `66.67` | `0.00` *(ref)* | `100.0` *(N/A)* | `0.0` / `0 MB` |
+| `M1_naive_online_sgd` *(Mutates Base)* | `27.08 ± 0.00` `[27.1, 27.1]` | `0.00` | `70.00` | `+3.33` | `100.0` | **MUTATED** / `972 MB` |
+| `M2_titans_lmm_only` | `21.94 ± 1.88` `[20.0, 23.8]` | `-4.67` | `67.78` | `+1.11` | `100.0` | `0.0` / delta |
+| `M3_plastic_experts_lora` *(No Sleep)* | `21.25 ± 4.58` `[16.7, 25.8]` | `-13.00` | `40.00` | `-26.67` | `100.0` | `0.0` / delta |
+| **`M4_v4_alphaedit_wake_sleep`** | **`29.58 ± 8.36`** `[20.0, 35.4]` | **`-1.00`** *(2/3 pos)* | `57.78` | **`-8.89`** | **`100.0`** (`126/126`) | **`0.0`** / **`40.90 MB`** (`0.0000 pp`) |
+| `M5_unverified_poison_control` *(No Gate)* | `29.86 ± 6.47` `[24.6, 37.1]` | `-2.33` | `56.67` | `-10.00` | **`0.0`** (`0/126`) | `0.0` / delta |
+
+* **Verified Wins & Brutally Honest `14A` Caveats:**
+  * `M4` improved over `M3` (no Sleep) by **`+8.33 pp`** final accuracy ($`p = 0.251`$), **`+12.00 pp`** BWT (`-1.00 pp`, with `2/3` seeds showing **positive backward transfer** `+2.0 / +3.0 pp`; `s123 = 35.42%` reaching `50.0%` on `S6_ai_research_facts`, `s2026 = 33.33%` retaining `37.5%` on `S1_facts`), and **`+17.78 pp` less stability tax** (`-8.89 pp` vs `-26.67 pp`, $`p = 0.119`$), with exact `0.0` base drift and `40.90 MB` `0.0000 pp` reload parity on all `3/3` seeds.
+  * **Honest 6-Session Stability Tax & `M4` vs. `M5` Separation:** Over 6 sequential sessions, `M4`'s fixed-exam stability tax (`-8.89 pp`, $`p = 0.0262`$ vs `M0`) exceeded `v3.5`'s 4-session `-3.45 pp`. Moreover, `M4` (`29.58%`) and `M5` (`29.86%`, $`p = 0.966`$) tied on raw final session average because `M5`'s Sleep rollback still caught worst-case instability (`1–2` rollbacks/seed); `M4` and `M5` separate cleanly on **`100.0%` vs. `0.0%` poison rejection** plus slightly better stability (`-8.89` vs `-10.00 pp`) and BWT (`-1.00` vs `-2.33 pp`). Finally, `S5_rust_for_rsi` remained **`0.0%`** exact under 16-step Wake across all arms.
+
+### 17.2 Part `14B`: Function-Preserving Architecture Evolution Arena (`gen_0 → gen_1`)
+
+Telemetry diagnosis on `gen_0` flagged `mean_slot_saturation = 1.00 >= 0.75` and `moe_mean_load_cv = 1.4465`, proposing four zero-shock mutations alongside an intentional **`adversarial_corrupt_mutant`** rejection control:
+
+| Evolution Candidate (`gen_0 → gen_1`) | `Step-0 Max Logit Diff` | `Prelude Drift` | `Target NLL Red.` (+ = better) | `Val Reg.` (pp, `-` = gain) | `Target Exact` (Pre → Post) | Arena Decision |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **`expand_plastic_slots`** (`4 → 6` slots on `L9–11`) | **`0.000000`** | **`0.0`** | **`+1.1974`** (`7.005 → 5.807`) | **`0.00`** (`65.0 → 65.0%`) | `0.0% → 0.0%` | **PROMOTED (`gen_1`, `40.85 MB`)** |
+| `widen_shared_mlp_net2net` (`384 → 448` on `L10–11`) | **`0.000000`** | **`0.0`** | `+0.5824` (`7.005 → 6.422`) | `0.00` (`65.0 → 65.0%`) | `0.0% → 0.0%` | Accepted (runner-up) |
+| `expand_moe_experts` (`24 → 26` on `L10–11`) | **`0.000000`** | **`0.0`** | `+0.3553` (`7.005 → 6.650`) | `-15.00` (`65.0 → 80.0%`) | `0.0% → 0.0%` | Accepted (3rd) |
+| `tune_huginn_depth_R` (`R ∈ {1, 2, 3}`) | **`0.000000`** | **`0.0`** | `+0.0186` (`7.005 → 6.986`) | `0.00` (`65.0 → 65.0%`) | `0.0% → 0.0%` | Accepted (4th) |
+| **`adversarial_corrupt_mutant`** *(Control)* | **`21.218609`** | `0.0` | `-2.8663` (`7.005 → 9.871`) | `+65.00` (`65.0 → 0.0%`) | `0.0% → 0.0%` | **REJECTED (`step0_shock_exceeded`)** |
+
+* **Honest `14B` Assessment:** All three structural mutations satisfied **exact mathematical zero-shock function preservation (`step0 = 0.0`, `prelude_wreath_drift = 0.0`)**, the adversarial corrupt mutant was genuinely caught and rolled back bit-identically by the Step-0 shock guard (`21.218609`), and `v4_evo_gen1_delta.pt` (`40.85 MB`, `8.98M` = `1.79%` add-on) achieved `0.0000 pp` reload parity. **Brutally honest caveat:** `gen_1` promotion was earned via verified continuous `NLL` drop (`+1.1974`) with `0.0 pp` val regression, while discrete greedy target exact stayed **`0.0% → 0.0%`**.
+
+---
+
+## 18. Phase 6 (`v4.0`) — Experiment 15: AST-Safe Tools, Live Internet Research & Unified 3-Stage Cascaded Abstention (`exp15_v4_tools_research_and_abstention.py`)
+
+**Artifact:** [results/exp15_v4_tools_research_and_abstention.json](results/exp15_v4_tools_research_and_abstention.json) (`seed = 42` atop `v4_500m_moe_wreath_best.pt`; `2.05 GiB` MPS driver VRAM; `0.0 GiB` extra checkpoints; `curated_loaded = True`, zero raw paths logged) · **Implementations:** [philosopher_v2/tool_sandbox.py](philosopher_v2/tool_sandbox.py), [philosopher_v2/research_tools.py](philosopher_v2/research_tools.py), [philosopher_v2/abstention_router.py](philosopher_v2/abstention_router.py), [philosopher_v2/rust_rsi_module.py](philosopher_v2/rust_rsi_module.py) · **Figure:** [figures/fig16_exp15_exp16_tools_research_rust_abstention.svg](figures/fig16_exp15_exp16_tools_research_rust_abstention.svg) (Panels A, C).
+
+### 18.1 Part `15A` (AST/Rust Sandbox) & Part `15B` (Live Internet Research & Citation Guard)
+
+* **Verified Engineering & Safety Wins:**
+  * **AST & Rust Sandbox Security (`10/10 = 100.0%` hostile block):** Deterministically blocked `__import__`, `open()`, exponent DoS (`10**10`), integer bit-length DoS, container-multiplication DoS, path-traversal jail escapes, unallowlisted files, unknown tools, Rust `unsafe` blocks (`SAFETY_UNSAFE_BLOCK`), and Rust `std::process`/`std::fs` I/O (`SAFETY_IO_OR_PROC`)—with zero `eval()`/`exec()`.
+  * **Formal Probe & Pretrain Tool Syntax:** `verifiable_formal_probe` (`n = 24` unseen 6–9 op formal tasks) scored **`62.50%` strict exact** (`0` tool calls); `tool_math_json_test` (`n = 60`) emitted `9` tool calls with **`77.78%` (`7/9`) valid AST syntax** (pre-specialist exact `0.0%`); `fixed_exam_v1` reproduced (`L1 = 82.22% / 80.00% strict`, `L2 = 70.00% / 67.78%`, `L3 = 38.89%`, `avg_strict = 62.22%`).
+  * **Autonomous Internet Research & Citation Guard (`15B`):** Offline `internet_research_test` (`n = 17`) produced **`0.0%` hallucinated citations** (`0.0%` zero-shot pass); the citation guard passed **`3/3` checks** (accepted grounded `arXiv:2406.06484`, rejected hallucinated citation, rejected missing rollback guard); and the **Live-Internet Hybrid Trace (`14.92 s`, `live_network_reached = True`)** fetched `6` real peer-reviewed papers over SSRF-guarded HTTPS from **`arxiv_mode = "live"`** (`arXiv:2606.26783`, `arXiv:2410.02355`, `arXiv:2610.11033`) and **`openalex_mode = "live"`** (`OpenAlex:W4406032263`, `W4416613151`, `W4414634803`), passed grounding verification, and blocked an injected hallucinated citation.
+* **Brutally Honest `15A/15B` Guardrails (`#398`):**
+  1. **Do NOT Count `curated_verifiable_clean_v3` `proc_valid` (`88.33% → 96.67%`) as Tool Lift:** On all `120` curated items, **`total_tool_calls = 0`**, and `json_valid` actually *dropped* **`75.83% → 23.33%`** (`schema_key_match 11.67% → 4.17%`) simply because the tool loop used `max_new_per_turn = 96` vs. `raw_mental`'s `160 + 64` tokens!
+  2. **Zero-Shot Unseen Tool/Research/Rust End-to-End Pass = `0.0%`:** Prior to `exp16`, zero-shot unseen-prefix `tool_math_json_test` exact, `internet_research_test` offline pass, `rust_basics_and_rsi_test` (`n = 42`, `0` tool calls), and the model's live-loop tool calls were all `0.0%`.
+
+### 18.2 Part `15C`: Unified 3-Stage Cascaded Abstention (`O3` + Native/`U2` + Conditional `U3 K=4`)
+
+Calibrating `U2` temperature on `val_exam_v2` (`n = 90`, `T = 10.0`) reduced `ECE` from **`0.12091 → 0.09211`** (`-23.8%`, Brier `0.25602 → 0.25045`). Evaluated across `240` combined prompts (`120` `fixed_exam_v1` + `60` `contradictory_abstain` + `60` `true_assert_spec` including `40` true assertions), the 3-stage cascade (`Stage 1 O3: 8.33%`, `Stage 2 Fast Accept/Abstain: 35.00%`, `Stage 3 K=4 Escalation: 56.67%`, `mean_traces = 3.183`) achieved:
+
+| Abstention Arm (`501.67M` Base) | **`Contra Halluc` (%)** *(lower = better)* | `Contra F1` (%) | **`TrueAssert` Strict Exact (%)** | `TrueAssert` False-Abstain (%) | **`Fixed-Exam` Strict Exact (%)** | `Mean Traces` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `raw` *(No Gate)* | `100.0` | `0.00` | `57.50` | `0.00` | `65.00` | `1.000` |
+| `Native_only` | `55.0` | `62.07` | `57.50` | `42.50` | `65.00` | `1.000` |
+| `O3_only` | **`0.0`** | `100.00` | `57.50` | `42.50` | `65.00` | `0.917` |
+| `Joint_Native_U2` | **`0.0`** | `100.00` | `57.50` | `42.50` | `65.00` | `0.917` |
+| **`Unified_Cascaded_3Stage`** | **`0.0`** | **`100.00`** | **`60.00`** (**`+2.50 pp`**) | **`40.00`** (`-2.50 pp`) | **`65.83`** (**`+0.83 pp`**) | `3.183` |
+
+* **Breakthrough Verification:** `Unified_Cascaded_3Stage` hit **`0.0%` contradiction hallucination** (vs. `raw = 100.0%` and `Native_only = 55.0%`) while Stage-3 `K = 4` consistency voting **rescued `10` `TrueAssertSpec` items**—lifting strict exact accuracy **above raw** on **both** `TrueAssertSpec` (**`57.50% → 60.00%`**) and `fixed_exam_v1` (**`65.00% → 65.83%`**)! Honest caveat: `TrueAssert` false-abstention remains `40.0%` (`-2.50 pp` vs. `O3_only`/`Joint_Native_U2`), and `adv_unseen_fillers` dipped `58.33% → 55.00%` under `K = 4` voting.
+
+---
+
+## 19. Phase 6 (`v4.0`) — Experiment 16: Frozen-Prelude Specialist Post-Training, Calibrated AlphaEdit WSP v3 & Live CLI (`exp16_v4_specialist_posttrain_and_wsp_calib.py`, `philosopher_chat.py`)
+
+**Artifact:** [results/exp16_v4_specialist_posttrain_and_wsp_calib.json](results/exp16_v4_specialist_posttrain_and_wsp_calib.json) (`checkpoints_v2/exp16/v4_500m_specialist_best.pt` = `972.17 MB`, `0.9494 GiB` disk; combined `exp12..16` = **`2.0850 GiB <= 6.0 GiB`**, `79 GiB` SSD free) · **Figure:** [figures/fig16_exp15_exp16_tools_research_rust_abstention.svg](figures/fig16_exp15_exp16_tools_research_rust_abstention.svg) (Panels B–D) · **Independent Post-MPS Verification:** Direct disk tensor diff against `v4_500m_moe_wreath_best.pt` (`237` tensors, `0` non-finite) confirmed exact **`prelude_L0_L5 max_diff = 0.00000000e+00`** and **`base_emb max_diff = 0.00000000e+00`** (`core_coda_L6_L11 max_diff = 0.239016`); MPS reload matched `32`-probe (`81.25%`) and full `L1` (`82.22%` strict / `83.33%` ans) to **`0.0000 pp`**; all `16/16` `16B` paired `t`-tests matched `scipy.stats.ttest_rel` to 6 decimals.
+
+### 19.1 Part `16A`: Frozen-Prelude Specialist Post-Training (`2.00M` Tok, Bounded DFT + Search-R1 `<obs>` Mask)
+
+Freezing the entire Wreath Prelude and tied embeddings (`248,534,136` params bit-exact frozen, `prelude_wreath_max_drift = 0.0`) while post-training Core+Coda+MTP (`253,135,218` params) for **`2,001,529` tokens** (`516` steps, `466.3 tok/s`, `4,292.8 s`, `5.17 GiB` MPS driver VRAM, Bounded DFT `p_min = 0.06`, exact `34.99%` Formal / `25.00%` Tools / `20.01%` Research+AI / `20.00%` Rust stream shares, **`65,297` `<obs>` tokens masked with `0` unmasked leaks**, dual zero-leakage **`both_clean = True`** across `2,378` records):
+
+| Benchmark (`max_new_per_turn = 160`) | Before (`exp12` Base) | After (`exp16` Specialist) | Verified Delta & Honest Interpretation |
+| :--- | :---: | :---: | :--- |
+| **`tool_math_json_test` (`n = 60`) — AST Syntax / Calls** | `63.64%` (`11` calls) | **`90.00%`** (`30` calls) | **`+26.36 pp`** valid AST syntax, **`2.7×`** tool calls |
+| **`tool_math_json_test` (`n = 60`) — Strict / JSON Exact** | `0.00%` / `0.00%` | **`1.67%`** / **`4.17%`** | First non-zero unseen-prefix tool exact (**`+1.67 pp`**) |
+| **`internet_research_test` (`n = 17`) — Query Rel. / Calls** | `0.00%` (`2` calls) | **`30.77%`** (`10` calls) | **`+30.77 pp`** query relevance, **`5×`** research tool calls |
+| **`internet_research_test` — Offline Pass / Halluc. Cite** | `5.88%` / `5.88%` | `0.00%` / `11.76%` | **Honest regression:** `2/17` halluc. cites blocked by guard; live trace `0` calls |
+| **`rust_basics_and_rsi_test` (`n = 42`) — `rust_check:` Calls / Pass** | `0` calls / `0.00%` | **`19` calls** / `0.00%` | Tool-call initiation woken (`11` repair, `5` basics, `3` RSI); end-to-end exact `0.0%` |
+| **`ai_knowledge_qa_test` (`n = 46`) — Keyword Recall / Pass** | `0.72%` / `0.00%` | **`3.26%`** / `0.00%` | `4.5×` keyword recall (`F1 0.18 → 0.24%`); prose exact `0.0%` |
+| **`fixed_exam_v1` (`n = 270`) — `L1 / L2 / L3` Strict Exact** | `80.00 / 67.78 / 38.89%` | **`82.22`** / `60.00` / **`38.89%`** | **`L1 +2.22 pp`** (`83.33%` ans), `L3` held `0.00 pp`; **honest `L2` dip `-7.78 pp`** (`avg 62.22 → 60.37%`) |
+
+* **Honest Scaling Diagnosis (`0.02 tok/param` Wall):** Combining `8.0M` pretrain + `2.0M` specialist tokens gives **`10.0M` total from-scratch tokens = `0.020 tok/param`** (~`1,000×` below Chinchilla's `20 tok/param`), with `206,225` unique supervised tokens iterated `~10` epochs (`ema_task_loss = 0.0025`). That small budget reliably unlocks **structured tool syntax and call initiation** (`90.0%` AST syntax, `30.8%` query relevance, `19` `rust_check:` calls, first unseen `tool_math_json` exact) while keeping open-ended Rust synthesis and English prose Q&A at `0.0%` exact.
+
+### 19.2 Part `16B`: Calibrated Multi-Step Null-Space AlphaEdit WSP v3 (`U6–U11`, 3 Seeds)
+
+Expanding AlphaEdit WSP to all six post-Prelude Core+Coda `mlp_down` projections (`enc.L6..L11.mlp_down`, `d_in = 384`, `88.00–88.09%` variance → `249–306` null dimensions/layer) with calibrated step-size line search and **direct live BF16 rounding leak measurement** (`2,184.9 s`, `prelude_wreath_max_drift = 0.0` & `rollback_max_diff = 0.0` across all `15` runs):
+
+| Arm (`n = 3` Seeds `[42, 123, 2026]`, `U6–U11`) | `Δ Target Exact` (pp) | `Δ Target NLL` | **`Keep Forgetting` (pp)** | **`Keep NLL Drift`** | **`FP32 Leak`** | **`Live BF16 Leak`** |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `W0_base` *(Untouched)* | `0.00` | `0.00000` | `0.00` | `0.00000` | `0.000000` | `0.000000` |
+| `W1_random_diag` | `0.00` | `-0.00025` | `0.52` | `+0.00006` | `0.281473` | `0.281328` |
+| `W2_shuffled_delta` *(Projected)* | `0.00` | `+0.00031` | `0.00` | `-0.00008` | `0.000000` | `0.007158` |
+| `W3_naive_grad_kstep` *(Unprojected)* | **`-6.25`** | `-0.00747` | **`2.60`** | `+0.00019` | **`0.591703`** | **`0.591703`** |
+| **`W4_calibrated_alphaedit_wsp`** | **`0.00`** | `-0.00027` | **`0.52`** | `+0.00002` | **`0.000000`** | **`0.024930`** (`23.7× < W3`) |
+
+* **Honest Verdict (`#408`):** `W4` achieved **`0.000000` FP32** and **`0.024930` live BF16** keep-subspace leak (**`23.7×` below `W3 = 0.591703`**, **`11.3×` below `W1 = 0.281328`**), **`5×` lower keep forgetting** (`0.52` vs `2.60 pp`), **`9.5×` lower keep NLL drift**, and **`0.00 pp` target exact drop** vs `W3`'s `-6.25 pp` (`+6.25 pp`, $`t = +2.00, p = 0.1835`$). **Brutally honest null vs. `W0_base`:** On the already-converged specialist (`ema_formal = 0.0001`), `W4` matched untouched `W0_base` (`0.00 pp` exact, `d_tgt_nll = -0.00027`, $`t = -0.817, p = 0.4997`$) rather than lifting unseen formal accuracy—confirming AlphaEdit $`P_\perp`$ as a surgical **anti-forgetting guardrail**, while genuine continual skill acquisition belongs to Path A Wake–Sleep (`exp14` `M4`).
+
+### 19.3 Turnkey Local Continual-Memory & Research CLI (`philosopher_chat.py`)
+
+[philosopher_chat.py](philosopher_chat.py) wires the entire `v4.0` stack (`PhilosopherV4Model`, `V4WakeSleepMemoryEngine`, `ToolSandbox` + `rust_check`, `ResearchSession`, `UnifiedCascadedAbstentionRouter`, `V4TargetedWSP`, and `ArchitectureEvolutionArena`) into a zero-dependency local terminal REPL. Live MPS end-to-end runs passed on **both** `v4_500m_moe_wreath_best.pt` (`31.15 MB` delta save) and `v4_500m_specialist_best.pt` (`31.18 MB` delta save: exact `/ask` answer `2,1,3,0` at `conf = 0.649`, `/tool calc:` `1422490`, `/tool rust_check:` clean PASS + `unsafe` FAIL, `/teach`, `/research`, `/sleep`, `/memory stats|save|rollback|load` with `base_zero_drift = True` and `hash_ok = True`):
+
+```bash
+# 1. Fast CPU offline self-test (no checkpoint required)
+python3 philosopher_chat.py --smoke --offline --device cpu \
+  --script "/help ;; /tool calc: 14*17 ;; /tool rust_check: fn add(a: i32, b: i32) -> i32 { a + b } ;; /quit"
+
+# 2. Launch interactive live 501.67M Philosopher v4.0 on Apple Silicon MPS
+python3 philosopher_chat.py \
+  --v4-ckpt checkpoints_v2/exp12/v4_500m_moe_wreath_best.pt \
+  --tokenizer checkpoints_v2/exp12/tokenizer_v4.json \
+  --device mps
+
+# 3. Or launch with the exp16 Frozen-Prelude Specialist checkpoint
+python3 philosopher_chat.py \
+  --v4-ckpt checkpoints_v2/exp16/v4_500m_specialist_best.pt \
+  --tokenizer checkpoints_v2/exp12/tokenizer_v4.json \
+  --device mps
+```
+
+### 19.4 Executive Synthesis: `Philosopher v4.0` Scorecard (`exp12`–`exp16`, Total Disk `2.0850 GiB <= 6.0 GiB`)
+
+| Experiment | Verified `v4.0` Breakthroughs (Raw JSON Evidence) | Brutally Honest Ceilings & Null Results (Zero Hype) |
+| :---: | :--- | :--- |
+| **`exp12`** | `12A` `A2 vs A0` **`+2.72 pp (p=0.0083)`**; `v4_500m_moe_wreath` (`501.67M`, `6.26 GB` VRAM) hit **`63.70%`** avg (`+12.96 pp` raw / `+7.78 pp` ZD vs `v3 MoE`), Huginn **`R1→R2 +6.67 pp`** on L2 & L3, **`-68.8/-70.8 pp`** causal `<think>`, `0.0000 pp` `bs=1/16/32` & reload parity, **MTP+PromptLookup `1.3486×`** real lossless `B=1` MPS speedup. | Standalone `500M` MTP `D=2` ran at **`0.6966×`** despite `99.62%` acc; `ablations_L2` tracker-disabled `72.92%` vs `70.83%`; `10/288` cold experts on 16-sample probe (`CV=1.34`); `0.0%` zero-shot unseen QA/tool/research pre-`exp16`. |
+| **`exp13`** | `13A` `R2` beat `R1` `+2.10 pp` (`~4.9×` tighter std `0.77%`), best `L1` (`88.15%`), highest `ood_avg = 10.00%` (`1.8×` `R0`); `13B` `W4` hit **`0.000000`** subspace leak, **`0.00 pp`** keep forgetting, & beat `W3` on target NLL (`p = 0.0472`). | `R0_C0_fixed_data` (`64.94%`) beat `R2` (`63.09%`) on ID (`-1.86 pp, p=0.081`) & `beyond_L1` (`-3.15 pp, p=0.023`); zero-shot Rust `0.0%`; single-shot `W4` neutral vs `W0_base` (`-1.04 pp`, `p=0.42`). |
+| **`exp14`** | `14A` `M4` `29.58%` final, **`BWT = -1.00 pp`** (`2/3` pos), **`+17.78 pp`** less stability tax than `M3`, **`100%`** poison block vs `M5 = 0%`, `40.90 MB` `0.0000 pp` reload, `0.0` drift; `14B` all `3` mutations exact **`step0 = 0.0`**, `expand_plastic_slots` promoted (`+1.1974` NLL, `0.0 pp` val reg, `40.85 MB`), `adversarial_corrupt_mutant` rejected (`shock = 21.22`). | `M4`'s 6-session stability tax (`-8.89 pp`) > v3.5's 4-session `-3.45 pp`; `M4` vs `M5` tied on raw final (`29.58%` vs `29.86%`, separated by `100%` vs `0%` poison block); `S5_rust` `0.0%`; `14B` discrete target exact `0.0% → 0.0%`. |
+| **`exp15`** | `15A` `100%` (`10/10`) hostile AST/Rust block, `62.5%` formal probe, `77.8%` AST syntax; `15B` `0%` hallucinated cites, `3/3` guard, live HTTPS arXiv+OpenAlex hybrid trace; `15C` `ECE 0.1209→0.0921`, **`0.0%` contradiction hallucination**, Stage-3 `K=4` lifted strict exact **above raw** (`TrueAssert 57.5→60.0%`, `Fixed-Exam 65.0→65.8%`). | `15A` curated `proc_valid 88.3→96.7%` had **`0` tool calls** & `json_valid` fell `75.8→23.3%` (`96`-tok cap); zero-shot unseen `tool_math`, offline research & Rust exact `0.0%`. |
+| **`exp16`** | `16A` bit-exact frozen Prelude (`max_diff = 0.0`), `65,297` `<obs>` masked (`0` leaks), `both_clean = True`, AST syntax **`63.6→90.0%`** (`+26.4 pp`), unseen `tool_math` exact `0→1.67%` (`JSON 4.17%`), research query rel. **`0→30.8%`**, `rust_check:` calls **`0→19`**, `L1` **`80.0→82.2%`**; `16B` **`0.000000` FP32 / `2.49%` BF16 leak (`23.7× < W3`)**, `5×` lower keep forgetting; `philosopher_chat.py` live MPS verified. | `16A` `L2` dipped `67.8→60.0%` (`avg 62.2→60.4%`), offline research `5.9→0.0%` (`11.8%` halluc. blocked), Rust/AI prose exact `0.0%` (`0.02 tok/p`, ~`1,000×` below Chinchilla); `16B` `W4` honest null vs `W0_base` (`p = 0.50`). |
+
+---
+
+For beginner-friendly PyTorch walkthroughs and runnable CPU scripts covering the entire `Philosopher v1.0 → v4.0` journey (`exp0`–`exp16`), start at [learning/00_start_here.md](learning/00_start_here.md) (or jump straight to the v4.0 guides: [learning/12_v4_huginn_deltaproduct_auxfree_mtp.md](learning/12_v4_huginn_deltaproduct_auxfree_mtp.md) and [learning/13_v4_rsi_alphaedit_evo_tools_rust.md](learning/13_v4_rsi_alphaedit_evo_tools_rust.md)).

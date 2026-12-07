@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 800" width="1180" height="800" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;">
+  <rect x="1" y="1" width="1178" height="798" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="590.0" y="32" text-anchor="middle" font-size="17.8" font-weight="800" fill="#0F172A">Figure 14: Philosopher v4.0 (501.67M MoE+Wreath) Architecture, Huginn Depth &amp; Lossless MTP (exp12)</text>
+  <text x="590.0" y="51" text-anchor="middle" font-size="11.0" fill="#475569">15-seed 12M ablations, 501.67M flagship (+12.96pp raw / +7.78pp ZD vs v3 MoE), R1-&gt;R2 depth lift &amp; honest MTP vs PromptLookup speedup</text>
+  <text x="315.0" y="82" text-anchor="middle" font-size="13.2" font-weight="700" fill="#0F172A">(A) 12M 3-Seed Micro-Ablation Ladder (15 Runs, 750K tok)</text>
+  <text x="315.0" y="99" text-anchor="middle" font-size="9.6" fill="#475569">A2 vs A0 +2.72pp (p=0.0083, 3/3); Prelude firewall beats looping Wreath +1.23pp</text>
+  <rect x="72" y="110" width="486" height="230" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <line x1="72" y1="340.0" x2="558" y2="340.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64.0" y="343.6" text-anchor="end" font-size="9.8" fill="#475569">0%</text>
+  <line x1="72" y1="287.7" x2="558" y2="287.7" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64.0" y="291.3" text-anchor="end" font-size="9.8" fill="#475569">5%</text>
+  <line x1="72" y1="235.5" x2="558" y2="235.5" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64.0" y="239.1" text-anchor="end" font-size="9.8" fill="#475569">10%</text>
+  <line x1="72" y1="183.2" x2="558" y2="183.2" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64.0" y="186.8" text-anchor="end" font-size="9.8" fill="#475569">15%</text>
+  <line x1="72" y1="130.9" x2="558" y2="130.9" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64.0" y="134.5" text-anchor="end" font-size="9.8" fill="#475569">20%</text>
+  <text x="28.0" y="225.0" text-anchor="middle" font-size="10.2" font-weight="600" fill="#334155" transform="rotate(-90 28.0 225.0)">Avg L1-L3 Exact (%)</text>
+  <line x1="72" y1="207.0" x2="558" y2="207.0" stroke="#475569" stroke-width="1.1" stroke-dasharray="4,3"/>
+  <rect x="94.6" y="207.0" width="52.0" height="133.0" rx="3" fill="#475569" opacity="0.90"/>
+  <line x1="120.6" y1="223.2" x2="120.6" y2="190.8" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="117.1" y1="223.2" x2="124.1" y2="223.2" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="117.1" y1="190.8" x2="124.1" y2="190.8" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="120.6" y="185.8" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0F172A">12.72%</text>
+  <text x="120.6" y="355.0" text-anchor="middle" font-size="8.6" font-weight="700" fill="#334155">A0</text>
+  <text x="120.6" y="366.0" text-anchor="middle" font-size="8.6" font-weight="500" fill="#334155">v3 Base</text>
+  <rect x="191.8" y="179.9" width="52.0" height="160.1" rx="3" fill="#0284C7" opacity="0.90"/>
+  <line x1="217.8" y1="191.8" x2="217.8" y2="168.1" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="214.3" y1="191.8" x2="221.3" y2="191.8" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="214.3" y1="168.1" x2="221.3" y2="168.1" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="217.8" y="163.1" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0F172A">15.31%</text>
+  <text x="217.8" y="355.0" text-anchor="middle" font-size="8.6" font-weight="700" fill="#334155">A1</text>
+  <text x="217.8" y="366.0" text-anchor="middle" font-size="8.6" font-weight="500" fill="#334155">AuxFree+QK</text>
+  <rect x="289.0" y="178.7" width="52.0" height="161.3" rx="3" fill="#0072B2" opacity="0.90"/>
+  <line x1="315.0" y1="190.5" x2="315.0" y2="166.9" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="311.5" y1="190.5" x2="318.5" y2="190.5" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="311.5" y1="166.9" x2="318.5" y2="166.9" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="315.0" y="161.9" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0F172A">15.43%</text>
+  <text x="315.0" y="355.0" text-anchor="middle" font-size="8.6" font-weight="700" fill="#334155">A2</text>
+  <text x="315.0" y="366.0" text-anchor="middle" font-size="8.6" font-weight="500" fill="#334155">+DeltaProd</text>
+  <rect x="386.2" y="183.8" width="52.0" height="156.2" rx="3" fill="#009E73" opacity="0.90"/>
+  <line x1="412.2" y1="196.2" x2="412.2" y2="171.4" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="408.7" y1="196.2" x2="415.7" y2="196.2" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="408.7" y1="171.4" x2="415.7" y2="171.4" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="412.2" y="166.4" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0F172A">14.94%</text>
+  <text x="412.2" y="355.0" text-anchor="middle" font-size="8.6" font-weight="700" fill="#334155">A3 Full v4</text>
+  <text x="412.2" y="366.0" text-anchor="middle" font-size="8.6" font-weight="500" fill="#334155">(Prelude)</text>
+  <rect x="483.4" y="196.7" width="52.0" height="143.3" rx="3" fill="#D55E00" opacity="0.90"/>
+  <line x1="509.4" y1="206.9" x2="509.4" y2="186.4" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="505.9" y1="206.9" x2="512.9" y2="206.9" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="505.9" y1="186.4" x2="512.9" y2="186.4" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="509.4" y="181.4" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0F172A">13.71%</text>
+  <text x="509.4" y="355.0" text-anchor="middle" font-size="8.6" font-weight="700" fill="#334155">A3_bad</text>
+  <text x="509.4" y="366.0" text-anchor="middle" font-size="8.6" font-weight="500" fill="#334155">Loop Wreath</text>
+  <text x="315.0" y="386.0" text-anchor="middle" font-size="8.4" fill="#475569">A3 vs A0: +2.22pp (2W/1T, p=0.254) | A3 vs A3_bad: +1.23pp (p=0.377)</text>
+  <text x="891.0" y="82" text-anchor="middle" font-size="13.2" font-weight="700" fill="#0F172A">(B) 501.67M v4 MoE+Wreath vs v3 500.80M MoE (270-Item Exam)</text>
+  <text x="891.0" y="99" text-anchor="middle" font-size="9.6" fill="#475569">8.00M tok, 6.26 GB VRAM, bs=1/16/32 exact 0.0000pp parity (n=1 flagship)</text>
+  <rect x="648" y="110" width="486" height="230" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <line x1="648" y1="340.0" x2="1134" y2="340.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640.0" y="343.6" text-anchor="end" font-size="9.8" fill="#475569">0%</text>
+  <line x1="648" y1="294.0" x2="1134" y2="294.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640.0" y="297.6" text-anchor="end" font-size="9.8" fill="#475569">20%</text>
+  <line x1="648" y1="248.0" x2="1134" y2="248.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640.0" y="251.6" text-anchor="end" font-size="9.8" fill="#475569">40%</text>
+  <line x1="648" y1="202.0" x2="1134" y2="202.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640.0" y="205.6" text-anchor="end" font-size="9.8" fill="#475569">60%</text>
+  <line x1="648" y1="156.0" x2="1134" y2="156.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640.0" y="159.6" text-anchor="end" font-size="9.8" fill="#475569">80%</text>
+  <line x1="648" y1="110.0" x2="1134" y2="110.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640.0" y="113.6" text-anchor="end" font-size="9.8" fill="#475569">100%</text>
+  <text x="604.0" y="225.0" text-anchor="middle" font-size="10.2" font-weight="600" fill="#334155" transform="rotate(-90 604.0 225.0)">Exact Match (%)</text>
+  <rect x="664.2" y="186.7" width="27.0" height="153.3" rx="2.5" fill="#94A3B8" opacity="0.92"/>
+  <text x="677.8" y="182.7" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">66.7</text>
+  <rect x="695.2" y="171.3" width="27.0" height="168.7" rx="2.5" fill="#0284C7" opacity="0.92"/>
+  <text x="708.8" y="167.3" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">73.3</text>
+  <rect x="726.2" y="150.9" width="27.0" height="189.1" rx="2.5" fill="#009E73" opacity="0.92"/>
+  <text x="739.8" y="146.9" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">82.2</text>
+  <text x="708.8" y="356.0" text-anchor="middle" font-size="9.0" font-weight="700" fill="#334155">L1 (n=90)</text>
+  <rect x="785.8" y="232.7" width="27.0" height="107.3" rx="2.5" fill="#94A3B8" opacity="0.92"/>
+  <text x="799.2" y="228.7" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">46.7</text>
+  <rect x="816.8" y="214.8" width="27.0" height="125.2" rx="2.5" fill="#0284C7" opacity="0.92"/>
+  <text x="830.2" y="210.8" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">54.4</text>
+  <rect x="847.8" y="179.0" width="27.0" height="161.0" rx="2.5" fill="#009E73" opacity="0.92"/>
+  <text x="861.2" y="175.0" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">70.0</text>
+  <text x="830.2" y="356.0" text-anchor="middle" font-size="9.0" font-weight="700" fill="#334155">L2 (n=90)</text>
+  <rect x="907.2" y="250.6" width="27.0" height="89.4" rx="2.5" fill="#94A3B8" opacity="0.92"/>
+  <text x="920.8" y="246.6" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">38.9</text>
+  <rect x="938.2" y="248.0" width="27.0" height="92.0" rx="2.5" fill="#0284C7" opacity="0.92"/>
+  <text x="951.8" y="244.0" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">40.0</text>
+  <rect x="969.2" y="250.6" width="27.0" height="89.4" rx="2.5" fill="#009E73" opacity="0.92"/>
+  <text x="982.8" y="246.6" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">38.9</text>
+  <text x="951.8" y="356.0" text-anchor="middle" font-size="9.0" font-weight="700" fill="#334155">L3 (n=90)</text>
+  <rect x="1028.8" y="223.3" width="27.0" height="116.7" rx="2.5" fill="#94A3B8" opacity="0.92"/>
+  <text x="1042.2" y="219.3" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">50.7</text>
+  <rect x="1059.8" y="211.4" width="27.0" height="128.6" rx="2.5" fill="#0284C7" opacity="0.92"/>
+  <text x="1073.2" y="207.4" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">55.9</text>
+  <rect x="1090.8" y="193.5" width="27.0" height="146.5" rx="2.5" fill="#009E73" opacity="0.92"/>
+  <text x="1104.2" y="189.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">63.7</text>
+  <text x="1073.2" y="356.0" text-anchor="middle" font-size="9.0" font-weight="700" fill="#334155">Avg L1-L3</text>
+  <rect x="658.0" y="367.5" width="10" height="10" rx="2" fill="#94A3B8"/>
+  <text x="671.0" y="377.0" font-size="8.4" fill="#0F172A">v3 MoE (exp9 bs32)</text>
+  <rect x="804.0" y="367.5" width="10" height="10" rx="2" fill="#0284C7"/>
+  <text x="817.0" y="377.0" font-size="8.4" fill="#0F172A">v3 MoE ZD (exp11)</text>
+  <rect x="946.0" y="367.5" width="10" height="10" rx="2" fill="#009E73"/>
+  <text x="959.0" y="377.0" font-size="8.4" fill="#0F172A">v4 501.67M MoE+Wreath</text>
+  <text x="891.0" y="392.0" text-anchor="middle" font-size="8.1" fill="#475569">Wreath locked (crt=0.0161, swap_neg=0.0); honest: 10/288 cold on 16-sample probe (CV=1.34)</text>
+  <text x="315.0" y="434" text-anchor="middle" font-size="13.2" font-weight="700" fill="#0F172A">(C) Huginn Test-Time Depth (R1-R3) &amp; L2 Causal Ablations</text>
+  <text x="315.0" y="451" text-anchor="middle" font-size="9.6" fill="#475569">R1-&gt;R2 lifts L2 &amp; L3 +6.67pp; &lt;think&gt; mask/shuf drops -68.8/-70.8pp; tracker off +2.09pp (honest)</text>
+  <rect x="72" y="462" width="486" height="230" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <line x1="72" y1="692.0" x2="558" y2="692.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64.0" y="695.6" text-anchor="end" font-size="9.8" fill="#475569">0%</text>
+  <line x1="72" y1="642.0" x2="558" y2="642.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64.0" y="645.6" text-anchor="end" font-size="9.8" fill="#475569">20%</text>
+  <line x1="72" y1="592.0" x2="558" y2="592.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64.0" y="595.6" text-anchor="end" font-size="9.8" fill="#475569">40%</text>
+  <line x1="72" y1="542.0" x2="558" y2="542.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64.0" y="545.6" text-anchor="end" font-size="9.8" fill="#475569">60%</text>
+  <line x1="72" y1="492.0" x2="558" y2="492.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64.0" y="495.6" text-anchor="end" font-size="9.8" fill="#475569">80%</text>
+  <text x="28.0" y="577.0" text-anchor="middle" font-size="10.2" font-weight="600" fill="#334155" transform="rotate(-90 28.0 577.0)">Exact Match (%)</text>
+  <line x1="278.0" y1="468" x2="278.0" y2="688" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="175.0" y="478.0" text-anchor="middle" font-size="8.4" font-weight="700" fill="#0072B2">Huginn Depth (n=60)</text>
+  <text x="418.0" y="478.0" text-anchor="middle" font-size="8.4" font-weight="700" fill="#882255">L2 Same-Ckpt Ablations (n=48)</text>
+  <rect x="85.8" y="533.7" width="22.0" height="158.3" rx="2.5" fill="#0072B2" opacity="0.92"/>
+  <text x="96.8" y="529.7" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0F172A">63.3</text>
+  <rect x="110.8" y="592.0" width="22.0" height="100.0" rx="2.5" fill="#0284C7" opacity="0.92"/>
+  <text x="121.8" y="588.0" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0F172A">40.0</text>
+  <text x="109.3" y="706.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">R1</text>
+  <text x="109.3" y="716.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">(12L)</text>
+  <rect x="152.5" y="517.0" width="22.0" height="175.0" rx="2.5" fill="#0072B2" opacity="0.92"/>
+  <text x="163.5" y="513.0" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0F172A">70.0</text>
+  <rect x="177.5" y="575.3" width="22.0" height="116.7" rx="2.5" fill="#0284C7" opacity="0.92"/>
+  <text x="188.5" y="571.3" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0F172A">46.7</text>
+  <text x="176.0" y="706.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">R2*</text>
+  <text x="176.0" y="716.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">(16L)</text>
+  <rect x="219.2" y="517.0" width="22.0" height="175.0" rx="2.5" fill="#0072B2" opacity="0.92"/>
+  <text x="230.2" y="513.0" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0F172A">70.0</text>
+  <rect x="244.2" y="579.5" width="22.0" height="112.5" rx="2.5" fill="#0284C7" opacity="0.92"/>
+  <text x="255.2" y="575.5" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0F172A">45.0</text>
+  <text x="242.7" y="706.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">R3</text>
+  <text x="242.7" y="716.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">(20L)</text>
+  <rect x="292.2" y="514.9" width="34.0" height="177.1" rx="2.5" fill="#009E73" opacity="0.90"/>
+  <text x="309.2" y="510.9" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">70.8</text>
+  <text x="309.2" y="706.0" text-anchor="middle" font-size="8.0" font-weight="600" fill="#334155">Intact</text>
+  <text x="309.2" y="716.5" text-anchor="middle" font-size="8.0" font-weight="600" fill="#334155">/Snap</text>
+  <rect x="346.6" y="509.7" width="34.0" height="182.3" rx="2.5" fill="#0072B2" opacity="0.90"/>
+  <text x="363.6" y="505.7" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">72.9</text>
+  <text x="363.6" y="706.0" text-anchor="middle" font-size="8.0" font-weight="600" fill="#334155">FP8</text>
+  <text x="363.6" y="716.5" text-anchor="middle" font-size="8.0" font-weight="600" fill="#334155">E4M3</text>
+  <rect x="401.0" y="509.7" width="34.0" height="182.3" rx="2.5" fill="#D97706" opacity="0.90"/>
+  <text x="418.0" y="505.7" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">72.9</text>
+  <text x="418.0" y="706.0" text-anchor="middle" font-size="8.0" font-weight="600" fill="#334155">Track</text>
+  <text x="418.0" y="716.5" text-anchor="middle" font-size="8.0" font-weight="600" fill="#334155">Off*</text>
+  <rect x="455.4" y="686.8" width="34.0" height="5.2" rx="2.5" fill="#D55E00" opacity="0.90"/>
+  <text x="472.4" y="682.8" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">2.1</text>
+  <text x="472.4" y="706.0" text-anchor="middle" font-size="8.0" font-weight="600" fill="#334155">&lt;think&gt;</text>
+  <text x="472.4" y="716.5" text-anchor="middle" font-size="8.0" font-weight="600" fill="#334155">Mask</text>
+  <rect x="509.8" y="690.0" width="34.0" height="2.0" rx="2.5" fill="#882255" opacity="0.90"/>
+  <text x="526.8" y="686.0" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0F172A">0.0</text>
+  <text x="526.8" y="706.0" text-anchor="middle" font-size="8.0" font-weight="600" fill="#334155">&lt;think&gt;</text>
+  <text x="526.8" y="716.5" text-anchor="middle" font-size="8.0" font-weight="600" fill="#334155">Shuf</text>
+  <text x="315.0" y="739.0" text-anchor="middle" font-size="8.2" fill="#475569">Left bars: L2 (dark blue) &amp; L3 (sky); *R2 = trained default. Right: Tracker Off (72.92%) &gt; Intact (70.83%).</text>
+  <text x="891.0" y="434" text-anchor="middle" font-size="13.2" font-weight="700" fill="#0F172A">(D) ReplaySSM MTP D=2 vs PromptLookup Hybrid (B=1 MPS)</text>
+  <text x="891.0" y="451" text-anchor="middle" font-size="9.6" fill="#475569">100.0% exact token parity &amp; 0.0 rollback leakage across all regimes; honest standalone 500M overhead</text>
+  <rect x="790" y="462" width="344" height="230" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <line x1="790.0" y1="462" x2="790.0" y2="692" stroke="#E2E8F0" stroke-width="1" />
+  <text x="790.0" y="707.0" text-anchor="middle" font-size="9.4" fill="#475569">0.0x</text>
+  <line x1="863.2" y1="462" x2="863.2" y2="692" stroke="#E2E8F0" stroke-width="1" />
+  <text x="863.2" y="707.0" text-anchor="middle" font-size="9.4" fill="#475569">0.5x</text>
+  <line x1="936.4" y1="462" x2="936.4" y2="692" stroke="#D55E00" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <text x="936.4" y="707.0" text-anchor="middle" font-size="9.4" fill="#475569">1.0x</text>
+  <line x1="1009.6" y1="462" x2="1009.6" y2="692" stroke="#E2E8F0" stroke-width="1" />
+  <text x="1009.6" y="707.0" text-anchor="middle" font-size="9.4" fill="#475569">1.5x</text>
+  <line x1="1082.8" y1="462" x2="1082.8" y2="692" stroke="#E2E8F0" stroke-width="1" />
+  <text x="1082.8" y="707.0" text-anchor="middle" font-size="9.4" fill="#475569">2.0x</text>
+  <text x="962.0" y="723.0" text-anchor="middle" font-size="9.6" font-weight="600" fill="#334155">Real Wall-Clock Speedup vs Standard Greedy (B=1 MPS)</text>
+  <rect x="790.0" y="490.7" width="207.4" height="30.0" rx="3" fill="#0284C7" opacity="0.90"/>
+  <text x="1003.4" y="509.2" font-size="8.2" font-weight="700" fill="#0F172A" style="paint-order: stroke; stroke: #f8fafc; stroke-width: 3px; stroke-linejoin: round;">1.42x (92.1% acc)</text>
+  <text x="782.0" y="503.7" text-anchor="end" font-size="8.6" font-weight="700" fill="#334155">12M A3 MTP D=2</text>
+  <text x="782.0" y="515.2" text-anchor="end" font-size="8.6" font-weight="700" fill="#334155">(3-seed mean)</text>
+  <rect x="790.0" y="550.0" width="102.0" height="30.0" rx="3" fill="#D97706" opacity="0.90"/>
+  <text x="898.0" y="568.5" font-size="8.2" font-weight="700" fill="#0F172A" style="paint-order: stroke; stroke: #f8fafc; stroke-width: 3px; stroke-linejoin: round;">0.6966x (99.62% acc)</text>
+  <text x="782.0" y="563.0" text-anchor="end" font-size="8.6" font-weight="700" fill="#334155">500M Standalone</text>
+  <text x="782.0" y="574.5" text-anchor="end" font-size="8.6" font-weight="700" fill="#334155">MTP D=2 (honest)</text>
+  <rect x="790.0" y="609.3" width="197.4" height="30.0" rx="3" fill="#009E73" opacity="0.90"/>
+  <text x="993.4" y="627.8" font-size="8.2" font-weight="700" fill="#0F172A" style="paint-order: stroke; stroke: #f8fafc; stroke-width: 3px; stroke-linejoin: round;">1.3486x (85.62% acc)</text>
+  <text x="782.0" y="622.3" text-anchor="end" font-size="8.6" font-weight="700" fill="#334155">500M MTP +</text>
+  <text x="782.0" y="633.8" text-anchor="end" font-size="8.6" font-weight="700" fill="#334155">PromptLookup</text>
+  <rect x="796.0" y="648.0" width="332.0" height="38" rx="4" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+  <text x="962.0" y="663.0" text-anchor="middle" font-size="8.0" font-weight="700" fill="#166534">500M Parity: 100% tok match | 0.0 rollback leak | 755 KB state</text>
+  <text x="962.0" y="677.0" text-anchor="middle" font-size="7.7" fill="#14532d">Honest pretrain gap: 0.0% zero-shot unseen QA/tool/research prior to exp16</text>
+  <text x="590.0" y="786" text-anchor="middle" font-size="9.3" fill="#475569">Source: results/exp12_v4_architecture_and_pretrain.json (15-seed 12M + 501.67M flagship, 8,002,091 tok, 972.17 MB BF16, 0.0000pp reload parity; v3 refs from exp9/exp11).</text>
+</svg>

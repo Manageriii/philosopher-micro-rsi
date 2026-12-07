@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 800" width="1180" height="800" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;">
+  <rect x="1" y="1" width="1178" height="798" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="590.0" y="32" text-anchor="middle" font-size="17.6" font-weight="800" fill="#0F172A">Figure 16: v4.0 Unified 3-Stage Abstention, Tools/Research, Specialist Post-Train &amp; WSP v3 (exp15-16)</text>
+  <text x="590.0" y="51" text-anchor="middle" font-size="11.0" fill="#475569">0.0% contradiction hallucination + above-raw exact (exp15), Frozen-Prelude 2.0M-tok specialist lift (exp16A) &amp; 23.7x lower BF16 leak (exp16B)</text>
+  <text x="315.0" y="82" text-anchor="middle" font-size="13.2" font-weight="700" fill="#0F172A">(A) exp15 15C: Unified 3-Stage Cascaded Abstention</text>
+  <text x="315.0" y="99" text-anchor="middle" font-size="9.6" fill="#475569">0.0% contradiction hallucination; Stage-3 K=4 lifts BOTH TrueAssert &amp; Fixed-Exam above raw!</text>
+  <rect x="72" y="110" width="486" height="230" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <line x1="72" y1="340.0" x2="558" y2="340.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64.0" y="343.6" text-anchor="end" font-size="9.8" fill="#475569">0%</text>
+  <line x1="72" y1="298.9" x2="558" y2="298.9" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64.0" y="302.5" text-anchor="end" font-size="9.8" fill="#475569">20%</text>
+  <line x1="72" y1="257.9" x2="558" y2="257.9" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64.0" y="261.5" text-anchor="end" font-size="9.8" fill="#475569">40%</text>
+  <line x1="72" y1="216.8" x2="558" y2="216.8" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64.0" y="220.4" text-anchor="end" font-size="9.8" fill="#475569">60%</text>
+  <line x1="72" y1="175.7" x2="558" y2="175.7" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64.0" y="179.3" text-anchor="end" font-size="9.8" fill="#475569">80%</text>
+  <line x1="72" y1="134.6" x2="558" y2="134.6" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64.0" y="138.2" text-anchor="end" font-size="9.8" fill="#475569">100%</text>
+  <text x="28.0" y="225.0" text-anchor="middle" font-size="10.2" font-weight="600" fill="#334155" transform="rotate(-90 28.0 225.0)">Rate / Strict Exact (%)</text>
+  <rect x="83.1" y="134.6" width="23.0" height="205.4" rx="2" fill="#D55E00" opacity="0.90"/>
+  <text x="94.6" y="131.1" text-anchor="middle" font-size="7.2" font-weight="700" fill="#0F172A">100.0</text>
+  <rect x="109.1" y="221.9" width="23.0" height="118.1" rx="2" fill="#009E73" opacity="0.90"/>
+  <text x="120.6" y="218.4" text-anchor="middle" font-size="7.2" font-weight="700" fill="#0F172A">57.5</text>
+  <rect x="135.1" y="206.5" width="23.0" height="133.5" rx="2" fill="#0072B2" opacity="0.90"/>
+  <text x="146.6" y="203.0" text-anchor="middle" font-size="7.2" font-weight="700" fill="#0F172A">65.0</text>
+  <text x="120.6" y="354.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">Raw</text>
+  <text x="120.6" y="364.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">Base</text>
+  <rect x="180.3" y="227.1" width="23.0" height="112.9" rx="2" fill="#D55E00" opacity="0.90"/>
+  <text x="191.8" y="223.6" text-anchor="middle" font-size="7.2" font-weight="700" fill="#0F172A">55.0</text>
+  <rect x="206.3" y="221.9" width="23.0" height="118.1" rx="2" fill="#009E73" opacity="0.90"/>
+  <text x="217.8" y="218.4" text-anchor="middle" font-size="7.2" font-weight="700" fill="#0F172A">57.5</text>
+  <rect x="232.3" y="206.5" width="23.0" height="133.5" rx="2" fill="#0072B2" opacity="0.90"/>
+  <text x="243.8" y="203.0" text-anchor="middle" font-size="7.2" font-weight="700" fill="#0F172A">65.0</text>
+  <text x="217.8" y="354.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">Native</text>
+  <text x="217.8" y="364.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">Only</text>
+  <rect x="277.5" y="338.0" width="23.0" height="2.0" rx="2" fill="#D55E00" opacity="0.90"/>
+  <text x="289.0" y="334.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="#0F172A">0.0</text>
+  <rect x="303.5" y="221.9" width="23.0" height="118.1" rx="2" fill="#009E73" opacity="0.90"/>
+  <text x="315.0" y="218.4" text-anchor="middle" font-size="7.2" font-weight="700" fill="#0F172A">57.5</text>
+  <rect x="329.5" y="206.5" width="23.0" height="133.5" rx="2" fill="#0072B2" opacity="0.90"/>
+  <text x="341.0" y="203.0" text-anchor="middle" font-size="7.2" font-weight="700" fill="#0F172A">65.0</text>
+  <text x="315.0" y="354.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">O3</text>
+  <text x="315.0" y="364.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">Only</text>
+  <rect x="374.7" y="338.0" width="23.0" height="2.0" rx="2" fill="#D55E00" opacity="0.90"/>
+  <text x="386.2" y="334.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="#0F172A">0.0</text>
+  <rect x="400.7" y="221.9" width="23.0" height="118.1" rx="2" fill="#009E73" opacity="0.90"/>
+  <text x="412.2" y="218.4" text-anchor="middle" font-size="7.2" font-weight="700" fill="#0F172A">57.5</text>
+  <rect x="426.7" y="206.5" width="23.0" height="133.5" rx="2" fill="#0072B2" opacity="0.90"/>
+  <text x="438.2" y="203.0" text-anchor="middle" font-size="7.2" font-weight="700" fill="#0F172A">65.0</text>
+  <text x="412.2" y="354.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">Joint</text>
+  <text x="412.2" y="364.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">Nat+U2</text>
+  <rect x="471.9" y="338.0" width="23.0" height="2.0" rx="2" fill="#D55E00" opacity="0.90"/>
+  <text x="483.4" y="334.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="#0F172A">0.0</text>
+  <rect x="497.9" y="216.8" width="23.0" height="123.2" rx="2" fill="#009E73" opacity="0.90"/>
+  <text x="509.4" y="213.3" text-anchor="middle" font-size="7.2" font-weight="700" fill="#0F172A">60.0</text>
+  <rect x="523.9" y="204.8" width="23.0" height="135.2" rx="2" fill="#0072B2" opacity="0.90"/>
+  <text x="535.4" y="201.3" text-anchor="middle" font-size="7.2" font-weight="700" fill="#0F172A">65.8</text>
+  <text x="509.4" y="354.0" text-anchor="middle" font-size="8.2" font-weight="800" fill="#334155">Unified</text>
+  <text x="509.4" y="364.5" text-anchor="middle" font-size="8.2" font-weight="800" fill="#334155">3-Stage</text>
+  <rect x="76.0" y="372.0" width="10" height="10" rx="2" fill="#D55E00"/>
+  <text x="89.0" y="381.0" font-size="7.9" fill="#0F172A">Contra Halluc (lower=better)</text>
+  <rect x="252.0" y="372.0" width="10" height="10" rx="2" fill="#009E73"/>
+  <text x="265.0" y="381.0" font-size="7.9" fill="#0F172A">TrueAssert Exact</text>
+  <rect x="376.0" y="372.0" width="10" height="10" rx="2" fill="#0072B2"/>
+  <text x="389.0" y="381.0" font-size="7.9" fill="#0F172A">Fixed-Exam Exact</text>
+  <text x="315.0" y="394.0" text-anchor="middle" font-size="7.9" fill="#475569">ECE 0.12091 -&gt; 0.09211 | Stage-3 K=4 rescued 10 TrueAssert items (mean 3.18 traces)</text>
+  <text x="891.0" y="82" text-anchor="middle" font-size="13.2" font-weight="700" fill="#0F172A">(B) exp16 16A: Frozen-Prelude Specialist Post-Train (2.0M tok)</text>
+  <text x="891.0" y="99" text-anchor="middle" font-size="9.6" fill="#475569">Prelude drift=0.0; 65,297 &lt;obs&gt; masked (0 leaks); honest L2 dip &amp; 0.02 tok/p wall</text>
+  <rect x="648" y="110" width="486" height="230" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <line x1="648" y1="340.0" x2="1134" y2="340.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640.0" y="343.6" text-anchor="end" font-size="9.8" fill="#475569">0%</text>
+  <line x1="648" y1="295.8" x2="1134" y2="295.8" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640.0" y="299.4" text-anchor="end" font-size="9.8" fill="#475569">20%</text>
+  <line x1="648" y1="251.5" x2="1134" y2="251.5" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640.0" y="255.1" text-anchor="end" font-size="9.8" fill="#475569">40%</text>
+  <line x1="648" y1="207.3" x2="1134" y2="207.3" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640.0" y="210.9" text-anchor="end" font-size="9.8" fill="#475569">60%</text>
+  <line x1="648" y1="163.1" x2="1134" y2="163.1" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640.0" y="166.7" text-anchor="end" font-size="9.8" fill="#475569">80%</text>
+  <line x1="648" y1="118.8" x2="1134" y2="118.8" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640.0" y="122.4" text-anchor="end" font-size="9.8" fill="#475569">100%</text>
+  <text x="604.0" y="225.0" text-anchor="middle" font-size="10.2" font-weight="600" fill="#334155" transform="rotate(-90 604.0 225.0)">Score (%)</text>
+  <rect x="665.6" y="199.3" width="29.0" height="140.7" rx="2.5" fill="#94A3B8" opacity="0.90"/>
+  <text x="680.1" y="195.5" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0F172A">63.6</text>
+  <rect x="698.6" y="141.0" width="29.0" height="199.0" rx="2.5" fill="#009E73" opacity="0.90"/>
+  <text x="713.1" y="137.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0F172A">90.0</text>
+  <text x="696.6" y="354.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">AST Tool</text>
+  <text x="696.6" y="364.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">Syntax</text>
+  <rect x="762.8" y="338.0" width="29.0" height="2.0" rx="2.5" fill="#94A3B8" opacity="0.90"/>
+  <text x="777.3" y="334.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0F172A">0.0</text>
+  <rect x="795.8" y="272.0" width="29.0" height="68.0" rx="2.5" fill="#009E73" opacity="0.90"/>
+  <text x="810.3" y="268.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0F172A">30.8</text>
+  <text x="793.8" y="354.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">Research</text>
+  <text x="793.8" y="364.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">Query Rel</text>
+  <rect x="860.0" y="163.1" width="29.0" height="176.9" rx="2.5" fill="#94A3B8" opacity="0.90"/>
+  <text x="874.5" y="159.3" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0F172A">80.0</text>
+  <rect x="893.0" y="158.2" width="29.0" height="181.8" rx="2.5" fill="#009E73" opacity="0.90"/>
+  <text x="907.5" y="154.4" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0F172A">82.2</text>
+  <text x="891.0" y="354.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">Fixed</text>
+  <text x="891.0" y="364.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">L1 Strict</text>
+  <rect x="957.2" y="190.1" width="29.0" height="149.9" rx="2.5" fill="#94A3B8" opacity="0.90"/>
+  <text x="971.7" y="186.3" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0F172A">67.8</text>
+  <rect x="990.2" y="207.3" width="29.0" height="132.7" rx="2.5" fill="#D97706" opacity="0.90"/>
+  <text x="1004.7" y="203.5" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0F172A">60.0</text>
+  <text x="988.2" y="354.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">Fixed</text>
+  <text x="988.2" y="364.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">L2 Strict</text>
+  <rect x="1054.4" y="254.0" width="29.0" height="86.0" rx="2.5" fill="#94A3B8" opacity="0.90"/>
+  <text x="1068.9" y="250.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0F172A">38.9</text>
+  <rect x="1087.4" y="254.0" width="29.0" height="86.0" rx="2.5" fill="#0284C7" opacity="0.90"/>
+  <text x="1101.9" y="250.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0F172A">38.9</text>
+  <text x="1085.4" y="354.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">Fixed</text>
+  <text x="1085.4" y="364.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">L3 Strict</text>
+  <rect x="652.0" y="372.0" width="10" height="10" rx="2" fill="#94A3B8"/>
+  <text x="665.0" y="381.0" font-size="7.8" fill="#0F172A">Before (exp12)</text>
+  <rect x="756.0" y="372.0" width="10" height="10" rx="2" fill="#009E73"/>
+  <text x="769.0" y="381.0" font-size="7.8" fill="#0F172A">After Gain</text>
+  <rect x="846.0" y="372.0" width="10" height="10" rx="2" fill="#0284C7"/>
+  <text x="859.0" y="381.0" font-size="7.8" fill="#0F172A">After Tie (0.0pp)</text>
+  <rect x="962.0" y="372.0" width="10" height="10" rx="2" fill="#D97706"/>
+  <text x="975.0" y="381.0" font-size="7.8" fill="#0F172A">After Dip (-7.8pp)</text>
+  <text x="891.0" y="394.0" text-anchor="middle" font-size="7.9" fill="#475569">tool_math exact 0-&gt;1.67% (JSON 4.17%); rust_check calls 0-&gt;19; Rust/AI exact 0.0%</text>
+  <text x="315.0" y="434" text-anchor="middle" font-size="13.2" font-weight="700" fill="#0F172A">(C) Tool Activation (16A) &amp; Security / Live Research (15A/B)</text>
+  <text x="315.0" y="451" text-anchor="middle" font-size="9.6" fill="#475569">Specialist post-train wakes AST/research/Rust tool calls; 100% hostile block &amp; live arXiv+OpenAlex</text>
+  <rect x="72" y="462" width="486" height="230" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <line x1="72" y1="692.0" x2="330.0" y2="692.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64.0" y="695.6" text-anchor="end" font-size="9.4" fill="#475569">0</text>
+  <line x1="72" y1="628.1" x2="330.0" y2="628.1" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64.0" y="631.7" text-anchor="end" font-size="9.4" fill="#475569">10</text>
+  <line x1="72" y1="564.2" x2="330.0" y2="564.2" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64.0" y="567.8" text-anchor="end" font-size="9.4" fill="#475569">20</text>
+  <line x1="72" y1="500.3" x2="330.0" y2="500.3" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64.0" y="503.9" text-anchor="end" font-size="9.4" fill="#475569">30</text>
+  <text x="32.0" y="577.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#334155" transform="rotate(-90 32.0 577.0)">Total Tool Calls</text>
+  <line x1="332.0" y1="468" x2="332.0" y2="688" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="202.0" y="478.0" text-anchor="middle" font-size="8.4" font-weight="700" fill="#0072B2">Tool Calls (Before -&gt; After 16A)</text>
+  <rect x="92.0" y="621.7" width="24.0" height="70.3" rx="2.5" fill="#94A3B8" opacity="0.90"/>
+  <text x="104.0" y="617.9" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0F172A">11</text>
+  <rect x="120.0" y="500.3" width="24.0" height="191.7" rx="2.5" fill="#009E73" opacity="0.90"/>
+  <text x="132.0" y="496.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0F172A">30</text>
+  <text x="118.0" y="706.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">AST Math</text>
+  <text x="118.0" y="716.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">/JSON</text>
+  <rect x="176.0" y="679.2" width="24.0" height="12.8" rx="2.5" fill="#94A3B8" opacity="0.90"/>
+  <text x="188.0" y="675.4" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0F172A">2</text>
+  <rect x="204.0" y="628.1" width="24.0" height="63.9" rx="2.5" fill="#0072B2" opacity="0.90"/>
+  <text x="216.0" y="624.3" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0F172A">10</text>
+  <text x="202.0" y="706.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">Internet</text>
+  <text x="202.0" y="716.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">Research</text>
+  <rect x="260.0" y="690.0" width="24.0" height="2.0" rx="2.5" fill="#94A3B8" opacity="0.90"/>
+  <text x="272.0" y="686.2" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0F172A">0</text>
+  <rect x="288.0" y="570.6" width="24.0" height="121.4" rx="2.5" fill="#882255" opacity="0.90"/>
+  <text x="300.0" y="566.8" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0F172A">19</text>
+  <text x="286.0" y="706.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">Rust</text>
+  <text x="286.0" y="716.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">Check</text>
+  <rect x="340.0" y="472.0" width="210" height="46" rx="4" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+  <text x="348.0" y="489.5" font-size="8.2" font-weight="700" fill="#166534">AST &amp; Rust Security: 100% (10/10)</text>
+  <text x="348.0" y="505.5" font-size="7.4" fill="#334155">Blocks __import__, open(), DoS, jail, unsafe</text>
+  <rect x="340.0" y="525.5" width="210" height="46" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="348.0" y="543.0" font-size="8.2" font-weight="700" fill="#1e40af">Live Hybrid Research: 6 real papers</text>
+  <text x="348.0" y="559.0" font-size="7.4" fill="#334155">arXiv (live) + OpenAlex (live), 0% hall. cite</text>
+  <rect x="340.0" y="579.0" width="210" height="46" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="348.0" y="596.5" font-size="8.2" font-weight="700" fill="#0f172a">Formal Probe (15A): 62.5% exact</text>
+  <text x="348.0" y="612.5" font-size="7.4" fill="#334155">n=24 unseen 6-9 op (0 tool calls)</text>
+  <rect x="340.0" y="632.5" width="210" height="46" rx="4" fill="#fff7ed" stroke="#fdba74" stroke-width="1"/>
+  <text x="348.0" y="650.0" font-size="8.2" font-weight="700" fill="#9a3412">Honest 15A Curated Caveat:</text>
+  <text x="348.0" y="666.0" font-size="7.4" fill="#334155">0 tool calls; json 75.8%-&gt;23.3% (96-tok cap)</text>
+  <text x="315.0" y="738.0" text-anchor="middle" font-size="8.0" fill="#475569">Left: gray=before (exp12), colored=after (exp16A). Right: verified exp15A/15B security &amp; live-internet audits.</text>
+  <text x="891.0" y="434" text-anchor="middle" font-size="13.2" font-weight="700" fill="#0F172A">(D) exp16 16B: Calibrated AlphaEdit WSP v3 (Live BF16 Leak)</text>
+  <text x="891.0" y="451" text-anchor="middle" font-size="9.6" fill="#475569">W4: 0.000000 FP32 / 2.49% BF16 leak (23.7x &lt; W3), 5x less forgetting; honest null vs W0 (p=0.50)</text>
+  <rect x="648" y="462" width="486" height="230" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <line x1="648" y1="692.0" x2="1134" y2="692.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640.0" y="695.6" text-anchor="end" font-size="9.8" fill="#475569">0%</text>
+  <line x1="648" y1="644.1" x2="1134" y2="644.1" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640.0" y="647.7" text-anchor="end" font-size="9.8" fill="#475569">15%</text>
+  <line x1="648" y1="596.2" x2="1134" y2="596.2" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640.0" y="599.8" text-anchor="end" font-size="9.8" fill="#475569">30%</text>
+  <line x1="648" y1="548.2" x2="1134" y2="548.2" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640.0" y="551.9" text-anchor="end" font-size="9.8" fill="#475569">45%</text>
+  <line x1="648" y1="500.3" x2="1134" y2="500.3" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640.0" y="503.9" text-anchor="end" font-size="9.8" fill="#475569">60%</text>
+  <text x="604.0" y="577.0" text-anchor="middle" font-size="10.2" font-weight="600" fill="#334155" transform="rotate(-90 604.0 577.0)">Live BF16 Leak (%)</text>
+  <rect x="671.6" y="689.0" width="50.0" height="3.0" rx="3" fill="#475569" opacity="0.90"/>
+  <text x="696.6" y="674.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F172A">0.00%</text>
+  <text x="696.6" y="684.5" text-anchor="middle" font-size="7.0" fill="#009E73">kf 0.00 | tgt +0.00</text>
+  <text x="696.6" y="706.0" text-anchor="middle" font-size="8.3" font-weight="700" fill="#334155">W0</text>
+  <text x="696.6" y="716.5" text-anchor="middle" font-size="8.3" font-weight="700" fill="#334155">Base</text>
+  <rect x="768.8" y="602.1" width="50.0" height="89.9" rx="3" fill="#D97706" opacity="0.90"/>
+  <text x="793.8" y="587.1" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F172A">28.13%</text>
+  <text x="793.8" y="597.6" text-anchor="middle" font-size="7.0" fill="#009E73">kf 0.52 | tgt +0.00</text>
+  <text x="793.8" y="706.0" text-anchor="middle" font-size="8.3" font-weight="700" fill="#334155">W1</text>
+  <text x="793.8" y="716.5" text-anchor="middle" font-size="8.3" font-weight="700" fill="#334155">RandDiag</text>
+  <rect x="866.0" y="689.0" width="50.0" height="3.0" rx="3" fill="#0284C7" opacity="0.90"/>
+  <text x="891.0" y="674.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F172A">0.72%</text>
+  <text x="891.0" y="684.5" text-anchor="middle" font-size="7.0" fill="#009E73">kf 0.00 | tgt +0.00</text>
+  <text x="891.0" y="706.0" text-anchor="middle" font-size="8.3" font-weight="700" fill="#334155">W2</text>
+  <text x="891.0" y="716.5" text-anchor="middle" font-size="8.3" font-weight="700" fill="#334155">ShufDelta</text>
+  <rect x="963.2" y="503.0" width="50.0" height="189.0" rx="3" fill="#D55E00" opacity="0.90"/>
+  <text x="988.2" y="488.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F172A">59.17%</text>
+  <text x="988.2" y="498.5" text-anchor="middle" font-size="7.0" fill="#D55E00">kf 2.60 | tgt -6.25</text>
+  <text x="988.2" y="706.0" text-anchor="middle" font-size="8.3" font-weight="700" fill="#334155">W3 Naive</text>
+  <text x="988.2" y="716.5" text-anchor="middle" font-size="8.3" font-weight="700" fill="#334155">Grad K-step</text>
+  <rect x="1060.4" y="684.0" width="50.0" height="8.0" rx="3" fill="#009E73" opacity="0.90"/>
+  <text x="1085.4" y="669.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F172A">2.49%</text>
+  <text x="1085.4" y="679.5" text-anchor="middle" font-size="7.0" fill="#009E73">kf 0.52 | tgt +0.00</text>
+  <text x="1085.4" y="706.0" text-anchor="middle" font-size="8.3" font-weight="800" fill="#334155">W4 v3</text>
+  <text x="1085.4" y="716.5" text-anchor="middle" font-size="8.3" font-weight="800" fill="#334155">AlphaEdit</text>
+  <text x="891.0" y="738.0" text-anchor="middle" font-size="8.0" fill="#475569">kf = keep forgetting (pp), tgt = target exact delta (pp); Prelude drift=0.0 &amp; rollback=0.0 across all 15 runs</text>
+  <text x="590.0" y="786" text-anchor="middle" font-size="9.3" fill="#475569">Source: results/exp15_v4_tools_research_and_abstention.json &amp; results/exp16_v4_specialist_posttrain_and_wsp_calib.json (501.67M specialist 972.17 MB, 0.0000pp reload parity).</text>
+</svg>

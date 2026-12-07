@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate publication-grade vector SVG figures for Philosopher v1.0 -> v3.5.
+"""Generate publication-grade vector SVG figures for Philosopher v1.0 -> v4.0.
 
 Zero external dependencies (pure Python 3 stdlib). Reads strictly from raw verified
 JSON files in `results/` and writes colorblind-safe (Okabe-Ito) crisp white-card
@@ -17,6 +17,9 @@ vector SVGs to `figures/`:
   - figures/fig11_exp7_genuine_rsi_and_abstention.svg
   - figures/fig12_exp9_scale_500m_v3.svg
   - figures/fig13_exp11_path_a_continual_memory.svg
+  - figures/fig14_exp12_v4_500m_architecture_and_mtp.svg
+  - figures/fig15_exp13_exp14_v4_rsi_wsp_continual_evo.svg
+  - figures/fig16_exp15_exp16_tools_research_rust_abstention.svg
 
 Usage:
   python3 scripts/generate_figures.py
@@ -3264,6 +3267,754 @@ def make_fig13() -> None:
     (FIG_DIR / "fig13_exp11_path_a_continual_memory.svg").write_text(svg_wrap(w, h, "\n".join(parts)), encoding="utf-8")
 
 
+# =====================================================================
+# Figure 14: Experiment 12 — Philosopher v4.0 501.67M Architecture & MTP
+# =====================================================================
+def make_fig14() -> None:
+    e12 = json.loads((RES_DIR / "exp12_v4_architecture_and_pretrain.json").read_text(encoding="utf-8"))
+    e9 = json.loads((RES_DIR / "exp9_scale_500m_v3.json").read_text(encoding="utf-8"))
+    e11 = json.loads((RES_DIR / "exp11_path_a_moe_continual_memory.json").read_text(encoding="utf-8"))
+
+    p12a = e12["part_12a_ablation12m"]
+    p12b = e12["part_12b_flagship500m"]
+    ev = p12b["eval"]
+    tr = p12b["train"]
+    pc = p12b["param_counts"]
+    abl = ev["ablations_L2"]
+    hug = ev["huginn_test_time_depth"]
+    mtp_std = ev["mtp_speculative_audit"]
+    mtp_pl = ev["mtp_prompt_lookup_audit"]
+    moe_h = ev["health"]["moe"]
+    wr_h = ev["health"]["wreath"]
+    v3_raw = e9["part_moe500m"]["eval"]
+    v3_zd = e11["arms"]["M0_frozen_base"]["aggregate"]
+
+    w, h = 1180, 800
+    parts: list[str] = [
+        f'  <text x="{w / 2:.1f}" y="32" text-anchor="middle" font-size="17.8" font-weight="800" fill="{COL_INK}">'
+        f"Figure 14: Philosopher v4.0 ({pc['total_millions']:.2f}M MoE+Wreath) Architecture, Huginn Depth &amp; Lossless MTP (exp12)</text>",
+        f'  <text x="{w / 2:.1f}" y="51" text-anchor="middle" font-size="11.0" fill="{COL_SUB}">'
+        f"15-seed 12M ablations, {pc['total_millions']:.2f}M flagship (+{ev['avg_L1_L3_exact'] - v3_raw['avg_L1_L3_exact']:.2f}pp raw / +{ev['avg_L1_L3_exact'] - v3_zd['stability_avg_L1_L3_exact']['mean']:.2f}pp ZD vs v3 MoE), R1-&gt;R2 depth lift &amp; honest MTP vs PromptLookup speedup</text>",
+    ]
+
+    # --- Panel A: 12A 15-Seed Micro-Ablations (avg_L1_L3_exact) ---
+    ax0, ay0, apw, aph = 72, 110, 486, 230
+    max_ya = 22.0
+    parts.extend([
+        f'  <text x="{ax0 + apw / 2:.1f}" y="82" text-anchor="middle" font-size="13.2" font-weight="700" fill="{COL_INK}">(A) 12M 3-Seed Micro-Ablation Ladder (15 Runs, 750K tok)</text>',
+        f'  <text x="{ax0 + apw / 2:.1f}" y="99" text-anchor="middle" font-size="9.6" fill="{COL_SUB}">A2 vs A0 +2.72pp (p=0.0083, 3/3); Prelude firewall beats looping Wreath +1.23pp</text>',
+        f'  <rect x="{ax0}" y="{ay0}" width="{apw}" height="{aph}" fill="{COL_BG_PANEL}" stroke="{COL_BORDER}" stroke-width="1.2"/>',
+    ])
+    for yv in (0, 5, 10, 15, 20):
+        yy = ay0 + aph - (yv / max_ya) * aph
+        parts.append(f'  <line x1="{ax0}" y1="{yy:.1f}" x2="{ax0 + apw}" y2="{yy:.1f}" stroke="{COL_GRID}" stroke-width="1"/>')
+        parts.append(f'  <text x="{ax0 - 8:.1f}" y="{yy + 3.6:.1f}" text-anchor="end" font-size="9.8" fill="{COL_SUB}">{yv}%</text>')
+    parts.append(
+        f'  <text x="{ax0 - 44:.1f}" y="{ay0 + aph / 2:.1f}" text-anchor="middle" font-size="10.2" font-weight="600" '
+        f'fill="#334155" transform="rotate(-90 {ax0 - 44:.1f} {ay0 + aph / 2:.1f})">Avg L1-L3 Exact (%)</text>'
+    )
+
+    arms_12a = [
+        ("A0_v3_baseline", "A0\nv3 Base", COL_SLATE),
+        ("A1_auxfree_qk_moonlight", "A1\nAuxFree+QK", COL_SKY),
+        ("A2_plus_deltaproduct_nh2", "A2\n+DeltaProd", COL_BLUE),
+        ("A3_full_v4_huginn_mtp_yarn", "A3 Full v4\n(Prelude)", COL_GREEN),
+        ("A3_bad_loop_wreath", "A3_bad\nLoop Wreath", COL_VERMILION),
+    ]
+    n_a = len(arms_12a)
+    slot_a = apw / n_a
+    bw_a = 52.0
+    a0_mean = float(p12a["arms"]["A0_v3_baseline"]["summary"]["avg_L1_L3_mean"])
+    y_a0 = ay0 + aph - (a0_mean / max_ya) * aph
+    parts.append(f'  <line x1="{ax0}" y1="{y_a0:.1f}" x2="{ax0 + apw}" y2="{y_a0:.1f}" stroke="{COL_SLATE}" stroke-width="1.1" stroke-dasharray="4,3"/>')
+
+    for i, (akey, lbl, col) in enumerate(arms_12a):
+        s_obj = p12a["arms"][akey]["summary"]
+        m = float(s_obj["avg_L1_L3_mean"])
+        sd = float(s_obj["avg_L1_L3_std"])
+        cx = ax0 + slot_a * (i + 0.5)
+        bh = (m / max_ya) * aph
+        by = ay0 + aph - bh
+        parts.append(f'  <rect x="{cx - bw_a / 2:.1f}" y="{by:.1f}" width="{bw_a:.1f}" height="{bh:.1f}" rx="3" fill="{col}" opacity="0.90"/>')
+        y_hi = ay0 + aph - (min(max_ya, m + sd) / max_ya) * aph
+        y_lo = ay0 + aph - (max(0.0, m - sd) / max_ya) * aph
+        parts.append(draw_errbar_v(cx, y_lo, y_hi, "#0f172a", 3.5))
+        parts.append(f'  <text x="{cx:.1f}" y="{y_hi - 5:.1f}" text-anchor="middle" font-size="8.6" font-weight="700" fill="{COL_INK}">{m:.2f}%</text>')
+        for li, ln in enumerate(lbl.split("\n")):
+            fw = "700" if li == 0 else "500"
+            parts.append(f'  <text x="{cx:.1f}" y="{ay0 + aph + 15 + li * 11:.1f}" text-anchor="middle" font-size="8.6" font-weight="{fw}" fill="#334155">{esc(ln)}</text>')
+
+    pt_a3_a0 = p12a["paired_tests"]["A3_vs_A0_avg_L1_L3"]
+    pt_a3_bad = p12a["paired_tests"]["A3_vs_A3_bad_loop_wreath"]
+    parts.append(
+        f'  <text x="{ax0 + apw / 2:.1f}" y="{ay0 + aph + 46:.1f}" text-anchor="middle" font-size="8.4" fill="{COL_SUB}">'
+        f"A3 vs A0: +{pt_a3_a0['mean_delta']:.2f}pp (2W/1T, p={pt_a3_a0['p_value']:.3f}) | A3 vs A3_bad: +{pt_a3_bad['mean_delta']:.2f}pp (p={pt_a3_bad['p_value']:.3f})</text>"
+    )
+
+    # --- Panel B: 12B 501.67M v4 MoE+Wreath vs v3 500.80M MoE+Wreath ---
+    bx0, by0, bpw, bph = 648, 110, 486, 230
+    max_yb = 100.0
+    parts.extend([
+        f'  <text x="{bx0 + bpw / 2:.1f}" y="82" text-anchor="middle" font-size="13.2" font-weight="700" fill="{COL_INK}">(B) 501.67M v4 MoE+Wreath vs v3 500.80M MoE (270-Item Exam)</text>',
+        f'  <text x="{bx0 + bpw / 2:.1f}" y="99" text-anchor="middle" font-size="9.6" fill="{COL_SUB}">8.00M tok, {tr["memory_telemetry"]["mps_driver_allocated_gb"]:.2f} GB VRAM, bs=1/16/32 exact 0.0000pp parity (n=1 flagship)</text>',
+        f'  <rect x="{bx0}" y="{by0}" width="{bpw}" height="{bph}" fill="{COL_BG_PANEL}" stroke="{COL_BORDER}" stroke-width="1.2"/>',
+    ])
+    for yv in (0, 20, 40, 60, 80, 100):
+        yy = by0 + bph - (yv / max_yb) * bph
+        parts.append(f'  <line x1="{bx0}" y1="{yy:.1f}" x2="{bx0 + bpw}" y2="{yy:.1f}" stroke="{COL_GRID}" stroke-width="1"/>')
+        parts.append(f'  <text x="{bx0 - 8:.1f}" y="{yy + 3.6:.1f}" text-anchor="end" font-size="9.8" fill="{COL_SUB}">{yv}%</text>')
+    parts.append(
+        f'  <text x="{bx0 - 44:.1f}" y="{by0 + bph / 2:.1f}" text-anchor="middle" font-size="10.2" font-weight="600" '
+        f'fill="#334155" transform="rotate(-90 {bx0 - 44:.1f} {by0 + bph / 2:.1f})">Exact Match (%)</text>'
+    )
+
+    groups_b = [
+        ("L1 (n=90)", float(v3_raw["L1_exact"]), float(v3_zd["stability_L1_exact"]["mean"]), float(ev["L1_exact"])),
+        ("L2 (n=90)", float(v3_raw["L2_exact"]), float(v3_zd["stability_L2_exact"]["mean"]), float(ev["L2_exact"])),
+        ("L3 (n=90)", float(v3_raw["L3_exact"]), float(v3_zd["stability_L3_exact"]["mean"]), float(ev["L3_exact"])),
+        ("Avg L1-L3", float(v3_raw["avg_L1_L3_exact"]), float(v3_zd["stability_avg_L1_L3_exact"]["mean"]), float(ev["avg_L1_L3_exact"])),
+    ]
+    gw_b = bpw / len(groups_b)
+    bw_b = 27.0
+    cols_b = [COL_MUTED, COL_SKY, COL_GREEN]
+    for gi, (glbl, v0, v1, v2) in enumerate(groups_b):
+        gcx = bx0 + gw_b * (gi + 0.5)
+        for bi, val in enumerate((v0, v1, v2)):
+            bx = gcx + (bi - 1) * (bw_b + 4.0) - bw_b / 2.0
+            bh = (val / max_yb) * bph
+            by = by0 + bph - bh
+            parts.append(f'  <rect x="{bx:.1f}" y="{by:.1f}" width="{bw_b:.1f}" height="{bh:.1f}" rx="2.5" fill="{cols_b[bi]}" opacity="0.92"/>')
+            parts.append(f'  <text x="{bx + bw_b / 2.0:.1f}" y="{by - 4.0:.1f}" text-anchor="middle" font-size="7.8" font-weight="700" fill="{COL_INK}">{val:.1f}</text>')
+        parts.append(f'  <text x="{gcx:.1f}" y="{by0 + bph + 16:.1f}" text-anchor="middle" font-size="9.0" font-weight="700" fill="#334155">{esc(glbl)}</text>')
+
+    # Clean bottom-right legend + Wreath/MoE health note
+    ly_b = by0 + bph + 36
+    leg_b = [
+        ("v3 MoE (exp9 bs32)", COL_MUTED, 10.0),
+        ("v3 MoE ZD (exp11)", COL_SKY, 156.0),
+        ("v4 501.67M MoE+Wreath", COL_GREEN, 298.0),
+    ]
+    for lbl, col, ox in leg_b:
+        parts.append(f'  <rect x="{bx0 + ox:.1f}" y="{ly_b - 8.5:.1f}" width="10" height="10" rx="2" fill="{col}"/>')
+        parts.append(f'  <text x="{bx0 + ox + 13:.1f}" y="{ly_b + 1:.1f}" font-size="8.4" fill="{COL_INK}">{esc(lbl)}</text>')
+    parts.append(
+        f'  <text x="{bx0 + bpw / 2:.1f}" y="{by0 + bph + 52:.1f}" text-anchor="middle" font-size="8.1" fill="{COL_SUB}">'
+        f"Wreath locked (crt={wr_h['crt_valley_mean']:.4f}, swap_neg={wr_h['swap_neg_mean']:.1f}); honest: {moe_h['dead_experts']}/{moe_h['total_experts']} cold on 16-sample probe (CV={moe_h['mean_load_cv']:.2f})</text>"
+    )
+
+    # --- Panel C: Huginn Test-Time Depth (R1->R2->R3) & L2 Causal Ablations ---
+    cx0, cy0, cpw, cph = 72, 462, 486, 230
+    max_yc = 92.0
+    parts.extend([
+        f'  <text x="{cx0 + cpw / 2:.1f}" y="434" text-anchor="middle" font-size="13.2" font-weight="700" fill="{COL_INK}">(C) Huginn Test-Time Depth (R1-R3) &amp; L2 Causal Ablations</text>',
+        f'  <text x="{cx0 + cpw / 2:.1f}" y="451" text-anchor="middle" font-size="9.6" fill="{COL_SUB}">R1-&gt;R2 lifts L2 &amp; L3 +6.67pp; &lt;think&gt; mask/shuf drops -68.8/-70.8pp; tracker off +2.09pp (honest)</text>',
+        f'  <rect x="{cx0}" y="{cy0}" width="{cpw}" height="{cph}" fill="{COL_BG_PANEL}" stroke="{COL_BORDER}" stroke-width="1.2"/>',
+    ])
+    for yv in (0, 20, 40, 60, 80):
+        yy = cy0 + cph - (yv / max_yc) * cph
+        parts.append(f'  <line x1="{cx0}" y1="{yy:.1f}" x2="{cx0 + cpw}" y2="{yy:.1f}" stroke="{COL_GRID}" stroke-width="1"/>')
+        parts.append(f'  <text x="{cx0 - 8:.1f}" y="{yy + 3.6:.1f}" text-anchor="end" font-size="9.8" fill="{COL_SUB}">{yv}%</text>')
+    parts.append(
+        f'  <text x="{cx0 - 44:.1f}" y="{cy0 + cph / 2:.1f}" text-anchor="middle" font-size="10.2" font-weight="600" '
+        f'fill="#334155" transform="rotate(-90 {cx0 - 44:.1f} {cy0 + cph / 2:.1f})">Exact Match (%)</text>'
+    )
+
+    # Vertical divider separating Huginn R1-R3 (left 210px) from L2 Ablations (right 276px)
+    div_x = cx0 + 206.0
+    parts.append(f'  <line x1="{div_x:.1f}" y1="{cy0 + 6}" x2="{div_x:.1f}" y2="{cy0 + cph - 4}" stroke="{COL_BORDER}" stroke-width="1.2" stroke-dasharray="4,3"/>')
+    parts.append(f'  <text x="{cx0 + 103:.1f}" y="{cy0 + 16:.1f}" text-anchor="middle" font-size="8.4" font-weight="700" fill="{COL_BLUE}">Huginn Depth (n=60)</text>')
+    parts.append(f'  <text x="{div_x + 140:.1f}" y="{cy0 + 16:.1f}" text-anchor="middle" font-size="8.4" font-weight="700" fill="{COL_PURPLE}">L2 Same-Ckpt Ablations (n=48)</text>')
+
+    # Left: R1, R2, R3 grouped bars for L2 (COL_BLUE) and L3 (COL_SKY)
+    r_keys = [("R1", "R1\n(12L)"), ("R2", "R2*\n(16L)"), ("R3", "R3\n(20L)")]
+    rw = 200.0 / 3.0
+    rbw = 22.0
+    for ri, (rk, rlbl) in enumerate(r_keys):
+        rcx = cx0 + 4.0 + rw * (ri + 0.5)
+        l2v = float(hug[rk]["L2_exact"])
+        l3v = float(hug[rk]["L3_exact"])
+        for bi, (val, col) in enumerate(((l2v, COL_BLUE), (l3v, COL_SKY))):
+            bx = rcx + (bi - 0.5) * (rbw + 3.0) - rbw / 2.0
+            bh = (val / max_yc) * cph
+            by = cy0 + cph - bh
+            parts.append(f'  <rect x="{bx:.1f}" y="{by:.1f}" width="{rbw:.1f}" height="{bh:.1f}" rx="2.5" fill="{col}" opacity="0.92"/>')
+            parts.append(f'  <text x="{bx + rbw / 2.0:.1f}" y="{by - 4.0:.1f}" text-anchor="middle" font-size="7.6" font-weight="700" fill="{COL_INK}">{val:.1f}</text>')
+        for li, ln in enumerate(rlbl.split("\n")):
+            parts.append(f'  <text x="{rcx:.1f}" y="{cy0 + cph + 14 + li * 10.5:.1f}" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">{esc(ln)}</text>')
+
+    # Right: 5 ablations bars
+    abl_bars = [
+        ("Intact\n/Snap", float(abl["snapped"]), COL_GREEN),
+        ("FP8\nE4M3", float(abl["fp8_e4m3_weights"]), COL_BLUE),
+        ("Track\nOff*", float(abl["disabled"]), COL_ORANGE),
+        ("<think>\nMask", float(abl["think_corrupt_mask"]), COL_VERMILION),
+        ("<think>\nShuf", float(abl["think_corrupt_shuffle"]), COL_PURPLE),
+    ]
+    aw = 272.0 / len(abl_bars)
+    abw = 34.0
+    for ai, (albl, aval, acol) in enumerate(abl_bars):
+        acx = div_x + 4.0 + aw * (ai + 0.5)
+        bh = max(2.0, (aval / max_yc) * cph)
+        by = cy0 + cph - bh
+        parts.append(f'  <rect x="{acx - abw / 2.0:.1f}" y="{by:.1f}" width="{abw:.1f}" height="{bh:.1f}" rx="2.5" fill="{acol}" opacity="0.90"/>')
+        parts.append(f'  <text x="{acx:.1f}" y="{by - 4.0:.1f}" text-anchor="middle" font-size="7.8" font-weight="700" fill="{COL_INK}">{aval:.1f}</text>')
+        for li, ln in enumerate(albl.split("\n")):
+            parts.append(f'  <text x="{acx:.1f}" y="{cy0 + cph + 14 + li * 10.5:.1f}" text-anchor="middle" font-size="8.0" font-weight="600" fill="#334155">{esc(ln)}</text>')
+
+    parts.append(
+        f'  <text x="{cx0 + cpw / 2:.1f}" y="{cy0 + cph + 47:.1f}" text-anchor="middle" font-size="8.2" fill="{COL_SUB}">'
+        f"Left bars: L2 (dark blue) &amp; L3 (sky); *R2 = trained default. Right: Tracker Off ({abl['disabled']:.2f}%) &gt; Intact ({abl['unsnapped']:.2f}%).</text>"
+    )
+
+    # --- Panel D: Lossless ReplaySSM MTP D=2 vs MTP+PromptLookup Hybrid (B=1 MPS) ---
+    dx0, dy0, dpw, dph = 790, 462, 344, 230
+    max_xd = 2.35
+    parts.extend([
+        f'  <text x="{648 + 486 / 2:.1f}" y="434" text-anchor="middle" font-size="13.2" font-weight="700" fill="{COL_INK}">(D) ReplaySSM MTP D=2 vs PromptLookup Hybrid (B=1 MPS)</text>',
+        f'  <text x="{648 + 486 / 2:.1f}" y="451" text-anchor="middle" font-size="9.6" fill="{COL_SUB}">100.0% exact token parity &amp; 0.0 rollback leakage across all regimes; honest standalone 500M overhead</text>',
+        f'  <rect x="{dx0}" y="{dy0}" width="{dpw}" height="{dph}" fill="{COL_BG_PANEL}" stroke="{COL_BORDER}" stroke-width="1.2"/>',
+    ])
+    for xv in (0.0, 0.5, 1.0, 1.5, 2.0):
+        xx = dx0 + (xv / max_xd) * dpw
+        is_one = abs(xv - 1.0) < 1e-6
+        parts.append(
+            f'  <line x1="{xx:.1f}" y1="{dy0}" x2="{xx:.1f}" y2="{dy0 + dph}" '
+            f'stroke="{COL_VERMILION if is_one else COL_GRID}" stroke-width="{"1.4" if is_one else "1"}" '
+            f'{"stroke-dasharray=\"4,3\"" if is_one else ""}/>'
+        )
+        parts.append(f'  <text x="{xx:.1f}" y="{dy0 + dph + 15:.1f}" text-anchor="middle" font-size="9.4" fill="{COL_SUB}">{xv:.1f}x</text>')
+    parts.append(
+        f'  <text x="{dx0 + dpw / 2:.1f}" y="{dy0 + dph + 31:.1f}" text-anchor="middle" font-size="9.6" font-weight="600" fill="#334155">Real Wall-Clock Speedup vs Standard Greedy (B=1 MPS)</text>'
+    )
+
+    # Compute 12M A3 3-seed mean MTP metrics programmatically
+    a3_seeds = p12a["arms"]["A3_full_v4_huginn_mtp_yarn"]["seeds"]
+    m12_spd, _ = mean_std([float(a3_seeds[s]["mtp_speculative_audit"]["wall_clock_speedup_x"]) for s in ("42", "137", "2026")])
+    m12_acc, _ = mean_std([float(a3_seeds[s]["mtp_speculative_audit"]["acceptance_rate"]) * 100.0 for s in ("42", "137", "2026")])
+
+    rows_d = [
+        ("12M A3 MTP D=2\n(3-seed mean)", m12_spd, f"{m12_spd:.2f}x ({m12_acc:.1f}% acc)", COL_SKY),
+        ("500M Standalone\nMTP D=2 (honest)", float(mtp_std["wall_clock_speedup_x"]), f"{mtp_std['wall_clock_speedup_x']:.4f}x ({mtp_std['acceptance_rate']*100:.2f}% acc)", COL_ORANGE),
+        ("500M MTP +\nPromptLookup", float(mtp_pl["wall_clock_speedup_x"]), f"{mtp_pl['wall_clock_speedup_x']:.4f}x ({mtp_pl['acceptance_rate']*100:.2f}% acc)", COL_GREEN),
+    ]
+    rh_d = (dph - 52.0) / len(rows_d)
+    bh_d = 30.0
+    for ri, (rlbl, val, vtxt, col) in enumerate(rows_d):
+        cy_r = dy0 + 14.0 + rh_d * (ri + 0.5)
+        bw = (val / max_xd) * dpw
+        parts.append(f'  <rect x="{dx0:.1f}" y="{cy_r - bh_d / 2:.1f}" width="{bw:.1f}" height="{bh_d:.1f}" rx="3" fill="{col}" opacity="0.90"/>')
+        parts.append(
+            f'  <text x="{dx0 + bw + 6:.1f}" y="{cy_r + 3.5:.1f}" font-size="8.2" font-weight="700" fill="{COL_INK}" '
+            f'style="paint-order: stroke; stroke: #f8fafc; stroke-width: 3px; stroke-linejoin: round;">{esc(vtxt)}</text>'
+        )
+        for li, ln in enumerate(rlbl.split("\n")):
+            parts.append(f'  <text x="{dx0 - 8:.1f}" y="{cy_r - 2.0 + li * 11.5:.1f}" text-anchor="end" font-size="8.6" font-weight="700" fill="#334155">{esc(ln)}</text>')
+
+    # Bottom summary card inside Panel D
+    parts.append(f'  <rect x="{dx0 + 6:.1f}" y="{dy0 + dph - 44:.1f}" width="{dpw - 12:.1f}" height="38" rx="4" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>')
+    parts.append(
+        f'  <text x="{dx0 + dpw / 2:.1f}" y="{dy0 + dph - 29:.1f}" text-anchor="middle" font-size="8.0" font-weight="700" fill="#166534">'
+        f"500M Parity: {mtp_pl['exact_token_seq_match_pct']:.0f}% tok match | {mtp_pl['rollback_leakage_max_diff']:.1f} rollback leak | {mtp_pl['recurrent_state_bytes']/1024:.0f} KB state</text>"
+    )
+    parts.append(
+        f'  <text x="{dx0 + dpw / 2:.1f}" y="{dy0 + dph - 15:.1f}" text-anchor="middle" font-size="7.7" fill="#14532d">'
+        f"Honest pretrain gap: 0.0% zero-shot unseen QA/tool/research prior to exp16</text>"
+    )
+
+    foot = (
+        f"Source: results/exp12_v4_architecture_and_pretrain.json (15-seed 12M + 501.67M flagship, {tr['consumed_tokens']:,} tok, "
+        f"{p12b['checkpoint_size_mb']:.2f} MB BF16, 0.0000pp reload parity; v3 refs from exp9/exp11)."
+    )
+    parts.append(f'  <text x="{w / 2:.1f}" y="{h - 14}" text-anchor="middle" font-size="9.3" fill="{COL_SUB}">{esc(foot)}</text>')
+    (FIG_DIR / "fig14_exp12_v4_500m_architecture_and_mtp.svg").write_text(svg_wrap(w, h, "\n".join(parts)), encoding="utf-8")
+
+
+# =====================================================================
+# Figure 15: Experiments 13 & 14 — v4.0 RSI, AlphaEdit WSP, Path A & Evo
+# =====================================================================
+def make_fig15() -> None:
+    e13 = json.loads((RES_DIR / "exp13_v4_rsi_and_wsp.json").read_text(encoding="utf-8"))
+    e14 = json.loads((RES_DIR / "exp14_v4_continual_memory_and_evo.json").read_text(encoding="utf-8"))
+
+    p13a = e13["part_13a_rsi_ontology_dag"]
+    p13b = e13["part_13b_targeted_wsp_alphaedit"]
+    p14a = e14["part_14a_continual_memory"]
+    p14b = e14["part_14b_architecture_evolution_arena"]
+
+    w, h = 1180, 800
+    parts: list[str] = [
+        f'  <text x="{w / 2:.1f}" y="32" text-anchor="middle" font-size="17.6" font-weight="800" fill="{COL_INK}">'
+        f"Figure 15: Philosopher v4.0 (501.67M) RSI, AlphaEdit WSP, 6-Session Memory &amp; Evolution Arena (exp13-14)</text>",
+        f'  <text x="{w / 2:.1f}" y="51" text-anchor="middle" font-size="11.0" fill="{COL_SUB}">'
+        f"3-seed [42,123,2026] falsification atop frozen v4_500m_moe_wreath_best.pt — honest ID/OOD trade-offs, exact 0.000000 AlphaEdit leak &amp; zero-shock gen_0-&gt;gen_1</text>",
+    ]
+
+    # --- Panel A: exp13 13A 3-Seed RSI (ID avg, L1, OOD avg) ---
+    ax0, ay0, apw, aph = 72, 110, 486, 230
+    max_ya = 100.0
+    parts.extend([
+        f'  <text x="{ax0 + apw / 2:.1f}" y="82" text-anchor="middle" font-size="13.2" font-weight="700" fill="{COL_INK}">(A) exp13 13A: 3-Seed 501.67M RSI (ID vs OOD &amp; Variance)</text>',
+        f'  <text x="{ax0 + apw / 2:.1f}" y="99" text-anchor="middle" font-size="9.6" fill="{COL_SUB}">Honest: R0 beats R2 on ID (-1.86pp, p=0.081); R2 beats R1 +2.10pp (~5x tighter std) &amp; 1.8x OOD</text>',
+        f'  <rect x="{ax0}" y="{ay0}" width="{apw}" height="{aph}" fill="{COL_BG_PANEL}" stroke="{COL_BORDER}" stroke-width="1.2"/>',
+    ])
+    for yv in (0, 20, 40, 60, 80, 100):
+        yy = ay0 + aph - (yv / max_ya) * aph
+        parts.append(f'  <line x1="{ax0}" y1="{yy:.1f}" x2="{ax0 + apw}" y2="{yy:.1f}" stroke="{COL_GRID}" stroke-width="1"/>')
+        parts.append(f'  <text x="{ax0 - 8:.1f}" y="{yy + 3.6:.1f}" text-anchor="end" font-size="9.8" fill="{COL_SUB}">{yv}%</text>')
+    parts.append(
+        f'  <text x="{ax0 - 44:.1f}" y="{ay0 + aph / 2:.1f}" text-anchor="middle" font-size="10.2" font-weight="600" '
+        f'fill="#334155" transform="rotate(-90 {ax0 - 44:.1f} {ay0 + aph / 2:.1f})">Exact Accuracy (%)</text>'
+    )
+
+    arms_13a = [
+        ("R0_C0_fixed_data", "R0 Fixed Data\n(Control)", COL_SLATE),
+        ("R1_stepping_stone_sft", "R1 Step-Stone\nSFT", COL_ORANGE),
+        ("R2_v4_ontology_dag_bounded_dft_rsi", "R2 v4 DAG+\nBounded DFT", COL_GREEN),
+    ]
+    gw_a = apw / len(arms_13a)
+    bw_a = 34.0
+    for gi, (akey, lbl, _) in enumerate(arms_13a):
+        gcx = ax0 + gw_a * (gi + 0.5)
+        s_dict = p13a["arms"][akey]["seeds"]
+        l1_m, l1_s = mean_std([float(s_dict[s]["L1_exact"]) for s in ("42", "123", "2026")])
+        avg_m = float(p13a["arms"][akey]["summary"]["avg_L1_L3_mean"])
+        avg_s = float(p13a["arms"][akey]["summary"]["avg_L1_L3_std"])
+        ood_m, ood_s = mean_std([float(s_dict[s]["ood_avg"]) for s in ("42", "123", "2026")])
+        bars = [(l1_m, l1_s, COL_SKY), (avg_m, avg_s, COL_BLUE), (ood_m, ood_s, COL_PURPLE)]
+        for bi, (m, sd, col) in enumerate(bars):
+            bx = gcx + (bi - 1) * (bw_a + 5.0) - bw_a / 2.0
+            bh = max(2.0, (m / max_ya) * aph)
+            by = ay0 + aph - bh
+            parts.append(f'  <rect x="{bx:.1f}" y="{by:.1f}" width="{bw_a:.1f}" height="{bh:.1f}" rx="2.5" fill="{col}" opacity="0.90"/>')
+            y_hi = ay0 + aph - (min(max_ya, m + sd) / max_ya) * aph
+            y_lo = ay0 + aph - (max(0.0, m - sd) / max_ya) * aph
+            if sd > 0.05:
+                parts.append(draw_errbar_v(bx + bw_a / 2.0, y_lo, y_hi, "#0f172a", 2.8))
+            parts.append(f'  <text x="{bx + bw_a / 2.0:.1f}" y="{y_hi - 4.0:.1f}" text-anchor="middle" font-size="7.8" font-weight="700" fill="{COL_INK}">{m:.1f}</text>')
+        for li, ln in enumerate(lbl.split("\n")):
+            parts.append(f'  <text x="{gcx:.1f}" y="{ay0 + aph + 14 + li * 10.5:.1f}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#334155">{esc(ln)}</text>')
+
+    ly_a = ay0 + aph + 41
+    for lbl, col, ox in (("L1 Exact", COL_SKY, 18.0), ("Avg L1-L3", COL_BLUE, 108.0), ("OOD 2-3op Avg", COL_PURPLE, 206.0)):
+        parts.append(f'  <rect x="{ax0 + ox:.1f}" y="{ly_a - 8.0:.1f}" width="10" height="10" rx="2" fill="{col}"/>')
+        parts.append(f'  <text x="{ax0 + ox + 13:.1f}" y="{ly_a + 1:.1f}" font-size="8.2" fill="{COL_INK}">{esc(lbl)}</text>')
+    parts.append(
+        f'  <text x="{ax0 + 322:.1f}" y="{ly_a + 1:.1f}" font-size="8.0" fill="{COL_VERMILION}" font-weight="700">Zero-shot Rust: 0.0%</text>'
+    )
+
+    # --- Panel B: exp13 13B Targeted WSP + AlphaEdit (Keep Subspace Leak & Keep Forgetting) ---
+    bx0, by0, bpw, bph = 648, 110, 486, 230
+    max_yb = 75.0
+    parts.extend([
+        f'  <text x="{bx0 + bpw / 2:.1f}" y="82" text-anchor="middle" font-size="13.2" font-weight="700" fill="{COL_INK}">(B) exp13 13B: Post-Prelude AlphaEdit WSP Subspace Leak</text>',
+        f'  <text x="{bx0 + bpw / 2:.1f}" y="99" text-anchor="middle" font-size="9.6" fill="{COL_SUB}">W4: 0.000000 leak &amp; 0.00pp keep forgetting vs W3 58.1% leak (W4 vs W3 NLL p=0.0472)</text>',
+        f'  <rect x="{bx0}" y="{by0}" width="{bpw}" height="{bph}" fill="{COL_BG_PANEL}" stroke="{COL_BORDER}" stroke-width="1.2"/>',
+    ])
+    for yv in (0, 15, 30, 45, 60, 75):
+        yy = by0 + bph - (yv / max_yb) * bph
+        parts.append(f'  <line x1="{bx0}" y1="{yy:.1f}" x2="{bx0 + bpw}" y2="{yy:.1f}" stroke="{COL_GRID}" stroke-width="1"/>')
+        parts.append(f'  <text x="{bx0 - 8:.1f}" y="{yy + 3.6:.1f}" text-anchor="end" font-size="9.8" fill="{COL_SUB}">{yv}%</text>')
+    parts.append(
+        f'  <text x="{bx0 - 44:.1f}" y="{by0 + bph / 2:.1f}" text-anchor="middle" font-size="10.2" font-weight="600" '
+        f'fill="#334155" transform="rotate(-90 {bx0 - 44:.1f} {by0 + bph / 2:.1f})">Keep Subspace Leak (%)</text>'
+    )
+
+    arms_13b = [
+        ("W0_base", "W0\nBase", COL_SLATE),
+        ("W1_random_diag", "W1\nRandDiag", COL_ORANGE),
+        ("W2_shuffled_delta", "W2\nShufDelta", COL_SKY),
+        ("W3_naive_grad_kstep", "W3 Naive\nGrad K-step", COL_VERMILION),
+        ("W4_v4_alphaedit_wsp", "W4 v4\nAlphaEdit", COL_GREEN),
+    ]
+    gw_b = bpw / len(arms_13b)
+    bw_b = 50.0
+    for i, (akey, lbl, col) in enumerate(arms_13b):
+        s_obj = p13b["arms"][akey]["summary"]
+        leak_pct = float(s_obj["mean_keep_subspace_leak_ratio"]) * 100.0
+        kf = float(s_obj["keep_forgetting_pp_mean"])
+        cx = bx0 + gw_b * (i + 0.5)
+        bh = max(3.0, (leak_pct / max_yb) * bph)
+        by = by0 + bph - bh
+        parts.append(f'  <rect x="{cx - bw_b / 2:.1f}" y="{by:.1f}" width="{bw_b:.1f}" height="{bh:.1f}" rx="3" fill="{col}" opacity="0.90"/>')
+        vtxt = f"{leak_pct:.1f}%" if leak_pct > 0.01 else "0.000%"
+        parts.append(f'  <text x="{cx:.1f}" y="{by - 15.0:.1f}" text-anchor="middle" font-size="8.4" font-weight="700" fill="{COL_INK}">{vtxt}</text>')
+        parts.append(f'  <text x="{cx:.1f}" y="{by - 4.5:.1f}" text-anchor="middle" font-size="7.4" fill="{COL_VERMILION if kf > 0 else COL_GREEN}">forg {kf:.2f}pp</text>')
+        for li, ln in enumerate(lbl.split("\n")):
+            parts.append(f'  <text x="{cx:.1f}" y="{by0 + bph + 14 + li * 10.5:.1f}" text-anchor="middle" font-size="8.4" font-weight="700" fill="#334155">{esc(ln)}</text>')
+
+    w4s = p13b["arms"]["W4_v4_alphaedit_wsp"]["summary"]
+    parts.append(
+        f'  <text x="{bx0 + bpw / 2:.1f}" y="{by0 + bph + 46:.1f}" text-anchor="middle" font-size="8.1" fill="{COL_SUB}">'
+        f"Honest vs W0_base: W4 d_tgt_ex={w4s['delta_target_exact_pct_mean']:.2f}pp, d_tgt_nll={w4s['delta_target_nll_mean']:.5f} (neutral); Prelude drift=0.0</text>"
+    )
+
+    # --- Panel C: exp14 14A 6-Session Path A Continual Memory (S1..S6) ---
+    cx0, cy0, cpw, cph = 72, 462, 486, 230
+    max_yc = 82.0
+    parts.extend([
+        f'  <text x="{cx0 + cpw / 2:.1f}" y="434" text-anchor="middle" font-size="13.2" font-weight="700" fill="{COL_INK}">(C) exp14 14A: 6-Session Path A Memory (S1..S6, 3 Seeds)</text>',
+        f'  <text x="{cx0 + cpw / 2:.1f}" y="451" text-anchor="middle" font-size="9.6" fill="{COL_SUB}">M4: 29.58% final, BWT -1.0pp, 100% poison block vs M5 0% (honest: -8.89pp tax, S5 Rust 0%)</text>',
+        f'  <rect x="{cx0}" y="{cy0}" width="{cpw}" height="{cph}" fill="{COL_BG_PANEL}" stroke="{COL_BORDER}" stroke-width="1.2"/>',
+    ])
+    for yv in (0, 20, 40, 60, 80):
+        yy = cy0 + cph - (yv / max_yc) * cph
+        parts.append(f'  <line x1="{cx0}" y1="{yy:.1f}" x2="{cx0 + cpw}" y2="{yy:.1f}" stroke="{COL_GRID}" stroke-width="1"/>')
+        parts.append(f'  <text x="{cx0 - 8:.1f}" y="{yy + 3.6:.1f}" text-anchor="end" font-size="9.8" fill="{COL_SUB}">{yv}%</text>')
+    parts.append(
+        f'  <text x="{cx0 - 44:.1f}" y="{cy0 + cph / 2:.1f}" text-anchor="middle" font-size="10.2" font-weight="600" '
+        f'fill="#334155" transform="rotate(-90 {cx0 - 44:.1f} {cy0 + cph / 2:.1f})">Exact Accuracy (%)</text>'
+    )
+
+    arms_14a = [
+        ("M0_frozen_base", "M0\nBase"),
+        ("M1_naive_online_sgd", "M1*\nSGD"),
+        ("M2_titans_lmm_only", "M2\nTitans"),
+        ("M3_plastic_experts_lora", "M3\nPlastic"),
+        ("M4_v4_alphaedit_wake_sleep", "M4 v4\nPath A"),
+        ("M5_unverified_poison_control", "M5\nNoGate"),
+    ]
+    gw_c = cpw / len(arms_14a)
+    bw_c = 25.0
+    for i, (akey, lbl) in enumerate(arms_14a):
+        gcx = cx0 + gw_c * (i + 0.5)
+        a_obj = p14a["arms"][akey]
+        mf = float(a_obj["summary"]["mean_final_session_pct"])
+        sf = float(a_obj["summary"]["mean_final_session_std"])
+        fe_vals = [float(a_obj["seeds"][s]["fixed_exam_exact_pct"]) for s in ("42", "123", "2026")]
+        fe_m, fe_s = mean_std(fe_vals)
+        c1 = COL_GREEN if akey == "M4_v4_alphaedit_wake_sleep" else (COL_VERMILION if akey == "M5_unverified_poison_control" else COL_BLUE)
+        c2 = COL_SKY
+        for bi, (m, sd, col) in enumerate(((mf, sf, c1), (fe_m, fe_s, c2))):
+            bx = gcx + (bi - 0.5) * (bw_c + 3.0) - bw_c / 2.0
+            bh = max(2.0, (m / max_yc) * cph)
+            by = cy0 + cph - bh
+            parts.append(f'  <rect x="{bx:.1f}" y="{by:.1f}" width="{bw_c:.1f}" height="{bh:.1f}" rx="2.5" fill="{col}" opacity="0.90"/>')
+            y_hi = cy0 + cph - (min(max_yc, m + sd) / max_yc) * cph
+            y_lo = cy0 + cph - (max(0.0, m - sd) / max_yc) * cph
+            if sd > 0.05:
+                parts.append(draw_errbar_v(bx + bw_c / 2.0, y_lo, y_hi, "#0f172a", 2.3))
+            parts.append(f'  <text x="{bx + bw_c / 2.0:.1f}" y="{y_hi - 3.5:.1f}" text-anchor="middle" font-size="7.2" font-weight="700" fill="{COL_INK}">{m:.1f}</text>')
+        for li, ln in enumerate(lbl.split("\n")):
+            fw = "800" if akey == "M4_v4_alphaedit_wake_sleep" else "700"
+            parts.append(f'  <text x="{gcx:.1f}" y="{cy0 + cph + 14 + li * 10.5:.1f}" text-anchor="middle" font-size="8.2" font-weight="{fw}" fill="#334155">{esc(ln)}</text>')
+
+    ly_c = cy0 + cph + 41
+    for lbl, col, ox in (("S1-S6 Final (M4 green)", COL_GREEN, 6.0), ("M5 NoGate (0% block)", COL_VERMILION, 148.0), ("Fixed-Exam Final", COL_SKY, 282.0)):
+        parts.append(f'  <rect x="{cx0 + ox:.1f}" y="{ly_c - 8.0:.1f}" width="10" height="10" rx="2" fill="{col}"/>')
+        parts.append(f'  <text x="{cx0 + ox + 13:.1f}" y="{ly_c + 1:.1f}" font-size="8.0" fill="{COL_INK}">{esc(lbl)}</text>')
+    parts.append(
+        f'  <text x="{cx0 + cpw / 2:.1f}" y="{cy0 + cph + 55:.1f}" text-anchor="middle" font-size="7.9" fill="{COL_SUB}">'
+        f"M4: +17.78pp less stability tax than M3, 40.9 MB 0.0000pp reload, 0.0 drift (*M1 mutates base)</text>"
+    )
+
+    # --- Panel D: exp14 14B Function-Preserving Architecture Evolution Arena (gen_0 -> gen_1) ---
+    dx0, dy0, dpw, dph = 790, 462, 344, 230
+    xmin_d, xmax_d = -3.2, 2.5
+    parts.extend([
+        f'  <text x="{648 + 486 / 2:.1f}" y="434" text-anchor="middle" font-size="13.2" font-weight="700" fill="{COL_INK}">(D) exp14 14B: Zero-Shock Evolution Arena (gen_0 -&gt; gen_1)</text>',
+        f'  <text x="{648 + 486 / 2:.1f}" y="451" text-anchor="middle" font-size="9.6" fill="{COL_SUB}">All 3 structural mutations exact step0=0.0 &amp; prelude_drift=0.0; discrete target exact 0%-&gt;0%</text>',
+        f'  <rect x="{dx0}" y="{dy0}" width="{dpw}" height="{dph}" fill="{COL_BG_PANEL}" stroke="{COL_BORDER}" stroke-width="1.2"/>',
+    ])
+
+    def px_d(v: float) -> float:
+        return dx0 + ((v - xmin_d) / (xmax_d - xmin_d)) * dpw
+
+    x_zero = px_d(0.0)
+    for xv in (-3.0, -2.0, -1.0, 0.0, 1.0, 2.0):
+        xx = px_d(xv)
+        parts.append(f'  <line x1="{xx:.1f}" y1="{dy0}" x2="{xx:.1f}" y2="{dy0 + dph}" stroke="{COL_INK if abs(xv) < 1e-6 else COL_GRID}" stroke-width="{"1.3" if abs(xv) < 1e-6 else "1"}"/>')
+        parts.append(f'  <text x="{xx:.1f}" y="{dy0 + dph + 15:.1f}" text-anchor="middle" font-size="9.2" fill="{COL_SUB}">{xv:+.0f}</text>')
+    parts.append(
+        f'  <text x="{dx0 + dpw / 2:.1f}" y="{dy0 + dph + 31:.1f}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">Verified Target NLL Reduction (+ = Better)</text>'
+    )
+
+    cand_map = {c["mutation_name"]: c for c in p14b["candidates"]}
+    evo_rows = [
+        ("expand_plastic_slots", "expand_plastic_slots\n(PROMOTED gen_1)", COL_GREEN),
+        ("widen_shared_mlp_net2net", "widen_shared_mlp\n(Net2Net)", COL_BLUE),
+        ("expand_moe_experts", "expand_moe_experts\n(+2 exp)", COL_SKY),
+        ("tune_huginn_depth_R", "tune_huginn_depth_R\n(R1/2/3)", COL_SLATE),
+        ("adversarial_corrupt_mutant", "adversarial_corrupt\n(REJECTED!)", COL_VERMILION),
+    ]
+    rh_e = (dph - 42.0) / len(evo_rows)
+    bh_e = 20.0
+    for ri, (mkey, mlbl, col) in enumerate(evo_rows):
+        c = cand_map[mkey]
+        nll_red = float(c["details"]["target_nll_reduction"])
+        cy_r = dy0 + 8.0 + rh_e * (ri + 0.5)
+        x_val = px_d(nll_red)
+        bx = min(x_zero, x_val)
+        bw = max(2.5, abs(x_val - x_zero))
+        parts.append(f'  <rect x="{bx:.1f}" y="{cy_r - bh_e / 2:.1f}" width="{bw:.1f}" height="{bh_e:.1f}" rx="2.5" fill="{col}" opacity="0.90"/>')
+        if nll_red >= 0:
+            vtxt = f"+{nll_red:.3f} (s0=0.0)"
+            parts.append(
+                f'  <text x="{x_val + 4.0:.1f}" y="{cy_r + 3.2:.1f}" font-size="7.5" font-weight="700" fill="{COL_INK}" '
+                f'style="paint-order: stroke; stroke: #f8fafc; stroke-width: 2.5px; stroke-linejoin: round;">{esc(vtxt)}</text>'
+            )
+        else:
+            vtxt = f"{nll_red:.2f} (shock={c['step0_max_logit_diff']:.1f})"
+            parts.append(
+                f'  <text x="{x_zero + 4.0:.1f}" y="{cy_r + 3.2:.1f}" font-size="7.5" font-weight="700" fill="{COL_VERMILION}" '
+                f'style="paint-order: stroke; stroke: #f8fafc; stroke-width: 2.5px; stroke-linejoin: round;">{esc(vtxt)}</text>'
+            )
+        for li, ln in enumerate(mlbl.split("\n")):
+            fw = "800" if mkey in ("expand_plastic_slots", "adversarial_corrupt_mutant") and li == 0 else "600"
+            parts.append(f'  <text x="{dx0 - 7:.1f}" y="{cy_r - 2.0 + li * 10.0:.1f}" text-anchor="end" font-size="8.0" font-weight="{fw}" fill="#334155">{esc(ln)}</text>')
+
+    di = p14b["delta_info"]
+    parts.append(f'  <rect x="{dx0 + 6:.1f}" y="{dy0 + dph - 28:.1f}" width="{dpw - 12:.1f}" height="22" rx="4" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>')
+    parts.append(
+        f'  <text x="{dx0 + dpw / 2:.1f}" y="{dy0 + dph - 14:.1f}" text-anchor="middle" font-size="7.8" font-weight="700" fill="#166534">'
+        f"Promoted {di['delta_file']} ({di['delta_size_mb']:.2f} MB, 0.0000pp reload parity)</text>"
+    )
+
+    foot = (
+        f"Source: results/exp13_v4_rsi_and_wsp.json & results/exp14_v4_continual_memory_and_evo.json "
+        f"(3 seeds [42,123,2026], 0.0 Prelude Wreath drift, 0.1597 GiB exp14 ckpts)."
+    )
+    parts.append(f'  <text x="{w / 2:.1f}" y="{h - 14}" text-anchor="middle" font-size="9.3" fill="{COL_SUB}">{esc(foot)}</text>')
+    (FIG_DIR / "fig15_exp13_exp14_v4_rsi_wsp_continual_evo.svg").write_text(svg_wrap(w, h, "\n".join(parts)), encoding="utf-8")
+
+
+# =====================================================================
+# Figure 16: Experiments 15 & 16 — Tools, Research, Abstention & Specialist
+# =====================================================================
+def make_fig16() -> None:
+    e15 = json.loads((RES_DIR / "exp15_v4_tools_research_and_abstention.json").read_text(encoding="utf-8"))
+    e16 = json.loads((RES_DIR / "exp16_v4_specialist_posttrain_and_wsp_calib.json").read_text(encoding="utf-8"))
+
+    p15a = e15["part_15a_tool_calling_lift"]
+    p15b = e15["part_15b_autonomous_research"]
+    p15c = e15["part_15c_cascaded_abstention"]
+    p16a = e16["part_16a_specialist_posttrain"]
+    p16b = e16["part_16b_calibrated_alphaedit_wsp_v3"]
+
+    w, h = 1180, 800
+    parts: list[str] = [
+        f'  <text x="{w / 2:.1f}" y="32" text-anchor="middle" font-size="17.6" font-weight="800" fill="{COL_INK}">'
+        f"Figure 16: v4.0 Unified 3-Stage Abstention, Tools/Research, Specialist Post-Train &amp; WSP v3 (exp15-16)</text>",
+        f'  <text x="{w / 2:.1f}" y="51" text-anchor="middle" font-size="11.0" fill="{COL_SUB}">'
+        f"0.0% contradiction hallucination + above-raw exact (exp15), Frozen-Prelude 2.0M-tok specialist lift (exp16A) &amp; 23.7x lower BF16 leak (exp16B)</text>",
+    ]
+
+    # --- Panel A: exp15 15C Unified 3-Stage Cascaded Abstention ---
+    ax0, ay0, apw, aph = 72, 110, 486, 230
+    max_ya = 112.0
+    parts.extend([
+        f'  <text x="{ax0 + apw / 2:.1f}" y="82" text-anchor="middle" font-size="13.2" font-weight="700" fill="{COL_INK}">(A) exp15 15C: Unified 3-Stage Cascaded Abstention</text>',
+        f'  <text x="{ax0 + apw / 2:.1f}" y="99" text-anchor="middle" font-size="9.6" fill="{COL_SUB}">0.0% contradiction hallucination; Stage-3 K=4 lifts BOTH TrueAssert &amp; Fixed-Exam above raw!</text>',
+        f'  <rect x="{ax0}" y="{ay0}" width="{apw}" height="{aph}" fill="{COL_BG_PANEL}" stroke="{COL_BORDER}" stroke-width="1.2"/>',
+    ])
+    for yv in (0, 20, 40, 60, 80, 100):
+        yy = ay0 + aph - (yv / max_ya) * aph
+        parts.append(f'  <line x1="{ax0}" y1="{yy:.1f}" x2="{ax0 + apw}" y2="{yy:.1f}" stroke="{COL_GRID}" stroke-width="1"/>')
+        parts.append(f'  <text x="{ax0 - 8:.1f}" y="{yy + 3.6:.1f}" text-anchor="end" font-size="9.8" fill="{COL_SUB}">{yv}%</text>')
+    parts.append(
+        f'  <text x="{ax0 - 44:.1f}" y="{ay0 + aph / 2:.1f}" text-anchor="middle" font-size="10.2" font-weight="600" '
+        f'fill="#334155" transform="rotate(-90 {ax0 - 44:.1f} {ay0 + aph / 2:.1f})">Rate / Strict Exact (%)</text>'
+    )
+
+    s15c = p15c["summary"]
+    arms_15c = [
+        ("raw", "Raw\nBase"),
+        ("Native_only", "Native\nOnly"),
+        ("O3_only", "O3\nOnly"),
+        ("Joint_Native_U2", "Joint\nNat+U2"),
+        ("Unified_Cascaded_3Stage", "Unified\n3-Stage"),
+    ]
+    gw_a = apw / len(arms_15c)
+    bw_a = 23.0
+    for i, (akey, lbl) in enumerate(arms_15c):
+        gcx = ax0 + gw_a * (i + 0.5)
+        ch = float(s15c["contradiction_hallucination_by_arm_pct"][akey])
+        ta = float(s15c["true_assert_strict_exact_by_arm_pct"][akey])
+        fe = float(s15c["fixed_exam_strict_exact_by_arm_pct"][akey])
+        for bi, (val, col) in enumerate(((ch, COL_VERMILION), (ta, COL_GREEN), (fe, COL_BLUE))):
+            bx = gcx + (bi - 1) * (bw_a + 3.0) - bw_a / 2.0
+            bh = max(2.0, (val / max_ya) * aph)
+            by = ay0 + aph - bh
+            parts.append(f'  <rect x="{bx:.1f}" y="{by:.1f}" width="{bw_a:.1f}" height="{bh:.1f}" rx="2" fill="{col}" opacity="0.90"/>')
+            parts.append(f'  <text x="{bx + bw_a / 2.0:.1f}" y="{by - 3.5:.1f}" text-anchor="middle" font-size="7.2" font-weight="700" fill="{COL_INK}">{val:.1f}</text>')
+        for li, ln in enumerate(lbl.split("\n")):
+            fw = "800" if akey == "Unified_Cascaded_3Stage" else "700"
+            parts.append(f'  <text x="{gcx:.1f}" y="{ay0 + aph + 14 + li * 10.5:.1f}" text-anchor="middle" font-size="8.2" font-weight="{fw}" fill="#334155">{esc(ln)}</text>')
+
+    ly_a = ay0 + aph + 40
+    for lbl, col, ox in (("Contra Halluc (lower=better)", COL_VERMILION, 4.0), ("TrueAssert Exact", COL_GREEN, 180.0), ("Fixed-Exam Exact", COL_BLUE, 304.0)):
+        parts.append(f'  <rect x="{ax0 + ox:.1f}" y="{ly_a - 8.0:.1f}" width="10" height="10" rx="2" fill="{col}"/>')
+        parts.append(f'  <text x="{ax0 + ox + 13:.1f}" y="{ly_a + 1:.1f}" font-size="7.9" fill="{COL_INK}">{esc(lbl)}</text>')
+    cal = p15c["calibration"]
+    parts.append(
+        f'  <text x="{ax0 + apw / 2:.1f}" y="{ay0 + aph + 54:.1f}" text-anchor="middle" font-size="7.9" fill="{COL_SUB}">'
+        f"ECE {cal['ece_before']:.5f} -&gt; {cal['ece_after']:.5f} | Stage-3 K=4 rescued {s15c['stage3_rescued_true_assert_count']} TrueAssert items (mean {s15c['mean_traces_per_prompt_combined']:.2f} traces)</text>"
+    )
+
+    # --- Panel B: exp16 16A Frozen-Prelude Specialist Post-Train (Before vs After) ---
+    bx0, by0, bpw, bph = 648, 110, 486, 230
+    max_yb = 104.0
+    bef = p16a["before_base"]
+    aft = p16a["after_specialist"]
+    tr16 = p16a["train"]
+    parts.extend([
+        f'  <text x="{bx0 + bpw / 2:.1f}" y="82" text-anchor="middle" font-size="13.2" font-weight="700" fill="{COL_INK}">(B) exp16 16A: Frozen-Prelude Specialist Post-Train (2.0M tok)</text>',
+        f'  <text x="{bx0 + bpw / 2:.1f}" y="99" text-anchor="middle" font-size="9.6" fill="{COL_SUB}">Prelude drift=0.0; {tr16["obs_mask_audit"]["obs_masked_tokens"]:,} &lt;obs&gt; masked (0 leaks); honest L2 dip &amp; 0.02 tok/p wall</text>',
+        f'  <rect x="{bx0}" y="{by0}" width="{bpw}" height="{bph}" fill="{COL_BG_PANEL}" stroke="{COL_BORDER}" stroke-width="1.2"/>',
+    ])
+    for yv in (0, 20, 40, 60, 80, 100):
+        yy = by0 + bph - (yv / max_yb) * bph
+        parts.append(f'  <line x1="{bx0}" y1="{yy:.1f}" x2="{bx0 + bpw}" y2="{yy:.1f}" stroke="{COL_GRID}" stroke-width="1"/>')
+        parts.append(f'  <text x="{bx0 - 8:.1f}" y="{yy + 3.6:.1f}" text-anchor="end" font-size="9.8" fill="{COL_SUB}">{yv}%</text>')
+    parts.append(
+        f'  <text x="{bx0 - 44:.1f}" y="{by0 + bph / 2:.1f}" text-anchor="middle" font-size="10.2" font-weight="600" '
+        f'fill="#334155" transform="rotate(-90 {bx0 - 44:.1f} {by0 + bph / 2:.1f})">Score (%)</text>'
+    )
+
+    pairs_b = [
+        ("AST Tool\nSyntax", float(bef["tool_math_json_test"]["valid_tool_call_pct"]), float(aft["tool_math_json_test"]["valid_tool_call_pct"]), COL_GREEN),
+        ("Research\nQuery Rel", float(bef["internet_research_test"]["query_relevance_pct"]), float(aft["internet_research_test"]["query_relevance_pct"]), COL_GREEN),
+        ("Fixed\nL1 Strict", float(bef["fixed_exam_v1"]["L1_strict_exact_pct"]), float(aft["fixed_exam_v1"]["L1_strict_exact_pct"]), COL_GREEN),
+        ("Fixed\nL2 Strict", float(bef["fixed_exam_v1"]["L2_strict_exact_pct"]), float(aft["fixed_exam_v1"]["L2_strict_exact_pct"]), COL_ORANGE),
+        ("Fixed\nL3 Strict", float(bef["fixed_exam_v1"]["L3_strict_exact_pct"]), float(aft["fixed_exam_v1"]["L3_strict_exact_pct"]), COL_SKY),
+    ]
+    gw_b = bpw / len(pairs_b)
+    bw_b = 29.0
+    for i, (lbl, vb, va, col_a) in enumerate(pairs_b):
+        gcx = bx0 + gw_b * (i + 0.5)
+        for bi, (val, col) in enumerate(((vb, COL_MUTED), (va, col_a))):
+            bx = gcx + (bi - 0.5) * (bw_b + 4.0) - bw_b / 2.0
+            bh = max(2.0, (val / max_yb) * bph)
+            by = by0 + bph - bh
+            parts.append(f'  <rect x="{bx:.1f}" y="{by:.1f}" width="{bw_b:.1f}" height="{bh:.1f}" rx="2.5" fill="{col}" opacity="0.90"/>')
+            parts.append(f'  <text x="{bx + bw_b / 2.0:.1f}" y="{by - 3.8:.1f}" text-anchor="middle" font-size="7.6" font-weight="700" fill="{COL_INK}">{val:.1f}</text>')
+        for li, ln in enumerate(lbl.split("\n")):
+            parts.append(f'  <text x="{gcx:.1f}" y="{by0 + bph + 14 + li * 10.5:.1f}" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">{esc(ln)}</text>')
+
+    ly_b = by0 + bph + 40
+    for lbl, col, ox in (("Before (exp12)", COL_MUTED, 4.0), ("After Gain", COL_GREEN, 108.0), ("After Tie (0.0pp)", COL_SKY, 198.0), ("After Dip (-7.8pp)", COL_ORANGE, 314.0)):
+        parts.append(f'  <rect x="{bx0 + ox:.1f}" y="{ly_b - 8.0:.1f}" width="10" height="10" rx="2" fill="{col}"/>')
+        parts.append(f'  <text x="{bx0 + ox + 13:.1f}" y="{ly_b + 1:.1f}" font-size="7.8" fill="{COL_INK}">{esc(lbl)}</text>')
+    parts.append(
+        f'  <text x="{bx0 + bpw / 2:.1f}" y="{by0 + bph + 54:.1f}" text-anchor="middle" font-size="7.9" fill="{COL_SUB}">'
+        f"tool_math exact 0-&gt;{aft['tool_math_json_test']['tool_loop_exact_pct']:.2f}% (JSON {aft['tool_math_json_test']['json_tool_exact_pct']:.2f}%); rust_check calls 0-&gt;{aft['rust_basics_and_rsi_test']['total_tool_calls']}; Rust/AI exact 0.0%</text>"
+    )
+
+    # --- Panel C: Tool Call Activation (16A) + Security & Live Research Verification (15A/15B) ---
+    cx0, cy0, cpw, cph = 72, 462, 486, 230
+    max_yc = 36.0
+    parts.extend([
+        f'  <text x="{cx0 + cpw / 2:.1f}" y="434" text-anchor="middle" font-size="13.2" font-weight="700" fill="{COL_INK}">(C) Tool Activation (16A) &amp; Security / Live Research (15A/B)</text>',
+        f'  <text x="{cx0 + cpw / 2:.1f}" y="451" text-anchor="middle" font-size="9.6" fill="{COL_SUB}">Specialist post-train wakes AST/research/Rust tool calls; 100% hostile block &amp; live arXiv+OpenAlex</text>',
+        f'  <rect x="{cx0}" y="{cy0}" width="{cpw}" height="{cph}" fill="{COL_BG_PANEL}" stroke="{COL_BORDER}" stroke-width="1.2"/>',
+    ])
+    for yv in (0, 10, 20, 30):
+        yy = cy0 + cph - (yv / max_yc) * cph
+        parts.append(f'  <line x1="{cx0}" y1="{yy:.1f}" x2="{cx0 + 258:.1f}" y2="{yy:.1f}" stroke="{COL_GRID}" stroke-width="1"/>')
+        parts.append(f'  <text x="{cx0 - 8:.1f}" y="{yy + 3.6:.1f}" text-anchor="end" font-size="9.4" fill="{COL_SUB}">{yv}</text>')
+    parts.append(
+        f'  <text x="{cx0 - 40:.1f}" y="{cy0 + cph / 2:.1f}" text-anchor="middle" font-size="9.8" font-weight="600" '
+        f'fill="#334155" transform="rotate(-90 {cx0 - 40:.1f} {cy0 + cph / 2:.1f})">Total Tool Calls</text>'
+    )
+
+    div_xc = cx0 + 260.0
+    parts.append(f'  <line x1="{div_xc:.1f}" y1="{cy0 + 6}" x2="{div_xc:.1f}" y2="{cy0 + cph - 4}" stroke="{COL_BORDER}" stroke-width="1.2" stroke-dasharray="4,3"/>')
+    parts.append(f'  <text x="{cx0 + 130:.1f}" y="{cy0 + 16:.1f}" text-anchor="middle" font-size="8.4" font-weight="700" fill="{COL_BLUE}">Tool Calls (Before -&gt; After 16A)</text>')
+
+    call_groups = [
+        ("AST Math\n/JSON", int(bef["tool_math_json_test"]["total_tool_calls"]), int(aft["tool_math_json_test"]["total_tool_calls"]), COL_GREEN),
+        ("Internet\nResearch", int(bef["internet_research_test"]["total_tool_calls"]), int(aft["internet_research_test"]["total_tool_calls"]), COL_BLUE),
+        ("Rust\nCheck", int(bef["rust_basics_and_rsi_test"]["total_tool_calls"]), int(aft["rust_basics_and_rsi_test"]["total_tool_calls"]), COL_PURPLE),
+    ]
+    cw_l = 252.0 / 3.0
+    cbw = 24.0
+    for i, (lbl, vb, va, col) in enumerate(call_groups):
+        gcx = cx0 + 4.0 + cw_l * (i + 0.5)
+        for bi, (val, c) in enumerate(((vb, COL_MUTED), (va, col))):
+            bx = gcx + (bi - 0.5) * (cbw + 4.0) - cbw / 2.0
+            bh = max(2.0, (val / max_yc) * cph)
+            by = cy0 + cph - bh
+            parts.append(f'  <rect x="{bx:.1f}" y="{by:.1f}" width="{cbw:.1f}" height="{bh:.1f}" rx="2.5" fill="{c}" opacity="0.90"/>')
+            parts.append(f'  <text x="{bx + cbw / 2.0:.1f}" y="{by - 3.8:.1f}" text-anchor="middle" font-size="8.0" font-weight="700" fill="{COL_INK}">{val}</text>')
+        for li, ln in enumerate(lbl.split("\n")):
+            parts.append(f'  <text x="{gcx:.1f}" y="{cy0 + cph + 14 + li * 10.5:.1f}" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">{esc(ln)}</text>')
+
+    # Right half of Panel C: Verified Audit Cards (15A/15B)
+    sec = p15a["security_audit"]
+    vfp = p15a["verifiable_formal_probe"]
+    liv = p15b["live_internet_research_trace"]
+    cv3 = p15a["curated_verifiable_clean_v3"]
+    cards_c = [
+        ("#f0fdf4", "#86efac", "#166534", f"AST & Rust Security: {sec['hostile_block_rate_pct']:.0f}% ({sec['n_blocked']}/{sec['n_hostile_cases']})", "Blocks __import__, open(), DoS, jail, unsafe"),
+        ("#eff6ff", "#93c5fd", "#1e40af", f"Live Hybrid Research: {liv['n_retrieved_sources']} real papers", f"arXiv ({liv['arxiv_mode']}) + OpenAlex ({liv['openalex_mode']}), 0% hall. cite"),
+        ("#f8fafc", "#cbd5e1", "#0f172a", f"Formal Probe (15A): {vfp['raw_mental_strict_exact_pct']:.1f}% exact", f"n={vfp['n']} unseen 6-9 op ({vfp['total_tool_calls']} tool calls)"),
+        ("#fff7ed", "#fdba74", "#9a3412", "Honest 15A Curated Caveat:", f"0 tool calls; json {cv3['raw_mental']['json_valid_pct']:.1f}%->{cv3['tool_loop']['json_valid_pct']:.1f}% (96-tok cap)"),
+    ]
+    for ci, (bg, bd, fg, t1, t2) in enumerate(cards_c):
+        ry = cy0 + 10.0 + ci * 53.5
+        parts.append(f'  <rect x="{div_xc + 8:.1f}" y="{ry:.1f}" width="210" height="46" rx="4" fill="{bg}" stroke="{bd}" stroke-width="1"/>')
+        parts.append(f'  <text x="{div_xc + 16:.1f}" y="{ry + 17.5:.1f}" font-size="8.2" font-weight="700" fill="{fg}">{esc(t1)}</text>')
+        parts.append(f'  <text x="{div_xc + 16:.1f}" y="{ry + 33.5:.1f}" font-size="7.4" fill="#334155">{esc(t2)}</text>')
+
+    parts.append(
+        f'  <text x="{cx0 + cpw / 2:.1f}" y="{cy0 + cph + 46:.1f}" text-anchor="middle" font-size="8.0" fill="{COL_SUB}">'
+        f"Left: gray=before (exp12), colored=after (exp16A). Right: verified exp15A/15B security &amp; live-internet audits.</text>"
+    )
+
+    # --- Panel D: exp16 16B Calibrated AlphaEdit WSP v3 (Live BF16 Leak & Keep Forgetting) ---
+    dx0, dy0, dpw, dph = 648, 462, 486, 230
+    max_yd = 72.0
+    parts.extend([
+        f'  <text x="{dx0 + dpw / 2:.1f}" y="434" text-anchor="middle" font-size="13.2" font-weight="700" fill="{COL_INK}">(D) exp16 16B: Calibrated AlphaEdit WSP v3 (Live BF16 Leak)</text>',
+        f'  <text x="{dx0 + dpw / 2:.1f}" y="451" text-anchor="middle" font-size="9.6" fill="{COL_SUB}">W4: 0.000000 FP32 / 2.49% BF16 leak (23.7x &lt; W3), 5x less forgetting; honest null vs W0 (p=0.50)</text>',
+        f'  <rect x="{dx0}" y="{dy0}" width="{dpw}" height="{dph}" fill="{COL_BG_PANEL}" stroke="{COL_BORDER}" stroke-width="1.2"/>',
+    ])
+    for yv in (0, 15, 30, 45, 60):
+        yy = dy0 + dph - (yv / max_yd) * dph
+        parts.append(f'  <line x1="{dx0}" y1="{yy:.1f}" x2="{dx0 + dpw}" y2="{yy:.1f}" stroke="{COL_GRID}" stroke-width="1"/>')
+        parts.append(f'  <text x="{dx0 - 8:.1f}" y="{yy + 3.6:.1f}" text-anchor="end" font-size="9.8" fill="{COL_SUB}">{yv}%</text>')
+    parts.append(
+        f'  <text x="{dx0 - 44:.1f}" y="{dy0 + dph / 2:.1f}" text-anchor="middle" font-size="10.2" font-weight="600" '
+        f'fill="#334155" transform="rotate(-90 {dx0 - 44:.1f} {dy0 + dph / 2:.1f})">Live BF16 Leak (%)</text>'
+    )
+
+    arms_16b = [
+        ("W0_base", "W0\nBase", COL_SLATE),
+        ("W1_random_diag", "W1\nRandDiag", COL_ORANGE),
+        ("W2_shuffled_delta", "W2\nShufDelta", COL_SKY),
+        ("W3_naive_grad_kstep", "W3 Naive\nGrad K-step", COL_VERMILION),
+        ("W4_calibrated_alphaedit_wsp", "W4 v3\nAlphaEdit", COL_GREEN),
+    ]
+    gw_d = dpw / len(arms_16b)
+    bw_d = 50.0
+    for i, (akey, lbl, col) in enumerate(arms_16b):
+        s_obj = p16b["arms"][akey]["summary"]
+        leak_bf16 = float(s_obj["mean_live_bf16_leak_ratio"]) * 100.0
+        kf = float(s_obj["keep_forgetting_pp_mean"])
+        dt_ex = float(s_obj["delta_target_exact_pct_mean"])
+        cx = dx0 + gw_d * (i + 0.5)
+        bh = max(3.0, (leak_bf16 / max_yd) * dph)
+        by = dy0 + dph - bh
+        parts.append(f'  <rect x="{cx - bw_d / 2:.1f}" y="{by:.1f}" width="{bw_d:.1f}" height="{bh:.1f}" rx="3" fill="{col}" opacity="0.90"/>')
+        parts.append(f'  <text x="{cx:.1f}" y="{by - 15.0:.1f}" text-anchor="middle" font-size="8.2" font-weight="700" fill="{COL_INK}">{leak_bf16:.2f}%</text>')
+        sub_c = COL_VERMILION if dt_ex < 0 else COL_GREEN
+        parts.append(f'  <text x="{cx:.1f}" y="{by - 4.5:.1f}" text-anchor="middle" font-size="7.0" fill="{sub_c}">kf {kf:.2f} | tgt {dt_ex:+.2f}</text>')
+        for li, ln in enumerate(lbl.split("\n")):
+            fw = "800" if akey == "W4_calibrated_alphaedit_wsp" else "700"
+            parts.append(f'  <text x="{cx:.1f}" y="{dy0 + dph + 14 + li * 10.5:.1f}" text-anchor="middle" font-size="8.3" font-weight="{fw}" fill="#334155">{esc(ln)}</text>')
+
+    parts.append(
+        f'  <text x="{dx0 + dpw / 2:.1f}" y="{dy0 + dph + 46:.1f}" text-anchor="middle" font-size="8.0" fill="{COL_SUB}">'
+        f"kf = keep forgetting (pp), tgt = target exact delta (pp); Prelude drift=0.0 &amp; rollback=0.0 across all 15 runs</text>"
+    )
+
+    foot = (
+        f"Source: results/exp15_v4_tools_research_and_abstention.json & results/exp16_v4_specialist_posttrain_and_wsp_calib.json "
+        f"(501.67M specialist {p16a['specialist_checkpoint_mb']:.2f} MB, 0.0000pp reload parity)."
+    )
+    parts.append(f'  <text x="{w / 2:.1f}" y="{h - 14}" text-anchor="middle" font-size="9.3" fill="{COL_SUB}">{esc(foot)}</text>')
+    (FIG_DIR / "fig16_exp15_exp16_tools_research_rust_abstention.svg").write_text(svg_wrap(w, h, "\n".join(parts)), encoding="utf-8")
+
+
 def main() -> None:
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     make_fig1()
@@ -3292,6 +4043,22 @@ def main() -> None:
         make_fig12()
     if (RES_DIR / "exp11_path_a_moe_continual_memory.json").is_file():
         make_fig13()
+    if (
+        (RES_DIR / "exp12_v4_architecture_and_pretrain.json").is_file()
+        and (RES_DIR / "exp9_scale_500m_v3.json").is_file()
+        and (RES_DIR / "exp11_path_a_moe_continual_memory.json").is_file()
+    ):
+        make_fig14()
+    if (
+        (RES_DIR / "exp13_v4_rsi_and_wsp.json").is_file()
+        and (RES_DIR / "exp14_v4_continual_memory_and_evo.json").is_file()
+    ):
+        make_fig15()
+    if (
+        (RES_DIR / "exp15_v4_tools_research_and_abstention.json").is_file()
+        and (RES_DIR / "exp16_v4_specialist_posttrain_and_wsp_calib.json").is_file()
+    ):
+        make_fig16()
     figs = sorted(FIG_DIR.glob("fig*.svg"))
     print(f"Generated {len(figs)} vector SVG figures in figures/:")
     for p in figs:

@@ -67,6 +67,10 @@ def _dynamic_privacy_patterns() -> dict[str, re.Pattern[str]]:
             rf"\b(?:{local_id}|{country}|{'|'.join(cities)})\b",
             re.IGNORECASE,
         ),
+        "private_conv_uuid": re.compile(
+            r"brain/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
+            re.IGNORECASE,
+        ),
     }
 
 
@@ -131,6 +135,9 @@ def test_repository_privacy_and_no_push_scripts() -> None:
         assert pats["personal_email"].search(txt) is None, f"Personal email found in {rel}"
         assert pats["phone"].search(txt) is None, f"Phone number pattern found in {rel}"
         assert pats["ipv4"].search(txt) is None, f"IPv4 literal found in {rel}"
+        assert pats["private_conv_uuid"].search(txt) is None, (
+            f"Private conversation UUID path found in {rel}"
+        )
 
         for em in pats["all_email"].findall(txt):
             assert em == _EXPECTED_GIT_EMAIL, f"Unexpected email {em!r} in {rel}"
@@ -220,11 +227,29 @@ def test_zero_eval_or_exec_in_verifier_modules() -> None:
     banned_calls = {"eval", "exec", "compile", "__import__"}
     banned_attrs = {("os", "system"), ("os", "popen"), ("subprocess", "Popen"), ("subprocess", "run")}
 
-    verifier_files = [
-        p
-        for p in sorted(_REPO_ROOT.rglob("*verifier*.py"))
-        if ".git" not in p.parts and not p.relative_to(_REPO_ROOT).as_posix().startswith("tests/")
-    ]
+    verifier_files = sorted(
+        {
+            p
+            for pat in (
+                "*verifier*.py",
+                "*sandbox*.py",
+                "research_tools.py",
+                "abstention_router.py",
+                "v4_corpus.py",
+                "rust_rsi_module.py",
+                "v4_model.py",
+                "v4_continual_and_evo.py",
+                "philosopher_chat.py",
+                "exp12_v4_architecture_and_pretrain.py",
+                "exp13_v4_rsi_and_wsp.py",
+                "exp14_v4_continual_memory_and_evo.py",
+                "exp15_v4_tools_research_and_abstention.py",
+                "exp16_v4_specialist_posttrain_and_wsp_calib.py",
+            )
+            for p in _REPO_ROOT.rglob(pat)
+            if ".git" not in p.parts and not p.relative_to(_REPO_ROOT).as_posix().startswith("tests/")
+        }
+    )
     assert any(p.name == "sandbox_verifier.py" for p in verifier_files), (
         "Expected philosopher/sandbox_verifier.py to be audited"
     )
@@ -278,6 +303,8 @@ def test_verification_summary_manifest_integrity() -> None:
     assert vs["v30_released_to_github_and_hf"] is True
     assert vs["v35_released_to_github_and_hf"] is True
     assert vs["v35_strictly_local"] is False
+    assert vs["v40_released_to_github_and_hf"] is True
+    assert vs["v40_strictly_local"] is False
 
     gh = vs["git_and_hygiene"]
     assert gh["v1_checkpoint_sha256"] == _EXPECTED_BRAIN_V1_SHA256
@@ -286,12 +313,23 @@ def test_verification_summary_manifest_integrity() -> None:
     assert gh["v35_release_approved_by_user"] is True
     assert gh["v35_git_pushes_executed"] == 1
     assert gh["v35_hf_uploads_executed"] == 1
+    assert gh["v40_release_approved_by_user"] is True
+    assert gh["v40_git_pushes_executed"] == 1
+    assert gh["v40_hf_uploads_executed"] == 1
     assert gh["git_tags_created"] == []
     assert gh["zero_eval_or_exec_in_verifiers"] is True
     assert gh["zero_third_party_corpora_copied"] is True
     assert gh["zero_pii_or_home_paths"] is True
 
     # Confirm every experiment artifact, figure, and learning guide listed in manifest exists on disk
+    for req_v4_exp in (
+        "exp12_v4_architecture_and_pretrain",
+        "exp13_v4_rsi_and_wsp",
+        "exp14_v4_continual_memory_and_evo",
+        "exp15_v4_tools_research_and_abstention",
+        "exp16_v4_specialist_posttrain_and_wsp_calib",
+    ):
+        assert req_v4_exp in vs["experiments"], f"Missing v4.0 manifest entry {req_v4_exp}"
     for exp_key, exp_info in vs["experiments"].items():
         art = _REPO_ROOT / exp_info["artifact"]
         assert art.is_file(), f"Missing artifact for {exp_key}: {exp_info['artifact']}"
@@ -301,21 +339,21 @@ def test_verification_summary_manifest_integrity() -> None:
     dom = figs["chrome_headless_dom_audit"]
     assert dom["text_overlaps"] == 0
     assert dom["clipped_labels"] == 0
-    assert len(dom["per_figure"]) == figs["svg_count"] >= 13
+    assert len(dom["per_figure"]) == figs["svg_count"] == 16
     for fname in dom["per_figure"]:
         assert (_REPO_ROOT / "figures" / fname).is_file(), f"Missing figure {fname}"
 
     guides = vs["documentation_and_education_audit"]["learning_guides"]
-    assert guides["cpu_snippets_executed"] == guides["cpu_snippets_byte_exact_pass"] >= 30
+    assert guides["cpu_snippets_executed"] == guides["cpu_snippets_byte_exact_pass"] == 36
     assert guides["broken_links"] == 0
     bare_k = next(k for k in guides if k.startswith("bare_dollar_count"))
     assert guides[bare_k] == 0
-    assert len(guides["guides"]) == guides["guide_count"] >= 12
+    assert len(guides["guides"]) == guides["guide_count"] == 14
     for gpath in guides["guides"]:
         assert (_REPO_ROOT / gpath).is_file(), f"Missing learning guide {gpath}"
 
     ps = vs["pytest_suite"]
     assert ps["failed"] == 0 and ps["skipped"] == 0
-    assert ps["passed"] == ps["total_tests"] >= 64
-    assert ps["test_files"] == len(list((_REPO_ROOT / "tests").glob("test_*.py")))
+    assert ps["passed"] == ps["total_tests"] == 198
+    assert len(list((_REPO_ROOT / "tests").glob("test_*.py"))) == ps["test_files"]
 

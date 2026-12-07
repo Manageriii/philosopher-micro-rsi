@@ -1,6 +1,6 @@
-# Start Here: From 5-Line PyTorch to `Philosopher v3.5`
+# Start Here: From 5-Line PyTorch to `Philosopher v4.0`
 
-If you know Python `for` loops, `%` modulo, `def`/`if`, `[B, L, d]` tensor shapes, `nn.Linear`, `torch.sigmoid`, `.clamp()`, and the 5-line PyTorch training loop, you already have every building block needed to understand `Philosopher v1.0 → v3.5`.
+If you know Python `for` loops, `%` modulo, `def`/`if`, `[B, L, d]` tensor shapes, `nn.Linear`, `torch.sigmoid`, `.clamp()`, and the 5-line PyTorch training loop, you already have every building block needed to understand `Philosopher v1.0 → v4.0`.
 
 These study guides explain every real finding from this project—including the bugs we caught, the ideas that won, and the ideas that failed—using short PyTorch scripts you can run on any CPU in under one second.
 
@@ -22,7 +22,9 @@ These study guides explain every real finding from this project—including the 
 | **09** | **Stepping-Stone Genuine RSI & Native Abstention** (`exp7`) | `90.2` discoveries/sess (`18×` `exp6`) solving Unsolved #1 `5/5`, safe bounded KL & replay-only KL (`+9.3 pp` `L2` gain!), and why `attn_window=24` created `12M`'s `~50%` abstention ceiling | [09_genuine_stepping_stone_rsi_and_abstention.md](09_genuine_stepping_stone_rsi_and_abstention.md) |
 | **10** | **Training `500M` on a 24 GB Mac** (`exp9`) | Pure `BF16` + single-buffer `BF16-Muon` bitwise stochastic rounding (`5.24–7.14 GB` VRAM), `65M→503M` Net2Net upcycling (`55%/53%` `16-op`, `3%/2%` `64-op`), Sparse MoE `bs<=8` zero-drop congestion, `O3` `1.67%` hallucination, and `curated_verifiable` forensic wall | [10_training_500m_on_24gb_mac.md](10_training_500m_on_24gb_mac.md) |
 | **11** | **Path A Continual Memory on `500M` MoE** (`exp11`, `v3.5`) | Zero-drop MoE micro-chunking (`45.6/66.7% → 73.3%`), Plastic-below-Titans geometry (`8.95M` above Wreath `L1/2/5`), cosine prefix-mean prototype routing + `1.5*tanh` cap, `O3`/verifier-gated Wake–Sleep (`43.28 MB`, `0.0` drift, `100%` poison block) vs. `M5` collapse | [11_path_a_continual_memory_on_500m_moe.md](11_path_a_continual_memory_on_500m_moe.md) |
-| **Log** | **Full Research Lab Notebook** | Every multi-seed table (`mean ± std [min, max]`), paired $`t/p`$ test, executive synthesis, and negative result (`exp0`–`exp11`) | [../LAB_NOTEBOOK.md](../LAB_NOTEBOOK.md) |
+| **12** | **`v4.0` Huginn, DeltaProduct, Aux-Free MoE & MTP** (`exp12`) | Prelude-Firewalled Huginn depth (`R1→R2 +6.67 pp`), DeltaProduct rank-2 Householder WY stability, Aux-Loss-Free MoE (`E = 24`), per-row Dynamic YaRN (`s = 1.0` guard), and ReplaySSM lossless MTP `D = 2` + PromptLookup (`1.3486×` `B = 1` MPS speedup) | [12_v4_huginn_deltaproduct_auxfree_mtp.md](12_v4_huginn_deltaproduct_auxfree_mtp.md) |
+| **13** | **`v4.0` RSI, AlphaEdit, Evolution, Tools & Rust** (`exp13`–`exp16`) | One-sided AlphaEdit $`P_\perp`$ vs. `BiOrtho` (`0.000000` FP32 / `23.7×` lower BF16 leak), Bounded DFT + Search-R1 `<obs>` masking, zero-shock Architecture Evolution (`gen_0 → gen_1`), AST/SSRF/citation guards, 3-stage cascaded abstention (`0.0%` hallucination), and Rust's borrow checker as an RSI gate | [13_v4_rsi_alphaedit_evo_tools_rust.md](13_v4_rsi_alphaedit_evo_tools_rust.md) |
+| **Log** | **Full Research Lab Notebook** | Every multi-seed table (`mean ± std [min, max]`), paired $`t/p`$ test, executive synthesis, and negative result (`exp0`–`exp16`) | [../LAB_NOTEBOOK.md](../LAB_NOTEBOOK.md) |
 
 ---
 

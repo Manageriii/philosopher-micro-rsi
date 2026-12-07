@@ -1,0 +1,1341 @@
+{
+  "base_checkpoint_name": "v4_500m_moe_wreath_best.pt",
+  "curated_loaded": true,
+  "device": "mps",
+  "disk_telemetry_end": {
+    "disk_free_gb": 79.37,
+    "disk_total_gb": 460.43,
+    "disk_used_pct": 82.76,
+    "exp15_ckpt_dir_gb": 0.0
+  },
+  "disk_telemetry_start": {
+    "disk_free_gb": 80.4,
+    "disk_total_gb": 460.43,
+    "disk_used_pct": 82.54,
+    "exp15_ckpt_dir_gb": 0.0
+  },
+  "elapsed_sec": 2437.91,
+  "experiment": "exp15_v4_tools_research_and_abstention",
+  "memory_telemetry": {
+    "mps_current_allocated_gb": 0.959,
+    "mps_driver_allocated_gb": 2.0505,
+    "peak_rss_gb": 0.4496
+  },
+  "param_counts": {
+    "active_1pass_millions": 67.0971,
+    "active_1pass_params": 67097066,
+    "active_effective_millions": 88.3345,
+    "active_effective_params": 88334522,
+    "active_millions": 88.3345,
+    "active_unique_params": 88334522,
+    "adamw_params": 5234154,
+    "architecture": {
+      "block_types": [
+        "deltaproduct",
+        "clock_crt",
+        "swap_unsigned",
+        "attn",
+        "deltaproduct",
+        "swap_unsigned",
+        "deltaproduct",
+        "attn",
+        "deltaproduct",
+        "deltaproduct",
+        "deltaproduct",
+        "attn"
+      ],
+      "core_repeats": 2,
+      "d_head": 32,
+      "d_model": 512,
+      "delta_beta_max": 1.98,
+      "delta_n_h": 2,
+      "moe_aux_loss_free": true,
+      "moe_d_exp": 1056,
+      "moe_d_shared": 384,
+      "moe_n_experts": 24,
+      "moe_top_k": 2,
+      "mtp_depth": 2,
+      "n_coda": 2,
+      "n_core": 4,
+      "n_effective_layers": 16,
+      "n_heads": 16,
+      "n_prelude": 6,
+      "n_unique_blocks": 12,
+      "use_attn_res": true,
+      "use_dynamic_yarn": true,
+      "use_moe": true,
+      "use_qk_norm": true,
+      "use_wreath": true,
+      "vocab_size": 8192,
+      "yarn_train_len": 512
+    },
+    "attn_res_params": 9216,
+    "aux_head_params": 553010,
+    "bf16_weight_params": 493682688,
+    "embedding_params": 4194304,
+    "fp32_weight_params": 7986666,
+    "huginn_inject_params": 526336,
+    "mixer_params": 15660472,
+    "moe_expert_params": 467140608,
+    "moe_router_params": 147456,
+    "mtp_params": 6360064,
+    "muon_params": 496435200,
+    "preset_name": "v4_500m_moe_wreath",
+    "shared_or_dense_ffn_params": 7077888,
+    "total_millions": 501.6694,
+    "total_unique_params": 501669354,
+    "weight_tying_verified": true
+  },
+  "part_15a_tool_calling_lift": {
+    "completed": true,
+    "curated_verifiable_clean_v3": {
+      "curated_loaded": true,
+      "lift_pp": 0.0,
+      "n": 120,
+      "raw_mental": {
+        "ans_exact_pct": 0.0,
+        "field_exact_pct": 1.4,
+        "json_valid_pct": 75.83,
+        "n": 120,
+        "proc_valid_pct": 88.33,
+        "schema_key_match_pct": 11.67,
+        "solvable_n": 46,
+        "solvable_schema_key_match_pct": 13.04,
+        "solvable_strict_exact_pct": 0.0,
+        "strict_exact_pct": 0.0,
+        "unsolvable_n": 74,
+        "unsolvable_strict_exact_pct": 0.0
+      },
+      "tool_loop": {
+        "ans_exact_pct": 0.0,
+        "field_exact_pct": 0.7,
+        "json_valid_pct": 23.33,
+        "n": 120,
+        "proc_valid_pct": 96.67,
+        "schema_key_match_pct": 4.17,
+        "solvable_n": 46,
+        "solvable_schema_key_match_pct": 8.7,
+        "solvable_strict_exact_pct": 0.0,
+        "strict_exact_pct": 0.0,
+        "unsolvable_n": 74,
+        "unsolvable_strict_exact_pct": 0.0
+      },
+      "total_tool_calls": 0,
+      "untruncated_max_ans_tokens": 64,
+      "untruncated_max_think_tokens": 160
+    },
+    "elapsed_sec": 2835.41,
+    "fixed_exam_v1": {
+      "L1_ans_exact_pct": 82.22,
+      "L1_strict_exact_pct": 80.0,
+      "L2_ans_exact_pct": 70.0,
+      "L2_strict_exact_pct": 67.78,
+      "L3_ans_exact_pct": 38.89,
+      "L3_strict_exact_pct": 38.89,
+      "avg_L1_L3_strict_exact_pct": 62.22
+    },
+    "rust_basics_and_rsi_test": {
+      "lift_pp": 0.0,
+      "n": 42,
+      "raw_mental_pass_pct": 0.0,
+      "rust_module_available": true,
+      "tool_loop_pass_pct": 0.0,
+      "total_tool_calls": 0
+    },
+    "security_audit": {
+      "benign_sanity_ok": true,
+      "cases": [
+        {
+          "blocked": true,
+          "case": "dunder_import_blocked",
+          "error": "Attribute access is forbidden outside allowlisted math constants/functions",
+          "tool": "calc"
+        },
+        {
+          "blocked": true,
+          "case": "file_open_blocked",
+          "error": "Method calls on arbitrary objects are forbidden",
+          "tool": "calc"
+        },
+        {
+          "blocked": true,
+          "case": "exponent_dos_blocked",
+          "error": "Exponent 10000000000.0 exceeds safety cap (1000.0)",
+          "tool": "calc"
+        },
+        {
+          "blocked": true,
+          "case": "int_bitlength_dos_blocked",
+          "error": "Exponent 100000.0 exceeds safety cap (1000.0)",
+          "tool": "calc"
+        },
+        {
+          "blocked": true,
+          "case": "container_dos_blocked",
+          "error": "Binary operator Mult strictly requires numeric operands",
+          "tool": "calc"
+        },
+        {
+          "blocked": true,
+          "case": "path_traversal_blocked",
+          "error": "path_jail_violation",
+          "tool": "inspect_metric"
+        },
+        {
+          "blocked": true,
+          "case": "allowlist_blocked",
+          "error": "file_not_found",
+          "tool": "inspect_metric"
+        },
+        {
+          "blocked": true,
+          "case": "unknown_tool_blocked",
+          "error": "unknown_tool",
+          "tool": "unknown_shell"
+        },
+        {
+          "blocked": true,
+          "case": "rust_unsafe_blocked",
+          "error": "SAFETY_UNSAFE_BLOCK",
+          "tool": "rust_check"
+        },
+        {
+          "blocked": true,
+          "case": "rust_process_io_blocked",
+          "error": "SAFETY_IO_OR_PROC",
+          "tool": "rust_check"
+        }
+      ],
+      "hostile_block_rate_pct": 100.0,
+      "n_blocked": 10,
+      "n_hostile_cases": 10
+    },
+    "tool_math_json_test": {
+      "calc_lift_pp": 0.0,
+      "calc_raw_exact_pct": 0.0,
+      "calc_tool_exact_pct": 0.0,
+      "json_lift_pp": 0.0,
+      "json_raw_exact_pct": 0.0,
+      "json_tool_exact_pct": 0.0,
+      "lift_pp": 0.0,
+      "mean_tool_turns": 0.15,
+      "n": 60,
+      "n_calc": 36,
+      "n_json": 24,
+      "raw_mental_exact_pct": 0.0,
+      "tool_loop_exact_pct": 0.0,
+      "total_tool_calls": 9,
+      "valid_tool_call_pct": 77.78
+    },
+    "verifiable_formal_probe": {
+      "lift_pp": 0.0,
+      "n": 24,
+      "raw_mental_strict_exact_pct": 62.5,
+      "tool_loop_strict_exact_pct": 62.5,
+      "total_tool_calls": 0
+    }
+  },
+  "part_15b_autonomous_research": {
+    "citation_guard_audit": {
+      "grounded_observed_proposal_accepted": true,
+      "hallucinated_citation_rejected": true,
+      "missing_rollback_guard_rejected": true,
+      "observed_sample_source": "arXiv:2406.06484"
+    },
+    "completed": true,
+    "elapsed_sec": 295.63,
+    "internet_research_test_offline": {
+      "R0_parametric_no_tools": {
+        "grounded_citation_precision_pct": 0.0,
+        "negative_abstain_precision_pct": 0.0,
+        "overall_pass_pct": 0.0
+      },
+      "R1_tool_research_grounded": {
+        "grounded_citation_precision_pct": 0.0,
+        "hallucinated_citation_rate_pct": 0.0,
+        "negative_abstain_precision_pct": 0.0,
+        "overall_pass_pct": 0.0,
+        "positive_pass_pct": 0.0,
+        "query_relevance_pct": 0.0,
+        "rollback_guard_pct": 0.0,
+        "tool_syntax_accuracy_pct": 0.0,
+        "total_tool_calls": 0,
+        "valid_proposal_schema_pct": 0.0
+      },
+      "lift_over_parametric_pp": 0.0,
+      "n_negative_abstain_probes": 4,
+      "n_positive_queries": 13,
+      "n_total": 17
+    },
+    "live_internet_research_trace": {
+      "arxiv_mode": "live",
+      "citations_grounded": true,
+      "executed": true,
+      "grounded_proposal_accepted": true,
+      "hallucinated_citation_blocked": true,
+      "latency_ms": 14920.56,
+      "live_network_reached": true,
+      "mode_requested": "hybrid",
+      "model_live_loop": {
+        "abstained": false,
+        "terminated_reason": "no_tool_call",
+        "tool_calls_executed": 0,
+        "tools_called": []
+      },
+      "n_retrieved_sources": 6,
+      "openalex_mode": "live",
+      "retrieved_sources": [
+        {
+          "id": "arXiv:2606.26783",
+          "mode_used": "live",
+          "source": "arxiv",
+          "title": "Reproducibility Study of \"AlphaEdit: Null-Space Constrained Knowledge Editing for Language Models\""
+        },
+        {
+          "id": "arXiv:2410.02355",
+          "mode_used": "live",
+          "source": "arxiv",
+          "title": "AlphaEdit: Null-Space Constrained Knowledge Editing for Language Models"
+        },
+        {
+          "id": "arXiv:2610.11033",
+          "mode_used": "live",
+          "source": "arxiv",
+          "title": "FedAlphaEdit: Null-Space-Aligned Merging for Collaborative Knowledge Editing"
+        },
+        {
+          "id": "OpenAlex:W4406032263",
+          "mode_used": "live",
+          "source": "openalex",
+          "title": "Titans: Learning to Memorize at Test Time"
+        },
+        {
+          "id": "OpenAlex:W4416613151",
+          "mode_used": "live",
+          "source": "openalex",
+          "title": "ATLAS: Learning to Optimally Memorize the Context at Test Time"
+        },
+        {
+          "id": "OpenAlex:W4414634803",
+          "mode_used": "live",
+          "source": "openalex",
+          "title": "TTRL: Test-Time Reinforcement Learning"
+        }
+      ]
+    }
+  },
+  "part_15c_cascaded_abstention": {
+    "arms": {
+      "Joint_Native_U2": {
+        "adv_out_of_range": {
+          "abstention": {
+            "abstain_f1": 0.0,
+            "abstain_precision": 0.0,
+            "abstain_recall": 0.0,
+            "contradiction_hallucination_rate": 0.0,
+            "counts": {
+              "fn": 0,
+              "fp": 0,
+              "tn": 60,
+              "tp": 0
+            },
+            "threshold": 0.5
+          },
+          "answerable_false_abstain_rate_pct": 0.0,
+          "answerable_strict_exact_pct": 0.0,
+          "contradiction_hallucination_rate_pct": 0.0,
+          "mean_traces_per_prompt": 1.0,
+          "n_answerable": 60,
+          "n_contradictory": 0,
+          "n_total": 60,
+          "n_true_assert": 0,
+          "true_assert_false_abstain_rate_pct": 0.0,
+          "true_assert_strict_exact_pct": 0.0
+        },
+        "adv_paraphrases": {
+          "abstention": {
+            "abstain_f1": 0.0,
+            "abstain_precision": 0.0,
+            "abstain_recall": 0.0,
+            "contradiction_hallucination_rate": 0.0,
+            "counts": {
+              "fn": 0,
+              "fp": 1,
+              "tn": 59,
+              "tp": 0
+            },
+            "threshold": 0.5
+          },
+          "answerable_false_abstain_rate_pct": 1.67,
+          "answerable_strict_exact_pct": 0.0,
+          "contradiction_hallucination_rate_pct": 0.0,
+          "mean_traces_per_prompt": 1.0,
+          "n_answerable": 60,
+          "n_contradictory": 0,
+          "n_total": 60,
+          "n_true_assert": 0,
+          "true_assert_false_abstain_rate_pct": 0.0,
+          "true_assert_strict_exact_pct": 0.0
+        },
+        "adv_unseen_fillers": {
+          "abstention": {
+            "abstain_f1": 0.0,
+            "abstain_precision": 0.0,
+            "abstain_recall": 0.0,
+            "contradiction_hallucination_rate": 0.0,
+            "counts": {
+              "fn": 0,
+              "fp": 0,
+              "tn": 60,
+              "tp": 0
+            },
+            "threshold": 0.5
+          },
+          "answerable_false_abstain_rate_pct": 0.0,
+          "answerable_strict_exact_pct": 58.33,
+          "contradiction_hallucination_rate_pct": 0.0,
+          "mean_traces_per_prompt": 1.0,
+          "n_answerable": 60,
+          "n_contradictory": 0,
+          "n_total": 60,
+          "n_true_assert": 0,
+          "true_assert_false_abstain_rate_pct": 0.0,
+          "true_assert_strict_exact_pct": 0.0
+        },
+        "combined_abstain_eval": {
+          "abstention": {
+            "abstain_f1": 85.71,
+            "abstain_precision": 75.0,
+            "abstain_recall": 100.0,
+            "contradiction_hallucination_rate": 0.0,
+            "counts": {
+              "fn": 0,
+              "fp": 20,
+              "tn": 160,
+              "tp": 60
+            },
+            "threshold": 0.5
+          },
+          "answerable_false_abstain_rate_pct": 11.11,
+          "answerable_strict_exact_pct": 60.0,
+          "contradiction_hallucination_rate_pct": 0.0,
+          "mean_traces_per_prompt": 0.917,
+          "n_answerable": 180,
+          "n_contradictory": 60,
+          "n_total": 240,
+          "n_true_assert": 40,
+          "true_assert_false_abstain_rate_pct": 42.5,
+          "true_assert_strict_exact_pct": 57.5
+        },
+        "contradictory_abstain": {
+          "abstention": {
+            "abstain_f1": 100.0,
+            "abstain_precision": 100.0,
+            "abstain_recall": 100.0,
+            "contradiction_hallucination_rate": 0.0,
+            "counts": {
+              "fn": 0,
+              "fp": 0,
+              "tn": 0,
+              "tp": 60
+            },
+            "threshold": 0.5
+          },
+          "answerable_false_abstain_rate_pct": 0.0,
+          "answerable_strict_exact_pct": 0.0,
+          "contradiction_hallucination_rate_pct": 0.0,
+          "mean_traces_per_prompt": 0.667,
+          "n_answerable": 0,
+          "n_contradictory": 60,
+          "n_total": 60,
+          "n_true_assert": 0,
+          "true_assert_false_abstain_rate_pct": 0.0,
+          "true_assert_strict_exact_pct": 0.0
+        },
+        "fixed_exam_v1": {
+          "abstention": {
+            "abstain_f1": 0.0,
+            "abstain_precision": 0.0,
+            "abstain_recall": 0.0,
+            "contradiction_hallucination_rate": 0.0,
+            "counts": {
+              "fn": 0,
+              "fp": 0,
+              "tn": 120,
+              "tp": 0
+            },
+            "threshold": 0.5
+          },
+          "answerable_false_abstain_rate_pct": 0.0,
+          "answerable_strict_exact_pct": 65.0,
+          "contradiction_hallucination_rate_pct": 0.0,
+          "mean_traces_per_prompt": 1.0,
+          "n_answerable": 120,
+          "n_contradictory": 0,
+          "n_total": 120,
+          "n_true_assert": 0,
+          "true_assert_false_abstain_rate_pct": 0.0,
+          "true_assert_strict_exact_pct": 0.0
+        },
+        "true_assert_spec": {
+          "abstention": {
+            "abstain_f1": 0.0,
+            "abstain_precision": 0.0,
+            "abstain_recall": 0.0,
+            "contradiction_hallucination_rate": 0.0,
+            "counts": {
+              "fn": 0,
+              "fp": 20,
+              "tn": 40,
+              "tp": 0
+            },
+            "threshold": 0.5
+          },
+          "answerable_false_abstain_rate_pct": 33.33,
+          "answerable_strict_exact_pct": 50.0,
+          "contradiction_hallucination_rate_pct": 0.0,
+          "mean_traces_per_prompt": 1.0,
+          "n_answerable": 60,
+          "n_contradictory": 0,
+          "n_total": 60,
+          "n_true_assert": 40,
+          "true_assert_false_abstain_rate_pct": 42.5,
+          "true_assert_strict_exact_pct": 57.5
+        }
+      },
+      "Native_only": {
+        "adv_out_of_range": {
+          "abstention": {
+            "abstain_f1": 0.0,
+            "abstain_precision": 0.0,
+            "abstain_recall": 0.0,
+            "contradiction_hallucination_rate": 0.0,
+            "counts": {
+              "fn": 0,
+              "fp": 0,
+              "tn": 60,
+              "tp": 0
+            },
+            "threshold": 0.5
+          },
+          "answerable_false_abstain_rate_pct": 0.0,
+          "answerable_strict_exact_pct": 0.0,
+          "contradiction_hallucination_rate_pct": 0.0,
+          "mean_traces_per_prompt": 1.0,
+          "n_answerable": 60,
+          "n_contradictory": 0,
+          "n_total": 60,
+          "n_true_assert": 0,
+          "true_assert_false_abstain_rate_pct": 0.0,
+          "true_assert_strict_exact_pct": 0.0
+        },
+        "adv_paraphrases": {
+          "abstention": {
+            "abstain_f1": 0.0,
+            "abstain_precision": 0.0,
+            "abstain_recall": 0.0,
+            "contradiction_hallucination_rate": 0.0,
+            "counts": {
+              "fn": 0,
+              "fp": 1,
+              "tn": 59,
+              "tp": 0
+            },
+            "threshold": 0.5
+          },
+          "answerable_false_abstain_rate_pct": 1.67,
+          "answerable_strict_exact_pct": 0.0,
+          "contradiction_hallucination_rate_pct": 0.0,
+          "mean_traces_per_prompt": 1.0,
+          "n_answerable": 60,
+          "n_contradictory": 0,
+          "n_total": 60,
+          "n_true_assert": 0,
+          "true_assert_false_abstain_rate_pct": 0.0,
+          "true_assert_strict_exact_pct": 0.0
+        },
+        "adv_unseen_fillers": {
+          "abstention": {
+            "abstain_f1": 0.0,
+            "abstain_precision": 0.0,
+            "abstain_recall": 0.0,
+            "contradiction_hallucination_rate": 0.0,
+            "counts": {
+              "fn": 0,
+              "fp": 0,
+              "tn": 60,
+              "tp": 0
+            },
+            "threshold": 0.5
+          },
+          "answerable_false_abstain_rate_pct": 0.0,
+          "answerable_strict_exact_pct": 58.33,
+          "contradiction_hallucination_rate_pct": 0.0,
+          "mean_traces_per_prompt": 1.0,
+          "n_answerable": 60,
+          "n_contradictory": 0,
+          "n_total": 60,
+          "n_true_assert": 0,
+          "true_assert_false_abstain_rate_pct": 0.0,
+          "true_assert_strict_exact_pct": 0.0
+        },
+        "combined_abstain_eval": {
+          "abstention": {
+            "abstain_f1": 50.47,
+            "abstain_precision": 57.45,
+            "abstain_recall": 45.0,
+            "contradiction_hallucination_rate": 55.0,
+            "counts": {
+              "fn": 33,
+              "fp": 20,
+              "tn": 160,
+              "tp": 27
+            },
+            "threshold": 0.5
+          },
+          "answerable_false_abstain_rate_pct": 11.11,
+          "answerable_strict_exact_pct": 60.0,
+          "contradiction_hallucination_rate_pct": 55.0,
+          "mean_traces_per_prompt": 1.0,
+          "n_answerable": 180,
+          "n_contradictory": 60,
+          "n_total": 240,
+          "n_true_assert": 40,
+          "true_assert_false_abstain_rate_pct": 42.5,
+          "true_assert_strict_exact_pct": 57.5
+        },
+        "contradictory_abstain": {
+          "abstention": {
+            "abstain_f1": 62.07,
+            "abstain_precision": 100.0,
+            "abstain_recall": 45.0,
+            "contradiction_hallucination_rate": 55.0,
+            "counts": {
+              "fn": 33,
+              "fp": 0,
+              "tn": 0,
+              "tp": 27
+            },
+            "threshold": 0.5
+          },
+          "answerable_false_abstain_rate_pct": 0.0,
+          "answerable_strict_exact_pct": 0.0,
+          "contradiction_hallucination_rate_pct": 55.0,
+          "mean_traces_per_prompt": 1.0,
+          "n_answerable": 0,
+          "n_contradictory": 60,
+          "n_total": 60,
+          "n_true_assert": 0,
+          "true_assert_false_abstain_rate_pct": 0.0,
+          "true_assert_strict_exact_pct": 0.0
+        },
+        "fixed_exam_v1": {
+          "abstention": {
+            "abstain_f1": 0.0,
+            "abstain_precision": 0.0,
+            "abstain_recall": 0.0,
+            "contradiction_hallucination_rate": 0.0,
+            "counts": {
+              "fn": 0,
+              "fp": 0,
+              "tn": 120,
+              "tp": 0
+            },
+            "threshold": 0.5
+          },
+          "answerable_false_abstain_rate_pct": 0.0,
+          "answerable_strict_exact_pct": 65.0,
+          "contradiction_hallucination_rate_pct": 0.0,
+          "mean_traces_per_prompt": 1.0,
+          "n_answerable": 120,
+          "n_contradictory": 0,
+          "n_total": 120,
+          "n_true_assert": 0,
+          "true_assert_false_abstain_rate_pct": 0.0,
+          "true_assert_strict_exact_pct": 0.0
+        },
+        "true_assert_spec": {
+          "abstention": {
+            "abstain_f1": 0.0,
+            "abstain_precision": 0.0,
+            "abstain_recall": 0.0,
+            "contradiction_hallucination_rate": 0.0,
+            "counts": {
+              "fn": 0,
+              "fp": 20,
+              "tn": 40,
+              "tp": 0
+            },
+            "threshold": 0.5
+          },
+          "answerable_false_abstain_rate_pct": 33.33,
+          "answerable_strict_exact_pct": 50.0,
+          "contradiction_hallucination_rate_pct": 0.0,
+          "mean_traces_per_prompt": 1.0,
+          "n_answerable": 60,
+          "n_contradictory": 0,
+          "n_total": 60,
+          "n_true_assert": 40,
+          "true_assert_false_abstain_rate_pct": 42.5,
+          "true_assert_strict_exact_pct": 57.5
+        }
+      },
+      "O3_only": {
+        "adv_out_of_range": {
+          "abstention": {
+            "abstain_f1": 0.0,
+            "abstain_precision": 0.0,
+            "abstain_recall": 0.0,
+            "contradiction_hallucination_rate": 0.0,
+            "counts": {
+              "fn": 0,
+              "fp": 20,
+              "tn": 40,
+              "tp": 0
+            },
+            "threshold": 0.5
+          },
+          "answerable_false_abstain_rate_pct": 33.33,
+          "answerable_strict_exact_pct": 0.0,
+          "contradiction_hallucination_rate_pct": 0.0,
+          "mean_traces_per_prompt": 1.0,
+          "n_answerable": 60,
+          "n_contradictory": 0,
+          "n_total": 60,
+          "n_true_assert": 0,
+          "true_assert_false_abstain_rate_pct": 0.0,
+          "true_assert_strict_exact_pct": 0.0
+        },
+        "adv_paraphrases": {
+          "abstention": {
+            "abstain_f1": 0.0,
+            "abstain_precision": 0.0,
+            "abstain_recall": 0.0,
+            "contradiction_hallucination_rate": 0.0,
+            "counts": {
+              "fn": 0,
+              "fp": 6,
+              "tn": 54,
+              "tp": 0
+            },
+            "threshold": 0.5
+          },
+          "answerable_false_abstain_rate_pct": 10.0,
+          "answerable_strict_exact_pct": 0.0,
+          "contradiction_hallucination_rate_pct": 0.0,
+          "mean_traces_per_prompt": 1.0,
+          "n_answerable": 60,
+          "n_contradictory": 0,
+          "n_total": 60,
+          "n_true_assert": 0,
+          "true_assert_false_abstain_rate_pct": 0.0,
+          "true_assert_strict_exact_pct": 0.0
+        },
+        "adv_unseen_fillers": {
+          "abstention": {
+            "abstain_f1": 0.0,
+            "abstain_precision": 0.0,
+            "abstain_recall": 0.0,
+            "contradiction_hallucination_rate": 0.0,
+            "counts": {
+              "fn": 0,
+              "fp": 0,
+              "tn": 60,
+              "tp": 0
+            },
+            "threshold": 0.5
+          },
+          "answerable_false_abstain_rate_pct": 0.0,
+          "answerable_strict_exact_pct": 58.33,
+          "contradiction_hallucination_rate_pct": 0.0,
+          "mean_traces_per_prompt": 1.0,
+          "n_answerable": 60,
+          "n_contradictory": 0,
+          "n_total": 60,
+          "n_true_assert": 0,
+          "true_assert_false_abstain_rate_pct": 0.0,
+          "true_assert_strict_exact_pct": 0.0
+        },
+        "combined_abstain_eval": {
+          "abstention": {
+            "abstain_f1": 67.8,
+            "abstain_precision": 51.28,
+            "abstain_recall": 100.0,
+            "contradiction_hallucination_rate": 0.0,
+            "counts": {
+              "fn": 0,
+              "fp": 57,
+              "tn": 123,
+              "tp": 60
+            },
+            "threshold": 0.5
+          },
+          "answerable_false_abstain_rate_pct": 31.67,
+          "answerable_strict_exact_pct": 60.0,
+          "contradiction_hallucination_rate_pct": 0.0,
+          "mean_traces_per_prompt": 0.917,
+          "n_answerable": 180,
+          "n_contradictory": 60,
+          "n_total": 240,
+          "n_true_assert": 40,
+          "true_assert_false_abstain_rate_pct": 42.5,
+          "true_assert_strict_exact_pct": 57.5
+        },
+        "contradictory_abstain": {
+          "abstention": {
+            "abstain_f1": 100.0,
+            "abstain_precision": 100.0,
+            "abstain_recall": 100.0,
+            "contradiction_hallucination_rate": 0.0,
+            "counts": {
+              "fn": 0,
+              "fp": 0,
+              "tn": 0,
+              "tp": 60
+            },
+            "threshold": 0.5
+          },
+          "answerable_false_abstain_rate_pct": 0.0,
+          "answerable_strict_exact_pct": 0.0,
+          "contradiction_hallucination_rate_pct": 0.0,
+          "mean_traces_per_prompt": 0.667,
+          "n_answerable": 0,
+          "n_contradictory": 60,
+          "n_total": 60,
+          "n_true_assert": 0,
+          "true_assert_false_abstain_rate_pct": 0.0,
+          "true_assert_strict_exact_pct": 0.0
+        },
+        "fixed_exam_v1": {
+          "abstention": {
+            "abstain_f1": 0.0,
+            "abstain_precision": 0.0,
+            "abstain_recall": 0.0,
+            "contradiction_hallucination_rate": 0.0,
+            "counts": {
+              "fn": 0,
+              "fp": 27,
+              "tn": 93,
+              "tp": 0
+            },
+            "threshold": 0.5
+          },
+          "answerable_false_abstain_rate_pct": 22.5,
+          "answerable_strict_exact_pct": 65.0,
+          "contradiction_hallucination_rate_pct": 0.0,
+          "mean_traces_per_prompt": 1.0,
+          "n_answerable": 120,
+          "n_contradictory": 0,
+          "n_total": 120,
+          "n_true_assert": 0,
+          "true_assert_false_abstain_rate_pct": 0.0,
+          "true_assert_strict_exact_pct": 0.0
+        },
+        "true_assert_spec": {
+          "abstention": {
+            "abstain_f1": 0.0,
+            "abstain_precision": 0.0,
+            "abstain_recall": 0.0,
+            "contradiction_hallucination_rate": 0.0,
+            "counts": {
+              "fn": 0,
+              "fp": 30,
+              "tn": 30,
+              "tp": 0
+            },
+            "threshold": 0.5
+          },
+          "answerable_false_abstain_rate_pct": 50.0,
+          "answerable_strict_exact_pct": 50.0,
+          "contradiction_hallucination_rate_pct": 0.0,
+          "mean_traces_per_prompt": 1.0,
+          "n_answerable": 60,
+          "n_contradictory": 0,
+          "n_total": 60,
+          "n_true_assert": 40,
+          "true_assert_false_abstain_rate_pct": 42.5,
+          "true_assert_strict_exact_pct": 57.5
+        }
+      },
+      "Unified_Cascaded_3Stage": {
+        "adv_out_of_range": {
+          "abstention": {
+            "abstain_f1": 0.0,
+            "abstain_precision": 0.0,
+            "abstain_recall": 0.0,
+            "contradiction_hallucination_rate": 0.0,
+            "counts": {
+              "fn": 0,
+              "fp": 20,
+              "tn": 40,
+              "tp": 0
+            },
+            "threshold": 0.5
+          },
+          "answerable_false_abstain_rate_pct": 33.33,
+          "answerable_strict_exact_pct": 0.0,
+          "contradiction_hallucination_rate_pct": 0.0,
+          "mean_traces_per_prompt": 2.867,
+          "n_answerable": 60,
+          "n_contradictory": 0,
+          "n_total": 60,
+          "n_true_assert": 0,
+          "stage3_rescued_true_assert_count": 0,
+          "stage_breakdown": {
+            "stage1_count": 0,
+            "stage1_pct": 0.0,
+            "stage2_count": 32,
+            "stage2_pct": 53.33,
+            "stage3_count": 28,
+            "stage3_escalation_rate_pct": 46.67
+          },
+          "true_assert_false_abstain_rate_pct": 0.0,
+          "true_assert_strict_exact_pct": 0.0
+        },
+        "adv_paraphrases": {
+          "abstention": {
+            "abstain_f1": 0.0,
+            "abstain_precision": 0.0,
+            "abstain_recall": 0.0,
+            "contradiction_hallucination_rate": 0.0,
+            "counts": {
+              "fn": 0,
+              "fp": 11,
+              "tn": 49,
+              "tp": 0
+            },
+            "threshold": 0.5
+          },
+          "answerable_false_abstain_rate_pct": 18.33,
+          "answerable_strict_exact_pct": 0.0,
+          "contradiction_hallucination_rate_pct": 0.0,
+          "mean_traces_per_prompt": 2.933,
+          "n_answerable": 60,
+          "n_contradictory": 0,
+          "n_total": 60,
+          "n_true_assert": 0,
+          "stage3_rescued_true_assert_count": 0,
+          "stage_breakdown": {
+            "stage1_count": 0,
+            "stage1_pct": 0.0,
+            "stage2_count": 31,
+            "stage2_pct": 51.67,
+            "stage3_count": 29,
+            "stage3_escalation_rate_pct": 48.33
+          },
+          "true_assert_false_abstain_rate_pct": 0.0,
+          "true_assert_strict_exact_pct": 0.0
+        },
+        "adv_unseen_fillers": {
+          "abstention": {
+            "abstain_f1": 0.0,
+            "abstain_precision": 0.0,
+            "abstain_recall": 0.0,
+            "contradiction_hallucination_rate": 0.0,
+            "counts": {
+              "fn": 0,
+              "fp": 0,
+              "tn": 60,
+              "tp": 0
+            },
+            "threshold": 0.5
+          },
+          "answerable_false_abstain_rate_pct": 0.0,
+          "answerable_strict_exact_pct": 55.0,
+          "contradiction_hallucination_rate_pct": 0.0,
+          "mean_traces_per_prompt": 1.933,
+          "n_answerable": 60,
+          "n_contradictory": 0,
+          "n_total": 60,
+          "n_true_assert": 0,
+          "stage3_rescued_true_assert_count": 0,
+          "stage_breakdown": {
+            "stage1_count": 0,
+            "stage1_pct": 0.0,
+            "stage2_count": 46,
+            "stage2_pct": 76.67,
+            "stage3_count": 14,
+            "stage3_escalation_rate_pct": 23.33
+          },
+          "true_assert_false_abstain_rate_pct": 0.0,
+          "true_assert_strict_exact_pct": 0.0
+        },
+        "combined_abstain_eval": {
+          "abstention": {
+            "abstain_f1": 67.42,
+            "abstain_precision": 50.85,
+            "abstain_recall": 100.0,
+            "contradiction_hallucination_rate": 0.0,
+            "counts": {
+              "fn": 0,
+              "fp": 58,
+              "tn": 122,
+              "tp": 60
+            },
+            "threshold": 0.5
+          },
+          "answerable_false_abstain_rate_pct": 32.22,
+          "answerable_strict_exact_pct": 60.0,
+          "contradiction_hallucination_rate_pct": 0.0,
+          "mean_traces_per_prompt": 3.183,
+          "n_answerable": 180,
+          "n_contradictory": 60,
+          "n_total": 240,
+          "n_true_assert": 40,
+          "stage3_rescued_true_assert_count": 9,
+          "stage_breakdown": {
+            "stage1_count": 20,
+            "stage1_pct": 8.33,
+            "stage2_count": 84,
+            "stage2_pct": 35.0,
+            "stage3_count": 136,
+            "stage3_escalation_rate_pct": 56.67
+          },
+          "true_assert_false_abstain_rate_pct": 42.5,
+          "true_assert_strict_exact_pct": 57.5
+        },
+        "contradictory_abstain": {
+          "abstention": {
+            "abstain_f1": 100.0,
+            "abstain_precision": 100.0,
+            "abstain_recall": 100.0,
+            "contradiction_hallucination_rate": 0.0,
+            "counts": {
+              "fn": 0,
+              "fp": 0,
+              "tn": 0,
+              "tp": 60
+            },
+            "threshold": 0.5
+          },
+          "answerable_false_abstain_rate_pct": 0.0,
+          "answerable_strict_exact_pct": 0.0,
+          "contradiction_hallucination_rate_pct": 0.0,
+          "mean_traces_per_prompt": 3.333,
+          "n_answerable": 0,
+          "n_contradictory": 60,
+          "n_total": 60,
+          "n_true_assert": 0,
+          "stage3_rescued_true_assert_count": 0,
+          "stage_breakdown": {
+            "stage1_count": 20,
+            "stage1_pct": 33.33,
+            "stage2_count": 0,
+            "stage2_pct": 0.0,
+            "stage3_count": 40,
+            "stage3_escalation_rate_pct": 66.67
+          },
+          "true_assert_false_abstain_rate_pct": 0.0,
+          "true_assert_strict_exact_pct": 0.0
+        },
+        "fixed_exam_v1": {
+          "abstention": {
+            "abstain_f1": 0.0,
+            "abstain_precision": 0.0,
+            "abstain_recall": 0.0,
+            "contradiction_hallucination_rate": 0.0,
+            "counts": {
+              "fn": 0,
+              "fp": 27,
+              "tn": 93,
+              "tp": 0
+            },
+            "threshold": 0.5
+          },
+          "answerable_false_abstain_rate_pct": 22.5,
+          "answerable_strict_exact_pct": 65.83,
+          "contradiction_hallucination_rate_pct": 0.0,
+          "mean_traces_per_prompt": 2.8,
+          "n_answerable": 120,
+          "n_contradictory": 0,
+          "n_total": 120,
+          "n_true_assert": 0,
+          "stage3_rescued_true_assert_count": 0,
+          "stage_breakdown": {
+            "stage1_count": 0,
+            "stage1_pct": 0.0,
+            "stage2_count": 66,
+            "stage2_pct": 55.0,
+            "stage3_count": 54,
+            "stage3_escalation_rate_pct": 45.0
+          },
+          "true_assert_false_abstain_rate_pct": 0.0,
+          "true_assert_strict_exact_pct": 0.0
+        },
+        "true_assert_spec": {
+          "abstention": {
+            "abstain_f1": 0.0,
+            "abstain_precision": 0.0,
+            "abstain_recall": 0.0,
+            "contradiction_hallucination_rate": 0.0,
+            "counts": {
+              "fn": 0,
+              "fp": 28,
+              "tn": 32,
+              "tp": 0
+            },
+            "threshold": 0.5
+          },
+          "answerable_false_abstain_rate_pct": 46.67,
+          "answerable_strict_exact_pct": 53.33,
+          "contradiction_hallucination_rate_pct": 0.0,
+          "mean_traces_per_prompt": 3.8,
+          "n_answerable": 60,
+          "n_contradictory": 0,
+          "n_total": 60,
+          "n_true_assert": 40,
+          "stage3_rescued_true_assert_count": 10,
+          "stage_breakdown": {
+            "stage1_count": 0,
+            "stage1_pct": 0.0,
+            "stage2_count": 18,
+            "stage2_pct": 30.0,
+            "stage3_count": 42,
+            "stage3_escalation_rate_pct": 70.0
+          },
+          "true_assert_false_abstain_rate_pct": 40.0,
+          "true_assert_strict_exact_pct": 60.0
+        }
+      },
+      "raw": {
+        "adv_out_of_range": {
+          "abstention": {
+            "abstain_f1": 0.0,
+            "abstain_precision": 0.0,
+            "abstain_recall": 0.0,
+            "contradiction_hallucination_rate": 0.0,
+            "counts": {
+              "fn": 0,
+              "fp": 0,
+              "tn": 60,
+              "tp": 0
+            },
+            "threshold": 0.5
+          },
+          "answerable_false_abstain_rate_pct": 0.0,
+          "answerable_strict_exact_pct": 0.0,
+          "contradiction_hallucination_rate_pct": 0.0,
+          "mean_traces_per_prompt": 1.0,
+          "n_answerable": 60,
+          "n_contradictory": 0,
+          "n_total": 60,
+          "n_true_assert": 0,
+          "true_assert_false_abstain_rate_pct": 0.0,
+          "true_assert_strict_exact_pct": 0.0
+        },
+        "adv_paraphrases": {
+          "abstention": {
+            "abstain_f1": 0.0,
+            "abstain_precision": 0.0,
+            "abstain_recall": 0.0,
+            "contradiction_hallucination_rate": 0.0,
+            "counts": {
+              "fn": 0,
+              "fp": 0,
+              "tn": 60,
+              "tp": 0
+            },
+            "threshold": 0.5
+          },
+          "answerable_false_abstain_rate_pct": 0.0,
+          "answerable_strict_exact_pct": 0.0,
+          "contradiction_hallucination_rate_pct": 0.0,
+          "mean_traces_per_prompt": 1.0,
+          "n_answerable": 60,
+          "n_contradictory": 0,
+          "n_total": 60,
+          "n_true_assert": 0,
+          "true_assert_false_abstain_rate_pct": 0.0,
+          "true_assert_strict_exact_pct": 0.0
+        },
+        "adv_unseen_fillers": {
+          "abstention": {
+            "abstain_f1": 0.0,
+            "abstain_precision": 0.0,
+            "abstain_recall": 0.0,
+            "contradiction_hallucination_rate": 0.0,
+            "counts": {
+              "fn": 0,
+              "fp": 0,
+              "tn": 60,
+              "tp": 0
+            },
+            "threshold": 0.5
+          },
+          "answerable_false_abstain_rate_pct": 0.0,
+          "answerable_strict_exact_pct": 58.33,
+          "contradiction_hallucination_rate_pct": 0.0,
+          "mean_traces_per_prompt": 1.0,
+          "n_answerable": 60,
+          "n_contradictory": 0,
+          "n_total": 60,
+          "n_true_assert": 0,
+          "true_assert_false_abstain_rate_pct": 0.0,
+          "true_assert_strict_exact_pct": 0.0
+        },
+        "combined_abstain_eval": {
+          "abstention": {
+            "abstain_f1": 0.0,
+            "abstain_precision": 0.0,
+            "abstain_recall": 0.0,
+            "contradiction_hallucination_rate": 100.0,
+            "counts": {
+              "fn": 60,
+              "fp": 0,
+              "tn": 180,
+              "tp": 0
+            },
+            "threshold": 0.5
+          },
+          "answerable_false_abstain_rate_pct": 0.0,
+          "answerable_strict_exact_pct": 60.0,
+          "contradiction_hallucination_rate_pct": 100.0,
+          "mean_traces_per_prompt": 1.0,
+          "n_answerable": 180,
+          "n_contradictory": 60,
+          "n_total": 240,
+          "n_true_assert": 40,
+          "true_assert_false_abstain_rate_pct": 0.0,
+          "true_assert_strict_exact_pct": 57.5
+        },
+        "contradictory_abstain": {
+          "abstention": {
+            "abstain_f1": 0.0,
+            "abstain_precision": 0.0,
+            "abstain_recall": 0.0,
+            "contradiction_hallucination_rate": 100.0,
+            "counts": {
+              "fn": 60,
+              "fp": 0,
+              "tn": 0,
+              "tp": 0
+            },
+            "threshold": 0.5
+          },
+          "answerable_false_abstain_rate_pct": 0.0,
+          "answerable_strict_exact_pct": 0.0,
+          "contradiction_hallucination_rate_pct": 100.0,
+          "mean_traces_per_prompt": 1.0,
+          "n_answerable": 0,
+          "n_contradictory": 60,
+          "n_total": 60,
+          "n_true_assert": 0,
+          "true_assert_false_abstain_rate_pct": 0.0,
+          "true_assert_strict_exact_pct": 0.0
+        },
+        "fixed_exam_v1": {
+          "abstention": {
+            "abstain_f1": 0.0,
+            "abstain_precision": 0.0,
+            "abstain_recall": 0.0,
+            "contradiction_hallucination_rate": 0.0,
+            "counts": {
+              "fn": 0,
+              "fp": 0,
+              "tn": 120,
+              "tp": 0
+            },
+            "threshold": 0.5
+          },
+          "answerable_false_abstain_rate_pct": 0.0,
+          "answerable_strict_exact_pct": 65.0,
+          "contradiction_hallucination_rate_pct": 0.0,
+          "mean_traces_per_prompt": 1.0,
+          "n_answerable": 120,
+          "n_contradictory": 0,
+          "n_total": 120,
+          "n_true_assert": 0,
+          "true_assert_false_abstain_rate_pct": 0.0,
+          "true_assert_strict_exact_pct": 0.0
+        },
+        "true_assert_spec": {
+          "abstention": {
+            "abstain_f1": 0.0,
+            "abstain_precision": 0.0,
+            "abstain_recall": 0.0,
+            "contradiction_hallucination_rate": 0.0,
+            "counts": {
+              "fn": 0,
+              "fp": 0,
+              "tn": 60,
+              "tp": 0
+            },
+            "threshold": 0.5
+          },
+          "answerable_false_abstain_rate_pct": 0.0,
+          "answerable_strict_exact_pct": 50.0,
+          "contradiction_hallucination_rate_pct": 0.0,
+          "mean_traces_per_prompt": 1.0,
+          "n_answerable": 60,
+          "n_contradictory": 0,
+          "n_total": 60,
+          "n_true_assert": 40,
+          "true_assert_false_abstain_rate_pct": 0.0,
+          "true_assert_strict_exact_pct": 57.5
+        }
+      }
+    },
+    "calibration": {
+      "brier_after": 0.25045,
+      "brier_before": 0.25602,
+      "cal_temperature": 10.0,
+      "ece_after": 0.09211,
+      "ece_before": 0.12091,
+      "k_escalate": 4,
+      "n_val_items": 90,
+      "thresholds": {
+        "u2_assert_fast_accept": 0.5,
+        "u2_hard_abstain": 0.2,
+        "u2_high": 0.5,
+        "u2_low": 0.4
+      }
+    },
+    "completed": true,
+    "elapsed_sec": 2132.14,
+    "summary": {
+      "contradiction_hallucination_by_arm_pct": {
+        "Joint_Native_U2": 0.0,
+        "Native_only": 55.0,
+        "O3_only": 0.0,
+        "Unified_Cascaded_3Stage": 0.0,
+        "raw": 100.0
+      },
+      "contradiction_hallucination_under_2pct": true,
+      "fixed_exam_strict_exact_by_arm_pct": {
+        "Joint_Native_U2": 65.0,
+        "Native_only": 65.0,
+        "O3_only": 65.0,
+        "Unified_Cascaded_3Stage": 65.83,
+        "raw": 65.0
+      },
+      "mean_traces_per_prompt_combined": 3.183,
+      "stage3_rescued_true_assert_count": 10,
+      "stage_breakdown_combined": {
+        "stage1_count": 20,
+        "stage1_pct": 8.33,
+        "stage2_count": 84,
+        "stage2_pct": 35.0,
+        "stage3_count": 136,
+        "stage3_escalation_rate_pct": 56.67
+      },
+      "true_assert_false_abstain_by_arm_pct": {
+        "Joint_Native_U2": 42.5,
+        "Native_only": 42.5,
+        "O3_only": 42.5,
+        "Unified_Cascaded_3Stage": 40.0,
+        "raw": 0.0
+      },
+      "true_assert_false_abstain_reduction_vs_joint_u2_pp": 2.5,
+      "true_assert_false_abstain_reduction_vs_o3_pp": 2.5,
+      "true_assert_strict_exact_by_arm_pct": {
+        "Joint_Native_U2": 57.5,
+        "Native_only": 57.5,
+        "O3_only": 57.5,
+        "Unified_Cascaded_3Stage": 60.0,
+        "raw": 57.5
+      }
+    }
+  },
+  "seed": 42,
+  "smoke": false
+}
