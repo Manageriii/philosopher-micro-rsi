@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 824" width="1180" height="824" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;">
+  <rect x="1" y="1" width="1178" height="822" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="590.0" y="30" text-anchor="middle" font-size="17.2" font-weight="800" fill="#0F172A">Figure 17: Philosopher v5.0 (950.60M) Hardware Proof, FP32 Hyper-WSP &amp; 5-Stage Verification (exp17)</text>
+  <text x="590.0" y="49" text-anchor="middle" font-size="10.8" fill="#475569">Live 950.60M M4 Pro MPS proof (1.93 GB, 1.80 GiB eval, 0.0 reload) + 3-seed V5HyperAlphaEditWSP breakthrough (62.5% vs 12.5%, 1.60e-08 leak)</text>
+  <text x="302.0" y="80" text-anchor="middle" font-size="13.0" font-weight="700" fill="#0F172A">(A) 3-Seed V5HyperAlphaEditWSP vs Baselines (Unseen Docs)</text>
+  <text x="302.0" y="97" text-anchor="middle" font-size="9.4" fill="#475569">W4 62.50% (+50.0pp, s123 81.25%), NLL 0.1210; seed p=0.0023 NLL / 0.0346 ex</text>
+  <rect x="68" y="108" width="468" height="232" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <line x1="68" y1="340.0" x2="536" y2="340.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="61.0" y="343.5" text-anchor="end" font-size="9.4" fill="#475569">0%</text>
+  <text x="543.0" y="343.5" text-anchor="start" font-size="9.4" fill="#882255">0.0</text>
+  <line x1="68" y1="297.0" x2="536" y2="297.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="61.0" y="300.5" text-anchor="end" font-size="9.4" fill="#475569">20%</text>
+  <text x="543.0" y="300.5" text-anchor="start" font-size="9.4" fill="#882255">0.2</text>
+  <line x1="68" y1="254.1" x2="536" y2="254.1" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="61.0" y="257.6" text-anchor="end" font-size="9.4" fill="#475569">40%</text>
+  <text x="543.0" y="257.6" text-anchor="start" font-size="9.4" fill="#882255">0.4</text>
+  <line x1="68" y1="211.1" x2="536" y2="211.1" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="61.0" y="214.6" text-anchor="end" font-size="9.4" fill="#475569">60%</text>
+  <text x="543.0" y="214.6" text-anchor="start" font-size="9.4" fill="#882255">0.6</text>
+  <line x1="68" y1="168.1" x2="536" y2="168.1" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="61.0" y="171.6" text-anchor="end" font-size="9.4" fill="#475569">80%</text>
+  <text x="543.0" y="171.6" text-anchor="start" font-size="9.4" fill="#882255">0.8</text>
+  <line x1="68" y1="125.2" x2="536" y2="125.2" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="61.0" y="128.7" text-anchor="end" font-size="9.4" fill="#475569">100%</text>
+  <text x="543.0" y="128.7" text-anchor="start" font-size="9.4" fill="#882255">1.0</text>
+  <text x="24.0" y="224.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#334155" transform="rotate(-90 24.0 224.0)">Held-Out Exact (%)</text>
+  <text x="578.0" y="224.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#882255" transform="rotate(-90 578.0 224.0)">Target NLL (lower=better)</text>
+  <rect x="83.8" y="313.1" width="29.0" height="26.9" rx="2.5" fill="#475569" opacity="0.92"/>
+  <text x="98.3" y="308.6" text-anchor="middle" font-size="7.8" font-weight="800" fill="#0F172A">12.5%</text>
+  <rect x="117.8" y="169.6" width="24.0" height="170.4" rx="2.5" fill="#882255" opacity="0.80"/>
+  <text x="129.8" y="165.1" text-anchor="middle" font-size="7.6" font-weight="700" fill="#882255">0.793</text>
+  <text x="114.8" y="354.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">W0</text>
+  <text x="114.8" y="364.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">Base</text>
+  <rect x="177.4" y="313.1" width="29.0" height="26.9" rx="2.5" fill="#D97706" opacity="0.92"/>
+  <text x="191.9" y="308.6" text-anchor="middle" font-size="7.8" font-weight="800" fill="#0F172A">12.5%</text>
+  <rect x="211.4" y="185.8" width="24.0" height="154.2" rx="2.5" fill="#882255" opacity="0.80"/>
+  <text x="223.4" y="181.3" text-anchor="middle" font-size="7.6" font-weight="700" fill="#882255">0.718</text>
+  <text x="208.4" y="354.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">W1 Rand</text>
+  <text x="208.4" y="364.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">LoRA</text>
+  <rect x="271.0" y="317.6" width="29.0" height="22.4" rx="2.5" fill="#0284C7" opacity="0.92"/>
+  <line x1="285.5" y1="326.6" x2="285.5" y2="299.7" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="281.5" y1="326.6" x2="289.5" y2="326.6" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="281.5" y1="299.7" x2="289.5" y2="299.7" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="285.5" y="294.7" text-anchor="middle" font-size="7.8" font-weight="800" fill="#0F172A">10.4%</text>
+  <rect x="305.0" y="253.4" width="24.0" height="86.6" rx="2.5" fill="#882255" opacity="0.80"/>
+  <text x="317.0" y="248.9" text-anchor="middle" font-size="7.6" font-weight="700" fill="#882255">0.403</text>
+  <text x="302.0" y="354.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">W2 Wrong</text>
+  <text x="302.0" y="364.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">Doc</text>
+  <rect x="364.6" y="313.1" width="29.0" height="26.9" rx="2.5" fill="#D55E00" opacity="0.92"/>
+  <text x="379.1" y="308.6" text-anchor="middle" font-size="7.8" font-weight="800" fill="#0F172A">12.5%</text>
+  <rect x="398.6" y="170.1" width="24.0" height="169.9" rx="2.5" fill="#882255" opacity="0.80"/>
+  <text x="410.6" y="165.6" text-anchor="middle" font-size="7.6" font-weight="700" fill="#882255">0.791</text>
+  <text x="395.6" y="354.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">W3 Naive</text>
+  <text x="395.6" y="364.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">Grad</text>
+  <rect x="458.2" y="205.7" width="29.0" height="134.3" rx="2.5" fill="#009E73" opacity="0.92"/>
+  <line x1="472.7" y1="232.6" x2="472.7" y2="165.5" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="468.7" y1="232.6" x2="476.7" y2="232.6" stroke="#0f172a" stroke-width="1.35"/>
+  <line x1="468.7" y1="165.5" x2="476.7" y2="165.5" stroke="#0f172a" stroke-width="1.35"/>
+  <text x="472.7" y="160.5" text-anchor="middle" font-size="7.8" font-weight="800" fill="#0F172A">62.5%</text>
+  <rect x="492.2" y="314.0" width="24.0" height="26.0" rx="2.5" fill="#882255" opacity="0.80"/>
+  <text x="504.2" y="309.5" text-anchor="middle" font-size="7.6" font-weight="700" fill="#882255">0.121</text>
+  <text x="489.2" y="354.0" text-anchor="middle" font-size="8.2" font-weight="800" fill="#334155">W4 v5</text>
+  <text x="489.2" y="364.5" text-anchor="middle" font-size="8.2" font-weight="800" fill="#334155">HyperWSP</text>
+  <rect x="70.0" y="373.0" width="10" height="10" rx="2" fill="#009E73"/>
+  <text x="83.0" y="382.0" font-size="7.8" fill="#0F172A">Left bar: Held-Out Exact % (whisker=3-seed min-max)</text>
+  <rect x="372.0" y="373.0" width="10" height="10" rx="2" fill="#882255"/>
+  <text x="385.0" y="382.0" font-size="7.8" fill="#0F172A">Right bar: Target NLL</text>
+  <text x="302.0" y="396.0" text-anchor="middle" font-size="7.8" fill="#475569">Seeds [42,123,2026]: W4 50.0/81.25/56.25%; episode paired t-test (n=48) p &lt; 1e-6 vs ALL 4 baselines (t=6.62..11.24)</text>
+  <text x="898.0" y="80" text-anchor="middle" font-size="13.0" font-weight="700" fill="#0F172A">(B) Log-Scale Keep-Subspace Leak: FP32 Factor vs BF16 Merge</text>
+  <text x="898.0" y="97" text-anchor="middle" font-size="9.4" fill="#475569">v5 FP32 factor AlphaEdit slashes exp16B BF16 leak 1.56M x (&lt;=1.60e-8 vs 2.49e-2); 0.00pp forget</text>
+  <rect x="664" y="108" width="468" height="232" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <line x1="664" y1="315.7" x2="1132" y2="315.7" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="657.0" y="319.2" text-anchor="end" font-size="9.2" fill="#475569">1e-8</text>
+  <line x1="664" y1="267.1" x2="1132" y2="267.1" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="657.0" y="270.6" text-anchor="end" font-size="9.2" fill="#475569">1e-6</text>
+  <line x1="664" y1="218.5" x2="1132" y2="218.5" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="657.0" y="222.0" text-anchor="end" font-size="9.2" fill="#475569">1e-4</text>
+  <line x1="664" y1="169.9" x2="1132" y2="169.9" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="657.0" y="173.4" text-anchor="end" font-size="9.2" fill="#475569">1e-2</text>
+  <line x1="664" y1="121.4" x2="1132" y2="121.4" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="657.0" y="124.9" text-anchor="end" font-size="9.2" fill="#475569">1.0</text>
+  <text x="618.0" y="224.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#334155" transform="rotate(-90 618.0 224.0)">Live Keep Leak (log10)</text>
+  <line x1="664" y1="267.1" x2="1132" y2="267.1" stroke="#009E73" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <rect x="1008.0" y="251.6" width="114" height="14" rx="3" fill="#dcfce7" stroke="#86efac" stroke-width="0.9"/>
+  <text x="1065.0" y="261.6" text-anchor="middle" font-size="7.4" font-weight="700" fill="#166534">v5 Strict Gate &lt; 1e-6</text>
+  <rect x="687.8" y="127.8" width="46.0" height="212.2" rx="3" fill="#D55E00" opacity="0.92"/>
+  <text x="710.8" y="122.8" text-anchor="middle" font-size="8.0" font-weight="800" fill="#0F172A">0.541</text>
+  <text x="710.8" y="354.0" text-anchor="middle" font-size="8.1" font-weight="700" fill="#334155">W3 Naive</text>
+  <text x="710.8" y="364.5" text-anchor="middle" font-size="8.1" font-weight="700" fill="#334155">Grad</text>
+  <rect x="781.4" y="131.6" width="46.0" height="208.4" rx="3" fill="#D97706" opacity="0.92"/>
+  <text x="804.4" y="126.6" text-anchor="middle" font-size="8.0" font-weight="800" fill="#0F172A">0.378</text>
+  <text x="804.4" y="354.0" text-anchor="middle" font-size="8.1" font-weight="700" fill="#334155">W1 Rand</text>
+  <text x="804.4" y="364.5" text-anchor="middle" font-size="8.1" font-weight="700" fill="#334155">LoRA</text>
+  <rect x="875.0" y="160.3" width="46.0" height="179.7" rx="3" fill="#882255" opacity="0.92"/>
+  <text x="898.0" y="155.3" text-anchor="middle" font-size="8.0" font-weight="800" fill="#0F172A">2.49e-02</text>
+  <text x="898.0" y="354.0" text-anchor="middle" font-size="8.1" font-weight="700" fill="#334155">exp16B W4</text>
+  <text x="898.0" y="364.5" text-anchor="middle" font-size="8.1" font-weight="700" fill="#334155">BF16 Merge</text>
+  <rect x="968.6" y="310.6" width="46.0" height="29.4" rx="3" fill="#0284C7" opacity="0.92"/>
+  <text x="991.6" y="305.6" text-anchor="middle" font-size="8.0" font-weight="800" fill="#0F172A">1.63e-08</text>
+  <text x="991.6" y="354.0" text-anchor="middle" font-size="8.1" font-weight="800" fill="#334155">v5 950M</text>
+  <text x="991.6" y="364.5" text-anchor="middle" font-size="8.1" font-weight="800" fill="#334155">Live FP32</text>
+  <rect x="1062.2" y="310.7" width="46.0" height="29.3" rx="3" fill="#009E73" opacity="0.92"/>
+  <text x="1085.2" y="305.7" text-anchor="middle" font-size="8.0" font-weight="800" fill="#0F172A">1.60e-08</text>
+  <text x="1085.2" y="354.0" text-anchor="middle" font-size="8.1" font-weight="800" fill="#334155">v5 15M W4</text>
+  <text x="1085.2" y="364.5" text-anchor="middle" font-size="8.1" font-weight="800" fill="#334155">3-Seed Max</text>
+  <rect x="950.0" y="122.0" width="172" height="62" rx="5" fill="#f0fdf4" stroke="#86efac" stroke-width="1.1"/>
+  <text x="1036.0" y="139.0" text-anchor="middle" font-size="8.8" font-weight="800" fill="#166534">1.56M x below exp16B!</text>
+  <text x="1036.0" y="154.0" text-anchor="middle" font-size="7.8" fill="#1e293b">Keep forgetting: 0.00 pp (3/3)</text>
+  <text x="1036.0" y="168.0" text-anchor="middle" font-size="7.8" fill="#1e293b">Prelude drift: 0.0 | Detach: 0.0</text>
+  <text x="898.0" y="386.0" text-anchor="middle" font-size="7.9" fill="#475569">Lower is safer (log10). Factor-space FP32 A_perp = A - (A U) U^T avoids BF16 in-place merge quantization leak.</text>
+  <text x="302.0" y="438" text-anchor="middle" font-size="13.0" font-weight="700" fill="#0F172A">(C) v5_950m_moe_wreath (950.60M): Params, R=1..4 &amp; MPS</text>
+  <text x="302.0" y="455" text-anchor="middle" font-size="9.4" fill="#475569">16U-&gt;20Eff (R=2), 1.931 GB saved, 1.80 GiB eval VRAM, 0.0 reload &amp; 5/5 evo Step-0</text>
+  <rect x="68" y="466" width="468" height="250" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="80.0" y="484.0" font-size="8.4" font-weight="700" fill="#0F172A">Unique Parameter Breakdown (950,602,194 params; BF16+FP32 deployable 1.922 GB)</text>
+  <rect x="80.0" y="492.0" width="361.8" height="22.0" fill="#0072B2" opacity="0.92"/>
+  <text x="260.9" y="506.5" text-anchor="middle" font-size="8.2" font-weight="800" fill="#ffffff">MoE E=64 K=4 (774.65M, 81.5%)</text>
+  <rect x="441.8" y="492.0" width="39.9" height="22.0" fill="#009E73" opacity="0.92"/>
+  <rect x="481.7" y="492.0" width="22.9" height="22.0" fill="#0284C7" opacity="0.92"/>
+  <rect x="504.7" y="492.0" width="11.8" height="22.0" fill="#D97706" opacity="0.92"/>
+  <rect x="516.4" y="492.0" width="7.6" height="22.0" fill="#882255" opacity="0.92"/>
+  <rect x="80.0" y="492.0" width="444.0" height="22.0" fill="none" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="80.0" y="522.0" width="8" height="8" rx="1.5" fill="#0072B2"/>
+  <text x="91.0" y="529.2" font-size="7.3" font-weight="600" fill="#334155">MoE 64x: 774.6M (81.5%)</text>
+  <rect x="222.0" y="522.0" width="8" height="8" rx="1.5" fill="#009E73"/>
+  <text x="233.0" y="529.2" font-size="7.3" font-weight="600" fill="#334155">Engram O(1): 85.5M (9.0%)</text>
+  <rect x="362.0" y="522.0" width="8" height="8" rx="1.5" fill="#0284C7"/>
+  <text x="373.0" y="529.2" font-size="7.3" font-weight="600" fill="#334155">Mixers (KDA/Attn/DP/Wreath): 49.1M</text>
+  <rect x="80.0" y="536.0" width="8" height="8" rx="1.5" fill="#D97706"/>
+  <text x="91.0" y="543.2" font-size="7.3" font-weight="600" fill="#334155">Tied Emb (V=32,768): 25.2M (2.6%)</text>
+  <rect x="266.0" y="536.0" width="8" height="8" rx="1.5" fill="#882255"/>
+  <text x="277.0" y="543.2" font-size="7.3" font-weight="600" fill="#334155">LMM+Plastic+MTP+Huginn+AttnRes+Aux: 16.2M (1.7%)</text>
+  <line x1="78.0" y1="552.0" x2="526.0" y2="552.0" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="190.0" y="568.0" text-anchor="middle" font-size="8.4" font-weight="700" fill="#0F172A">Active Params by Huginn R (3:1 Cadence)</text>
+  <rect x="87.0" y="633.9" width="34.0" height="48.1" rx="2.5" fill="#0284C7" opacity="0.92"/>
+  <text x="104.0" y="629.9" text-anchor="middle" font-size="7.4" font-weight="800" fill="#0F172A">148.9M</text>
+  <text x="104.0" y="694.0" text-anchor="middle" font-size="7.8" font-weight="700" fill="#334155">R=1</text>
+  <text x="104.0" y="704.5" text-anchor="middle" font-size="7.0" fill="#475569">16Eff</text>
+  <rect x="143.0" y="624.0" width="34.0" height="58.0" rx="2.5" fill="#009E73" opacity="0.92"/>
+  <text x="160.0" y="620.0" text-anchor="middle" font-size="7.4" font-weight="800" fill="#0F172A">179.5M</text>
+  <text x="160.0" y="694.0" text-anchor="middle" font-size="7.8" font-weight="800" fill="#334155">R=2</text>
+  <text x="160.0" y="704.5" text-anchor="middle" font-size="7.0" fill="#475569">20Eff</text>
+  <rect x="199.0" y="614.1" width="34.0" height="67.9" rx="2.5" fill="#0072B2" opacity="0.92"/>
+  <text x="216.0" y="610.1" text-anchor="middle" font-size="7.4" font-weight="800" fill="#0F172A">210.2M</text>
+  <text x="216.0" y="694.0" text-anchor="middle" font-size="7.8" font-weight="700" fill="#334155">R=3</text>
+  <text x="216.0" y="704.5" text-anchor="middle" font-size="7.0" fill="#475569">24Eff</text>
+  <rect x="255.0" y="604.3" width="34.0" height="77.7" rx="2.5" fill="#882255" opacity="0.92"/>
+  <text x="272.0" y="600.3" text-anchor="middle" font-size="7.4" font-weight="800" fill="#0F172A">240.9M</text>
+  <text x="272.0" y="694.0" text-anchor="middle" font-size="7.8" font-weight="700" fill="#334155">R=4</text>
+  <text x="272.0" y="704.5" text-anchor="middle" font-size="7.0" fill="#475569">28Eff</text>
+  <line x1="82.0" y1="682.0" x2="298.0" y2="682.0" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="308.0" y1="558.0" x2="308.0" y2="708.0" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4,3"/>
+  <rect x="316.0" y="562.0" width="210" height="42" rx="4" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+  <text x="323.0" y="578.0" font-size="8.0" font-weight="800" fill="#166534">M4 Pro B=1 MPS Eval VRAM</text>
+  <text x="323.0" y="593.5" font-size="7.2" fill="#334155">1.80 GiB alloc | 2.06 GiB drv (&lt;=5 GiB)</text>
+  <rect x="316.0" y="611.0" width="210" height="42" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="323.0" y="627.0" font-size="8.0" font-weight="800" fill="#1e40af">Reload &amp; 5-Mutation Zero-Shock</text>
+  <text x="323.0" y="642.5" font-size="7.2" fill="#334155">1.9309 GB | diff 0.0 | 5/5 evo 0.0</text>
+  <rect x="316.0" y="660.0" width="210" height="42" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="323.0" y="676.0" font-size="8.0" font-weight="800" fill="#0f172a">bs=1/8/16 Parity &amp; Live WSP</text>
+  <text x="323.0" y="691.5" font-size="7.2" fill="#334155">0.0 drop | 100% match | FP32 3.99e-06</text>
+  <text x="302.0" y="736.0" text-anchor="middle" font-size="7.8" fill="#475569">Part 17A ran live on M4 Pro MPS (49.8s); H100 est. peak 23.1 GiB / 80 GiB.</text>
+  <text x="898.0" y="438" text-anchor="middle" font-size="13.0" font-weight="700" fill="#0F172A">(D) exp17 5-Stage Proof (15.82M) &amp; Colab H100 Scale</text>
+  <text x="898.0" y="455" text-anchor="middle" font-size="9.4" fill="#475569">All 5 local pre-flight stages PASS; full 2B-32.4B tok pretraining runs on Colab H100 80 GB</text>
+  <rect x="664" y="466" width="468" height="250" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="672.0" y="474.0" width="452.0" height="22" rx="3.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+  <rect x="675.0" y="477.0" width="36" height="16" rx="3" fill="#dcfce7" stroke="#86efac" stroke-width="0.8"/>
+  <text x="693.0" y="488.0" text-anchor="middle" font-size="7.2" font-weight="800" fill="#166534">PASS</text>
+  <text x="717.0" y="488.2" font-size="7.6" font-weight="800" fill="#0F172A">S1 Pretrain:</text>
+  <text x="782.0" y="488.2" font-size="7.3" fill="#334155">CE 9.02-&gt;1.14 | 0/192 dead | 100% 50% resume | 100% MTP</text>
+  <rect x="672.0" y="499.5" width="452.0" height="22" rx="3.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+  <rect x="675.0" y="502.5" width="36" height="16" rx="3" fill="#dcfce7" stroke="#86efac" stroke-width="0.8"/>
+  <text x="693.0" y="513.5" text-anchor="middle" font-size="7.2" font-weight="800" fill="#166534">PASS</text>
+  <text x="717.0" y="513.7" font-size="7.6" font-weight="800" fill="#0F172A">S2 Mid-Train:</text>
+  <text x="782.0" y="513.7" font-size="7.3" fill="#334155">245.8K tok DFT (p=0.06) | 0.0 Prelude drift | 21,586 &lt;obs&gt; 0 leak</text>
+  <rect x="672.0" y="525.0" width="452.0" height="22" rx="3.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+  <rect x="675.0" y="528.0" width="36" height="16" rx="3" fill="#dcfce7" stroke="#86efac" stroke-width="0.8"/>
+  <text x="693.0" y="539.0" text-anchor="middle" font-size="7.2" font-weight="800" fill="#166534">PASS</text>
+  <text x="717.0" y="539.2" font-size="7.6" font-weight="800" fill="#0F172A">S3 RLVR+AZR:</text>
+  <text x="782.0" y="539.2" font-size="7.3" fill="#334155">rustc 1.99.1 | AZR NLL 3.64-&gt;3.03 (-0.604) | 5/5 hostile blk</text>
+  <rect x="672.0" y="550.5" width="452.0" height="22" rx="3.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+  <rect x="675.0" y="553.5" width="36" height="16" rx="3" fill="#dcfce7" stroke="#86efac" stroke-width="0.8"/>
+  <text x="693.0" y="564.5" text-anchor="middle" font-size="7.2" font-weight="800" fill="#166534">PASS</text>
+  <text x="717.0" y="564.7" font-size="7.6" font-weight="800" fill="#0F172A">S4 HyperWSP:</text>
+  <text x="782.0" y="564.7" font-size="7.3" fill="#334155">W4 62.50% (+50pp, s123 81.25%) | &lt;=1.60e-8 leak | 0.00pp forget</text>
+  <rect x="672.0" y="576.0" width="452.0" height="22" rx="3.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+  <rect x="675.0" y="579.0" width="36" height="16" rx="3" fill="#dcfce7" stroke="#86efac" stroke-width="0.8"/>
+  <text x="693.0" y="590.0" text-anchor="middle" font-size="7.2" font-weight="800" fill="#166534">PASS</text>
+  <text x="717.0" y="590.2" font-size="7.6" font-weight="800" fill="#0F172A">S5 Mem+Evo:</text>
+  <text x="782.0" y="590.2" font-size="7.3" fill="#334155">100% poison | gen_0-&gt;1 (corrupt 19.34 rej) | 15/15 MPS chat</text>
+  <line x1="674.0" y1="605.0" x2="1122.0" y2="605.0" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="898.0" y="620.0" text-anchor="middle" font-size="8.3" font-weight="700" fill="#0F172A">Colab H100 80 GB Token Budget (90K tok/s target; 60K-135K range)</text>
+  <text x="702.0" y="639.0" text-anchor="end" font-size="8.0" font-weight="800" fill="#334155">10h</text>
+  <rect x="708.0" y="629.0" width="17.3" height="13.5" rx="2.5" fill="#0284C7" opacity="0.88"/>
+  <line x1="719.5" y1="635.8" x2="734.0" y2="635.8" stroke="#0f172a" stroke-width="1.3"/>
+  <line x1="719.5" y1="632.0" x2="719.5" y2="639.5" stroke="#0f172a" stroke-width="1.3"/>
+  <line x1="734.0" y1="632.0" x2="734.0" y2="639.5" stroke="#0f172a" stroke-width="1.3"/>
+  <text x="740.0" y="639.0" font-size="7.5" font-weight="700" fill="#0F172A">3.24B (2.2-4.9B)</text>
+  <text x="702.0" y="659.5" text-anchor="end" font-size="8.0" font-weight="800" fill="#334155">25h</text>
+  <rect x="708.0" y="649.5" width="43.3" height="13.5" rx="2.5" fill="#0072B2" opacity="0.88"/>
+  <line x1="736.9" y1="656.2" x2="773.0" y2="656.2" stroke="#0f172a" stroke-width="1.3"/>
+  <line x1="736.9" y1="652.5" x2="736.9" y2="660.0" stroke="#0f172a" stroke-width="1.3"/>
+  <line x1="773.0" y1="652.5" x2="773.0" y2="660.0" stroke="#0f172a" stroke-width="1.3"/>
+  <text x="779.0" y="659.5" font-size="7.5" font-weight="700" fill="#0F172A">8.10B (5.4-12.2B)</text>
+  <text x="702.0" y="680.0" text-anchor="end" font-size="8.0" font-weight="800" fill="#334155">50h</text>
+  <rect x="708.0" y="670.0" width="86.6" height="13.5" rx="2.5" fill="#009E73" opacity="0.88"/>
+  <line x1="765.7" y1="676.8" x2="837.9" y2="676.8" stroke="#0f172a" stroke-width="1.3"/>
+  <line x1="765.7" y1="673.0" x2="765.7" y2="680.5" stroke="#0f172a" stroke-width="1.3"/>
+  <line x1="837.9" y1="673.0" x2="837.9" y2="680.5" stroke="#0f172a" stroke-width="1.3"/>
+  <text x="843.9" y="680.0" font-size="7.5" font-weight="700" fill="#0F172A">16.20B (10.8-24.3B)</text>
+  <text x="702.0" y="700.5" text-anchor="end" font-size="8.0" font-weight="800" fill="#334155">100h</text>
+  <rect x="708.0" y="690.5" width="173.2" height="13.5" rx="2.5" fill="#882255" opacity="0.88"/>
+  <line x1="823.5" y1="697.2" x2="967.8" y2="697.2" stroke="#0f172a" stroke-width="1.3"/>
+  <line x1="823.5" y1="693.5" x2="823.5" y2="701.0" stroke="#0f172a" stroke-width="1.3"/>
+  <line x1="967.8" y1="693.5" x2="967.8" y2="701.0" stroke="#0f172a" stroke-width="1.3"/>
+  <text x="973.8" y="700.5" font-size="7.5" font-weight="700" fill="#0F172A">32.40B (21.6-48.6B)</text>
+  <text x="898.0" y="736.0" text-anchor="middle" font-size="7.8" fill="#475569">Honest scope: 17B is a 15.82M local proof; 950.60M pretraining runs via notebooks/Philosopher_v5_950M_Colab_H100.ipynb.</text>
+  <text x="590.0" y="810" text-anchor="middle" font-size="9.2" fill="#475569">Source: results/exp17_v5_local_verification.json &amp; results/exp16_v4_specialist_posttrain_and_wsp_calib.json (all_gates_passed=True, 2549.0s M4 Pro MPS, exp17 disk 0.1018 GiB).</text>
+</svg>

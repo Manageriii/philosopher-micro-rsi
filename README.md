@@ -1,14 +1,15 @@
-# Philosopher (`v1.0 → v4.0`): From `1.52M` Forensic Audit to `501.67M` Recurrent MoE+Wreath, AlphaEdit Continual Evolution, Safe Tools & 3-Stage Abstention on a 24 GB Laptop
+# Philosopher (`v1.0 → v5.0`): From `1.52M` Forensic Audit to `501.67M` Laptop MoE+Wreath & `950.60M` Colab H100 Frontier Readiness
 
-**An open, end-to-end, rigorously falsified research codebase exploring how far compact-to-`500M` from-scratch PyTorch reasoning models—plus continual memory, zero-shock architecture evolution, and sandboxed tools—can go on a single 24 GB Apple Silicon laptop, complete with multi-seed statistical tests (`exp0`–`exp16`), `16` Chrome-verified vector figures, and `14` beginner-friendly PyTorch study guides (`36/36` verified CPU snippets).**
+**An open, end-to-end, rigorously falsified research codebase exploring how far compact-to-`950.60M` from-scratch PyTorch reasoning models—plus continual memory, FP32 Hypernetwork AlphaEdit WSP, zero-shock architecture evolution, and sandboxed tools/Rust RLVR—can go on a 24 GB Apple Silicon laptop and Colab H100, complete with multi-seed statistical tests (`exp0`–`exp17`), `292/292` automated tests, `17` Chrome-verified vector figures, and `15` beginner-friendly PyTorch study guides (`39/39` verified CPU snippets).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Release: v4.0](https://img.shields.io/badge/Release-v4.0%20%28exp0--exp16%29-blueviolet.svg)](LAB_NOTEBOOK.md)
-[![Tests: 198/198 Passing](https://img.shields.io/badge/Tests-198%2F198%20Passing-teal.svg)](#1-install--run-full-verification-suite)
-[![Scale: 0.5M–503.18M](https://img.shields.io/badge/Scale-0.5M%20to%20503.18M%20%2824GB%20Mac%29-orange.svg)](#500m-flagship-checkpoints-hugging-face)
-[![Hugging Face: v3.0–v4.0 Weights](https://img.shields.io/badge/Hugging%20Face-Manageriii%2Fphilosopher--micro--rsi%20%28v4.0%29-yellow.svg)](https://huggingface.co/Manageriii/philosopher-micro-rsi)
+[![Published Release: v5.0 (exp0-exp17)](https://img.shields.io/badge/Published-v5.0%20%28exp0--exp17%29-blueviolet.svg)](#philosopher-v50-95060m-colab-h100-ready-exp17-verified)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Manageriii/philosopher-micro-rsi/blob/main/notebooks/Philosopher_v5_950M_Colab_H100.ipynb)
+[![Tests: 292/292 Passing](https://img.shields.io/badge/Tests-292%2F292%20Passing%20%2830%20suites%29-teal.svg)](#1-install--run-full-verification-suite)
+[![Scale: 0.5M–950.60M](https://img.shields.io/badge/Scale-0.5M%20to%20950.60M%20%28M4%20Pro%20%2B%20H100%29-orange.svg)](#500m-flagship-checkpoints-hugging-face)
+[![Hugging Face: v3.0–v5.0 (63 files)](https://img.shields.io/badge/Hugging%20Face-Manageriii%2Fphilosopher--micro--rsi%20%28v5.0%2C%2063%20files%29-yellow.svg)](https://huggingface.co/Manageriii/philosopher-micro-rsi)
 
-> **Honest Scope (Zero Hype) & Release Status:** Philosopher is **not** a general-purpose chat LLM trained on web trillions. It is an open, fully reproducible from-scratch reasoning & recursive self-improvement (RSI) research suite built on a single 24 GB M4 Pro laptop (`0.5M → 503.18M` parameters) under strict deterministic verification, zero-leakage audits, multi-seed paired `t`-tests, and explicit reporting of every null result, capacity wall, and architectural failure. All **`v1.0 → v4.0` (`exp0`–`exp16`)** code, multi-seed JSON results, `16` vector figures, `14` study guides, and `198/198` tests are published on GitHub, with verified `v3.0`, `v3.5`, and **`v4.0` `501.67M` checkpoints, continual-memory/evolution deltas, and tokenizers** hosted on [Hugging Face Hub](https://huggingface.co/Manageriii/philosopher-micro-rsi). See [Manageriii/wreath-deltanet](https://github.com/Manageriii/wreath-deltanet) for the companion algebraic proofs and `682×` state-tracking extrapolation suite.
+> **Honest Scope (Zero Hype) & Release Status:** Philosopher is **not** yet a general-purpose chat LLM trained on web trillions. All **`v1.0 → v5.0` (`exp0`–`exp17`)** code, multi-seed JSON results, **`292/292` automated tests (`30` suites)**, `17` Chrome-verified vector figures, `15` PyTorch study guides, the turnkey Colab H100 notebook (`14/14` live-verified ungated HF streaming mirrors + [scripts/v5_benchmark_eval.py](scripts/v5_benchmark_eval.py) `~1B` benchmarks), and verified `v3.0`, `v3.5`, and **`v4.0` `501.67M` checkpoints (`63` files total)** are published on GitHub and [Hugging Face Hub](https://huggingface.co/Manageriii/philosopher-micro-rsi). **Honest `v5.0` scope:** `exp17` proves the real `950.60M` flagship live on M4 Pro MPS (`17A`) and runs the full 5-stage pipeline on a `15.82M` local pre-flight proxy (`17B`); full `2B–32.4B`-token English/Rust/Reasoning `950.60M` pretraining executes directly on **Google Colab H100 80 GB** via **[Open in Colab](https://colab.research.google.com/github/Manageriii/philosopher-micro-rsi/blob/main/notebooks/Philosopher_v5_950M_Colab_H100.ipynb)**. See [Manageriii/wreath-deltanet](https://github.com/Manageriii/wreath-deltanet) for the companion algebraic proofs and `682×` state-tracking extrapolation suite.
 
 <p align="center">
   <img src="figures/fig12_exp9_scale_500m_v3.svg" alt="Philosopher v3.0 500M Laptop Scaling Summary (exp9)" width="100%" />
@@ -34,10 +35,10 @@ Every headline number below is programmatically verified against [results/verifi
    * **`O1` (Soft Input Sort Bottleneck):** Honest statistical **null** (`-0.30 pp`, `p = 0.8505`) with a GOFAI schema-boundary warning on `unseen_fillers` (`-2.66 pp`, `p = 0.121`; disabling `O1` recovered `unseen_fillers`).
    * **`O2` (Prerequisite Skill-DAG RSI):** Rigorous **`5/5` win** over both `C0` and `A2`.
    * **`O3` (Prompt-Only Ontological Consistency Gate, zero simulator, `0.0` drift):** Massive **`5/5` jump** from random-chance statistical baselines (`U2 0.558` / `U3 0.515` / `O3_neural 0.567`) to `O3_hybrid` **`0.949` AUROC** (`p <= 0.00046`, F1 `80.4%`) and `O3_symbolic_only` **`0.974` AUROC** (**`87.6%` F1**, **`1.0%` hallucination at `cov80`**, **`0.0%` paraphrase FP**).
-5. **Complete Verification, Visuals & Education Suite (`v1.0 → v4.0`):**
-   * **`198/198` pytest tests passing** across `25` test modules (`CPU + MPS`, zero PII/home paths, zero `eval()`/`exec()` in verifiers, strict finite JSONs).
-   * **`16` Chrome-headless-verified vector SVGs** ([figures/](figures/), `1,854` text nodes audited: **`0` text overlaps, `0` clipped labels**).
-   * **`14` beginner-friendly PyTorch study guides** ([learning/00_start_here.md](learning/00_start_here.md) through [learning/13_v4_rsi_alphaedit_evo_tools_rust.md](learning/13_v4_rsi_alphaedit_evo_tools_rust.md)), with **`36/36` runnable CPU code snippets** verified byte-exact.
+5. **Complete Verification, Visuals & Education Suite (`v1.0 → v5.0`):**
+   * **`292/292` passing automated tests across `30` modules** (`CPU + MPS`, zero PII/home paths, zero `eval()`/`exec()` in verifiers, strict finite JSONs).
+   * **`17` Chrome-headless-verified vector SVGs** ([figures/](figures/), `1,980` text nodes audited: **`0` text overlaps, `0` clipped labels**).
+   * **`15` beginner-friendly PyTorch study guides** ([learning/00_start_here.md](learning/00_start_here.md) through [learning/14_v5_950m_engram_kda_hyper_wsp_h100.md](learning/14_v5_950m_engram_kda_hyper_wsp_h100.md)), with **`39/39` runnable CPU code snippets** verified byte-exact.
 
 ---
 
@@ -85,9 +86,42 @@ Built from the blueprint in [docs/v40_research_and_corpus_blueprint.md](docs/v40
 
 ---
 
-## Complete Experiment Arc (`exp0`–`exp16`)
+## Philosopher v5.0 (`950.60M` Colab H100 Ready, `exp17` Verified)
 
-Full multi-seed tables (`mean ± std [min, max]`), paired `t`/`p` statistics, and raw negative results are documented in [LAB_NOTEBOOK.md](LAB_NOTEBOOK.md) (Sections 0–19) and backed by raw JSON artifacts in [results/](results/).
+> **Published Release & Honest Scope:** `Philosopher v5.0` upgrades the architecture to **`950,602,194` (`950.60M`) unique parameters** (`179.55M` active at `R = 2`, `1.9309 GB` saved BF16+FP32), passed **`100%` of pre-H100 verification gates (`exp17`, `all_gates_passed = True`)** on M4 Pro MPS, and is now **published on GitHub & [Hugging Face Hub](https://huggingface.co/Manageriii/philosopher-micro-rsi)** with `14/14` live-verified ungated HF streaming mirrors and [scripts/v5_benchmark_eval.py](scripts/v5_benchmark_eval.py) `~1B` standard benchmarks! **Honest scope:** `exp17` Part `17B` is a `15.82M` local pre-flight proof; full `2B–24B+`-token (up to `32.4B` at `100h`, `90K tok/s`) English/Rust/Reasoning pretraining executes on **Google Colab H100 80 GB** via **[Open in Colab](https://colab.research.google.com/github/Manageriii/philosopher-micro-rsi/blob/main/notebooks/Philosopher_v5_950M_Colab_H100.ipynb)** ([notebooks/Philosopher_v5_950M_Colab_H100.ipynb](notebooks/Philosopher_v5_950M_Colab_H100.ipynb)).
+
+<p align="center">
+  <img src="figures/fig17_exp17_v5_950m_and_hyper_wsp.svg" alt="Philosopher v5.0 950.60M Hardware Proof, FP32 Hyper-AlphaEdit WSP and 5-Stage Verification (exp17)" width="100%" />
+</p>
+
+* **Live `950.60M` Hardware Proof (`exp17` Part `17A`, [v5_model.py](philosopher_v2/v5_model.py)):** Unlooped Prelude (`DeltaProduct` + 3 `FP32` Wreath v1.2 gears) + Huginn Core (`Kimi Delta Attention` + `Gated Attention`, exact `3:1` cadence for `R = 1..4`: `148.9 / 179.5 / 210.2 / 240.9M` active) + `E = 64, K = 4` Aux-Free MoE (`774.65M`) + DeepSeek `Engram` (`85.47M` `O(1)` prime-hash memory) + `MIRAS-Yaad LaCT` Huber LMM (`3.25M`) + 3-site `Block AttnRes` + Moonlight-calibrated `NorMuon`. Verified live on M4 Pro MPS: **`1.9309 GB`** saved (`< 2.0 GB`), **`1.7982 GiB`** alloc / **`2.0564 GiB`** driver `B = 1` eval VRAM, **`0.00000000`** SHA-256 reload diff, **`1.626e-8`** live FP32 Hyper-WSP leak, **`0.00000000`** Step-0 across all `5/5` Evolution mutations, and `bs = 1/8/16` **`0.0` drop & `100%` argmax match** (`FP32 3.99e-6`).
+* **FP32 Hypernetwork AlphaEdit WSP Solves `exp16B` (`exp17` Stage 4, 3 Seeds `[42, 123, 2026]`):** `V5HyperAlphaEditWSP` (`16.81M` Perceiver hypernetwork emitting strictly `FP32` factor-space $`A_m^\perp = A_m^{\text{raw}} - (A_m^{\text{raw}} U_m) U_m^\top`$) jumped held-out unseen-entity exact accuracy to **`62.50%` (`+50.00 pp` mean; seed-123 best `81.25%` = `+68.75 pp`)** vs. `10.42%–12.50%` baselines, cut target NLL **`0.7932 → 0.1210` (`-0.6722`)** (seed $`p = 0.0023`$ NLL / $`p = 0.0346`$ exact vs `W0/W1/W3`; episode $`n = 48`$ $`p < 10^{-6}`$ vs ALL 4 baselines), slashed live keep-subspace leak to **`<= 1.60e-8`** (**`1.56M×` lower than `exp16B`'s `2.49e-2` BF16 leak**), with **`0.00 pp` keep forgetting** and **`0.0` Prelude drift & detach rollback**!
+* **5-Stage Local Proof, Live `rustc` RLVR & Turnkey CLI (`exp17` Stages 1–5):** `0/192` dead MoE experts, **`100%` bit-exact 50% `StreamCursorState` disconnect/resume**, **`100%` MTP+PromptLookup parity** (`0.0` rollback leak), **`0.0` Prelude param & buffer drift**, live `rustc 1.99.1` `GSPO-Dr` + `AZR` RLVR (**`-0.6039`** AZR NLL drop, **`100%` `5/5` hostile pre-flight block**), `100%` continual poison block (`0.709 MB` reload `0.0`), `gen_0 → gen_1` Evolution (`adversarial_corrupt_mutant` rejected at `19.3432` shock), and **`15/15` live MPS `philosopher_chat.py --v5-ckpt` turns PASS**.
+* **QA-Certified H100 Pre-Flight Upgrades (`14/14` Live HF Streams & `~1B` Benchmarks):**
+  * **`14/14` Live-Verified Ungated HF Streaming Mirrors ([v5_data_stream.py](philosopher_v2/v5_data_stream.py)):** Independently live-probed with `token=False` across `S1` English/STEM (`4` FineWeb-Edu/Cosmopedia mirrors), dual-channel `S2` Rust `60%` + Python `40%` (`6` raw-code Parquet mirrors with exact `sub_cursors` resumption), and `S3` Math/STEM (`4` FineMath/OpenWebMath/NuminaMath mirrors), guarded by `--strict-streaming` (`0` silent fallbacks on GPU) and pre-step `preview_live_streams()`.
+  * **H100 Throughput & Zero-Dead-Expert Optimality ([v5_train_h100.py](v5_train_h100.py)):** Deterministic background pinned-memory prefetch (`--prefetch-batches 4`, `non_blocking=True`, bit-identical cursor resume), zero-centered `expert_bias` + smooth WSD gamma (`0.006 → 0.002 → 0.0`) + `moe_seq_aux_weight = 0.02`, compile-safe `grouped_mm` (`torch.compiler.is_compiling()`), and CUDA fused `NorMuonAdamW`.
+  * **Standard `~1B` Benchmark Evaluator ([scripts/v5_benchmark_eval.py](scripts/v5_benchmark_eval.py)):** Pure-Python, AST-audited evaluator supporting live ungated Parquet `ARC-Easy`, `PIQA`, `HellaSwag`, and `GSM8K` (direct + live `<tool> calc:`), plus `fixed_exam_v1`, `AZR-Rust` live `rustc`, `MTP D=2 + PromptLookup`, Wreath Prelude lock, `V5HyperAlphaEditWSP`, and head-to-head comparison table vs. `SmolLM2-360M`, `Qwen2.5-0.5B`, and `Llama-3.2-1B`.
+* **One-Click Colab H100 Launch & Local MacBook Run:**
+  1. Launch directly on **Google Colab H100 80 GB**: [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Manageriii/philosopher-micro-rsi/blob/main/notebooks/Philosopher_v5_950M_Colab_H100.ipynb) (Cells 1–9 run live stream preview → WSD Pretrain → Mid-Train → Live `rustc` RLVR → `V5HyperAlphaEditWSP` → Evolution → `scripts/v5_benchmark_eval.py` with rolling 20-min Google Drive + HF Hub resume).
+  2. Test `v5.0` locally on CPU right now (or load your checkpoint on M4 Pro MPS):
+```bash
+# Instant CPU offline v5.0 self-test (no checkpoint needed)
+python3 philosopher_chat.py --v5-smoke --offline --device cpu \
+  --script "/wsp-hyper Spec: port 9091 ;; /rustc fn add(a: i32, b: i32) -> i32 { a + b } ;; /azr ;; /quit"
+
+# Launch v5.0 locally on Apple Silicon MPS (exp17 proxy or H100 950.60M checkpoint)
+python3 philosopher_chat.py \
+  --v5-ckpt checkpoints_v2/exp17/v5_stage3_rlvr.pt \
+  --wsp-hypernet checkpoints_v2/exp17/v5_wsp_hypernet_best.pt \
+  --device mps
+```
+* **Read More:** [LAB_NOTEBOOK.md](LAB_NOTEBOOK.md) (Section 20) · [docs/v50_frontier_architecture_and_training_spec.md](docs/v50_frontier_architecture_and_training_spec.md) (`48` refs) · [Guide 14](learning/14_v5_950m_engram_kda_hyper_wsp_h100.md) · [Colab H100 Notebook](notebooks/Philosopher_v5_950M_Colab_H100.ipynb) · [exp17 JSON](results/exp17_v5_local_verification.json).
+
+---
+
+## Complete Experiment Arc (`exp0`–`exp17`)
+
+Full multi-seed tables (`mean ± std [min, max]`), paired `t`/`p` statistics, and raw negative results are documented in [LAB_NOTEBOOK.md](LAB_NOTEBOOK.md) (Sections 0–20) and backed by raw JSON artifacts in [results/](results/).
 
 | Exp | Phase & Script | Verified Core Finding | Honest Caveat / Negative Result | Artifact & Figure |
 | :---: | :--- | :--- | :--- | :--- |
@@ -108,6 +142,7 @@ Full multi-seed tables (`mean ± std [min, max]`), paired `t`/`p` statistics, an
 | **`exp14`** | **v4.0** 6-Session Memory & Evolution ([exp14_v4_continual_memory_and_evo.py](exp14_v4_continual_memory_and_evo.py), `3` seeds + `gen_0→1`) | `14A` `M4` `29.58%` final, `BWT = -1.00 pp` (`2/3` pos), `+17.78 pp` less tax than `M3`, **`100%` poison block** vs `M5 = 0%`, `40.90 MB` `0.0000 pp` reload; `14B` all `3` mutations exact **`step0 = 0.0`**, `expand_plastic_slots` promoted (`+1.1974` NLL, `0.0 pp` val reg, `40.85 MB`), `adversarial_corrupt` rejected (`shock = 21.22`). | `M4` 6-session stability tax (`-8.89 pp`) > v3.5 `-3.45 pp`; `M4` vs `M5` tied on raw avg (`29.58%` vs `29.86%`, separated by `100%` vs `0%` poison block); `S5_rust = 0.0%`; `14B` discrete target exact `0.0% → 0.0%`. | [exp14 JSON](results/exp14_v4_continual_memory_and_evo.json) · [Fig 15](figures/fig15_exp13_exp14_v4_rsi_wsp_continual_evo.svg) |
 | **`exp15`** | **v4.0** Tools, Research & 3-Stage Abstention ([exp15_v4_tools_research_and_abstention.py](exp15_v4_tools_research_and_abstention.py)) | `15A` **`100%` (`10/10`)** hostile AST/Rust block, `62.5%` formal probe, `77.8%` AST syntax; `15B` `0%` hallucinated cites, `3/3` guard, live HTTPS arXiv+OpenAlex hybrid trace; `15C` `ECE 0.1209 → 0.0921`, **`0.0%` contradiction hallucination**, Stage-3 `K = 4` lifted strict exact **above raw** (`TrueAssert 57.5 → 60.0%`, `Fixed-Exam 65.0 → 65.8%`). | `15A` curated `proc_valid 88.3 → 96.7%` had `0` tool calls & `json_valid` dropped `75.8 → 23.3%` (`96`-tok cap); zero-shot unseen `tool_math`, offline research & Rust exact `0.0%`. | [exp15 JSON](results/exp15_v4_tools_research_and_abstention.json) · [Fig 16](figures/fig16_exp15_exp16_tools_research_rust_abstention.svg) |
 | **`exp16`** | **v4.0** Frozen-Prelude Specialist & WSP v3 ([exp16_v4_specialist_posttrain_and_wsp_calib.py](exp16_v4_specialist_posttrain_and_wsp_calib.py)) | `16A` bit-exact frozen Prelude (`max_diff = 0.0`), `65,297` `<obs>` masked (`0` leaks), `both_clean = True`, AST syntax **`63.6 → 90.0%` (`+26.4 pp`)**, unseen `tool_math` exact `0 → 1.67%` (`JSON 4.17%`), research query rel. **`0 → 30.8%`**, `rust_check:` **`0 → 19`**, `L1 80.0 → 82.2%`; `16B` **`0.000000` FP32 / `2.49%` BF16 leak (`23.7× < W3`)**, `5×` less forgetting; live MPS [philosopher_chat.py](philosopher_chat.py) verified. | `16A` `L2` dipped `67.8 → 60.0%` (`avg 62.2 → 60.4%`), offline research `5.9 → 0.0%` (`11.8%` halluc. blocked), Rust/AI prose exact `0.0%` (`0.02 tok/p`, ~`1,000×` below Chinchilla); `16B` `W4` honest null vs `W0_base` (`p = 0.50`). | [exp16 JSON](results/exp16_v4_specialist_posttrain_and_wsp_calib.json) · [Fig 16](figures/fig16_exp15_exp16_tools_research_rust_abstention.svg) |
+| **`exp17`** | **v5.0** `950.60M` H100 Readiness, Live `rustc` RLVR & FP32 Hyper-WSP ([exp17_v5_local_verification.py](exp17_v5_local_verification.py)) | `17A` REAL **`950.60M`** flagship live on M4 Pro (`1.931 GB`, `1.80 GiB` eval VRAM, `0.0` reload, `1.63e-8` live FP32 WSP leak, `5/5` evo Step-0 `0.0`, `bs=1/8/16` `100%` parity); `17B` all `5` stages PASS (`0/192` dead experts, `100%` 50% cursor resume, `100%` MTP, live `rustc 1.99.1` `-0.604` AZR NLL & `5/5` hostile blk, **3-seed `V5HyperAlphaEditWSP` `62.50%` [`+50.0 pp`, s123 `81.25%`] vs `10.4–12.5%`, `nll = 0.1210`, `p = 0.0023` NLL / `p = 0.0346` ex / `p < 1e-6` ep, `<= 1.60e-8` leak = `1.56M×` < `exp16B`, `0.00 pp` forget**, `gen_0→1` + `19.34` corrupt rej, `15/15` MPS chat). | `17B` is a `15.82M` local pre-flight proof (`pure_on_policy_active_groups = 0`, discrete RLVR compile `0.0%`, tiny-proxy MTP `0.81×`); full `2B–32.4B`-tok English/Rust/Reasoning pretraining executes on Colab H100 via [Colab H100 Notebook](notebooks/Philosopher_v5_950M_Colab_H100.ipynb). | [exp17 JSON](results/exp17_v5_local_verification.json) · [Fig 17](figures/fig17_exp17_v5_950m_and_hyper_wsp.svg) |
 
 ---
 
@@ -140,10 +175,10 @@ pip install torch pytest scipy
 # Optional: only needed if downloading/uploading 500M checkpoints via Hugging Face Hub
 pip install huggingface_hub
 
-# Run all verification, integrity, v4.0 architecture, and privacy/hygiene test suites
+# Run all verification, integrity, v4.0/v5.0 architecture, and privacy/hygiene test suites
 python3 -m pytest tests/ -v
 
-# Regenerate all 16 vector SVG figures directly from results/*.json
+# Regenerate all 17 vector SVG figures directly from results/*.json
 python3 scripts/generate_figures.py
 ```
 
@@ -253,13 +288,14 @@ python3 playground.py
 
 ## Study Guides & Documentation Map
 
-* **Full Research Lab Notebook:** [LAB_NOTEBOOK.md](LAB_NOTEBOOK.md) — complete `v1.0 → v4.0` methodology, multi-seed tables, paired `t`/`p` tests, and Executive Synthesis across `exp0`–`exp16` (Sections 0–19).
+* **Full Research Lab Notebook:** [LAB_NOTEBOOK.md](LAB_NOTEBOOK.md) — complete `v1.0 → v5.0` methodology, multi-seed tables, paired `t`/`p` tests, and Executive Synthesis across `exp0`–`exp17` (Sections 0–20).
+* **v5.0 Frontier Architecture & H100 Scaling Spec:** [docs/v50_frontier_architecture_and_training_spec.md](docs/v50_frontier_architecture_and_training_spec.md) (`48` refs) — `950.60M` `v5_950m_moe_wreath` (Engram, MIRAS-Yaad LaCT, KDA, Gated Attn, Block AttnRes, NorMuon, `V5HyperAlphaEditWSP`, `GSPO-Dr`/`AZR`), `14/14` live-verified HF streaming mirrors, [scripts/v5_benchmark_eval.py](scripts/v5_benchmark_eval.py) `~1B` standard benchmarks, H100 `10h–100h` budgets, and turnkey **[Open in Colab](https://colab.research.google.com/github/Manageriii/philosopher-micro-rsi/blob/main/notebooks/Philosopher_v5_950M_Colab_H100.ipynb)** ([Colab H100 Notebook](notebooks/Philosopher_v5_950M_Colab_H100.ipynb)).
 * **v4.0 Research, Architecture & Corpus Blueprint:** [docs/v40_research_and_corpus_blueprint.md](docs/v40_research_and_corpus_blueprint.md) — Prelude-Firewalled Huginn MoE+Wreath, DeltaProduct, Aux-Free MoE, Dynamic YaRN, ReplaySSM MTP, AlphaEdit, Search-R1 `<obs>` masking, and `<= 6.0 GiB` disk budget.
 * **v3.5 Continual Memory & Architecture Research Brief:** [docs/v35_architecture_and_memory_research.md](docs/v35_architecture_and_memory_research.md) — `42` primary references covering Titans/MIRAS/LaCT, O-LoRA/AlphaEdit, Plastic MoE, Wake–Sleep anti-poisoning, and `v4.0` upgrades.
 * **Formal Ontology Research Brief:** [docs/ontology_research_brief.md](docs/ontology_research_brief.md) — `26` primary KR&R / neuro-symbolic / RSI references and pre-registered `O1/O2/O3` falsification design.
-* **Beginner-Friendly PyTorch Study Guides ([learning/00_start_here.md](learning/00_start_here.md)):** `14` hands-on guides (`00` through `13`) with **`36/36` verified runnable CPU snippets** covering fake-thinking audits, looped depth, Muon, Wreath v1.2, stepping-stone RSI, WSP v2, neuro-symbolic ontology, `500M` laptop training, `v3.5` Path A continual memory, and **`v4.0` Huginn/DeltaProduct/Aux-Free/MTP ([Guide 12](learning/12_v4_huginn_deltaproduct_auxfree_mtp.md)) & AlphaEdit/Evolution/Tools/Rust RSI ([Guide 13](learning/13_v4_rsi_alphaedit_evo_tools_rust.md))**.
-* **Vector Figures ([figures/](figures/)):** `16` JSON-driven, Chrome-DOM-audited SVGs (`fig1`–`fig16`) with `0` overlapping or clipped text nodes.
-* **Turnkey Local CLI:** [philosopher_chat.py](philosopher_chat.py) — `/ask`, `/tool`, `/teach`, `/correct`, `/read`, `/research`, `/sleep`, `/wsp`, `/evolve`, `/memory`.
+* **Beginner-Friendly PyTorch Study Guides ([learning/00_start_here.md](learning/00_start_here.md)):** `15` hands-on guides (`00` through `14`) with **`39/39` verified runnable CPU snippets** covering fake-thinking audits, looped depth, Muon, Wreath v1.2, stepping-stone RSI, WSP v2, neuro-symbolic ontology, `500M` laptop training, `v3.5` Path A continual memory, `v4.0` ([Guide 12](learning/12_v4_huginn_deltaproduct_auxfree_mtp.md) & [Guide 13](learning/13_v4_rsi_alphaedit_evo_tools_rust.md)), and **`v5.0` `950.60M` Engram/KDA/MIRAS-Yaad/FP32 Hyper-WSP/Live `rustc` RLVR & Colab H100 ([Guide 14](learning/14_v5_950m_engram_kda_hyper_wsp_h100.md))**.
+* **Vector Figures ([figures/](figures/)):** `17` JSON-driven, Chrome-DOM-audited SVGs (`fig1`–`fig17`) with `0` overlapping or clipped text nodes.
+* **Turnkey Local CLI:** [philosopher_chat.py](philosopher_chat.py) — supports both `v4` (`--v4-ckpt`) and `v5` (`--v5-ckpt`, `--wsp-hypernet`, `--v5-smoke`) with `/ask`, `/tool`, `/teach`, `/correct`, `/read`, `/research`, `/sleep`, `/wsp`, `/wsp-hyper`, `/rustc`, `/azr`, `/evolve`, `/memory`.
 * **Machine-Readable Verification Manifest:** [results/verification_summary.json](results/verification_summary.json).
 * **Hugging Face Publishing Script:** [upload_to_hf.py](upload_to_hf.py) (uses local `hf auth login` credentials with zero hardcoded secrets or home paths).
 
@@ -269,25 +305,30 @@ python3 playground.py
 
 ```text
 philosopher-micro-rsi/
-├── README.md                              # Project overview & v1.0 -> v4.0 scoreboard
-├── LAB_NOTEBOOK.md                        # Complete multi-seed lab notebook (Sections 0–19)
+├── README.md                              # Project overview (v1.0->v5.0 published)
+├── LAB_NOTEBOOK.md                        # Complete multi-seed lab notebook (Sections 0–20)
 ├── MODEL_CARD.md                          # Historical v1.0 1.52M starter model card
-├── philosopher_chat.py                    # Turnkey v4.0 local CLI (memory, tools, research, abstention)
-├── upload_to_hf.py                        # Privacy-checked v3.0 / v3.5 / v4.0 Hugging Face Hub uploader
+├── philosopher_chat.py                    # Turnkey v4.0 / v5.0 local CLI (/wsp-hyper, /rustc, /azr, ...)
+├── upload_to_hf.py                        # Privacy-checked v3.0 / v3.5 / v4.0 / v5.0 Hugging Face Hub uploader
+├── v5_train_h100.py                       # H100 WSD pretrain/mid-train + pinned prefetch + rolling cursor resume
+├── v5_rlvr_and_wsp_train.py               # GSPO-Dr + AZR-Rust RLVR & V5HyperAlphaEditWSP trainer
+├── notebooks/
+│   └── Philosopher_v5_950M_Colab_H100.ipynb  # Turnkey 9-cell Colab H100 80 GB training & benchmark notebook
 ├── docs/
 │   ├── ontology_research_brief.md         # Formal ontology & neuro-symbolic RSI brief (26 refs)
 │   ├── v35_architecture_and_memory_research.md  # v3.5 Path A memory & v4.0 audit (42 refs)
-│   └── v40_research_and_corpus_blueprint.md     # v4.0 architecture, corpus & disk budget blueprint
+│   ├── v40_research_and_corpus_blueprint.md     # v4.0 architecture, corpus & disk budget blueprint
+│   └── v50_frontier_architecture_and_training_spec.md  # v5.0 950.60M H100 & M4 Pro spec (48 refs)
 ├── philosopher/                           # Historical v1.0 1.52M codebase (frozen baseline)
-├── philosopher_v2/                        # v2.0–v4.0 modules (v4_model, DeltaProduct, Huginn, MTP,
-│                                          #   AlphaEdit WSP/continual/evo, tool_sandbox, research_tools,
-│                                          #   abstention_router, rust_rsi_module, Wreath v1.2, Muon, ...)
-├── exp0_audit.py ... exp16_v4_specialist_posttrain_and_wsp_calib.py  # 19 reproducible experiment scripts
-├── results/                               # Strict finite JSON artifacts (exp0–exp16 + verification_summary.json)
-├── figures/                               # 16 Chrome-verified publication SVG figures (fig1–fig16)
-├── scripts/generate_figures.py            # Deterministic JSON -> SVG figure generator
-├── learning/                              # 14 beginner PyTorch guides (36/36 verified CPU snippets)
-├── tests/                                 # Automated pytest suites (CPU + MPS, hygiene, integrity)
+├── philosopher_v2/                        # v2.0–v5.0 modules (v5_model, v5_memory_wsp_evo, v5_data_stream,
+│                                          #   v5_rust_azr_verifier, v4_model, DeltaProduct, Huginn, MTP,
+│                                          #   AlphaEdit WSP/continual/evo, tool_sandbox, research_tools, ...)
+├── exp0_audit.py ... exp17_v5_local_verification.py  # 20 reproducible experiment scripts
+├── results/                               # Strict finite JSON artifacts (exp0–exp17 + verification_summary.json)
+├── figures/                               # 17 Chrome-verified publication SVG figures (fig1–fig17)
+├── scripts/                               # generate_figures.py, rustc_compile_runner.py & v5_benchmark_eval.py
+├── learning/                              # 15 beginner PyTorch guides (39/39 verified CPU snippets)
+├── tests/                                 # 30 automated pytest suites (292/292 passing; CPU + MPS, hygiene, integrity)
 ├── checkpoints/                           # Tracked v1.0 seed only (brain.pt 5.84 MB, tokenizer.json)
 └── vault/                                 # Procedural fixed_exam.json & v1.0 rsi_state.json
 ```

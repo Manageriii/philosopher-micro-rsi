@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Upload Philosopher v3.0 / v3.5 / v4.0 checkpoints, tokenizers, model card, and verified artifacts to Hugging Face Hub.
+"""Upload Philosopher v3.0 / v3.5 / v4.0 / v5.0 checkpoints, tokenizers, model card, and verified artifacts to Hugging Face Hub.
 
 Prerequisites:
   1. Run `hf auth login` once in your terminal with a Hugging Face Write token
      (create one at https://huggingface.co/settings/tokens).
-  2. Run `HF_HUB_DISABLE_XET=1 python3 upload_to_hf.py` (optionally pass `--v4-only`,
-     `--v35-only`, `--repo-name philosopher-micro-rsi`, `--skip-weights`, or `--dry-run`).
+  2. Run `HF_HUB_DISABLE_XET=1 python3 upload_to_hf.py` (optionally pass `--v5-only`,
+     `--v4-only`, `--v35-only`, `--repo-name philosopher-micro-rsi`, `--skip-weights`, or `--dry-run`).
 
 Safety guarantees:
   - Uses standard local Hugging Face CLI credentials via `HfApi().whoami()` (zero hardcoded tokens).
@@ -49,6 +49,8 @@ tags:
   - multi-token-prediction
   - alphaedit
   - tool-use
+  - engram
+  - rlvr
   - pytorch
 ---
 
@@ -123,6 +125,16 @@ V4_DOCS_AND_FIGURES: list[tuple[str, str]] = [
     ),
 ]
 
+# Verified v5.0 docs, exp17 results, verification summary, fig17 SVG, and turnkey Colab H100 notebook.
+V5_DOCS_AND_FIGURES: list[tuple[str, str]] = [
+    ("LAB_NOTEBOOK.md", "LAB_NOTEBOOK.md"),
+    ("docs/v50_frontier_architecture_and_training_spec.md", "docs/v50_frontier_architecture_and_training_spec.md"),
+    ("results/exp17_v5_local_verification.json", "results/exp17_v5_local_verification.json"),
+    ("results/verification_summary.json", "results/verification_summary.json"),
+    ("figures/fig17_exp17_v5_950m_and_hyper_wsp.svg", "figures/fig17_exp17_v5_950m_and_hyper_wsp.svg"),
+    ("notebooks/Philosopher_v5_950M_Colab_H100.ipynb", "notebooks/Philosopher_v5_950M_Colab_H100.ipynb"),
+]
+
 # Large BF16 v3.0 500M checkpoints (~966-978 MB each), uploaded individually via LFS.
 V3_WEIGHT_CHECKPOINTS: list[tuple[str, str, str]] = [
     (
@@ -195,6 +207,7 @@ _HF_LOCAL_PATHS = (
     {dst for _, dst in V3_DOCS_AND_FIGURES}
     | {dst for _, dst in V35_DOCS_AND_FIGURES}
     | {dst for _, dst in V4_DOCS_AND_FIGURES}
+    | {dst for _, dst in V5_DOCS_AND_FIGURES}
     | {dst for _, dst, _ in V3_WEIGHT_CHECKPOINTS}
     | {dst for _, dst, _ in V35_WEIGHT_CHECKPOINTS}
     | {dst for _, dst, _ in V4_WEIGHT_CHECKPOINTS}
@@ -229,7 +242,7 @@ def _audit_text_file(path: Path, label: str) -> None:
     txt = path.read_text(encoding="utf-8")
     if _home_path_pattern().search(txt) is not None:
         raise ValueError(f"Refusing to upload {label}: local home path detected.")
-    if path.suffix.lower() == ".json":
+    if path.suffix.lower() in {".json", ".ipynb"}:
         def _reject_const(val: str) -> Any:
             raise ValueError(f"Non-standard JSON constant {val!r} in {label}")
 
@@ -283,10 +296,15 @@ def _dedupe_pairs(pairs: list[tuple[str, str]]) -> list[tuple[str, str]]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Upload Philosopher v3.0 / v3.5 / v4.0 artifacts to Hugging Face Hub."
+        description="Upload Philosopher v3.0 / v3.5 / v4.0 / v5.0 artifacts to Hugging Face Hub."
     )
     parser.add_argument("--repo-name", default="philosopher-micro-rsi", help="Hugging Face model repo name.")
     mode_group = parser.add_mutually_exclusive_group()
+    mode_group.add_argument(
+        "--v5-only",
+        action="store_true",
+        help="Upload only updated README.md and Philosopher v5.0 docs/results/fig17/Colab H100 notebook (no weights).",
+    )
     mode_group.add_argument(
         "--v4-only",
         action="store_true",
@@ -313,7 +331,11 @@ def main() -> None:
         raise FileNotFoundError(f"Missing required model card source: {readme_fp}")
     card_bytes = build_hf_model_card(readme_fp)
 
-    if args.v4_only:
+    if args.v5_only:
+        raw_doc_list = V5_DOCS_AND_FIGURES
+        raw_weight_list = []
+        mode_label = "v5.0-only"
+    elif args.v4_only:
         raw_doc_list = V4_DOCS_AND_FIGURES
         raw_weight_list = V4_WEIGHT_CHECKPOINTS
         mode_label = "v4.0-only"
@@ -322,9 +344,11 @@ def main() -> None:
         raw_weight_list = V35_WEIGHT_CHECKPOINTS
         mode_label = "v3.5-only"
     else:
-        raw_doc_list = _dedupe_pairs(V3_DOCS_AND_FIGURES + V35_DOCS_AND_FIGURES + V4_DOCS_AND_FIGURES)
+        raw_doc_list = _dedupe_pairs(
+            V3_DOCS_AND_FIGURES + V35_DOCS_AND_FIGURES + V4_DOCS_AND_FIGURES + V5_DOCS_AND_FIGURES
+        )
         raw_weight_list = V3_WEIGHT_CHECKPOINTS + V35_WEIGHT_CHECKPOINTS + V4_WEIGHT_CHECKPOINTS
-        mode_label = "v3.0+v3.5+v4.0"
+        mode_label = "v3.0+v3.5+v4.0+v5.0"
 
     doc_pairs: list[tuple[Path, str]] = []
     for local_rel, hf_path in raw_doc_list:
@@ -343,7 +367,7 @@ def main() -> None:
             weight_triples.append((fp, hf_path, msg))
 
     v1_pairs: list[tuple[Path, str]] = []
-    if args.include_v1 and not args.v35_only and not args.v4_only:
+    if args.include_v1 and not args.v35_only and not args.v4_only and not args.v5_only:
         for local_rel, hf_path in V1_SEED_FILES:
             fp = ROOT / local_rel
             if not fp.is_file():
@@ -380,7 +404,12 @@ def main() -> None:
     for fp, hf_path in v1_pairs:
         ops.append(CommitOperationAdd(path_in_repo=hf_path, path_or_fileobj=str(fp)))
 
-    if args.v4_only:
+    if args.v5_only:
+        doc_msg = (
+            "Release Philosopher v5.0 model card, lab notebook, frontier spec, exp17 results, "
+            "verification summary, fig17 SVG, and Colab H100 notebook"
+        )
+    elif args.v4_only:
         doc_msg = (
             "Release Philosopher v4.0 model card, lab notebook, blueprint, exp12-exp16 results, "
             "fig14-fig16 SVGs, V=8192 tokenizer, and v4 checkpoint sidecars"
@@ -392,8 +421,8 @@ def main() -> None:
         )
     else:
         doc_msg = (
-            "Release Philosopher v3.0 + v3.5 + v4.0 model card, lab notebook, briefs, tokenizers, "
-            "sidecars, exp11-exp16 results, and 16 SVG figures"
+            "Release Philosopher v3.0 + v3.5 + v4.0 + v5.0 model card, lab notebook, briefs, tokenizers, "
+            "sidecars, exp11-exp17 results, 17 SVG figures, and Colab H100 notebook"
         )
     print(f"Uploading {len(ops)} model-card/docs/JSON/SVG files in one commit...")
     doc_commit = api.create_commit(
@@ -437,7 +466,7 @@ def main() -> None:
         )
         print(f"  Uploaded {hf_path}: {w_commit.commit_url}")
 
-    print(f"\nDONE! Philosopher v4.0 live at: https://huggingface.co/{repo_id}")
+    print(f"\nDONE! Philosopher ({mode_label}) live at: https://huggingface.co/{repo_id}")
 
 
 if __name__ == "__main__":

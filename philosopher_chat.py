@@ -1,33 +1,42 @@
 #!/usr/bin/env python3
-"""Philosopher v4.0 Turnkey Local Interactive Continual-Memory & Research CLI.
+"""Philosopher v4.0 / v5.0 Turnkey Local Interactive Continual-Memory & Research CLI.
 
 Clean zero-dependency terminal interface integrating:
-  - ``PhilosopherV4Model`` (with automatic fallback to ``v3_500m_moe_wreath`` or ``--smoke``)
-  - ``V4WakeSleepMemoryEngine`` (Path A + One-Sided AlphaEdit + Bounded DFT + 3-tier O3/citation gate)
-  - ``ToolSandbox`` (AST-safe ``calc``, ``json_check``, ``verify_trace``, ``inspect_metric``)
+  - ``PhilosopherV5Model`` (``950.60M`` flagship via ``--v5-ckpt`` or ``--v5-smoke``) AND
+    ``PhilosopherV4Model`` (``501.67M`` via ``--v4-ckpt`` or ``--smoke``) with seamless v3 fallback
+  - ``V5NativeContinualEngine`` (Side-Engram + MIRAS-Yaad LaCT LMM + Plastic MoE-LoRA) &
+    ``V4WakeSleepMemoryEngine`` (Path A + One-Sided AlphaEdit + Bounded DFT + 3-tier O3/citation gate)
+  - ``V5HyperAlphaEditWSP`` (one-forward-pass FP32 factor-space AlphaEdit WSP v4.0, ``< 1e-6`` leak)
+    & ``V4TargetedWSP``
+  - ``V5EvolutionArena`` (5-gate zero-shock lifelong growth) & ``ArchitectureEvolutionArena``
+  - ``ToolSandbox`` (AST-safe ``calc``, ``json_check``, ``verify_trace``, ``inspect_metric``, ``rust_check``)
   - ``ResearchSession`` (live HTTPS or ``--offline`` arXiv / OpenAlex / Local KB + ``propose_upgrade``)
   - ``UnifiedCascadedAbstentionRouter`` (Stage 1 O3 + Stage 2 Native/U2 + Stage 3 Conditional U3 K=4)
-  - ``V4TargetedWSP`` (post-Prelude surgical AlphaEdit weight-space edit with clean rollback)
-  - ``ArchitectureEvolutionArena`` (function-preserving zero-shock growth & archive gate)
+  - ``AZRTaskProposer`` + ``AZRRewardOracle`` + isolated ``scripts.rustc_compile_runner``
 
 Interactive & Scripted Commands:
   /ask <prompt>                 Ask Philosopher (3-stage abstention router + tool loop)
-  /tool <name: args>            Run a sandboxed tool directly (calc, json_check, search_arxiv, ...)
+  /tool <name: args>            Run a sandboxed tool directly (calc, json_check, rust_check, search_arxiv, ...)
   /teach <prompt> || <ans>      Teach a new fact/trace via 3-tier O3 + verifier Wake gate
   /correct <gold_ans>           Correct the previous /ask answer and teach via verified Wake
   /read <local_file>            Read a local text/markdown/JSON document into session context
   /research <topic>             Autonomous literature search (live or --offline) + upgrade proposal
   /sleep                        Run Sleep consolidation (AlphaEdit + Bounded DFT + core replay + rollback)
   /wsp [prompt || gold_ans]     Run guarded post-Prelude AlphaEdit WSP edit (+ rollback safety)
+  /wsp-hyper <doc_or_fact|detach>
+                                (v5) Compile doc/fact via V5HyperAlphaEditWSP in 1 forward pass (<1e-6 leak)
+  /rustc <rust_code>            Pre-flight RSI safety check + isolated rustc compile check
+  /azr [formal|rust|tool]       Generate & grade a verified AZR-Rust-Formal self-play task
   /evolve [mutation]            Diagnose telemetry & run zero-shock Architecture Evolution Arena
   /memory stats|save|load|rollback [path]
-                                Inspect, persist (weights_only=True <= 50 MB), load, or roll back memory
+                                Inspect, persist (weights_only=True), load, or roll back memory
   /help                         Show command reference
   /quit                         Exit cleanly
 
 Usage:
   python3 philosopher_chat.py --smoke --offline --device cpu --script "/help ;; /tool calc: 14*17 ;; /quit"
-  python3 philosopher_chat.py --v4-ckpt checkpoints_v2/exp12/v4_500m_moe_wreath_best.pt --device mps
+  python3 philosopher_chat.py --v5-smoke --offline --device cpu --script "/wsp-hyper Spec: port 9091 ;; /azr ;; /quit"
+  python3 philosopher_chat.py --v5-ckpt checkpoints_v2/exp17/v5_15m_best.pt --device mps
 """
 
 from __future__ import annotations
@@ -82,6 +91,30 @@ from philosopher_v2.v4_model import (
     load_v4_checkpoint,
     preset_v4_smoke,
 )
+from philosopher_v2.v5_memory_wsp_evo import (
+    V5EvolutionArena,
+    V5HyperAlphaEditWSP,
+    V5HyperWSPConfig,
+    V5NativeContinualConfig,
+    V5NativeContinualEngine,
+)
+from philosopher_v2.v5_model import (
+    V5_CHECKPOINT_FORMAT_VERSION,
+    V5_TOKENIZER_FORMAT_VERSION,
+    PhilosopherV5Model,
+    PhilosopherV5Tokenizer,
+    greedy_decode_v5_cached,
+    load_v5_checkpoint,
+    preset_v5_smoke,
+)
+from philosopher_v2.v5_rust_azr_verifier import (
+    AZRRewardOracle,
+    AZRTaskProposer,
+)
+from scripts.rustc_compile_runner import (
+    make_rustc_compile_hook,
+    run_rustc_compile_check,
+)
 
 try:
     from philosopher_v2.rust_rsi_module import attach_rust_rsi_tools as _attach_rust_rsi_tools
@@ -89,13 +122,15 @@ except ImportError:
     _attach_rust_rsi_tools = None
 
 REPO_ROOT = Path(__file__).resolve().parent
+DEFAULT_V5_CKPT = REPO_ROOT / "checkpoints_v2" / "v5" / "v5_950m_moe_wreath_best.pt"
+DEFAULT_V5_TOK = REPO_ROOT / "checkpoints_v2" / "v5" / "tokenizer_v5.json"
 DEFAULT_V4_CKPT = REPO_ROOT / "checkpoints_v2" / "exp12" / "v4_500m_moe_wreath_best.pt"
 DEFAULT_V4_TOK = REPO_ROOT / "checkpoints_v2" / "exp12" / "tokenizer_v4.json"
 DEFAULT_V3_CKPT = REPO_ROOT / "checkpoints_v2" / "exp9" / "v3_500m_moe_wreath_latest.pt"
 DEFAULT_V3_TOK = REPO_ROOT / "checkpoints_v2" / "exp9" / "tokenizer_superbpe_op_atomic_v3.json"
 DEFAULT_MEMORY_SAVE = REPO_ROOT / "checkpoints_v2" / "chat_memory_state.pt"
 
-HELP_TEXT = """Philosopher v4.0 Commands:
+HELP_TEXT = """Philosopher v4.0 / v5.0 Commands:
   /ask <prompt>                      Ask using 3-stage cascaded abstention router + tool loop
   /tool <name: args>                 Execute sandboxed tool (calc, json_check, verify_trace, inspect_metric, rust_check, search_arxiv, search_openalex, search_local_kb, fetch_url, propose_upgrade)
   /teach <prompt> || <ans>           Teach verified fact/trace (optional: <prompt> || <think> || <ans>)
@@ -104,6 +139,9 @@ HELP_TEXT = """Philosopher v4.0 Commands:
   /research <topic>                  Search arXiv/OpenAlex/local KB (live or --offline) & validate upgrade spec
   /sleep                             Consolidate episodic memory (AlphaEdit + Bounded DFT + 50/50 replay + rollback)
   /wsp [prompt || gold_ans]          Run surgical post-Prelude AlphaEdit WSP edit with rollback guard
+  /wsp-hyper <doc_or_fact|detach>    (v5) One-forward-pass V5HyperAlphaEditWSP FP32 patch (<1e-6 leak) or detach
+  /rustc <rust_code>                 Run RSI safety gate + isolated rustc compile check (static fallback if no rustc)
+  /azr [formal|rust|tool]            Generate & grade an AZR-Rust-Formal self-play task via AZRRewardOracle
   /evolve [mutation]                 Diagnose telemetry & run zero-shock Architecture Evolution Arena
   /memory stats|save|load|rollback   Manage continual memory state (optional path for save/load)
   /help                              Show this command list
@@ -112,9 +150,57 @@ HELP_TEXT = """Philosopher v4.0 Commands:
 
 def _load_tokenizer_auto(path: Path) -> PhilosopherV2Tokenizer:
     raw = json.loads(path.read_text(encoding="utf-8"))
-    if raw.get("format_version") == "philosopher_v4_tokenizer_1":
+    fmt = raw.get("format_version")
+    if fmt == V5_TOKENIZER_FORMAT_VERSION:
+        return PhilosopherV5Tokenizer.load(path)
+    if fmt == "philosopher_v4_tokenizer_1":
         return PhilosopherV4Tokenizer.load(path)
     return PhilosopherV2Tokenizer.load(str(path))
+
+
+def _is_v5_checkpoint_file(path: Path) -> bool:
+    """Auto-detects Philosopher v5 checkpoints via JSON sidecar or weights_only header."""
+    sidecar = path.with_suffix(".json")
+    if sidecar.is_file():
+        try:
+            sc = json.loads(sidecar.read_text(encoding="utf-8"))
+            if sc.get("format_version") == V5_CHECKPOINT_FORMAT_VERSION:
+                return True
+            meta = sc.get("metadata", {})
+            if isinstance(meta, dict) and meta.get("model_family") == "philosopher_v5":
+                return True
+        except Exception:
+            pass
+    try:
+        payload = torch.load(path, map_location="cpu", weights_only=True)
+        if isinstance(payload, dict):
+            if payload.get("format_version") == V5_CHECKPOINT_FORMAT_VERSION:
+                return True
+            meta = payload.get("metadata", {})
+            if isinstance(meta, dict) and meta.get("model_family") == "philosopher_v5":
+                return True
+    except Exception:
+        pass
+    return False
+
+
+def _build_smoke_v5_stack(device: str, seed: int = 42) -> tuple[PhilosopherV5Model, PhilosopherV5Tokenizer]:
+    torch.manual_seed(int(seed))
+    tok = PhilosopherV5Tokenizer(vocab_size=512)
+    tok.train(
+        [
+            "py: set a=2; set b=5; set c=1; set clk=4; swap a,b -> <think> clk=4 a=5 b=2 c=1 </think> <ans> 5,2,1,4 </ans>",
+            "fact: What is the port of Project Helix? -> <think> memory recall Project Helix port 7421 </think> <ans> 7421 </ans>",
+            "tool_math: compute 14 * 17 -> <think> invoke calc </think> <tool> calc: 14 * 17 </tool> <obs> [calc:OK] calc=238 </obs> <think> verified 238 </think> <ans> 238 </ans>",
+            "<tool> rust_check: pub fn add(a: i32, b: i32) -> i32 { a + b } </tool> <obs> ok </obs>",
+            "Spec 1: Module Alpha uses threshold 10. <think> Spec 1 says 10 </think> <ans> 10 </ans>",
+        ],
+        vocab_size=512,
+    )
+    cfg = preset_v5_smoke(tokenizer=tok, precision="fp32", use_bf16_weights=False)
+    model = PhilosopherV5Model(cfg).to(device)
+    model.eval()
+    return model, tok
 
 
 def _build_smoke_v4_stack(device: str, seed: int = 42) -> tuple[PhilosopherV4Model, PhilosopherV4Tokenizer]:
@@ -144,12 +230,15 @@ def _build_core_anchor_pool(seed: int = 4042, n_items: int = 12) -> list[dict[st
 
 
 class PhilosopherChatSession:
-    """Stateful local continual-memory, tool, research, WSP, and evolution chat session."""
+    """Stateful local continual-memory, tool, research, WSP, AZR, and evolution chat session."""
 
     def __init__(
         self,
         *,
         device: str = "cpu",
+        v5_ckpt: str | Path | None = None,
+        wsp_hypernet: str | Path | None = None,
+        v5_smoke: bool = False,
         v4_ckpt: str | Path | None = None,
         v3_ckpt: str | Path | None = None,
         tokenizer_path: str | Path | None = None,
@@ -162,20 +251,77 @@ class PhilosopherChatSession:
         self.device = resolve_device(device)
         self.offline = bool(offline)
         self.smoke = bool(smoke)
+        self.v5_smoke = bool(v5_smoke)
+        self._is_smoke_budget = bool(self.smoke or self.v5_smoke)
         self.seed = int(seed)
         self.default_save_path = Path(default_save_path)
-        self.backend_kind: str = "v4_smoke"
+        self.backend_kind: str = "v5_smoke" if self.v5_smoke else "v4_smoke"
 
-        # 1. Load model + continual memory engine (v4 flagship -> v3 fallback -> v4 smoke)
+        # 1. Load model + continual memory engine (explicit v5/auto-detected v5 -> v4 -> v3 -> smoke)
+        self.is_v5: bool = False
         self.is_v4: bool = True
+        self.v5_model: PhilosopherV5Model | None = None
         self.v4_model: PhilosopherV4Model | None = None
-        self.engine: V4WakeSleepMemoryEngine | WakeSleepMemoryEngine
+        self.engine: V5NativeContinualEngine | V4WakeSleepMemoryEngine | WakeSleepMemoryEngine
         self.tokenizer: PhilosopherV2Tokenizer
 
-        v4_p = Path(v4_ckpt) if v4_ckpt else (None if smoke else (DEFAULT_V4_CKPT if DEFAULT_V4_CKPT.is_file() else None))
-        v3_p = Path(v3_ckpt) if v3_ckpt else (None if (smoke or v4_p is not None) else (DEFAULT_V3_CKPT if DEFAULT_V3_CKPT.is_file() else None))
+        v5_p: Path | None = None
+        v4_p: Path | None = None
+        v3_p: Path | None = None
 
-        if v4_p is not None and v4_p.is_file():
+        if v5_ckpt:
+            v5_p = Path(v5_ckpt)
+            if not v5_p.is_file():
+                raise FileNotFoundError(f"v5 checkpoint not found: {v5_p.name}")
+        elif v4_ckpt:
+            cand_p = Path(v4_ckpt)
+            if cand_p.is_file() and _is_v5_checkpoint_file(cand_p):
+                v5_p = cand_p
+            else:
+                v4_p = cand_p
+        elif not self.smoke and not self.v5_smoke:
+            if DEFAULT_V5_CKPT.is_file():
+                v5_p = DEFAULT_V5_CKPT
+            elif DEFAULT_V4_CKPT.is_file():
+                v4_p = DEFAULT_V4_CKPT
+            elif v3_ckpt:
+                v3_p = Path(v3_ckpt)
+            elif DEFAULT_V3_CKPT.is_file():
+                v3_p = DEFAULT_V3_CKPT
+        if v3_ckpt and v5_p is None and v4_p is None and not self.smoke and not self.v5_smoke:
+            v3_p = Path(v3_ckpt)
+
+        if v5_p is not None and v5_p.is_file():
+            tok_p = Path(tokenizer_path) if tokenizer_path else self._find_companion_tokenizer(v5_p, DEFAULT_V5_TOK)
+            self.tokenizer = _load_tokenizer_auto(tok_p)
+            base_m5, base_cfg5, _ = load_v5_checkpoint(v5_p, map_location=self.device)
+            base_m5.eval()
+            self.is_v5 = True
+            self.is_v4 = False
+            self.v5_model = base_m5
+            self.engine = V5NativeContinualEngine(
+                base_m5,
+                self.tokenizer,
+                device=self.device,
+                cfg=V5NativeContinualConfig(),
+                seed=seed,
+            )
+            self.backend_kind = f"v5:{base_cfg5.preset_name}"
+        elif self.v5_smoke:
+            base_m5, tok5 = _build_smoke_v5_stack(self.device, seed=seed)
+            self.tokenizer = tok5
+            self.is_v5 = True
+            self.is_v4 = False
+            self.v5_model = base_m5
+            self.engine = V5NativeContinualEngine(
+                base_m5,
+                tok5,
+                device=self.device,
+                cfg=V5NativeContinualConfig(),
+                seed=seed,
+            )
+            self.backend_kind = "v5_smoke"
+        elif v4_p is not None and v4_p.is_file():
             tok_p = Path(tokenizer_path) if tokenizer_path else self._find_companion_tokenizer(v4_p, DEFAULT_V4_TOK)
             self.tokenizer = _load_tokenizer_auto(tok_p)
             base_m, base_cfg, _ = load_v4_checkpoint(v4_p, map_location=self.device)
@@ -235,21 +381,44 @@ class PhilosopherChatSession:
             CascadedAbstentionConfig(k_escalate=4, seed=self.seed)
         )
 
-        # 4. V4TargetedWSP + ArchitectureEvolutionArena (when on V4 backend)
+        # 4. WSP + Evolution Arena (v5 native OR v4 backend)
         self.wsp: V4TargetedWSP | None = None
-        self.arena: ArchitectureEvolutionArena | None = None
-        self.core_anchors = _build_core_anchor_pool(seed=self.seed + 101, n_items=8 if self.smoke else 16)
+        self.wsp_hyper: V5HyperAlphaEditWSP | None = None
+        self.arena: V5EvolutionArena | ArchitectureEvolutionArena | None = None
+        self.core_anchors = _build_core_anchor_pool(
+            seed=self.seed + 101, n_items=8 if self._is_smoke_budget else 16
+        )
         self._wsp_last_snapshot: dict[str, torch.Tensor] | None = None
+        self._wsp_hyper_attached: bool = False
+        self._wsp_hyper_probe_ids: torch.Tensor | None = None
+        self._wsp_hyper_base_logits: torch.Tensor | None = None
 
-        if isinstance(self.engine, V4WakeSleepMemoryEngine) and self.v4_model is not None:
+        if isinstance(self.engine, V5NativeContinualEngine) and self.v5_model is not None:
+            self.wsp_hyper = V5HyperAlphaEditWSP(
+                self.v5_model,
+                self.tokenizer,
+                self.device,
+                cfg=V5HyperWSPConfig.for_v5_config(self.v5_model.config),
+            )
+            if wsp_hypernet is not None:
+                hp_p = Path(wsp_hypernet)
+                if not hp_p.is_file():
+                    raise FileNotFoundError(f"WSP hypernetwork checkpoint not found: {hp_p.name}")
+                self.wsp_hyper.load_hypernet(hp_p, verify_file_sha256=True)
+            self.arena = V5EvolutionArena(self.engine, seed=self.seed)
+        elif isinstance(self.engine, V4WakeSleepMemoryEngine) and self.v4_model is not None:
             self.wsp = V4TargetedWSP(
                 self.v4_model,
                 self.tokenizer,
                 self.device,
                 include_core=False,
-                rank=4 if self.smoke else 8,
+                rank=4 if self._is_smoke_budget else 8,
             )
             self.arena = ArchitectureEvolutionArena(self.engine, seed=self.seed)
+
+        # Lazy AZR proposer & multi-oracle verifier (instantiated on first /azr call)
+        self._azr_proposer: AZRTaskProposer | None = None
+        self._azr_oracle: AZRRewardOracle | None = None
 
         # Session context memory
         self.last_prompt: str = ""
@@ -261,6 +430,9 @@ class PhilosopherChatSession:
     @staticmethod
     def _find_companion_tokenizer(ckpt_path: Path, fallback: Path) -> Path:
         for cand in (
+            ckpt_path.parent / "tokenizer_v5.json",
+            ckpt_path.parent / "tokenizer_v5_15m.json",
+            ckpt_path.parent / "tokenizer_v5_smoke.json",
             ckpt_path.parent / "tokenizer_v4.json",
             ckpt_path.parent / "tokenizer_v4_smoke.json",
             ckpt_path.parent / "tokenizer_superbpe_op_atomic_v3.json",
@@ -271,19 +443,68 @@ class PhilosopherChatSession:
                 return cand
         raise FileNotFoundError(f"Could not locate companion tokenizer for {ckpt_path.name}")
 
+    def _num_plastic_slots(self) -> int:
+        if self.is_v5 and self.v5_model is not None:
+            return max(1, int(self.v5_model.config.plastic_n_slots))
+        return max(1, int(self.engine.cfg.plastic_n_lora_slots))
+
+    def _generate_one(
+        self,
+        prompt: str,
+        *,
+        max_think_tokens: int,
+        max_ans_tokens: int,
+        temperature: float = 0.0,
+        seed: int | None = None,
+    ) -> dict[str, str]:
+        if self.is_v5 and self.v5_model is not None:
+            if float(temperature) <= 0.0:
+                th, an = greedy_decode_v5_cached(
+                    self.v5_model,
+                    self.tokenizer,
+                    [prompt],
+                    self.device,
+                    max_think_tokens=max_think_tokens,
+                    max_ans_tokens=max_ans_tokens,
+                    use_continual_memory=True,
+                )[0]
+                return {"think": th, "ans": an}
+            p_ids = self.tokenizer.encode(prompt, add_bos=True, add_eos=False)
+            gen_out = self.v5_model.generate(
+                [p_ids],
+                tokenizer=self.tokenizer,
+                num_samples=1,
+                temperature=float(temperature),
+                max_think_tokens=max_think_tokens,
+                max_ans_tokens=max_ans_tokens,
+                seed=seed,
+                use_continual_memory=True,
+            )
+            toks_row = gen_out.token_ids[0, 0][gen_out.resp_mask[0, 0]].detach().cpu().tolist()
+            th, an = self.tokenizer.decode_think_and_ans(toks_row, None, zone_split=None)
+            return {"think": th, "ans": an}
+        res = self.engine.generate_with_memory(
+            [prompt],
+            max_think_tokens=max_think_tokens,
+            max_ans_tokens=max_ans_tokens,
+            batch_size=1,
+            temperature=float(temperature),
+            use_memory=True,
+            **(dict(seed=int(seed)) if seed is not None else {}),
+        )[0]
+        return {"think": str(res["think"]), "ans": str(res["ans"])}
+
     def _build_router_adapter(self) -> CallbackModelAdapter:
-        max_th = 12 if self.smoke else 36
-        max_an = 8 if self.smoke else 20
+        max_th = 12 if self._is_smoke_budget else 36
+        max_an = 8 if self._is_smoke_budget else 20
 
         def _greedy_fn(prompt: str) -> GreedyAttempt:
-            res = self.engine.generate_with_memory(
-                [prompt],
+            res = self._generate_one(
+                prompt,
                 max_think_tokens=max_th,
                 max_ans_tokens=max_an,
-                batch_size=1,
                 temperature=0.0,
-                use_memory=True,
-            )[0]
+            )
             # Estimate U2 confidence via single forward logprob/conf_head check
             u2_prob: float | None = None
             with torch.no_grad():
@@ -297,14 +518,24 @@ class PhilosopherChatSession:
                 ]
                 from philosopher_v2.rsi_algorithms import collate_prompt_resp_batch
 
-                batch = collate_prompt_resp_batch(rec, self.tokenizer, self.engine.model.base_model, self.device)
-                lp_out = self.engine.model.compute_logprobs(
-                    batch["prompt_ids"],
-                    batch["resp_ids"],
-                    prompt_mask=batch["prompt_mask"],
-                    resp_mask=batch["resp_mask"],
-                    use_memory=True,
-                )
+                if self.is_v5 and self.v5_model is not None:
+                    batch = collate_prompt_resp_batch(rec, self.tokenizer, self.v5_model, self.device)
+                    lp_out = self.v5_model.compute_logprobs(
+                        batch["prompt_ids"],
+                        batch["resp_ids"],
+                        prompt_mask=batch["prompt_mask"],
+                        resp_mask=batch["resp_mask"],
+                        use_continual_memory=True,
+                    )
+                else:
+                    batch = collate_prompt_resp_batch(rec, self.tokenizer, self.engine.model.base_model, self.device)
+                    lp_out = self.engine.model.compute_logprobs(
+                        batch["prompt_ids"],
+                        batch["resp_ids"],
+                        prompt_mask=batch["prompt_mask"],
+                        resp_mask=batch["resp_mask"],
+                        use_memory=True,
+                    )
                 if lp_out.confidence_logit is not None:
                     raw_l = max(-20.0, min(20.0, float(lp_out.confidence_logit.reshape(-1)[0].item())))
                     u2_prob = 1.0 / (1.0 + math.exp(-raw_l))
@@ -313,15 +544,13 @@ class PhilosopherChatSession:
         def _sample_k_fn(prompt: str, k: int, temp: float, seed: int) -> list[SampledTrace]:
             traces: list[SampledTrace] = []
             for j in range(max(1, int(k))):
-                r = self.engine.generate_with_memory(
-                    [prompt],
+                r = self._generate_one(
+                    prompt,
                     max_think_tokens=max_th,
                     max_ans_tokens=max_an,
-                    batch_size=1,
                     temperature=float(temp),
-                    use_memory=True,
                     seed=int(seed) + j * 31,
-                )[0]
+                )
                 traces.append(SampledTrace(think=r["think"], ans=r["ans"]))
             return traces
 
@@ -341,18 +570,16 @@ class PhilosopherChatSession:
         tool_obs: list[str] = []
         raw_blob = f"<think> {dec.think} </think> <ans> {dec.ans} </ans>"
         if parse_first_tool_call(raw_blob) is not None:
-            max_th = 12 if self.smoke else 32
-            max_an = 8 if self.smoke else 16
+            max_th = 12 if self._is_smoke_budget else 32
+            max_an = 8 if self._is_smoke_budget else 16
 
             def _gen_turn(ctx: str) -> str:
-                r = self.engine.generate_with_memory(
-                    [ctx],
+                r = self._generate_one(
+                    ctx,
                     max_think_tokens=max_th,
                     max_ans_tokens=max_an,
-                    batch_size=1,
                     temperature=0.0,
-                    use_memory=True,
-                )[0]
+                )
                 return f" <think> {r['think']} </think> <ans> {r['ans']} </ans>"
 
             traj = run_tool_augmented_generation(p, _gen_turn, sandbox=self.sandbox, max_turns=2)
@@ -421,7 +648,7 @@ class PhilosopherChatSession:
                 "message": "Usage: /teach <prompt> || <ans>  OR  /teach <prompt> || <think> || <ans>",
             }
 
-        slot = self.next_slot % max(1, self.engine.cfg.plastic_n_lora_slots)
+        slot = self.next_slot % self._num_plastic_slots()
         self.next_slot += 1
         rec = {
             "prompt": prompt,
@@ -435,7 +662,7 @@ class PhilosopherChatSession:
             mode="verified_wake",
             session_slot=slot,
             core_anchor_records=self.core_anchors[:4],
-            n_steps=2 if self.smoke else 6,
+            n_steps=2 if self._is_smoke_budget else 6,
             batch_size=1,
             mark_consolidated=False,
         )
@@ -512,9 +739,9 @@ class PhilosopherChatSession:
                 }
             ],
             mode="verified_wake",
-            session_slot=self.next_slot % max(1, self.engine.cfg.plastic_n_lora_slots),
+            session_slot=self.next_slot % self._num_plastic_slots(),
             core_anchor_records=self.core_anchors[:4],
-            n_steps=1 if self.smoke else 3,
+            n_steps=1 if self._is_smoke_budget else 3,
             batch_size=1,
             mark_consolidated=False,
         )
@@ -582,12 +809,12 @@ class PhilosopherChatSession:
 
     def cmd_sleep(self) -> dict[str, Any]:
         rep = self.engine.sleep_consolidate(
-            self.core_anchors[: (4 if self.smoke else 12)],
-            val_exam_items=self.core_anchors[: (2 if self.smoke else 6)],
-            steps=2 if self.smoke else 8,
-            batch_size=2 if self.smoke else 6,
-            max_think_tokens=12 if self.smoke else 28,
-            max_ans_tokens=8 if self.smoke else 16,
+            self.core_anchors[: (4 if self._is_smoke_budget else 12)],
+            val_exam_items=self.core_anchors[: (2 if self._is_smoke_budget else 6)],
+            steps=2 if self._is_smoke_budget else 8,
+            batch_size=2 if self._is_smoke_budget else 6,
+            max_think_tokens=12 if self._is_smoke_budget else 28,
+            max_ans_tokens=8 if self._is_smoke_budget else 16,
         )
         msg = (
             f"[sleep] ran={rep.get('ran')} steps={rep.get('steps', 0)} "
@@ -597,14 +824,26 @@ class PhilosopherChatSession:
         return {"ok": True, "command": "/sleep", "sleep_report": rep, "message": msg}
 
     def cmd_wsp(self, raw_args: str = "") -> dict[str, Any]:
+        if self.is_v5 and self.wsp_hyper is not None:
+            args = raw_args.strip()
+            if not args:
+                if self.engine.episodic_buffer:
+                    rec0 = self.engine.episodic_buffer[-1]
+                    args = f"{rec0.get('prompt', '')} {rec0.get('think', '')} {rec0.get('ans', '')}".strip()
+                else:
+                    c0 = self.core_anchors[0]
+                    args = f"{c0['prompt']} {c0['ans']}"
+            res = self.cmd_wsp_hyper(args)
+            res["command"] = "/wsp"
+            return res
         if self.wsp is None:
             return {
                 "ok": False,
                 "command": "/wsp",
-                "message": "V4TargetedWSP requires PhilosopherV4Model backend.",
+                "message": "WSP requires PhilosopherV4Model or PhilosopherV5Model backend.",
             }
         if not self.wsp.projector.is_fitted:
-            self.wsp.fit_core_nullspace(self.core_anchors[: (4 if self.smoke else 12)], batch_size=4)
+            self.wsp.fit_core_nullspace(self.core_anchors[: (4 if self._is_smoke_budget else 12)], batch_size=4)
 
         args = raw_args.strip()
         if "||" in args:
@@ -619,7 +858,7 @@ class PhilosopherChatSession:
         pre_keep = self.wsp.evaluate_nll_and_exact(self.core_anchors[:2], eval_exact=False)["nll"]
         pre_tgt = self.wsp.evaluate_nll_and_exact(target_recs, eval_exact=False)["nll"]
         deltas, info = self.wsp.synthesize_patch(
-            target_recs, step_scale=0.05, rank=4 if self.smoke else 8, use_alphaedit=True
+            target_recs, step_scale=0.05, rank=4 if self._is_smoke_budget else 8, use_alphaedit=True
         )
         self.wsp.apply_patch_(deltas, alpha=1.0)
         post_keep = self.wsp.evaluate_nll_and_exact(self.core_anchors[:2], eval_exact=False)["nll"]
@@ -650,12 +889,210 @@ class PhilosopherChatSession:
             "message": msg,
         }
 
+    def cmd_wsp_hyper(self, raw_args: str = "") -> dict[str, Any]:
+        """(v5-only) Compiles a doc/fact in 1 forward pass via V5HyperAlphaEditWSP (<1e-6 FP32 leak) or detaches."""
+        if (not self.is_v5) or (self.wsp_hyper is None) or (self.v5_model is None):
+            return {
+                "ok": False,
+                "command": "/wsp-hyper",
+                "message": "/wsp-hyper requires a Philosopher v5.0 backend (--v5-ckpt or --v5-smoke).",
+            }
+        doc_text = _redact_pii_text(raw_args.strip())
+        if not doc_text:
+            return {
+                "ok": False,
+                "command": "/wsp-hyper",
+                "message": "Usage: /wsp-hyper <doc_or_fact>  OR  /wsp-hyper detach",
+            }
+
+        if doc_text.lower() == "detach":
+            n_det = self.wsp_hyper.detach_wsp_patch_()
+            self._wsp_hyper_attached = False
+            rollback_diff = 0.0
+            if self._wsp_hyper_probe_ids is not None and self._wsp_hyper_base_logits is not None:
+                self.v5_model.eval()
+                with torch.no_grad():
+                    cur_logits = self.v5_model(
+                        self._wsp_hyper_probe_ids, use_continual_memory=False
+                    ).logits
+                    rollback_diff = float(
+                        (cur_logits.float() - self._wsp_hyper_base_logits.float()).abs().max().item()
+                    )
+            prelude_drift = self.wsp_hyper.measure_prelude_wreath_drift()
+            base_drift = self.wsp_hyper.verify_zero_base_drift()
+            msg = (
+                f"[wsp-hyper DETACHED] modules={n_det} rollback_max_logit_diff={rollback_diff:.6f} "
+                f"prelude_drift={prelude_drift:.6f} base_zero_drift={base_drift['exact_zero_drift']}"
+            )
+            return {
+                "ok": True,
+                "command": "/wsp-hyper",
+                "action": "detach",
+                "detached_count": int(n_det),
+                "rollback_max_logit_diff": round(rollback_diff, 8),
+                "prelude_wreath_drift": round(float(prelude_drift), 8),
+                "exact_zero_base_drift": bool(base_drift["exact_zero_drift"]),
+                "message": msg,
+            }
+
+        if not self.wsp_hyper.projector.is_fitted:
+            self.wsp_hyper.fit_core_nullspace(
+                self.core_anchors[: (4 if self._is_smoke_budget else 12)],
+                batch_size=4,
+            )
+
+        # Capture exact clean base reference logits before attaching so `/wsp-hyper detach` proves 0.0 rollback!
+        if self._wsp_hyper_attached:
+            self.wsp_hyper.detach_wsp_patch_()
+            self._wsp_hyper_attached = False
+        probe_text = self.core_anchors[0]["prompt"] if self.core_anchors else "py: set a=1; swap a,b ->"
+        p_ids = self.tokenizer.encode(probe_text, add_bos=True, add_eos=False)[:24]
+        self._wsp_hyper_probe_ids = torch.tensor([p_ids], dtype=torch.long, device=self.device)
+        self.v5_model.eval()
+        with torch.no_grad():
+            self._wsp_hyper_base_logits = self.v5_model(
+                self._wsp_hyper_probe_ids, use_continual_memory=False
+            ).logits.detach().clone()
+
+        patches, info = self.wsp_hyper.compile_document_patch(doc_text, use_alphaedit=True)
+        attached_names = self.wsp_hyper.attach_wsp_patch_(patches, scale=1.0, replace=True)
+        self._wsp_hyper_attached = True
+        prelude_drift = self.wsp_hyper.measure_prelude_wreath_drift()
+        base_drift = self.wsp_hyper.verify_zero_base_drift()
+        max_live_leak = float(info.get("max_live_keep_subspace_leak", 0.0))
+
+        rolled_back = False
+        if prelude_drift > 0.0 or max_live_leak >= 1e-5:
+            self.wsp_hyper.detach_wsp_patch_()
+            self._wsp_hyper_attached = False
+            rolled_back = True
+
+        msg = (
+            f"[wsp-hyper {'ROLLED_BACK' if rolled_back else 'APPLIED'}] "
+            f"targets={len(attached_names)} compile_ms={info['compile_ms']:.2f} "
+            f"fp32_mb={info['patch_fp32_mb']:.4f} live_leak={max_live_leak:.2e} "
+            f"prelude_drift={prelude_drift:.6f} base_zero_drift={base_drift['exact_zero_drift']} "
+            f"(rollback: /wsp-hyper detach)"
+        )
+        return {
+            "ok": not rolled_back,
+            "command": "/wsp-hyper",
+            "action": "attach",
+            "rolled_back": rolled_back,
+            "attached_targets": len(attached_names),
+            "compile_ms": float(info["compile_ms"]),
+            "patch_params": int(info["patch_params"]),
+            "patch_fp32_mb": float(info["patch_fp32_mb"]),
+            "all_factors_fp32": bool(info["all_factors_fp32"]),
+            "max_factor_keep_leak": float(info.get("max_factor_keep_leak", 0.0)),
+            "max_live_keep_subspace_leak": max_live_leak,
+            "prelude_wreath_drift": round(float(prelude_drift), 8),
+            "exact_zero_base_drift": bool(base_drift["exact_zero_drift"]),
+            "message": msg,
+        }
+
+    def cmd_rustc(self, raw_code: str = "") -> dict[str, Any]:
+        """Runs hardened pre-flight RSI safety check + isolated rustc compilation (static fallback if unavailable)."""
+        code = raw_code.strip()
+        if not code:
+            return {
+                "ok": False,
+                "command": "/rustc",
+                "message": "Usage: /rustc <rust_code>",
+            }
+        res = run_rustc_compile_check(code)
+        ok = bool(res["rsi_safe"] and (res["compiled"] if res["available"] else res["static_ok"]))
+        excerpt = _redact_pii_text(str(res.get("stderr_excerpt", "")))[:240]
+        msg = (
+            f"[rustc {'PASS' if ok else 'FAIL'}] mode={res['mode']} available={res['available']} "
+            f"rsi_safe={res['rsi_safe']} compiled={res['compiled']} static_ok={res['static_ok']} "
+            f"codes={res['error_codes']}"
+        )
+        if excerpt:
+            msg += f"\n  detail: {excerpt}"
+        clean_res = dict(res)
+        clean_res["stderr_excerpt"] = excerpt
+        return {
+            "ok": ok,
+            "command": "/rustc",
+            "rustc_result": clean_res,
+            "message": msg,
+        }
+
+    def cmd_azr(self, raw_args: str = "") -> dict[str, Any]:
+        """Generates a verified AZR-Rust-Formal self-play task, runs the model, and grades via AZRRewardOracle."""
+        if self._azr_proposer is None:
+            self._azr_proposer = AZRTaskProposer(seed=self.seed + 505, repo_root=REPO_ROOT)
+        if self._azr_oracle is None:
+            self._azr_oracle = AZRRewardOracle(
+                rustc_compile_fn=make_rustc_compile_hook(),
+                repo_root=REPO_ROOT,
+            )
+
+        dom_arg = raw_args.strip().lower()
+        if dom_arg in ("formal", "py", "story"):
+            task = self._azr_proposer.propose_formal_task()
+        elif dom_arg in ("rust", "rustc"):
+            task = self._azr_proposer.propose_rust_task()
+        elif dom_arg in ("tool", "math", "research"):
+            task = self._azr_proposer.propose_tool_math_research_task()
+        elif not dom_arg:
+            task = self._azr_proposer.propose_batch(1)[0]
+        else:
+            return {
+                "ok": False,
+                "command": "/azr",
+                "message": f"Unknown /azr domain {dom_arg!r}. Usage: /azr [formal|rust|tool]",
+            }
+
+        max_th = 12 if self._is_smoke_budget else 36
+        max_an = 12 if self._is_smoke_budget else 32
+        gen = self._generate_one(
+            task.prompt,
+            max_think_tokens=max_th,
+            max_ans_tokens=max_an,
+            temperature=0.0,
+        )
+        resp_blob = f"<think> {gen['think']} </think> <ans> {gen['ans']} </ans>"
+        grade = self._azr_oracle.grade(task, resp_blob)
+        self.last_prompt = task.prompt
+        self.last_think = gen["think"]
+        self.last_ans = gen["ans"]
+
+        msg = (
+            f"[azr task={task.task_id} domain={task.domain} mode={task.azr_mode}] "
+            f"passed={grade.passed} reward={grade.reward:.2f} shaped={grade.shaped_reward:.2f} "
+            f"safety_violation={grade.safety_violation} rustc_invoked={grade.rustc_invoked}\n"
+            f"  prompt: {task.prompt[:180]}\n"
+            f"  pred_ans: {gen['ans'][:160]}\n"
+            f"  gold_ans: {task.gold_answer[:160]}"
+        )
+        return {
+            "ok": True,
+            "command": "/azr",
+            "task_id": task.task_id,
+            "domain": task.domain,
+            "azr_mode": task.azr_mode,
+            "prompt": task.prompt,
+            "pred_think": gen["think"],
+            "pred_ans": gen["ans"],
+            "gold_answer": task.gold_answer,
+            "passed": bool(grade.passed),
+            "reward": float(grade.reward),
+            "safety_penalty": float(grade.safety_penalty),
+            "shaped_reward": float(grade.shaped_reward),
+            "safety_violation": bool(grade.safety_violation),
+            "violation_codes": list(grade.violation_codes),
+            "rustc_invoked": bool(grade.rustc_invoked),
+            "message": msg,
+        }
+
     def cmd_evolve(self, raw_args: str = "") -> dict[str, Any]:
         if self.arena is None:
             return {
                 "ok": False,
                 "command": "/evolve",
-                "message": "ArchitectureEvolutionArena requires PhilosopherV4Model backend.",
+                "message": "Evolution Arena requires PhilosopherV4Model or PhilosopherV5Model backend.",
             }
         mut_arg = raw_args.strip()
         if mut_arg:
@@ -666,12 +1103,14 @@ class PhilosopherChatSession:
                     "message": f"Unknown mutation {mut_arg!r}; choices: {', '.join(self.arena.MUTATION_CATALOG)}",
                 }
             cands: tuple[str, ...] = (mut_arg,)
+        elif self.is_v5:
+            cands = ("expand_plastic_slots", "tune_huginn_halting", "adversarial_corrupt_mutant")
         else:
             cands = ("expand_plastic_slots", "tune_huginn_depth_R", "adversarial_corrupt_mutant")
 
-        eval_sub = self.core_anchors[: (2 if self.smoke else 4)]
+        eval_sub = self.core_anchors[: (2 if self._is_smoke_budget else 4)]
         tgt_sub = list(self.engine.episodic_buffer[-4:]) if self.engine.episodic_buffer else eval_sub
-        rep = self.arena.run_evolution_cycle(
+        common_kw: dict[str, Any] = dict(
             val_exam_items=eval_sub,
             target_eval_items=tgt_sub,
             adapt_train_items=tgt_sub[:2],
@@ -679,12 +1118,15 @@ class PhilosopherChatSession:
             candidates=cands,
             n_new_slots=2,
             n_new_experts=2,
-            n_add_shared=8 if self.smoke else 32,
-            adapt_steps=2 if self.smoke else 4,
-            max_think_tokens=10 if self.smoke else 24,
-            max_ans_tokens=6 if self.smoke else 16,
-            batch_size=2 if self.smoke else 4,
+            n_add_shared=8 if self._is_smoke_budget else 32,
+            adapt_steps=2 if self._is_smoke_budget else 4,
+            max_think_tokens=10 if self._is_smoke_budget else 24,
+            max_ans_tokens=6 if self._is_smoke_budget else 16,
+            batch_size=2 if self._is_smoke_budget else 4,
         )
+        if self.is_v5:
+            common_kw["n_add_engram_slots"] = 16 if self._is_smoke_budget else 64
+        rep = self.arena.run_evolution_cycle(**common_kw)
         winner_name = rep["winner"]["mutation_name"] if rep["winner"] else "none"
         msg = (
             f"[evolve] generation={rep['generation']} promoted={rep['promoted']} "
@@ -699,6 +1141,24 @@ class PhilosopherChatSession:
         arg_path = Path(tokens[1].strip()) if len(tokens) > 1 and tokens[1].strip() else self.default_save_path
 
         if sub == "stats":
+            if isinstance(self.engine, V5NativeContinualEngine) and self.v5_model is not None:
+                st = self.engine.memory_stats()
+                drift = self.engine.verify_zero_base_drift()
+                pre_drift = self.engine.verify_zero_prelude_drift()
+                plastic_p = sum(int(p.numel()) for p in self.v5_model.plastic_modules.parameters())
+                msg = (
+                    f"[memory stats] backend={self.backend_kind} plastic_params={plastic_p:,} "
+                    f"buffer={st['episodic_buffer_size']} side_engram={st['side_engram_used_slots']} "
+                    f"base_zero_drift={drift['exact_zero_drift']} prelude_drift={pre_drift:.6f}"
+                )
+                return {
+                    "ok": True,
+                    "command": "/memory stats",
+                    "stats": st,
+                    "base_drift": drift,
+                    "prelude_drift": round(float(pre_drift), 8),
+                    "message": msg,
+                }
             if isinstance(self.engine, V4WakeSleepMemoryEngine):
                 st = self.engine.memory_stats()
             else:
@@ -714,7 +1174,8 @@ class PhilosopherChatSession:
             return {"ok": True, "command": "/memory stats", "stats": st, "base_drift": drift, "message": msg}
 
         if sub == "save":
-            saved = self.engine.save_memory_state(arg_path, metadata={"source": "philosopher_chat"})
+            meta = {"source": "philosopher_chat", "model_family": "philosopher_v5" if self.is_v5 else "philosopher_v4"}
+            saved = self.engine.save_memory_state(arg_path, metadata=meta)
             sz_mb = round(saved.stat().st_size / (1024.0 * 1024.0), 2)
             msg = f"[memory save OK] file={saved.name} size_mb={sz_mb}"
             return {"ok": True, "command": "/memory save", "file": saved.name, "size_mb": sz_mb, "message": msg}
@@ -729,11 +1190,14 @@ class PhilosopherChatSession:
         if sub == "rollback":
             mem_ok = (
                 self.engine.rollback_memory()
-                if isinstance(self.engine, V4WakeSleepMemoryEngine)
+                if isinstance(self.engine, (V5NativeContinualEngine, V4WakeSleepMemoryEngine))
                 else False
             )
             wsp_ok = False
-            if self.wsp is not None and self._wsp_last_snapshot is not None:
+            if self.is_v5 and self.wsp_hyper is not None and self._wsp_hyper_attached:
+                wsp_ok = self.wsp_hyper.detach_wsp_patch_() > 0
+                self._wsp_hyper_attached = False
+            elif self.wsp is not None and self._wsp_last_snapshot is not None:
                 self.wsp.restore_snapshot(self._wsp_last_snapshot)
                 self._wsp_last_snapshot = None
                 wsp_ok = True
@@ -774,6 +1238,12 @@ class PhilosopherChatSession:
             return self.cmd_sleep(), False
         if cmd == "/wsp":
             return self.cmd_wsp(rest), False
+        if cmd == "/wsp-hyper":
+            return self.cmd_wsp_hyper(rest), False
+        if cmd == "/rustc":
+            return self.cmd_rustc(rest), False
+        if cmd == "/azr":
+            return self.cmd_azr(rest), False
         if cmd == "/evolve":
             return self.cmd_evolve(rest), False
         if cmd == "/memory":
@@ -812,16 +1282,16 @@ def _redact_pii_text(text: str) -> str:
 
 def _sanitize_cmd_for_log(cmd_line: str) -> str:
     """Replaces filesystem paths in /read or /memory save|load with basenames before JSON logging."""
-    s = cmd_line.strip()
+    s = _redact_pii_text(cmd_line.strip())
     low = s.lower()
     if low.startswith("/read "):
-        arg = s[len("/read ") :].strip()
+        arg = cmd_line.strip()[len("/read ") :].strip()
         return f"/read {Path(arg).name}" if arg else "/read"
     if low.startswith("/memory save "):
-        arg = s[len("/memory save ") :].strip()
+        arg = cmd_line.strip()[len("/memory save ") :].strip()
         return f"/memory save {Path(arg).name}" if arg else "/memory save"
     if low.startswith("/memory load "):
-        arg = s[len("/memory load ") :].strip()
+        arg = cmd_line.strip()[len("/memory load ") :].strip()
         return f"/memory load {Path(arg).name}" if arg else "/memory load"
     return s
 
@@ -836,11 +1306,14 @@ def _parse_script_commands(script_arg: str) -> list[str]:
 
 
 def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="Philosopher v4.0 Local Continual-Memory & Research CLI")
-    p.add_argument("--v4-ckpt", default=None, help="Path to PhilosopherV4Model .pt checkpoint")
+    p = argparse.ArgumentParser(description="Philosopher v4.0 / v5.0 Local Continual-Memory & Research CLI")
+    p.add_argument("--v5-ckpt", default=None, help="Path to PhilosopherV5Model .pt checkpoint")
+    p.add_argument("--wsp-hypernet", default=None, help="Optional V5HyperAlphaEditWSP hypernetwork .pt checkpoint")
+    p.add_argument("--v5-smoke", action="store_true", help="Fast lightweight in-memory v5_smoke backend")
+    p.add_argument("--v4-ckpt", default=None, help="Path to PhilosopherV4Model .pt checkpoint (auto-detects v5)")
     p.add_argument("--v3-ckpt", default=None, help="Optional fallback path to PhilosopherV3Model .pt checkpoint")
     p.add_argument("--tokenizer", default=None, help="Path to tokenizer JSON")
-    p.add_argument("--memory-state", default=None, help="Optional Path A memory_state.pt to preload")
+    p.add_argument("--memory-state", default=None, help="Optional continual memory_state.pt to preload")
     p.add_argument("--default-save-path", default=str(DEFAULT_MEMORY_SAVE), help="Default path for /memory save|load")
     p.add_argument("--device", default="auto", choices=("auto", "cpu", "mps", "cuda"))
     p.add_argument("--offline", action="store_true", help="Run ResearchSession strictly offline")
@@ -856,6 +1329,9 @@ def main(argv: Sequence[str] | None = None) -> list[dict[str, Any]]:
     args = parse_args(argv)
     sess = PhilosopherChatSession(
         device=args.device,
+        v5_ckpt=args.v5_ckpt,
+        wsp_hypernet=args.wsp_hypernet,
+        v5_smoke=args.v5_smoke,
         v4_ckpt=args.v4_ckpt,
         v3_ckpt=args.v3_ckpt,
         tokenizer_path=args.tokenizer,
@@ -868,8 +1344,9 @@ def main(argv: Sequence[str] | None = None) -> list[dict[str, Any]]:
     transcript: list[dict[str, Any]] = []
 
     if not args.quiet:
+        ver_label = "v5.0" if sess.is_v5 else "v4.0"
         print(
-            f"Philosopher v4.0 CLI ready | backend={sess.backend_kind} device={sess.device} "
+            f"Philosopher {ver_label} CLI ready | backend={sess.backend_kind} device={sess.device} "
             f"mode={'offline' if sess.offline else 'hybrid'} (type /help for commands)",
             flush=True,
         )

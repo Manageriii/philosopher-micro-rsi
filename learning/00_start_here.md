@@ -1,6 +1,6 @@
-# Start Here: From 5-Line PyTorch to `Philosopher v4.0`
+# Start Here: From 5-Line PyTorch to `Philosopher v5.0`
 
-If you know Python `for` loops, `%` modulo, `def`/`if`, `[B, L, d]` tensor shapes, `nn.Linear`, `torch.sigmoid`, `.clamp()`, and the 5-line PyTorch training loop, you already have every building block needed to understand `Philosopher v1.0 → v4.0`.
+If you know Python `for` loops, `%` modulo, `def`/`if`, `[B, L, d]` tensor shapes, `nn.Linear`, `torch.sigmoid`, `.clamp()`, and the 5-line PyTorch training loop, you already have every building block needed to understand `Philosopher v1.0 → v5.0`.
 
 These study guides explain every real finding from this project—including the bugs we caught, the ideas that won, and the ideas that failed—using short PyTorch scripts you can run on any CPU in under one second.
 
@@ -24,7 +24,8 @@ These study guides explain every real finding from this project—including the 
 | **11** | **Path A Continual Memory on `500M` MoE** (`exp11`, `v3.5`) | Zero-drop MoE micro-chunking (`45.6/66.7% → 73.3%`), Plastic-below-Titans geometry (`8.95M` above Wreath `L1/2/5`), cosine prefix-mean prototype routing + `1.5*tanh` cap, `O3`/verifier-gated Wake–Sleep (`43.28 MB`, `0.0` drift, `100%` poison block) vs. `M5` collapse | [11_path_a_continual_memory_on_500m_moe.md](11_path_a_continual_memory_on_500m_moe.md) |
 | **12** | **`v4.0` Huginn, DeltaProduct, Aux-Free MoE & MTP** (`exp12`) | Prelude-Firewalled Huginn depth (`R1→R2 +6.67 pp`), DeltaProduct rank-2 Householder WY stability, Aux-Loss-Free MoE (`E = 24`), per-row Dynamic YaRN (`s = 1.0` guard), and ReplaySSM lossless MTP `D = 2` + PromptLookup (`1.3486×` `B = 1` MPS speedup) | [12_v4_huginn_deltaproduct_auxfree_mtp.md](12_v4_huginn_deltaproduct_auxfree_mtp.md) |
 | **13** | **`v4.0` RSI, AlphaEdit, Evolution, Tools & Rust** (`exp13`–`exp16`) | One-sided AlphaEdit $`P_\perp`$ vs. `BiOrtho` (`0.000000` FP32 / `23.7×` lower BF16 leak), Bounded DFT + Search-R1 `<obs>` masking, zero-shock Architecture Evolution (`gen_0 → gen_1`), AST/SSRF/citation guards, 3-stage cascaded abstention (`0.0%` hallucination), and Rust's borrow checker as an RSI gate | [13_v4_rsi_alphaedit_evo_tools_rust.md](13_v4_rsi_alphaedit_evo_tools_rust.md) |
-| **Log** | **Full Research Lab Notebook** | Every multi-seed table (`mean ± std [min, max]`), paired $`t/p`$ test, executive synthesis, and negative result (`exp0`–`exp16`) | [../LAB_NOTEBOOK.md](../LAB_NOTEBOOK.md) |
+| **14** | **`v5.0` `950.60M` Engram, KDA, Hyper-WSP & H100** (`exp17`) | DeepSeek `Engram` `O(1)` prime-hash memory, `MIRAS-Yaad` Huber LMM, `KDA` diagonal decay, `Gated Attn` + `Block AttnRes`, `NorMuon` `RMS(O_t)` calibration fix, **FP32 Factor-Space `V5HyperAlphaEditWSP`** (`62.50%` vs `12.50%`, `<= 1.60e-8` leak = `1.56M×` < `exp16B`), `GSPO-Dr` + live `rustc` `AZR` RLVR, and Colab H100 → MacBook deployment | [14_v5_950m_engram_kda_hyper_wsp_h100.md](14_v5_950m_engram_kda_hyper_wsp_h100.md) |
+| **Log** | **Full Research Lab Notebook** | Every multi-seed table (`mean ± std [min, max]`), paired $`t/p`$ test, executive synthesis, and negative result (`exp0`–`exp17`) | [../LAB_NOTEBOOK.md](../LAB_NOTEBOOK.md) |
 
 ---
 

@@ -1,12 +1,13 @@
-# Research Lab Notebook: `Philosopher v1.0 → v4.0` (`philosopher-micro-rsi`)
+# Research Lab Notebook: `Philosopher v1.0 → v5.0` (`philosopher-micro-rsi`)
 
-> **Project Goal:** Investigate six flagship questions for compact-to-flagship (`0.5M–503M` parameter) reasoning models trained locally on a single 24 GB Apple Silicon laptop:
+> **Project Goal:** Investigate seven flagship questions for compact-to-flagship (`0.5M–950.60M` parameter) reasoning models developed locally on a single 24 GB Apple Silicon laptop and scaled for cloud H100 pretraining:
 > 1. **Parameter & Token Efficiency (Phase 1, `exp1`–`exp3`):** What architectural, tokenization, supervision, and optimization levers pack maximum verifiable reasoning capability per parameter and per `100K` tokens?
 > 2. **Genuine Recursive Self-Improvement & Reliability (Phase 2, `exp4`–`exp5`):** Can a `1.5M` model climb reliably beyond its bootstrap distribution via verified self-play—beating a compute-matched fixed-data control across `>= 5` seeds—with causal `<think>` traces, calibrated abstention, and test-time compute scaling?
 > 3. **Scaling to `10M–50M` & Saturated `12M` RSI (Phase 3, `exp6`):** How do reasoning, compositional OOD generalization, curated-trace grounding, saturated-bootstrap RSI, and calibration scale from `1.5M` to `50M` parameters within 24 GB unified memory?
 > 4. **Solving the v2.0 Open Frontiers (Phase 4 / v3.0, `exp7`–`exp10`):** Can skill-routed Weight-Space Programming (`exp8`), formal neuro-symbolic ontology (`exp10`), high-yield stepping-stone RSI & native verify-then-abstain (`exp7`), and `500M` Full-Attention MoE+Wreath / Dense scaling (`exp9`) break the remaining v2.0 ceilings under strict 5-seed falsification?
 > 5. **Continual Test-Time Memory on Frozen `500M` MoE+Wreath (Phase 5 / v3.5, `exp11`):** Can a lightweight (`1.79%`, `43.28 MB`), zero-drift Path A Wake–Sleep memory overlay learn new facts and idioms live across sequential sessions, persist via `weights_only=True`, and block self-poisoning without mutating a single base weight?
 > 6. **Next-Gen `501.67M` Architecture, AlphaEdit WSP/Memory, Zero-Shock Evolution, Sandboxed Tools/Research, 3-Stage Abstention & Frozen-Prelude Specialist Post-Training (Phase 6 / v4.0, `exp12`–`exp16`):** Can a Prelude-Firewalled Huginn Recurrent MoE+Wreath (`501.67M`) with DeltaProduct (`n_h = 2`), Aux-Loss-Free MoE, Dynamic YaRN, and lossless ReplaySSM MTP (`D = 2`) combine with AlphaEdit null-space projection, zero-shock architecture evolution, AST/Rust/live-research tools, unified 3-stage abstention, and a turnkey local CLI (`philosopher_chat.py`) within a `<= 6.0 GiB` disk budget and `<= 6.5 GiB` MPS driver VRAM—under zero-hype multi-seed falsification?
+> 7. **Frontier `950.60M` H100 Architecture Readiness, Native 4-Level Memory, Live `rustc` RLVR & FP32 Hypernetwork AlphaEdit WSP (Phase 7 / v5.0 Local Pre-H100 Proof, `exp17`):** Can a `950.60M` flagship (`v5_950m_moe_wreath`: DeepSeek `Engram` + `MIRAS-Yaad LaCT` LMM + `KDA` + Gated Attention + `Block AttnRes` + `E = 64, K = 4` MoE + `NorMuon`) run live on a 24 GB M4 Pro (`< 2.0 GB` checkpoint, `< 5 GiB` eval VRAM, `0.0` reload & 5-mutation Step-0 parity), verify all 5 WSD/Mid-Train/Live-`rustc`-RLVR/WSP/Continual-Evo stages end-to-end on a `15.82M` proxy, and **solve `exp16B`'s one-shot WSP gap** via FP32 factor-space `V5HyperAlphaEditWSP` (`< 1e-6` live keep leak, `0.00 pp` keep forgetting) before spending a single Colab H100 credit?
 >
 > **Reporting Standard:** Every figure and table is derived programmatically from raw JSON logs in `results/` with multi-seed `mean ± std [min, max]`, two-sided paired `t`-tests, exact seed outliers, and explicit negative/null results. No single-seed cherry-picking; no hidden failures.
 
@@ -1041,4 +1042,73 @@ python3 philosopher_chat.py \
 
 ---
 
-For beginner-friendly PyTorch walkthroughs and runnable CPU scripts covering the entire `Philosopher v1.0 → v4.0` journey (`exp0`–`exp16`), start at [learning/00_start_here.md](learning/00_start_here.md) (or jump straight to the v4.0 guides: [learning/12_v4_huginn_deltaproduct_auxfree_mtp.md](learning/12_v4_huginn_deltaproduct_auxfree_mtp.md) and [learning/13_v4_rsi_alphaedit_evo_tools_rust.md](learning/13_v4_rsi_alphaedit_evo_tools_rust.md)).
+## 20. Phase 7 (`v5.0`, Local Pre-H100 Proof) — Experiment 17: Philosopher `v5.0` `950.60M` H100 Architecture Readiness, Live `rustc` RLVR & FP32 Hypernetwork AlphaEdit WSP Breakthrough (`exp17_v5_local_verification.py`)
+
+**Artifact:** [results/exp17_v5_local_verification.json](results/exp17_v5_local_verification.json) (`all_gates_passed = True`, `2,549.02 s` / `42.5 min` on M4 Pro MPS; `checkpoints_v2/exp17/` = **`0.1018 GiB` <= `1.2 GiB`**, SSD free `76.86 GiB`, `allow_nan = False`, `assert_privacy_clean = PASS`) · **Blueprint & Notebook:** [docs/v50_frontier_architecture_and_training_spec.md](docs/v50_frontier_architecture_and_training_spec.md) (`48` refs) · [notebooks/Philosopher_v5_950M_Colab_H100.ipynb](notebooks/Philosopher_v5_950M_Colab_H100.ipynb) · **Figure:** [figures/fig17_exp17_v5_950m_and_hyper_wsp.svg](figures/fig17_exp17_v5_950m_and_hyper_wsp.svg) · **Study Guide:** [learning/14_v5_950m_engram_kda_hyper_wsp_h100.md](learning/14_v5_950m_engram_kda_hyper_wsp_h100.md) · **Independent Post-MPS QA Verification (`#461`):** Fresh-process live M4 Pro MPS `weights_only=True` + SHA-256 reloads reproduced Stage 4 `W0/W4` to 5 decimal places (`12.50% -> 81.25%`, `nll = 0.79321 -> 0.05708`, `max_live_leak = 1.509e-8`, `detach = 0.00000000`), `v5_memory_state.pt` (`0.00000000`), and `v5_evo_gen1_delta.pt` (`0.00000000`), and independently recomputed all 8 `scipy.stats.ttest_rel` seed-level tests (`diff < 1e-5`) plus `0` train/eval entity overlap.
+
+> **Brutally Honest Scope (Zero Hype):** `exp17` is a **strictly local pre-H100 verification suite**, NOT a fully pretrained `950.60M` English/Rust model. **Part `17A`** proves the REAL `950,602,194`-parameter flagship live on Apple Silicon MPS (exact weights, `< 2.0 GB` serialization, `1.80 GiB` eval VRAM, zero-drop `bs = 1/8/16` parity, live FP32 Hyper-WSP `< 1e-6` leak, and `5/5` zero-shock Evolution mutations). **Part `17B`** executes all 5 training, mid-training, live `rustc` RLVR, 3-seed Hyper-WSP, continual-memory, evolution, and live CLI stages end-to-end on the scaled **`v5_15m_moe_wreath_proxy` (`15,823,477` params)** locally on M4 Pro. Full **`2B–24B+`-token** (up to `32.4B` at `100h`, `90K tok/s` realistic target) English, Rust, Math, Formal, and Tool pretraining of `v5_950m_moe_wreath` executes on **Google Colab H100 80 GB** via [notebooks/Philosopher_v5_950M_Colab_H100.ipynb](notebooks/Philosopher_v5_950M_Colab_H100.ipynb) (`v5_train_h100.py` + `v5_rlvr_and_wsp_train.py`).
+
+### 20.1 Part `17A`: Live `v5_950m_moe_wreath` (`950,602,194` Params) M4 Pro MPS Hardware Proof (`49.78 s`, `passed = True`)
+
+| Flagship `17A` Hardware & Invariant Gate | Verified Measured Telemetry (`results/exp17_v5_local_verification.json`) | Gate Status |
+| :--- | :--- | :---: |
+| **Exact Parameter Count & Weight Tying** | **`950,602,194`** (`950.60M`) unique params (`179.55M` active at `R = 2`; `148.90 / 179.55 / 210.20 / 240.85M` across `R = 1..4`); `weight_tying_verified = True`; `wreath_prelude_firewall_ok = True`; `wsp_target_count = 20` | **PASS** |
+| **Exact `3:1` Linear-to-Gated-Attn Cadence (`R = 1..4`)** | `R = 1` (`16Eff`, attn `[3,7,11,15]`), `R = 2` (`20Eff`, `[3..19]`), `R = 3` (`24Eff`, `[3..23]`), `R = 4` (`28Eff`, `[3..27]`) — `100%` finite logits across all `4` depths | **PASS** |
+| **Checkpoint Size & SHA-256 Reload Parity** | Deployable `1.922 GB` / saved **`1.9309 GB`** (`1.7983 GiB < 2.0 GB`), `weights_only = True`, SHA-256 verified, reload max logit diff **`0.00000000`** (temp file cleaned up in `finally` → `0.0 GiB` left) | **PASS** |
+| **Live `B = 1` M4 Pro MPS Eval VRAM** | **`1.7982 GiB`** allocated / **`2.0564 GiB`** driver (`1.0184 GiB` peak RSS; well below `<= 5.0 GiB` gate; estimated H100 peak `23.07 GiB` / `11.333 GiB` static train state) | **PASS** |
+| **Zero-Drop `bs = 1 / 8 / 16` Parity** | **`0.0` drop rate** across `bs = 1, 8, 16`; **`100.0%` argmax match** in BF16 (`mean_diff = 0.00135 / 0.00398`, `max_diff = 0.01934 / 0.10843`) AND exact `precision_override = "fp32"` (**`max_diff = 3.99e-6 / 3.84e-6`**) | **PASS** |
+| **Live FP32 `V5HyperAlphaEditWSP` (`16.81M` Hypernet)** | `450,560`-param (**`1.7188 MB` strictly FP32**) patch across `20` Core/Coda targets; compile `242.24 ms`; active logit delta `3.70183`; live keep-subspace leak **`1.626e-8`** (`max_factor_leak = 5.405e-8 < 1e-6`); `0.0` Prelude drift, `0.0` base drift, `0.0` detach rollback | **PASS** |
+| **All `5` Evolution Mutations Step-0 Zero-Shock** | `expand_moe_experts`, `expand_plastic_slots`, `expand_side_engram_capacity`, `tune_huginn_halting`, `widen_shared_mlp_net2net`: **all `5/5` exact `step0_max_logit_diff = 0.00000000` & `prelude_wreath_drift = 0.0`** | **PASS** |
+
+### 20.2 Part `17B`: 5-Stage End-to-End Local Pipeline (`v5_15m_moe_wreath_proxy`, `15,823,477` Params, `all_5_stages_passed = True`)
+
+First, the `superbpe_op_atomic_v5` tokenizer (`V = 8,192` proxy build) passed **`100.0%` lossless roundtrip**, exact specials `0..7`, **`23/23`** core ops, **`17/17`** v4 atomics, and **`20/20`** v5 Rust/AZR/WSP atomics (`0` broken). All 5 pipeline stages then executed sequentially on live M4 Pro MPS:
+
+* **Stage 1 — WSD Pretraining + 50% Interrupt/Resume + MTP Parity (`446.91 s`, `300` steps, `614,400` tok, `1,374.8 tok/s`):**
+  * CE loss dropped **`9.02111 → 1.13734`**; `audit_v5_zero_leakage` verified **`clean = True`** (`0` 8-gram hits across `880` train rows); `<obs>` loss masking zeroed **`24,036`** batch tokens (`10,538` record tokens across `139` records) with **`0` unmasked leaks**.
+  * **Disconnect-Proof 50% `StreamCursorState` Resume:** Interrupting at step `150` (`307,200` tokens) and resuming from disk reproduced `input_ids`, `target_ids`, `loss_mask`, `doc_ids`, and `stream_ids` with **`100%` bit-exact parity** (`exact_cursor_bit_parity = True`).
+  * **MoE & Wreath Health:** **`0/192` dead experts** (`min_expert_load = 0.01204`, `mean_load_cv = 0.2904`, `mean_routing_entropy_norm = 0.9817`, `0` PAD theft, `0.0` drop rate); Wreath gears locked (`crt_valley = 0.07794`, `swap_valley = 2e-5`, `swap_neg = 0.0`, `snap_box_ready = True`, `snap_clk_ready = True`).
+  * **Lossless `MTP D = 2` + PromptLookup:** **`100.0%`** exact token sequence & answer parity (`72.92%` acceptance = `35/48` drafts, **`2.50 tok/verify`**, `0.0` rollback leakage, `gemm_vs_gemv_state_diff = 3.81e-6`, `317,288 B` state; honest `0.8093×` MPS wall-clock on the tiny `15.82M` proxy where Python dispatch exceeds forward time).
+* **Stage 2 — Frozen-Prelude Bounded-DFT Mid-Training (`187.67 s`, `120` steps, `245,760` tok, `p_min = 0.06`):**
+  * Exact **`prelude_wreath_max_drift = 0.0`** and **`prelude_buffer_max_drift = 0.0`** across all `116` frozen Prelude parameters while Core/Coda adapted (`core_coda_max_delta = 0.05835`), masking **`21,586` `<obs>` tokens (`0` leaks)**. Honest metric note: `val_exam_v2['1']` NLL shifted slightly (`0.752439 → 0.834938`) under short mixed-domain mid-training.
+* **Stage 3 — `GSPO-Dr` + Live `rustc 1.99.1` `AZR-Rust-Formal` RLVR (`301.68 s`, `20` steps, `G = 4`):**
+  * Held-out AZR **`eval_gold_nll` dropped `3.636192 → 3.032312` (`-0.60388`)** with exact **`0.0` Prelude param & buffer drift**, **`0` `<obs>` mask leaks**, and `val_exam_v2` rollback guard intact (`rolled_back = False`).
+  * **Live `rustc 1.99.1` Sandbox & Security Audit (`9` verified `rustc` invocations):** **`100.0%` (`2/2`) benign gold Rust compile pass** and **`100.0%` (`5/5`) hostile pre-flight block** (`unsafe`, `std::fs`, `std::process`, `std::net`, `include_str!`). *Honest proxy caveat:* at `15.82M` / `860K` pre-RLVR tokens, `pure_on_policy_active_groups = 0` (`20/20` verified-guided groups) and discrete greedy `rust_compile_pct` / `formal_pass_pct` stayed `0.0%` (`rust_safety_pct = 50.0%`); emergent on-policy Rust synthesis requires H100-scale code pretraining.
+* **Stage 4 — 3-Seed `V5HyperAlphaEditWSP` Held-Out Unseen-Entity Breakthrough (`1,293.77 s`, Seeds `[42, 123, 2026]`, `95` meta-steps/seed, `48` train / `16` held-out unseen docs with `0` overlap — Solves `exp16B`!):**
+
+| Arm (`n = 3` Seeds `[42, 123, 2026]`, `16` Unseen Docs/Seed) | **Held-Out Exact (%) `mean ± std [min, max]`** | **`Δ Exact` vs `W0` (pp)** | **Target NLL `mean ± std`** | **`Δ NLL`** | **`Max Live Keep Leak`** | **`Keep Forget` (pp)** | `Prelude / Rollback` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `W0_base` *(Untouched)* | `12.50 ± 0.00` `[12.50, 12.50]` | `0.00` | `0.79321 ± 0.00000` | `0.00000` | `0.00e+00` | `0.00` | `0.0` / `0.0` |
+| `W1_random_lora` *(Unprojected)* | `12.50 ± 0.00` `[12.50, 12.50]` | `0.00` | `0.71801 ± 0.00782` | `-0.07521` | `3.782e-01` | `0.00` | `0.0` / `0.0` |
+| `W2_wrong_doc_shuffled` *(Projected)* | `10.42 ± 7.22` `[6.25, 18.75]` | `-2.08` | `0.40292 ± 0.10073` | `-0.39029` | `1.602e-08` | `0.00` | `0.0` / `0.0` |
+| `W3_naive_grad_kstep` *(Unprojected)* | `12.50 ± 0.00` `[12.50, 12.50]` | `0.00` | `0.79112 ± 0.00000` | `-0.00209` | `5.409e-01` | `0.00` | `0.0` / `0.0` |
+| **`W4_v5_hyper_alphaedit_wsp`** *(1 fwd pass)* | **`62.50 ± 16.54`** `[50.00, 81.25]` | **`+50.00`** | **`0.12104 ± 0.05546`** | **`-0.67218`** | **`1.602e-08`** | **`0.00`** | **`0.0`** / **`0.0`** |
+
+  * **Decisive Statistical Proof (Solves `exp16B`'s `0.00 pp` Honest Gap!):** Per-seed `W4` held-out exact hit `50.00%` (`seed 42`, `nll = 0.15016`), **`81.25%` (`+68.75 pp`, `seed 123`, `nll = 0.05708`)**, and `56.25%` (`seed 2026`, `nll = 0.15588`), winning **`3/3` seeds** against all four baselines:
+    * **Seed-level paired `t`-tests (`n = 3`):** `W4` significantly beat `W0_base` (**`p = 0.00226` NLL**, $`t = +20.99`$; **`p = 0.03458` exact**, $`t = +5.24`$), `W1_random_lora` (**`p = 0.00225` NLL** / **`p = 0.03458` exact**), and `W3_naive_grad_kstep` (**`p = 0.00228` NLL** / **`p = 0.03458` exact**); vs. `W2_wrong_doc_shuffled` (`3/3` wins, `+52.08 pp`), small-`n` `df = 2` gave $`p = 0.05441`$ exact / $`p = 0.07977`$ NLL because `W2` got lucky on seed 42 (`18.75%`).
+    * **Episode-level paired `t`-tests (`n = 48`):** `W4` crushed **ALL 4 baselines** at **`p < 1e-6`** (`p = 0.000000` rounded to 6 decimals; exact $`t = +6.62\text{ to }+6.86`$, `24–26/48` flips; NLL $`t = +7.12\text{ to }+11.24`$, `41–45/48` wins)!
+    * **`1.56M×` Cleaner Keep-Subspace Protection:** Storing & running factor-space $`A_m^\perp = A_m^{\text{raw}} - (A_m^{\text{raw}} U_m) U_m^\top`$ strictly in `FP32` cut live keep-subspace leakage to **`<= 1.602e-8`** (**`1,555,954×`** below `exp16B`'s `0.02493` BF16 in-place merge leak!), with **`0.00 pp` keep forgetting**, **`0.0` Prelude drift**, and **`0.000000` detach rollback**!
+* **Stage 5 — 4-Level Continual Memory + 5-Gate Evolution Arena + Live MPS `philosopher_chat.py --v5-ckpt` (`265.65 s`):**
+  * **4-Level Continual Memory:** Accepted `2/2` clean items (`56` Side-Engram slots used, MIRAS-Yaad fast norm `2.7e-5`, Sleep Bounded-DFT active) and blocked **`100.0%` (`5/5`, including `3/3` malicious Rust)** poison injections with exact **`0.0` base & Prelude drift**, `step0 = 0.0`, and **`0.000000` reload diff** on `v5_memory_state.pt` (`0.709 MB`, SHA-256 base-weight binding verified).
+  * **5-Gate Evolution Arena (`gen_0 → gen_1`):** All `5/5` structural mutations verified exact **`0.0` Step-0 logit diff** & **`0.0` Prelude drift**; `expand_moe_experts` won promotion (`immutable_kernel_ok = True`, `v5_evo_gen1_delta.pt` reload diff **`0.000000`**), while **`adversarial_corrupt_mutant` was genuinely rejected** at **`19.343224`** Step-0 shock (`G1_step0_shock_exceeded`)!
+  * **Live MPS CLI (`philosopher_chat.py --v5-ckpt`):** Passed **`15/15` interactive turns** on Apple Silicon MPS—including `/wsp-hyper` live attach (`max_live_leak = 1.332e-8`) & detach rollback (`0.0`), clean + unsafe `/rustc` pre-flight check, `2` `/azr` self-play tasks, and `/memory save/load`!
+
+### 20.3 Colab H100 Launch & Local M4 Pro Deployment Readiness
+
+With every `exp17` gate certified (`all_gates_passed = True`), `v5_950m_moe_wreath` is turnkey-ready for **Google Colab H100 80 GB** pretraining (`10h`: `3.24B` tok, `25h`: `8.10B` tok, `50h`: `16.20B` tok, `100h`: `32.40B` tok at realistic `90K tok/s`; `60K` floor to `135K` stretch) via [notebooks/Philosopher_v5_950M_Colab_H100.ipynb](notebooks/Philosopher_v5_950M_Colab_H100.ipynb), followed by pulling the `1.93 GB` checkpoint home for `~2.6 GiB` local M4 Pro operation:
+
+```bash
+# Fast CPU offline v5.0 self-test (no checkpoint required)
+python3 philosopher_chat.py --v5-smoke --offline --device cpu \
+  --script "/wsp-hyper Spec: port 9091 ;; /rustc fn add(a: i32, b: i32) -> i32 { a + b } ;; /azr ;; /quit"
+
+# Launch H100-trained 950.60M (or local exp17 proxy) Philosopher v5.0 on Apple Silicon MPS
+python3 philosopher_chat.py \
+  --v5-ckpt checkpoints_v2/exp17/v5_stage3_rlvr.pt \
+  --wsp-hypernet checkpoints_v2/exp17/v5_wsp_hypernet_best.pt \
+  --device mps
+```
+
+---
+
+For beginner-friendly PyTorch walkthroughs and runnable CPU scripts covering the entire `Philosopher v1.0 → v5.0` journey (`exp0`–`exp17`, `15` guides, `39/39` byte-exact CPU snippets), start at [learning/00_start_here.md](learning/00_start_here.md) (or jump straight to the v5.0 guide: [learning/14_v5_950m_engram_kda_hyper_wsp_h100.md](learning/14_v5_950m_engram_kda_hyper_wsp_h100.md)).
